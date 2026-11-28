@@ -270,7 +270,7 @@ export function createRemocnMcpServer(): McpServer {
             "What the component should do or what the scene should say, in any language, e.g. 'typewriter headline' or 'show that setup takes five minutes'",
           ),
         queries: z
-          .array(z.string().min(1).max(MAX_QUERY_ITEM))
+          .array(z.string().trim().min(1).max(MAX_QUERY_ITEM))
           .min(1)
           .max(MAX_QUERIES)
           .optional()
