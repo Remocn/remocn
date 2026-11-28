@@ -62,10 +62,12 @@ export function topMatchShape(top: TopMatch): {
 }
 
 /**
- * How a search split into parts did, part by part, as event properties: how
- * many parts, how many found nothing close, and each part's score in order.
- * Still one event per search; a search that was not split counts as one
- * part, so `segments` is always there to group by.
+ * How a search with several queries (MCP `queries`) did, query by query, as
+ * event properties: how many, how many found nothing close, and each one's
+ * score in order. Still one event per call; a call with a single query
+ * counts as one, so `segments` is always there to group by. Such a call has
+ * no `top_score`/`weak` of its own: its weak share is `weak_segments` out
+ * of `segments`.
  */
 export function segmentsShape(segments: { top?: TopMatch }[] | undefined): {
   segments: number;

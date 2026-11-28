@@ -1,11 +1,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { env, pipeline } from "@huggingface/transformers";
+import type { ComponentRecord } from "@/lib/mcp/search";
 import {
-  hybridSearch,
-  rankByVectors,
-  type SemanticHit,
-} from "@/lib/search/hybrid";
+  type CatalogSearch,
+  type RankAll,
+  searchGroups,
+  searchOne,
+} from "@/lib/search/catalog-search";
+import { rankByVectors, type SemanticHit } from "@/lib/search/hybrid";
+import { MMR_LAMBDA } from "@/lib/search/mmr";
 import {
   INDEX_META_FILE,
   INDEX_VECTORS_FILE,
@@ -16,7 +20,6 @@ import {
   SEARCH_DIR,
   type SearchIndexMeta,
 } from "@/lib/search/model";
-import { type CatalogSearch, searchQuery } from "@/lib/search/segments";
 import { loadComponentRecords, ROOT } from "./search-records.mts";
 
 /**
@@ -26,31 +29,30 @@ import { loadComponentRecords, ROOT } from "./search-records.mts";
  * pull in opposite directions (meaning helps the first, exact words the
  * second), so a ranking change has to hold up on both. Prints how often the
  * expected component lands in the top 1, 5 and 10 for the keyword ranking
- * alone and for the hybrid ranking, then lists the hybrid misses. Run
+ * alone, the hybrid ranking, and the hybrid ranking with the MMR reordering
+ * the docs search uses, then lists the hybrid misses. Run
  * `bun run search:build` first.
  *
- * Both rankings run through `searchQuery`, the search the server runs, so a
- * single-need query that gets split by mistake shows up as a loss here, and
- * the run lists every such query.
- *
- * Briefs (`kind: "brief"`) ask for several things in one query, as agents
- * send whole storyboards. Each expected part is scored twice: by its rank in
- * the whole query's ranking (the search before briefs were split) and by its
- * rank inside the group the split answer gives it. Parts the catalog lacks
- * (`gap: true`) count whether their group is flagged weak.
+ * Briefs (`kind: "brief"`) are storyboards agents sent as one query, each
+ * with `queries`: the same brief split into scenes the way an agent passes
+ * them to the MCP `queries` parameter, with the component each scene should
+ * find (`gap: true` for a scene the catalog lacks). Scored two ways:
+ * - MCP: a scene's rank inside its own group (`searchGroups`) against its
+ *   rank in the ranking of the whole brief sent as one query;
+ * - docs search: how many of the brief's scenes the first
+ *   `DOCS_RESULTS` components cover when the brief is typed as one line,
+ *   plain against MMR. `--lambda` sweeps the MMR weight.
  *
  * A golden query names one right answer in a catalog full of near siblings, so
  * a miss is sometimes a different component that fits just as well. Read the
  * numbers as a comparison between rankings, not as an absolute hit rate.
  */
 
-interface GoldenPart {
+interface GoldenScene {
+  query: string;
   expect?: string[];
-  /** The catalog has nothing for this part; its group should read as weak. */
+  /** The catalog has nothing for this scene; its group should read as weak. */
   gap?: boolean;
-  /** Words of the query this part is, to find its group: required with `gap`. */
-  part?: string;
-  note?: string;
 }
 
 interface GoldenQuery {
@@ -58,14 +60,16 @@ interface GoldenQuery {
   expect?: string[];
   /** `ru` or `zh` for a non-English need; the catalog itself is English. */
   lang?: string;
-  /** `keyword` for a name or two bare words, `brief` for several needs. */
+  /** `keyword` for a name or two bare words, `brief` for a storyboard. */
   kind?: string;
   /** `agent` for a query an agent sent to the MCP server. */
   source?: string;
-  parts?: GoldenPart[];
+  queries?: GoldenScene[];
 }
 
 const TOP = 10;
+/** Components the docs search dialog shows (`COMPONENT_RESULTS` in `app/api/search`). */
+const DOCS_RESULTS = 6;
 
 const dir = path.join(ROOT, SEARCH_DIR);
 const metaPath = path.join(dir, INDEX_META_FILE);
@@ -78,6 +82,16 @@ const file = readFileSync(path.join(dir, INDEX_VECTORS_FILE));
 const vectors = new Float32Array(
   file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength),
 );
+const firstRow = new Map<string, number>();
+meta.rows.forEach((name, row) => {
+  if (!firstRow.has(name)) firstRow.set(name, row);
+});
+function vectorOf(name: string): Float32Array | undefined {
+  const row = firstRow.get(name);
+  return row === undefined
+    ? undefined
+    : vectors.subarray(row * meta.dim, (row + 1) * meta.dim);
+}
 
 env.cacheDir = path.join(dir, MODEL_CACHE_DIR);
 env.allowRemoteModels = false;
@@ -85,20 +99,29 @@ const extractor = await pipeline("feature-extraction", MODEL_ID, {
   dtype: MODEL_DTYPE,
 });
 
+const cache = new Map<string, SemanticHit[]>();
 async function rankAll(queries: string[]): Promise<SemanticHit[][]> {
   const out: SemanticHit[][] = [];
   for (const query of queries) {
-    const output = await extractor(QUERY_PREFIX + query, {
-      pooling: "mean",
-      normalize: true,
-    });
-    out.push(
-      rankByVectors(output.data as Float32Array, vectors, meta.rows, meta.dim),
-    );
+    let hits = cache.get(query);
+    if (!hits) {
+      const output = await extractor(QUERY_PREFIX + query, {
+        pooling: "mean",
+        normalize: true,
+      });
+      hits = rankByVectors(
+        output.data as Float32Array,
+        vectors,
+        meta.rows,
+        meta.dim,
+      );
+      cache.set(query, hits);
+    }
+    out.push(hits);
   }
   return out;
 }
-const noModel = async () => null;
+const noModel: RankAll = async () => null;
 
 const records = loadComponentRecords();
 const golden = JSON.parse(
@@ -107,50 +130,60 @@ const golden = JSON.parse(
 const needs = golden.filter((entry) => entry.kind !== "brief");
 const briefs = golden.filter((entry) => entry.kind === "brief");
 
+const lambdaArg = process.argv.indexOf("--lambda");
+const lambdas =
+  lambdaArg === -1
+    ? [MMR_LAMBDA]
+    : process.argv[lambdaArg + 1].split(",").map(Number);
+
 function rankOf(names: string[], expect: string[]): number {
   const index = names.findIndex((name) => expect.includes(name));
   return index === -1 ? Number.POSITIVE_INFINITY : index + 1;
 }
 
-const names = (search: CatalogSearch) => search.results.map((r) => r.name);
+const names = (results: ComponentRecord[]) => results.map((r) => r.name);
 
-function share(ranks: number[], k: number): string {
-  const hit = ranks.filter((r) => r <= k).length;
-  return `${Math.round((hit / Math.max(1, ranks.length)) * 100)}%`.padStart(4);
+function share(hits: number, total: number): string {
+  return `${Math.round((hits / Math.max(1, total)) * 100)}%`.padStart(4);
 }
 
 function report(label: string, ranks: number[]) {
+  const at = (k: number) =>
+    share(ranks.filter((r) => r <= k).length, ranks.length);
   console.log(
-    `${label.padEnd(22)} top1 ${share(ranks, 1)}   top5 ${share(ranks, 5)}   top10 ${share(ranks, 10)}`,
+    `${label.padEnd(24)} top1 ${at(1)}   top5 ${at(5)}   top10 ${at(10)}`,
   );
 }
 
+const plain = (query: string, model: RankAll = rankAll) =>
+  searchOne(records, query, model, { limit: TOP });
+const docs = (query: string, lambda: number, limit = TOP) =>
+  searchOne(records, query, rankAll, { limit, vectorOf, lambda });
+
+const groupOf = (entry: GoldenQuery) =>
+  entry.kind ?? `described need, ${entry.lang ?? "en"}`;
 const rows: {
   golden: GoldenQuery;
   keyword: number;
   hybrid: number;
+  mmr: number[];
   top: string[];
-  split: boolean;
 }[] = [];
 for (const entry of needs) {
   const expect = entry.expect ?? [];
-  const keyword = await searchQuery(records, entry.query, noModel, {
-    limit: TOP,
-  });
-  const hybrid = await searchQuery(records, entry.query, rankAll, {
-    limit: TOP,
-  });
+  const hybrid = await plain(entry.query);
+  const mmr: number[] = [];
+  for (const lambda of lambdas)
+    mmr.push(rankOf(names((await docs(entry.query, lambda)).results), expect));
   rows.push({
     golden: entry,
-    keyword: rankOf(names(keyword), expect),
-    hybrid: rankOf(names(hybrid), expect),
-    top: names(hybrid).slice(0, 3),
-    split: Boolean(hybrid.segments || keyword.segments),
+    keyword: rankOf(names((await plain(entry.query, noModel)).results), expect),
+    hybrid: rankOf(names(hybrid.results), expect),
+    mmr,
+    top: names(hybrid.results).slice(0, 3),
   });
 }
 
-const groupOf = (entry: GoldenQuery) =>
-  entry.kind ?? `described need, ${entry.lang ?? "en"}`;
 for (const group of new Set(needs.map(groupOf))) {
   const subset = rows.filter((r) => groupOf(r.golden) === group);
   console.log(`\n${group} (${subset.length} queries)`);
@@ -162,108 +195,88 @@ for (const group of new Set(needs.map(groupOf))) {
     "  hybrid",
     subset.map((r) => r.hybrid),
   );
-}
-
-const split = rows.filter((r) => r.split);
-console.log(`\nsingle-need queries answered in groups: ${split.length}`);
-for (const row of split) console.log(`  "${row.golden.query}"`);
-
-interface PartScore {
-  whole: number;
-  grouped: number;
-  gap: boolean;
-  weak: boolean;
-}
-
-/**
- * Where a part's component lands: in the whole query's ranking, and inside
- * the group of the split answer that ranks it best (the whole ranking again
- * when the answer was not split).
- */
-function scoreParts(
-  entry: GoldenQuery,
-  whole: string[],
-  answer: CatalogSearch,
-): PartScore[] {
-  const groups = answer.segments ?? [
-    { query: entry.query, results: answer.results, top: answer.top },
-  ];
-  return (entry.parts ?? []).map((part) => {
-    const expect = part.expect ?? [];
-    const ranks = groups.map((g) =>
-      rankOf(
-        g.results.map((r) => r.name),
-        expect,
-      ),
+  lambdas.forEach((lambda, i) => {
+    report(
+      `  hybrid + MMR λ=${lambda}`,
+      subset.map((r) => r.mmr[i]),
     );
-    const best = Math.min(...ranks);
-    const at = ranks.indexOf(best);
-    return {
-      whole: rankOf(whole, expect),
-      grouped: best,
-      gap: Boolean(part.gap),
-      weak: part.gap
-        ? Boolean(
-            groups.find((g) => part.part && g.query.includes(part.part))?.top
-              ?.weak,
-          )
-        : Boolean(groups[at]?.top?.weak),
-    };
   });
 }
 
-console.log(`\nbriefs (${briefs.length} queries)`);
-for (const [label, rank] of [
+const scored = (entry: GoldenQuery) =>
+  (entry.queries ?? []).filter((scene) => scene.expect?.length);
+
+console.log(
+  `\nbriefs as MCP queries[] (${briefs.length} briefs, ${briefs.flatMap(scored).length} scored scenes)`,
+);
+for (const [label, model] of [
   ["hybrid", rankAll],
   ["keyword only", noModel],
 ] as const) {
-  const parts: PartScore[] = [];
-  let answered = 0;
-  let weakWhole = 0;
-  let segments = 0;
-  let weakSegments = 0;
+  const whole: number[] = [];
+  const grouped: number[] = [];
+  let groups = 0;
+  let weakGroups = 0;
+  let wholeWeak = 0;
+  const gaps: boolean[] = [];
   for (const entry of briefs) {
-    const whole = await searchQuery(records, entry.query, rank, {
-      limit: TOP,
-      segmentLimit: TOP,
-    });
-    const wholeNames = whole.segments
-      ? (await searchWhole(entry.query, rank)).map((r) => r.name)
-      : names(whole);
-    parts.push(...scoreParts(entry, wholeNames, whole));
-    if (whole.top?.weak) weakWhole++;
-    if (whole.segments) {
-      answered++;
-      segments += whole.segments.length;
-      weakSegments += whole.segments.filter((s) => s.top?.weak).length;
-    }
-  }
-  const found = parts.filter((p) => !p.gap);
-  const gaps = parts.filter((p) => p.gap);
-  console.log(
-    `  ${label}: ${answered} of ${briefs.length} answered in groups, ${segments} groups, ${weakSegments} weak; whole query weak in ${weakWhole}`,
-  );
-  report(
-    "    whole query",
-    found.map((p) => p.whole),
-  );
-  report(
-    "    grouped",
-    found.map((p) => p.grouped),
-  );
-  if (gaps.length)
-    console.log(
-      `    catalog gaps flagged weak: ${gaps.filter((p) => p.weak).length} of ${gaps.length}`,
+    const scenes = entry.queries ?? [];
+    const one = await plain(entry.query, model);
+    if (one.top?.weak) wholeWeak++;
+    const answer = await searchGroups(
+      records,
+      scenes.map((scene) => scene.query),
+      model,
+      { limit: TOP },
     );
+    groups += answer.groups.length;
+    weakGroups += answer.groups.filter((g) => g.top?.weak).length;
+    scenes.forEach((scene, i) => {
+      const group = answer.groups[i];
+      if (scene.gap) gaps.push(Boolean(group.top?.weak));
+      if (!scene.expect?.length) return;
+      whole.push(rankOf(names(one.results), scene.expect));
+      grouped.push(rankOf(names(group.results), scene.expect));
+    });
+  }
+  console.log(
+    `  ${label}: ${groups} groups, ${weakGroups} weak; the brief as one query weak in ${wholeWeak} of ${briefs.length}`,
+  );
+  report("    brief as one query", whole);
+  report("    scene in its group", grouped);
+  console.log(
+    `    catalog gaps flagged weak: ${gaps.filter(Boolean).length} of ${gaps.length}`,
+  );
 }
 
-/** The whole query ranked once, as the search did before briefs were split. */
-async function searchWhole(
-  query: string,
-  rank: typeof rankAll | typeof noModel,
-) {
-  const semantic = (await rank([query]))?.[0] ?? null;
-  return hybridSearch(records, query, semantic, TOP);
+/** Scenes of a brief the first `DOCS_RESULTS` components cover. */
+function covered(entry: GoldenQuery, search: CatalogSearch): number {
+  const shown = names(search.results).slice(0, DOCS_RESULTS);
+  return scored(entry).filter((scene) =>
+    shown.some((name) => scene.expect?.includes(name)),
+  ).length;
+}
+
+const totalScenes = briefs.flatMap(scored).length;
+console.log(
+  `\nbriefs typed as one line in the docs search: scenes covered by the first ${DOCS_RESULTS} components`,
+);
+let plainCovered = 0;
+for (const entry of briefs)
+  plainCovered += covered(
+    entry,
+    await searchOne(records, entry.query, rankAll, { limit: DOCS_RESULTS }),
+  );
+console.log(
+  `  hybrid                   ${share(plainCovered, totalScenes)} (${plainCovered} of ${totalScenes})`,
+);
+for (const lambda of lambdas) {
+  let count = 0;
+  for (const entry of briefs)
+    count += covered(entry, await docs(entry.query, lambda, DOCS_RESULTS));
+  console.log(
+    `  hybrid + MMR λ=${String(lambda).padEnd(9)} ${share(count, totalScenes)} (${count} of ${totalScenes})`,
+  );
 }
 
 const misses = rows.filter((r) => r.hybrid > 5);
@@ -275,22 +288,4 @@ for (const miss of misses) {
   console.log(
     `  "${miss.golden.query}"\n    expected ${miss.golden.expect?.[0]} (${rank}), got ${miss.top.join(", ")}`,
   );
-}
-
-console.log("\nbriefs, hybrid groups:");
-for (const entry of briefs) {
-  const answer = await searchQuery(records, entry.query, rankAll, {
-    limit: TOP,
-  });
-  console.log(`  "${entry.query.slice(0, 90)}"`);
-  for (const segment of answer.segments ?? []) {
-    const score = segment.top ? segment.top.score.toFixed(2) : "—";
-    console.log(
-      `    [${segment.query.slice(0, 60)}] ${score}${segment.top?.weak ? " weak" : ""}: ${segment.results
-        .slice(0, 3)
-        .map((r) => r.name)
-        .join(", ")}`,
-    );
-  }
-  if (!answer.segments) console.log("    (answered whole)");
 }

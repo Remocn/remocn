@@ -42,7 +42,11 @@ import {
   classifyAgentClient,
   topMatchShape,
 } from "@/lib/search/analytics-shape";
-import { type SegmentSearch, searchCatalog } from "@/lib/search/components";
+import {
+  type GroupSearch,
+  searchCatalog,
+  searchCatalogGroups,
+} from "@/lib/search/components";
 import {
   trackAgentComponentFetch,
   trackAgentSearch,
@@ -51,7 +55,7 @@ import { previewManifest } from "@/registry/__manifest__";
 
 const SERVER_INFO = { name: "remocn", version: "1.0.0" };
 
-const INSTRUCTIONS = `Remocn is a shadcn registry of Remotion video components. Find components with search_components: describe what the scene should show or say (in any language), or pass a name or keywords. A query that lists several scenes comes back grouped, one group per scene. Read one with get_component before writing code against it, and use plan_video to turn a brief into a beat-by-beat storyboard. When you pick components, show the user their preview links (the "Preview & customize" URLs) so they can watch and tweak each one. Install with \`npx shadcn@latest add @remocn/<name>\`. Full index: ${SITE_URL}/llms-components.txt`;
+const INSTRUCTIONS = `Remocn is a shadcn registry of Remotion video components. Find components with search_components: describe what the scene should show or say (in any language), or pass a name or keywords; for several scenes or effects, pass one per item in \`queries\` and get a group for each. Read one with get_component before writing code against it, and use plan_video to turn a brief into a beat-by-beat storyboard. When you pick components, show the user their preview links (the "Preview & customize" URLs) so they can watch and tweak each one. Install with \`npx shadcn@latest add @remocn/<name>\`. Full index: ${SITE_URL}/llms-components.txt`;
 
 const MAX_PROPS_JSON = 4000;
 // The endpoint is public and unauthenticated; every text input is bounded so
@@ -61,12 +65,13 @@ const MAX_QUERY = 500;
 const MAX_BRIEF = 2000;
 const MAX_SUGGEST_INPUT = 64;
 /**
- * Results per group when a query is split into scenes. Every group repeats
- * the full row format, so five scenes of three rows already fill a screen of
- * the agent's context; `limit` can raise it up to the cap.
+ * `queries`: one scene or effect per item. Five groups of three rows, each
+ * row in the full format, already fill a screen of the agent's context.
  */
-const SEGMENT_RESULTS = 3;
-const MAX_SEGMENT_RESULTS = 5;
+const MAX_QUERIES = 5;
+const MAX_QUERY_ITEM = 200;
+const GROUP_RESULTS = 3;
+const MAX_GROUP_RESULTS = 10;
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -175,38 +180,28 @@ function compactRow(r: ComponentRecord, source: string) {
 }
 
 /**
- * The answer to a query split into scenes: one section per scene, under the
- * part of the query it answers. A weak group says so, so the agent does not
- * pick from it as if it were a match; parts past the cap are named, so a
- * storyboard longer than one search is not silently cut short.
+ * The answer to `queries`: one section per query, in order, headed by the
+ * query and how well its best component fits. A weak group says plainly that
+ * nothing close exists, so the agent does not take its first row for a match.
  */
-function formatSegments(
-  query: string,
-  filters: string,
-  timing: string,
-  segments: SegmentSearch[],
-  omitted: string[] | undefined,
+function formatGroups(
+  groups: GroupSearch[],
+  header: string,
   source: string,
 ): string {
-  const lines = [
-    `"${query}" asks for ${segments.length + (omitted?.length ?? 0)} things${filters ? ` (${filters})` : ""}; Remocn components grouped by each. ${timing}`,
-  ];
-  segments.forEach((segment, i) => {
-    const fit = segment.top
-      ? segment.top.weak
-        ? ` — weak match (${segment.top.score.toFixed(2)}): the catalog may have nothing close; rephrase this part or build it`
-        : ` — match ${segment.top.score.toFixed(2)}`
+  const lines = [header];
+  groups.forEach((group, i) => {
+    const fit = group.top
+      ? ` — ${group.top.weak ? "weak match" : "match"} ${group.top.score.toFixed(2)}`
       : "";
-    lines.push("", `## ${i + 1}. ${segment.query}${fit}`);
-    if (segment.results.length === 0) lines.push("No components match.");
-    for (const record of segment.results) lines.push(formatRow(record, source));
+    lines.push("", `## ${i + 1}. ${group.query}${fit}`);
+    if (group.results.length === 0) {
+      lines.push("No components match.");
+      return;
+    }
+    if (group.top?.weak) lines.push("No close component. Nearest:");
+    for (const record of group.results) lines.push(formatRow(record, source));
   });
-  if (omitted) {
-    lines.push(
-      "",
-      `Not searched (more than ${segments.length} parts): ${omitted.map((part) => `"${part}"`).join(", ")}. Search them separately, or use plan_video for a storyboard of the whole brief.`,
-    );
-  }
   return lines.join("\n");
 }
 
@@ -265,13 +260,22 @@ export function createRemocnMcpServer(): McpServer {
     {
       title: "Search Remocn components",
       description:
-        "Search Remocn Remotion components by what they do or by the need they serve; matches by meaning as well as by words. Returns name, docs .md URL, a preview page link to show the user, vibe, length (frames @30fps; double it in a 60 fps composition), use/avoid notes and install command. A query that lists several scenes or effects (comma-separated, or one after another) is answered in groups, one per scene, each with its own match quality; for a whole video brief, plan_video returns a storyboard.",
+        "Search Remocn Remotion components by what they do or by the need they serve; matches by meaning as well as by words. Returns name, docs .md URL, a preview page link to show the user, vibe, length (frames @30fps; double it in a 60 fps composition), use/avoid notes and install command. Put one scene or effect per item in `queries` (2–8 words each). For a whole video brief, call plan_video instead.",
       inputSchema: z.object({
         query: z
           .string()
           .max(MAX_QUERY)
+          .optional()
           .describe(
             "What the component should do or what the scene should say, in any language, e.g. 'typewriter headline' or 'show that setup takes five minutes'",
+          ),
+        queries: z
+          .array(z.string().min(1).max(MAX_QUERY_ITEM))
+          .min(1)
+          .max(MAX_QUERIES)
+          .optional()
+          .describe(
+            "Several scenes or effects at once, one per item (2–8 words each), e.g. ['end card with logo and url', 'lower third name plate']. Each item gets its own group of results. Used instead of query when both are given",
           ),
         vibe: z.enum(VIBES).optional().describe("Tonal tag to match the brand"),
         maxLength: z
@@ -287,19 +291,66 @@ export function createRemocnMcpServer(): McpServer {
           .max(MAX_LIMIT)
           .optional()
           .describe(
-            `Results to return; per group (at most ${MAX_SEGMENT_RESULTS}) when the query is split into scenes`,
+            `Results to return; with queries, per group (default ${GROUP_RESULTS}, at most ${MAX_GROUP_RESULTS})`,
           ),
       }),
       annotations: readOnly("Search Remocn components"),
     },
-    async ({ query, vibe, maxLength, limit }) => {
+    async ({ query, queries, vibe, maxLength, limit }) => {
       const started = performance.now();
-      const { results, mode, top, segments, omitted } = await searchCatalog({
+      const filters = [
+        vibe && `vibe=${vibe}`,
+        maxLength !== undefined && `maxLength=${maxLength}f`,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      const timing =
+        "Lengths are frames of motion @30fps — a floor for the Sequence, add hold on top. Components keep their timing at any frame rate: in a 60 fps composition hand Remotion twice the length.";
+      const source = callerSource();
+
+      if (queries) {
+        const { mode, groups } = await searchCatalogGroups({
+          queries,
+          vibe,
+          maxLength,
+          limit: Math.min(limit ?? GROUP_RESULTS, MAX_GROUP_RESULTS),
+        });
+        trackAgentSearch({
+          surface: "mcp",
+          userAgent: callerUserAgent(),
+          query: queries.join(" | "),
+          results: [
+            ...new Set(groups.flatMap((g) => g.results.map((r) => r.name))),
+          ],
+          mode,
+          segments: groups,
+          latencyMs: performance.now() - started,
+          vibe,
+          maxLength,
+        });
+        const ignored = query?.trim()
+          ? " The query string was ignored because queries was given."
+          : "";
+        const header = `${groups.length} searches, one group per item of queries${filters ? ` (${filters})` : ""}.${ignored} ${timing}`;
+        return text(formatGroups(groups, header, source), {
+          groups: groups.map((group) => ({
+            query: group.query,
+            ...(group.top ? topMatchShape(group.top) : {}),
+            results: group.results.map((r) => compactRow(r, source)),
+          })),
+        });
+      }
+      if (query === undefined) {
+        return errorText(
+          "Pass query (one need) or queries (several scenes or effects, one per item).",
+        );
+      }
+
+      const { results, mode, top } = await searchCatalog({
         query,
         vibe,
         maxLength,
         limit,
-        segmentLimit: Math.min(limit ?? SEGMENT_RESULTS, MAX_SEGMENT_RESULTS),
       });
       trackAgentSearch({
         surface: "mcp",
@@ -308,37 +359,14 @@ export function createRemocnMcpServer(): McpServer {
         results: results.map((r) => r.name),
         mode,
         top,
-        segments,
         latencyMs: performance.now() - started,
         vibe,
         maxLength,
       });
-      const filters = [
-        vibe && `vibe=${vibe}`,
-        maxLength !== undefined && `maxLength=${maxLength}f`,
-      ]
-        .filter(Boolean)
-        .join(", ");
       if (results.length === 0) {
         return text(
           `No components match "${query}"${filters ? ` (${filters})` : ""}. Try fewer words${filters ? " or drop the filters" : ""}. Vibes: ${VIBES.join(", ")}. Full index: ${SITE_URL}/llms-components.txt`,
           { results: [] },
-        );
-      }
-      const timing =
-        "Lengths are frames of motion @30fps — a floor for the Sequence, add hold on top. Components keep their timing at any frame rate: in a 60 fps composition hand Remotion twice the length.";
-      const source = callerSource();
-      if (segments) {
-        return text(
-          formatSegments(query, filters, timing, segments, omitted, source),
-          {
-            segments: segments.map((segment) => ({
-              query: segment.query,
-              ...(segment.top ? topMatchShape(segment.top) : {}),
-              results: segment.results.map((r) => compactRow(r, source)),
-            })),
-            ...(omitted ? { omitted } : {}),
-          },
         );
       }
       const header = `${results.length} Remocn components for "${query}"${filters ? ` (${filters})` : ""}. ${timing}`;

@@ -78,7 +78,7 @@ export interface AgentSearch {
   mode?: "hybrid" | "keyword";
   /** How well the first result fits, from \`searchCatalog\`. */
   top?: TopMatch;
-  /** The groups of a query `searchCatalog` split into parts. */
+  /** One group per query of an MCP `queries` call, from `searchCatalogGroups`. */
   segments?: { top?: TopMatch }[];
   latencyMs: number;
   vibe?: string;

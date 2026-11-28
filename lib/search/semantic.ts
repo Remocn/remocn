@@ -155,6 +155,33 @@ export async function semanticRankAll(
   );
 }
 
+let vectorOf: ((name: string) => Float32Array | undefined) | undefined;
+
+/**
+ * Each component's own vector, the one built from its title, description
+ * and `useWhen` (the first row the index holds for it), or `null` without
+ * an index. MMR compares components to each other with these.
+ */
+export function componentVectors():
+  | ((name: string) => Float32Array | undefined)
+  | null {
+  const loaded = loadIndex();
+  if (!loaded) return null;
+  if (!vectorOf) {
+    const first = new Map<string, number>();
+    loaded.rows.forEach((name, row) => {
+      if (!first.has(name)) first.set(name, row);
+    });
+    vectorOf = (name) => {
+      const row = first.get(name);
+      return row === undefined
+        ? undefined
+        : loaded.vectors.subarray(row * loaded.dim, (row + 1) * loaded.dim);
+    };
+  }
+  return vectorOf;
+}
+
 /**
  * Vectors for texts outside the component index (the describe field's
  * presets and requests), or `null` when the model is unavailable or slower
