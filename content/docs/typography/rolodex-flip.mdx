@@ -1,9 +1,9 @@
 ---
 title: Rolodex Flip
-description: Cycle a word through a list of values with a 3D rolodex card flip
+description: "One word inside a held line flips through a list of names like a 3D rolodex card while the rest of the line stays still, for install commands, works-with beats and plan names."
 component: rolodex-flip
 vibe: tech
-length: 110
+length: 75
 useWhen:
   - "Cycling package, feature, or value names inside a held line — install commands, \"works with X\" beats, plan-name cycling."
   - "The canonical \"any component, same command\" bit."
@@ -18,11 +18,37 @@ askedAs:
   - "cycle package names or integrations inside a fixed line"
   - "works with beat showing different tools flipping into the slot"
   - "viewer sees many choices rotate through one spot, install commands changing"
+  - "word flips through names like a 3D rolodex inside an install command"
+  - "rotateX card flip that cycles one word while the sentence holds still"
 ---
+
+In Remotion, Rolodex Flip flips one word inside a held line through a list of names like a 3D rolodex card: the current value tips up and away, the next one turns in from below, and the rest of the line never moves. Use it for an install command that cycles component names, a works-with-X beat or plan names.
 
 <ComponentPreview name="rolodex-flip" />
 
 <InstallBlock name="rolodex-flip" />
+
+## How to flip a word through names like a 3D rolodex in Remotion
+
+One word of a sentence turning over through several names, like cards on a rolodex, is one component. Install it and put it inside your line:
+
+```bash
+npx shadcn@latest add @remocn/rolodex-flip
+```
+
+- The 3D flip is plain CSS: `perspective: 420px` on the wrapper and `rotateX` on each value, driven by `interpolate()`. A value turns in from -85° with a 20 px drop and turns out to 85°. No three.js, `@remotion/three` or React Three Fiber.
+- Easing is `Easing.out(Easing.cubic)` for the value turning in and `Easing.in(Easing.cubic)` for the one turning out. Perspective and easing are not props: change them in the copied file.
+- `from`, `interval` and `flipDuration` set when the first flip starts, how long each value holds and how long a flip takes, in 30 fps frames.
+- A hidden copy of the longest value holds the width and baseline of the slot, so the line never reflows. You don't need `measureText` or `@remotion/layout-utils`.
+- It loads no font: the word inherits the font of the text around it.
+
+For numbers with a counting story use [Number Wheel](/docs/typography/number-wheel) or [Rolling Number](/docs/typography/rolling-number).
+
+## Good to know
+
+- Length: the last flip ends at `from + (items.length - 2) * interval + 1.5 * flipDuration` frames at 30 fps, which is 75 frames for the five default values (150 at 60 fps). The last value then stays for the rest of the `Sequence`. The props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. No other npm dependencies. The shadcn CLI copies the source into your project.
+- The `timing` prop moves, trims or stretches single flips by id (`flip:1`, `flip:2`, ...).
 
 ## Usage
 

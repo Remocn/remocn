@@ -1,6 +1,6 @@
 ---
 title: Rsvp
-description: "A big invitation headline, then a what, when and where table that builds up to an accent install command."
+description: "Event or launch invite: a big You are invited headline rises word by word, then a what, when and where table builds below and ends on a highlighted command or link to join."
 component: rsvp
 vibe: playful
 length: 117
@@ -18,11 +18,36 @@ askedAs:
   - "launch event invite ending on how to join with a command"
   - "closing call to action that spells out details of the event"
   - "viewer sees an invitation and exactly how and when to show up"
+  - "event invite with a what, when and where table and a highlighted join command"
+  - "launch day invitation card, details table, ends on how to join"
 ---
+
+In Remotion, Rsvp is an animated event or launch invite: a large headline rises word by word, then a what, when and where table builds below it, ending on an accent row that shows how to join, such as a link or an install command. Use it as the closing call to action of a launch video.
 
 <ComponentPreview name="rsvp" />
 
 <InstallBlock name="rsvp" />
+
+## How to animate an event invite with a what, when, where table in Remotion
+
+A big invite headline followed by a details table that ends on a highlighted way to join is one component. Install it and pass your rows:
+
+```bash
+npx shadcn@latest add @remocn/rsvp
+```
+
+- `fields` are the table rows, any labels you want. The default rows are What, When, Where and Bring; pass `{ label: "Where", value: "..." }` for a where row.
+- The last row is the `rsvp` text under the `rsvpLabel` label (RSVP), in the accent color. As it lands, the other rows dim so it pulls focus. An empty `rsvp` hides that row.
+- Each row's label rises first, then its words one by one. Rows are spaced up to 16 frames apart and squeeze closer in a short clip.
+- There is no fixed row limit: headline and rows shrink together until the block fits 82% of the frame height, so more rows mean smaller type. A headline wraps to at most two lines (three in portrait).
+
+For a thank-you sign-off with a P.S. line use [Post Script](/docs/typography/post-script).
+
+## Good to know
+
+- Length: 117 frames of motion at 30 fps with the default rows (234 at 60 fps). The Usage example runs 360 frames at 60 fps, which adds a hold; set your composition length on purpose. The props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Lexend itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

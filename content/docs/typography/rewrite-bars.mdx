@@ -1,6 +1,6 @@
 ---
 title: Rewrite Bars
-description: "Bars sweep over a headline to rewrite it, 'Your launch video, rendered from code.'"
+description: "Colored bars sweep across a headline and rewrite it into the next one, line by line, with a small numbered eyebrow above: a feature walkthrough that cycles through claims."
 component: rewrite-bars
 vibe: premium
 length: 161
@@ -17,11 +17,38 @@ askedAs:
   - "feature walkthrough where each headline is rewritten by a sweeping bar"
   - "launch title that morphs into the next line through sliding bars"
   - "viewer sees copy being edited live, one claim wiped into another"
+  - "headline rewritten into another as colored bars sweep over it"
+  - "text transition where a bar wipes each line and new copy appears"
 ---
+
+In Remotion, Rewrite Bars rewrites one headline into the next as colored bars sweep across it: the bars cover each line, collapse, and leave the next headline behind, with a small numbered eyebrow label above. Use it for a feature walkthrough or a launch beat that cycles through two or three claims.
 
 <ComponentPreview name="rewrite-bars" />
 
 <InstallBlock name="rewrite-bars" />
+
+## How to rewrite a headline under sweeping bars in Remotion
+
+Bars sweeping over a headline and leaving a new one behind is one component, not a custom `@remotion/transitions` presentation or a `clip-path` wipe. Install it and pass your headlines:
+
+```bash
+npx shadcn@latest add @remocn/rewrite-bars
+```
+
+- `headlines` play in order. Each one resolves from under the bars, holds for `hold` frames, then the bars collapse it and reflow into the next. The last headline stays.
+- The bars are a blue gradient tinted by `accent`. The words of `highlight` get an accent gradient fill.
+- `eyebrows` is optional. It defaults to `01 · Scenes`, `02 · Captions`, `03 · Render`; pass `[]` to hide the labels. With fewer eyebrows than headlines, the last one stays up.
+- A headline wraps into up to three balanced lines, and the type shrinks until every headline fits 80% of the frame width. `stagger` sets the frames between lines.
+- Word widths are measured on a canvas before the first frame (held with `delayRender`), so you don't need `@remotion/layout-utils`.
+
+For a single line with no rewrite use [Scan Reveal](/docs/typography/scan-reveal).
+
+## Good to know
+
+- Length: 161 frames of motion at 30 fps with the three default headlines (322 at 60 fps). The Usage example runs 380 frames at 60 fps, which adds a hold at the end.
+- Length for your own headlines, in 30 fps frames: motion starts at frame 12. Each headline before the last takes `hold + 40` frames (60 by default: 14 to resolve, `hold`, 12 to collapse, 14 to reflow) plus `2 * stagger` for each extra line it wraps to. The last headline needs 14 frames plus `stagger` per extra line to resolve. The props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helper `frame-rate`. The shadcn CLI copies the source into your project.
+- Font: loads Figtree for the headlines and Geist Mono for the eyebrows through `@remotion/google-fonts`. Pass `fontFamily` to use your own face for the headlines, and load that font in your project.
 
 ## Usage
 

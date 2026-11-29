@@ -1,6 +1,6 @@
 ---
 title: Ruby Press
-description: "A word in a sentence is pressed out and replaced from a list, with small glosses above."
+description: "A word in a sentence is pushed out and replaced by the next one from a list: each next word appears as a tiny annotation above the slot, then presses down into the line."
 component: ruby-press
 vibe: clean
 length: 134
@@ -19,11 +19,36 @@ askedAs:
   - "localization message where the language word keeps changing"
   - "time shrinking claim like minutes then seconds in a sentence"
   - "viewer sees one slot cycling through values with annotations on top"
+  - "word in a sentence pushed out and replaced by the next, tiny annotation above"
+  - "ruby text above a word grows and presses down to replace it"
 ---
+
+In Remotion, Ruby Press swaps one word of a sentence through a list: the next word appears as a tiny annotation above the slot, like ruby text, then grows and presses down into the line, pushing the current word out. Use it for a claim whose time frame keeps shrinking, or a localization beat that cycles through markets.
 
 <ComponentPreview name="ruby-press" />
 
 <InstallBlock name="ruby-press" />
+
+## How to replace a word in a sentence with a small annotation above it in Remotion
+
+A word that gets pushed out of a sentence by the next one, which first shows as a small note above it, is one component. Install it and pass the sentence around the slot:
+
+```bash
+npx shadcn@latest add @remocn/ruby-press
+```
+
+- `before` is the lead text, `words` the values for the slot, `after` the text after it.
+- The small annotations are the words themselves: each next entry of `words` shows small above the slot, then presses down into the line. There is no separate gloss text prop.
+- The slot width animates from one word to the next, so the words after the slot slide over to make room. For a slot that keeps one width use [Width Lock](/docs/typography/width-lock).
+- `hold` sets how long each word stays, `press` how long a gloss takes to press down, `stagger` the frames between words as the line rises in.
+- Word widths are measured on a canvas before the first frame, so you don't need `@remotion/layout-utils`.
+
+## Good to know
+
+- Length: 134 frames of motion at 30 fps with the three default words (268 at 60 fps). The Usage example runs 340 frames at 60 fps, which adds a hold.
+- Length for your own list, in 30 fps frames: each swap takes `24 + press + hold` frames (60 by default), and the last one ends 14 frames sooner, so N words need `60 * (N - 1) + 14` frames with the default `hold` and `press`. The props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Zen Kaku Gothic New itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
