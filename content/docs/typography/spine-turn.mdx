@@ -38,7 +38,7 @@ npx shadcn@latest add @remocn/spine-turn
 ```
 
 - A hairline rule draws in, the first title rises in over 16 frames and holds for `hold` (26). It then turns onto its spine over `turn` (26) frames, and the next title starts rising 14 frames into that turn. The last title stays large.
-- Length in 30 fps frames: 46 + `hold` + (titles − 2) × (`hold` + `turn` + 14) for two or more titles, so 138 for the default three. Each extra title adds 66 frames at the defaults.
+- Length in 30 fps frames: 16 + `hold` + (titles − 2) × (`hold` + `turn` + 14) + max(30, `turn`) for two or more titles, so 138 for the default three. Each extra title adds 66 frames at the defaults.
 - Title widths are measured on a canvas before the first frame (held with `delayRender`). Spine size is fitted to the frame height and the longest title. There is no hard cap on the number of titles, but the spines take width on the left, so the hero title gets smaller with each one; check long agendas in the preview.
 
 For a numbered list that highlights row by row use [Index List](/docs/typography/index-list); for one full beat per step, [Three Steps](/docs/typography/three-steps).
