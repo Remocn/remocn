@@ -1,6 +1,6 @@
 ---
 title: Staggered Fade Up
-description: Words slide up and fade in sequentially with a wave-like cascade
+description: "Words of a long sentence rise and fade in one after another in a cascade, a wave-like word-by-word headline reveal."
 component: staggered-fade-up
 vibe: clean
 length: 90
@@ -19,11 +19,11 @@ askedAs:
   - "body copy entrance with a flowing sequential wave"
   - "headline that feels too long for a plain fade, so each word follows the last"
   - "viewer reads naturally as words arrive in a smooth cascade"
-  - "animate a long headline word by word, slide up and fade in"
-  - "staggered word reveal text animation"
+  - "words cascade up and fade in one after another"
+  - "long sentence that rises in word by word like a wave"
 ---
 
-In Remotion, Staggered Fade Up animates a headline word by word: each word slides up a few pixels and fades in after the one before it, so the line arrives in a wave. It is the neutral default for a long headline or a sentence of body copy.
+In Remotion, Staggered Fade Up animates a headline word by word: each word rises a few pixels and fades in after the one before it, so the line arrives in a cascade, like a wave. It is the neutral default for a long headline or a sentence of body copy.
 
 <ComponentPreview name="staggered-fade-up" />
 
@@ -34,7 +34,18 @@ In Remotion, Staggered Fade Up animates a headline word by word: each word slide
 - Length: 90 frames of motion at 30 fps (180 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. The font is set inline, so change it in the copied file; a `className` font does not override an inline style.
+- Words wrap at the width of the frame. There is no max-width prop: for a narrower measure on a very long headline, add `maxWidth` and `textAlign: "center"` to the text span in the copied file.
 - Each word moves on its own frames from the stagger, so a longer sentence takes longer: add `staggerDelay` frames per extra word to the natural length below.
+
+## How to build this in Remotion
+
+You don't have to split the sentence into words and run `interpolate()` or `spring()` on each one yourself. Install the component and pass the text:
+
+```bash
+npx shadcn@latest add @remocn/staggered-fade-up
+```
+
+Each word is its own `inline-block` span. The schedule in `timeline.ts` starts word `i` at `i * staggerDelay` frames; over 12 frames the word's opacity goes from 0 to 1 and it rises `distance` pixels into place, both on a linear `interpolate()`.
 
 ## Usage
 
@@ -110,3 +121,23 @@ export const RemotionRoot = () => (
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a long sentence word by word in Remotion?
+
+Install Staggered Fade Up with `npx shadcn@latest add @remocn/staggered-fade-up` and pass `text`. It splits on spaces; `staggerDelay` sets the frames between words and `distance` how far each word rises.
+
+### How long does the cascade take?
+
+Each word takes 12 frames at 30 fps and starts `staggerDelay` frames (4 by default) after the previous one, so the last word settles at `(words - 1) * staggerDelay + 12` frames, divided by `speed`.
+
+### Can I change the font?
+
+`fontSize`, `fontWeight` and `color` are props. The font family is set inline in the copied file.
+
+## Related effects
+
+- [Soft Blur In](/docs/typography/soft-blur-in): a per-letter reveal with a premium blur.
+- [Spring Scale In](/docs/typography/spring-scale-in): a bouncy entrance for short text.
+- [Mask Reveal Up](/docs/typography/mask-reveal-up): whole lines rise from behind a mask.
