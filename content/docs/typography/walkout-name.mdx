@@ -1,6 +1,6 @@
 ---
 title: Walkout Name
-description: "A fighter-style name stack slams in line by line, then a light band, record and nickname arrive"
+description: "A wrestler or boxing walkout-style intro: a name slams in line by line with camera shake, a spotlight band sweeps across, then a record stat and a nickname arrive."
 component: walkout-name
 vibe: playful
 length: 78
@@ -19,7 +19,7 @@ askedAs:
   - "name slams in line by line, then a record and nickname appear"
   - "presenting a founder or speaker with a hype sports-announcer entrance"
   - "team member intro with big impact, stats line and a nickname"
-  - "fighter style name intro slams in line by line"
+  - "wrestler walkout intro for a founder with a nickname and a headline stat"
   - "boxing walkout name card with record and nickname"
 ---
 
@@ -29,12 +29,23 @@ In Remotion, Walkout Name is a boxing-style fighter intro: a name slams in line 
 
 <InstallBlock name="walkout-name" />
 
+## How to build this in Remotion
+
+You don't need `TransitionSeries`, `@remotion/motion-blur` or `CameraMotionBlur`: the whip-pans, hard cuts, motion streaks and camera shake are drawn inside the one component. Install it and pass your name lines and stats:
+
+```bash
+npx shadcn@latest add @remocn/walkout-name
+```
+
+Line one whip-pans into an extreme close-up, a hard cut brings line two, and line three slams down with one inverted impact frame and a decaying shake. The camera pulls out to the full poster, a spotlight band sweeps across the stack, the `record` and `finishes` stats slam in, and the serif `nickname` wipes in beside the last line. The schedule lives in `timeline.ts`; `impact` sets the shake strength.
+
 ## Good to know
 
 - Length: 78 frames of motion at 30 fps (156 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Serif, Manrope and Oswald itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - `record` is a plain string, so write a win-loss record such as 40–2 by hand.
+- `finishes` has no off switch: pass an empty string to leave the second stat blank (the thin rule above it still draws), or delete its block in the copied file.
 
 ## Usage
 
@@ -169,3 +180,23 @@ The name whips in as an extreme close-up of line one, hard-cuts to line two, the
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a wrestler walkout style intro for a founder with a nickname and a stat?
+
+Install Walkout Name with `npx shadcn@latest add @remocn/walkout-name` and pass `name` (three short lines), `nickname`, `record` and `finishes`. All four are props with placeholder defaults, so set them to your own.
+
+### Can I turn off the camera shake?
+
+Yes, pass `impact={0}`.
+
+### Can I use my own font?
+
+Pass `fontFamily` for the name and stats and load that font in your project; the nickname stays in Instrument Serif.
+
+## Related effects
+
+- [Name Gloss](/docs/typography/name-gloss): the name arrives quietly with a polished feel.
+- [Round Slam](/docs/typography/round-slam): one punchy word slams in.
+- [Line-by-Line Slide](/docs/typography/line-by-line-slide): a sentence slides in line by line.

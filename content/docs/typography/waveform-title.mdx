@@ -1,6 +1,6 @@
 ---
 title: Waveform Title
-description: "A headline rises over an aurora waveform line that settles into an underline beneath it"
+description: "Audio waveform title for Remotion: a headline rises while a colorful, wiggling waveform line sweeps beneath it, calms down and settles into a flat underline."
 component: waveform-title
 vibe: clean
 length: 114
@@ -17,8 +17,8 @@ askedAs:
   - "podcast or music launch title card with a sound wave underneath"
   - "intro for a voice product where the title feels tied to audio"
   - "headline that rises while a colorful aurora wave line calms into a rule"
-  - "headline rises over a glowing audio waveform"
-  - "waveform line that flattens into an underline"
+  - "title rising over a wiggling colorful sound wave"
+  - "voice captions feature title with a waveform underline"
 ---
 
 In Remotion, Waveform Title raises a headline over a glowing aurora-colored audio waveform that flattens into an underline beneath the title. Use it for a product beat about voice, audio or captions.
@@ -27,12 +27,23 @@ In Remotion, Waveform Title raises a headline over a glowing aurora-colored audi
 
 <InstallBlock name="waveform-title" />
 
+## How to build this in Remotion
+
+You don't need `@remotion/noise`, `@remotion/media-utils` or `@remotion/paths` to draw the wave. Install the component and pass your title:
+
+```bash
+npx shadcn@latest add @remocn/waveform-title
+```
+
+It is one scene. The waveform is an SVG path built every frame from a few summed sine waves under an envelope, glowing in a multi-color gradient over a soft haze. A playhead sweeps across it, the wave calms and flattens onto the baseline, and at the hand-off it becomes a plain gradient underline that shrinks to the title's width. The title then rises word by word above it with `interpolate()`, the last `accentWords` words in serif italic. The schedule lives in `timeline.ts`.
+
 ## Good to know
 
 - Length: 114 frames of motion at 30 fps (228 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Sans and Instrument Serif itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - The waveform is drawn by the component; it does not read an audio file.
+- The title stays on one line, it does not wrap. Its size shrinks with the title's length (between 92 and 112 px at 720p) and the line is clipped to the middle 80% of the frame, so keep it to a few words. The layout is made for landscape frames.
 
 ## Usage
 
@@ -133,3 +144,23 @@ An aurora waveform line opens and sweeps across the frame, settles into an under
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a title that rises while a waveform line wiggles beneath it and settles into an underline?
+
+Install Waveform Title with `npx shadcn@latest add @remocn/waveform-title` and pass `title`. The wave, the sweep, the flattening and the underline are all part of the scene; `accentWords` sets how many trailing words are in serif italic and `theme` switches light and dark.
+
+### Does the waveform react to my audio track?
+
+No. The wave is drawn from a formula and looks like voice audio, but it does not read an audio file. For bars driven by real audio, Remotion's `visualizeAudio()` from `@remotion/media-utils` is the tool.
+
+### Can I use it for a voice, podcast or captions feature?
+
+That is what it is for: the default title is Your voice, captioned. Change `title`, `accent` and `theme` to match the product.
+
+## Related effects
+
+- [Pulse Line](/docs/typography/pulse-line): a pulse running through the text itself.
+- [Ink Underline](/docs/typography/ink-underline): a hand-drawn underline under a headline, no audio motif.
+- [Blur Out Up](/docs/typography/blur-out-up): a plain headline without the waveform.

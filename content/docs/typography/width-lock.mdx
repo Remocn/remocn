@@ -1,6 +1,6 @@
 ---
 title: Width Lock
-description: "A condensed line keeps a fixed width while one word swaps through a list."
+description: "Rotating word in a fixed-width line for Remotion: one slot in a claim swaps through a list such as trailer, captions, launch video while the sentence keeps the same width."
 component: width-lock
 vibe: clean
 length: 143
@@ -14,7 +14,7 @@ avoidWhen:
   - "Words should arrive from a spread-out position — use `pull-in`."
 askedAs:
   - "rotating word fixed width"
-  - "cycling word in condensed line"
+  - "one slot in a claim swaps through deliverables, same line width"
   - "I want one word in a headline to swap through a list without the line shifting"
   - "tagline where the last word changes and the layout stays put"
   - "showing many use cases by flipping a single word in a slogan"
@@ -23,17 +23,28 @@ askedAs:
   - "rotating word in a fixed width condensed headline"
 ---
 
-In Remotion, Width Lock keeps a condensed line of text at a fixed width while one word in it cycles through options such as trailer, captions, launch video. Use it for a claim with one slot that cycles through deliverables.
+To make one slot in a sentence swap through a list of words while the line stays the same width in Remotion, use Width Lock: a claim such as "Ship the trailer by tonight." cycles its middle word through trailer, captions, launch video, and the line never grows, shrinks or reflows. Each word is condensed or widened on a variable font's width axis so the whole sentence keeps one measure. Use it for a claim with one slot that cycles through deliverables or use cases.
 
 <ComponentPreview name="width-lock" />
 
 <InstallBlock name="width-lock" />
+
+## How to build this in Remotion
+
+You don't have to measure every word with `measureText` or `fitText` from `@remotion/layout-utils` and juggle font sizes so the layout doesn't jump. Install the component and pass the text around the slot plus the words it cycles through:
+
+```bash
+npx shadcn@latest add @remocn/width-lock
+```
+
+Before the first frame (held with `delayRender`) it measures every word at several settings of the font's `wdth` (width) axis. For each word it then solves the width setting that makes the whole line match one fixed measure, so a long word is condensed and a short one is widened; a word too short even at the widest setting gets extra letter spacing. The schedule in `timeline.ts` gives each word its start frame, and `hold` sets how long each one stays.
 
 ## Good to know
 
 - Length: 143 frames of motion at 30 fps (286 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Roboto Flex itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- The swap keeps the line width, not the font size: `fontFamily` needs a variable font with a width (`wdth`) axis, like the default Roboto Flex. A face without that axis has nothing to condense or widen.
 
 ## Usage
 
@@ -145,3 +156,24 @@ The line holds a constant width while the middle word swaps through each entry i
     },
   ]}
 />
+
+## Common questions
+
+### How do I swap one word in a sentence without the line changing width?
+
+Install Width Lock with `npx shadcn@latest add @remocn/width-lock`, pass `before`, `words` and `after`, and the slot cycles through `words` while the line keeps one width. The words are fitted on the font's width axis, so nothing around the slot moves.
+
+### Can I use my own font?
+
+Yes, if it is a variable font with a `wdth` axis. Load it in your project and pass its name as `fontFamily`.
+
+### How long does each word stay?
+
+`hold` frames each, 30 at 30 fps by default (60 at 60 fps). With the four default words the motion runs 143 frames at 30 fps.
+
+## Related effects
+
+- [Ruby Press](/docs/typography/ruby-press): the swapped word is pressed in with annotations.
+- [Pinned Word](/docs/typography/pinned-word): one word stays put while the rest of the line swaps.
+- [Inline Word Roll](/docs/typography/inline-word-roll): a word rolls through options after a fixed lead, without the width lock.
+- [Word Ladder](/docs/typography/word-ladder): one word changes a letter or two per step.

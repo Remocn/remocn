@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { formatRow, withPreviewLink } from "@/lib/mcp/format";
+import {
+  formatRow,
+  SPLIT_HINT_WORDS,
+  weakHint,
+  withPreviewLink,
+} from "@/lib/mcp/format";
 import type { ComponentRecord } from "@/lib/mcp/search";
 
 const RECORD: ComponentRecord = {
@@ -56,5 +61,41 @@ describe("withPreviewLink", () => {
         "A hand-drawn underline.",
       ].join("\n"),
     );
+  });
+});
+
+describe("weakHint", () => {
+  const WEAK = { score: 0.23, weak: true };
+  const BRIEF =
+    "logo reveal with glow then a typewriter tagline and an end card with url";
+
+  test("says nothing when the first result fits", () => {
+    expect(weakHint(BRIEF, { score: 0.41, weak: false })).toBeUndefined();
+  });
+
+  test("says nothing without a score", () => {
+    expect(weakHint(BRIEF, undefined)).toBeUndefined();
+  });
+
+  test("tells a long weak query to split into queries", () => {
+    expect(weakHint(BRIEF, WEAK)).toEqual({
+      kind: "split",
+      text: "Weak match (0.23): no component fits this whole query. If it describes several scenes or effects, call search_components again with `queries: [...]`, one short scene per item (2–8 words).",
+    });
+  });
+
+  test("tells a short weak query to name the effect", () => {
+    expect(weakHint("animated lower third", WEAK)).toEqual({
+      kind: "rephrase",
+      text: "Weak match (0.23): nothing fits closely. Name the effect in a few concrete words (what moves and how), or build this part in plain Remotion.",
+    });
+  });
+
+  test("splits from one word past the tool's 2–8 per item", () => {
+    const words = (n: number) =>
+      Array.from({ length: n }, () => "fade").join(" ");
+    expect(SPLIT_HINT_WORDS).toBe(9);
+    expect(weakHint(words(8), WEAK)?.kind).toBe("rephrase");
+    expect(weakHint(`  ${words(9)}  `, WEAK)?.kind).toBe("split");
   });
 });

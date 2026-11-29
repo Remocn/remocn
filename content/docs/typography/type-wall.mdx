@@ -1,6 +1,6 @@
 ---
 title: Type Wall
-description: Rows of one word fill the frame, run in alternating directions at different speeds in heavy, narrow and outline faces, with an accent band through the middle
+description: "Full-screen title card of one word repeated in rows that scroll left and right at varied speeds, in heavy, narrow and outline weights, with a colored accent stripe through the center row."
 component: type-wall
 vibe: playful
 length: sustained
@@ -19,7 +19,7 @@ askedAs:
   - "loud manifesto word or section transition card"
   - "a poster-like background of repeated text with an accent band in the middle"
   - "viewer is hit with sheer volume of one word"
-  - "fill the frame with rows of one word scrolling both ways"
+  - "full screen title card of one word in mixed font weights with a center stripe"
   - "full screen marquee wall of text with outline rows"
 ---
 
@@ -29,12 +29,23 @@ In Remotion, Type Wall fills the whole frame with rows of one word that scroll i
 
 <InstallBlock name="type-wall" />
 
+## How to build this in Remotion
+
+You don't need one hand-built marquee per row, `loadFont` for each weight or `fitText` and `measureText` from `@remotion/layout-utils`. Install the component and pass the word:
+
+```bash
+npx shadcn@latest add @remocn/type-wall
+```
+
+Rows stack from the center row outward until the frame is covered. Faces alternate heavy Inter, narrow Anton and outlined Inter; neighboring rows run in opposite directions, and each row gets its own speed and starting phase from `seed`. The center row runs on the `accent` stripe, which grows from the middle over frames 6 to 20. Rows loop by moving whole tokens, so nothing is measured.
+
 ## Good to know
 
 - Length: sustained. It plays for as long as its `Sequence` runs.
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Anton and Inter itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - It loops for as long as its `Sequence` runs and has no exit of its own; cut to the next scene.
+- Frame rate: the rows run on the 30 fps clock of the remocn `frame-rate` helper, so the wall scrolls at the same on-screen speed at 30 or 60 fps; at 60 fps it only gets smoother in-between frames.
 
 ## Usage
 
@@ -135,3 +146,23 @@ outside the band.
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a full-screen title of one word repeated in rows moving left and right?
+
+Install Type Wall with `npx shadcn@latest add @remocn/type-wall` and pass `text`. It fills its parent with rows of that word in mixed weights, running both ways, with `accent` as the center stripe.
+
+### Does it have an exit animation?
+
+No. It runs for as long as its `Sequence` lasts; cut to the next scene or put it inside a transition.
+
+### Does a different frame rate change the feel?
+
+No. Speeds are counted on a 30 fps clock, so the motion takes the same time at 60 fps. Change the pace with `speed`.
+
+## Related effects
+
+- [Infinite Marquee](/docs/typography/infinite-marquee): one strip of scrolling text.
+- [Perspective Marquee](/docs/typography/perspective-marquee): rows recede in perspective.
+- [Echo Stack](/docs/typography/echo-stack): one readable word with quieter repeats.

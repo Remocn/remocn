@@ -1,6 +1,6 @@
 ---
 title: Week Shipped
-description: "A week-recap list rolls day by day in heavy type, each day followed by what shipped."
+description: "Weekly changelog video for Remotion: Monday through Sunday roll in one at a time in chunky Unbounded type, each weekday followed by what shipped that day."
 component: week-shipped
 vibe: playful
 length: 116
@@ -19,8 +19,8 @@ askedAs:
   - "build-in-public weekly update in heavy bold type"
   - "end-of-week summary video that rolls through each day's release"
   - "show a sprint of daily launches stacked in a rolling list"
-  - "weekly recap where each weekday rolls in with what shipped"
-  - "monday to friday shipped list in bold type"
+  - "weekday changelog list in chunky type"
+  - "weekly changelog video listing each day of the week"
 ---
 
 In Remotion, Week Shipped rolls a weekly recap day by day: each weekday arrives in heavy bold type, followed by what shipped that day. Use it for a weekly changelog video.
@@ -29,11 +29,24 @@ In Remotion, Week Shipped rolls a weekly recap day by day: each weekday arrives 
 
 <InstallBlock name="week-shipped" />
 
+## How to build this in Remotion
+
+You don't need `TransitionSeries` or one `Sequence` per day. Install the component and pass your week:
+
+```bash
+npx shadcn@latest add @remocn/week-shipped
+```
+
+It is one scene. `entries` is a list of `{ day, item }`. The first day rises in, then each next entry rolls in as the one before rolls out, `beat` frames apart, and the gaps are fitted to the clip so the last day holds for `hold` frames. The type is Unbounded, a wide, heavy display face, loaded through `@remotion/google-fonts`. Each item is measured on a canvas and wrapped before the first frame. The schedule lives in `timeline.ts`.
+
 ## Good to know
 
 - Length: 116 frames of motion at 30 fps (232 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Unbounded itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Entries: seven by default, Monday to Sunday, ending on a joke (Sunday, we rested.). For a Monday-to-Friday week, pass five entries; any count works.
+- Days are shown one at a time, not as a list on screen. When the clip is short, the gaps between days shrink to fit (never under 8 frames).
+- A frame taller than it is wide gets a portrait layout; long items wrap, and the type is sized so the longest item fits in about three lines.
 
 ## Usage
 
@@ -127,3 +140,23 @@ Each entry rolls in as a day name followed by its shipped item, stepping through
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a weekly changelog video listing Monday through Friday, each followed by what shipped?
+
+Install Week Shipped with `npx shadcn@latest add @remocn/week-shipped` and pass `entries`, for example `[{ day: "Monday,", item: "captions that keep up." }, …]`. `beat` sets the frames between days and `hold` how long the last one stays.
+
+### Can I fill it from my changelog data?
+
+Yes. `entries` is a plain array, so you can build it in code from your release notes before rendering, like any other Remotion props.
+
+### Can I see the whole week on screen at once?
+
+No, one day replaces the next. For a scrolling list of release notes use [Changelog Scroll](/docs/typography/changelog-scroll); for shipped items as game-style lines, [Kill Feed](/docs/typography/kill-feed).
+
+## Related effects
+
+- [Changelog Scroll](/docs/typography/changelog-scroll): release notes scrolling by, with room for longer descriptions.
+- [Kill Feed](/docs/typography/kill-feed): shipped features as game kill-feed lines.
+- [Half Built](/docs/typography/half-built): a roadmap sentence whose verbs fill in as they ship.
