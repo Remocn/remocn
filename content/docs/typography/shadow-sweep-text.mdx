@@ -1,6 +1,6 @@
 ---
 title: Shadow Sweep Text
-description: A rising line is uncovered and removed by two dense dark shadow sweeps
+description: "A short statement appears through a heavy dark shadow instead of fading: one soft shadow sweep uncovers the line while it drifts up, a second sweep covers it again."
 component: shadow-sweep-text
 vibe: premium
 length: 37
@@ -14,16 +14,36 @@ avoidWhen:
   - "The background must remain transparent because this effect relies on a matched dark field and occluders."
 askedAs:
   - "text appears through dark shadow"
-  - "dense shadow sweeps headline"
   - "I want a headline uncovered and removed by dark sweeping shadows"
   - "short statement emerging from darkness rather than fading"
   - "moody dramatic line entering and leaving with heavy shadow passes"
-  - "viewer feels suspense as the words come out of the shade"
+  - "text appearing through a heavy shadow sweep instead of a fade"
+  - "dark shadow wipe reveals a line then another wipe hides it"
+  - "dense shadow sweeps headline"
 ---
+
+In Remotion, Shadow Sweep Text makes a short line appear through a heavy dark shadow rather than a fade: one soft shadow sweep uncovers it while it drifts up, and a matching sweep covers it again. Use it for a moody, dramatic title beat on a dark field.
 
 <ComponentPreview name="shadow-sweep-text" />
 
 <InstallBlock name="shadow-sweep-text" />
+
+## How to make text appear through a heavy shadow sweep in Remotion
+
+A short statement uncovered by one dark shadow sweep and removed by another is one component:
+
+```bash
+npx shadcn@latest add @remocn/shadow-sweep-text
+```
+
+- The text stays at full opacity. A directional mask plus a soft, blurred shadow field travels across it to uncover it (frames 0–23), holds three frames, then returns to cover it by frame 36. Meanwhile the line eases up by `rise` and left by `driftLeft` pixels.
+- `shadowColor`, `backgroundColor` and `shadowSoftness` tune the look; a lower softness reads as a hard wipe.
+- The component paints its own dark background, because the shadow has to match it. There is no transparent mode: to composite over footage, edit the copied file, or use [Mask Reveal Up](/docs/typography/mask-reveal-up) for a one-way reveal.
+
+## Good to know
+
+- Length: 37 frames of motion at 30 fps (74 at 60 fps) with the default props. The Usage example below is a 60 fps composition, so its `durationInFrames={74}` is the same 37 frames doubled. Add your own hold on top if you need one. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Font: Arial / Helvetica, set inline; change it in the copied file.
 
 ## Usage
 

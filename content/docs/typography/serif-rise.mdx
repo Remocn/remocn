@@ -1,6 +1,6 @@
 ---
 title: Serif Rise
-description: "A large serif line rises into place, 'From rough cut to final cut.', end phrase in red"
+description: "A big two-line before-and-after statement (From rough cut / to final cut.) rises into place letter by letter, serifs grow onto the letters, and the last phrase turns red: an editorial, crafted-feeling line."
 component: serif-rise
 vibe: premium
 length: 92
@@ -11,17 +11,39 @@ avoidWhen:
   - "The line is a bold sans statement that should slam in — use `full-bleed-type`."
   - "You want a soft blur-in instead of a rise — use `focus-blur-resolve`."
 askedAs:
-  - "elegant serif line rising"
   - "editorial before after line"
   - "I want a large serif sentence floating up with the end phrase in red"
   - "emotional line like rough cut to final cut, crafted and editorial"
-  - "a refined statement for an about or story moment"
   - "viewer should feel thoughtfulness and craft from classic type"
+  - "big serif before and after line rising with the last phrase in red"
+  - "elegant serif line rising"
+  - "editorial headline where serifs grow onto the letters"
 ---
+
+In Remotion, Serif Rise raises a large before-and-after line into place letter by letter under thin rules, then sweeps serifs onto every letter while the last phrase turns red. Use it for an emotional, editorial claim such as From rough cut to final cut. that should feel crafted rather than techy.
 
 <ComponentPreview name="serif-rise" />
 
 <InstallBlock name="serif-rise" />
+
+## How to make a big serif before/after line rise with the last phrase in red
+
+A large serif-style statement that rises into place with its final phrase in red is one component:
+
+```bash
+npx shadcn@latest add @remocn/serif-rise
+```
+
+- `lines` holds the rows (before, after) and `highlight` the phrase colored by `accent`. The default accent is red, `#E5342A`, in both themes, so you do not need to pass it.
+- You do not load a serif font. The component draws the serifs itself: it measures each letter's stems on a canvas, then grows serifs onto them while the variable font's weight narrows. The base face is Bricolage Grotesque, loaded through `@remotion/google-fonts`; another variable face with a weight axis can go in `fontFamily`.
+- Letters rise `stagger` frames apart with `interpolate()` and `Easing.bezier`; `grain` adds film grain and `theme` switches dark and light.
+
+For a bold sans line that slams in use [Full Bleed Type](/docs/typography/full-bleed-type); for a soft focus pull use [Focus Blur Resolve](/docs/typography/focus-blur-resolve).
+
+## Good to know
+
+- Length: 92 frames of motion at 30 fps (184 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its numbers are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Font: Bricolage Grotesque (variable) from `@remotion/google-fonts`; the serifs are drawn by the component, not taken from a serif font.
 
 ## Usage
 

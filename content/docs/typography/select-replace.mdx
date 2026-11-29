@@ -1,6 +1,6 @@
 ---
 title: Select Replace
-description: "A phrase is selected like text in an editor, deleted, and replaced with new styled words."
+description: "A phrase in a sentence is selected like text in an editor (highlight band), deleted, and new italic serif words are typed in its place, e.g. turning a slow plan into a fast one."
 component: select-replace
 vibe: tech
 length: 130
@@ -14,16 +14,38 @@ avoidWhen:
   - "Words should be inserted into a sentence, not replaced — use `word-insert`."
 askedAs:
   - "highlight text delete retype"
-  - "editor style rewrite"
   - "I want a phrase selected like in a text editor, deleted, and replaced with new words"
   - "copy change demo turning a slow plan into a fast one"
   - "show a sentence being edited with a selection highlight"
-  - "viewer sees two phrases swapped as if someone is editing live"
+  - "text gets selected, deleted and retyped like in a text editor"
+  - "highlight a phrase then type new words over it in a sentence"
+  - "editor style rewrite of a sentence"
 ---
+
+In Remotion, Select Replace shows a sentence, moves a caret to a phrase, sweeps a selection highlight over it like a text editor, deletes it and types new styled words in its place, one edit after another. Use it to rewrite a slow plan into a fast one (Draft it next week. becomes Ship it tonight.) in a product or writing-tool video.
 
 <ComponentPreview name="select-replace" />
 
 <InstallBlock name="select-replace" />
+
+## How to animate text being selected, deleted and retyped in Remotion
+
+A phrase selected like in a text editor, deleted, then retyped with new styled words is one component. Install it and pass the sentence and the edits:
+
+```bash
+npx shadcn@latest add @remocn/select-replace
+```
+
+- `text` is the starting sentence; `edits` is a list of `{ from, to }` pairs applied in order. For each one a caret moves to `from`, a selection band sweeps over it, holds for `hold` frames, and `to` is typed in key by key.
+- Typed words are set in an italic serif (Newsreader) in the `accent` color; the rest of the line uses `fontFamily` (Geist by default). Both fonts load through `@remotion/google-fonts` inside the component, so there is no font setup step. To change the typed words beyond `accent` and `fontWeight`, edit the copied file.
+- The line is measured on a canvas, so it recenters as its width changes instead of reflowing; motion uses `interpolate()` with `Easing.bezier`.
+
+For a single typo fixed in place use [Typo Fix](/docs/typography/typo-fix); for a code-style diff use [Diff Swap](/docs/typography/diff-swap).
+
+## Good to know
+
+- Length: 130 frames of motion at 30 fps (260 at 60 fps) with the two default edits; each extra edit adds time. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold: 340 frames at 60 fps is 170 at 30 fps, 130 of motion plus 40 of hold. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Fonts: Geist for the line and Newsreader italic for the typed words, both loaded with `@remotion/google-fonts`.
 
 ## Usage
 

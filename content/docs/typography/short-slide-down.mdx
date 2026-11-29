@@ -1,6 +1,6 @@
 ---
 title: Short Slide Down
-description: Words drop in from above and stack into a centered multi-line composition
+description: "Headline words fall in from the top one after another and stack into a centered multi-line block, each new word pushing the ones below down."
 component: short-slide-down
 vibe: clean
 length: 60
@@ -14,16 +14,38 @@ avoidWhen:
   - "You want horizontal entry motion — use `short-slide-right` for a left-to-right glide instead."
 askedAs:
   - "words drop in and stack"
-  - "top down word build block"
   - "I want each word to fall from above and stack into a centered paragraph"
   - "multi-word headline that builds its layout visibly"
   - "composed block of text forming word by word as they land"
-  - "viewer sees a title assembled like building blocks coming down"
+  - "words falling from the top into a stacked centered layout"
+  - "headline words drop in one after another and stack into lines"
+  - "top down word build block"
 ---
+
+In Remotion, Short Slide Down drops the words of a short headline in from the top one after another, each on its own line, pushing the earlier words down so the growing stack stays centered. Use it for a three-word heading that should build its layout visibly.
 
 <ComponentPreview name="short-slide-down" />
 
 <InstallBlock name="short-slide-down" />
+
+## How to make words fall from the top into a stacked layout
+
+A headline whose words fall in from the top and stack into a centered multi-line block is one component:
+
+```bash
+npx shadcn@latest add @remocn/short-slide-down
+```
+
+- `text` is split on spaces and each word gets its own line; `entryOffset` sets how far above its line a word starts. Each word fades, scales and un-blurs as it lands, using `interpolate()` with an `Easing.bezier` curve.
+- The first word lands in 11 frames and each later word takes 15 more. `speed` scales the whole build, and `timing` moves or stretches single words.
+- It is made for short headings (about three words). Every word gets its own line, so longer headlines get tall; there is no option to keep several words on one line.
+- The font is Geist Sans through the `--font-geist-sans` CSS variable, set inline; change it in the copied file. The background is transparent.
+
+For a swap between two texts use [Shared Axis Y](/docs/typography/shared-axis-y); for a sideways glide use [Short Slide Right](/docs/typography/short-slide-right).
+
+## Good to know
+
+- Length: 60 frames at 30 fps (120 at 60 fps) for a short headline. That is the minimum for its `Sequence`; add your own hold on top. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 
 ## Usage
 
@@ -112,6 +134,12 @@ export const RemotionRoot = () => (
       type: "string",
       default: "\"#171717\"",
       description: "Text color (any valid CSS color)",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Playback speed multiplier for the whole animation",
     },
     {
       name: "className",
