@@ -1,6 +1,6 @@
 ---
 title: Script Cut
-description: "A one-line script is cut by accent ticks into shots, and each piece flies up to fill the frame."
+description: "A one-line script is cut by little accent ticks into segments, and each piece flies up to fill the screen as a separate shot, like a behind-the-scenes storyboard."
 component: script-cut
 vibe: clean
 length: 176
@@ -18,11 +18,35 @@ askedAs:
   - "how we made it beat turning a script into a sequence of shots"
   - "show a script being cut into scenes"
   - "viewer understands a sentence becomes a storyboard of clips"
+  - "script line cut by ticks into segments that fly up as shots"
+  - "behind the scenes beat turning one written line into separate shots"
 ---
+
+In Remotion, Script Cut lays one line of script along the bottom, cuts it into segments with little accent ticks, and flies each piece up to fill the screen like a separate shot. Use it for a behind-the-scenes or how-we-made-it beat.
 
 <ComponentPreview name="script-cut" />
 
 <InstallBlock name="script-cut" />
+
+## How to cut a script line into shots in Remotion
+
+A single line of script cut by accent ticks into segments, each flying up to fill the screen in turn, is one component. You don't need `TransitionSeries` from `@remotion/transitions` or `fitText` to size each piece. Install it and pass the script as phrases:
+
+```bash
+npx shadcn@latest add @remocn/script-cut
+```
+
+- The whole script appears small along the bottom, then accent ticks drop in between the phrases of `shots`.
+- Each shot lights up in turn and its words fly up from the row (`stagger` frames apart) to fill the frame at large size, then exit for the next one. The last shot holds for `hold` frames.
+- Timing adapts to the composition length: the shots share the `durationInFrames` you give it.
+
+To remove filler words from a transcript use [Filler Cut](/docs/typography/filler-cut); to cut one word out and replace it use [Scissors Cut](/docs/typography/scissors-cut).
+
+## Good to know
+
+- Length: 176 frames of motion at 30 fps (352 at 60 fps) with the three default shots in a 200-frame composition; since timing follows the composition length, check the pacing in the preview after you change `shots` or the duration. Props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Epilogue itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

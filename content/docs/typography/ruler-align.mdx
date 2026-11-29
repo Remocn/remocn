@@ -1,6 +1,6 @@
 ---
 title: Ruler Align
-description: "A ruler slides under a messy line of text and straightens its letters onto the edge."
+description: "Jumbled, uneven letters sitting at random heights get straightened when a ruler slides beneath the line, levels, and lifts them onto one straight baseline; then the letter spacing tightens."
 component: ruler-align
 vibe: clean
 length: 151
@@ -19,11 +19,36 @@ askedAs:
   - "precision and polish message with messy text becoming neat"
   - "before and after of sloppy type fixed onto a baseline"
   - "viewer understands fine detail and order as chaos snaps into place"
+  - "jumbled uneven text straightened by a sliding ruler"
+  - "crooked letters snap onto one baseline when a ruler slides under"
 ---
+
+In Remotion, Ruler Align takes a line of jumbled, uneven text, slides a ruler beneath it and straightens every letter onto the ruler's edge. Use it for a precision, polish or alignment beat where messy type snaps into order.
 
 <ComponentPreview name="ruler-align" />
 
 <InstallBlock name="ruler-align" />
+
+## How to straighten jumbled text with a sliding ruler in Remotion
+
+Uneven letters getting lined up by a ruler that slides under them is one component, so you don't need to write per-letter `spring()` code or add `@remotion/noise` for the scatter. Install it and pass your line:
+
+```bash
+npx shadcn@latest add @remocn/ruler-align
+```
+
+- The letters fade in one by one (`stagger`) at scattered heights. A ruler slides in under the line, levels, then rises so the high letters drop onto its edge; two taps then nudge the letter spacing tight.
+- `text` sets the line, `accent` the color of the ruler's straight edge. Letters without descenders sit best on the edge.
+- The scatter is fixed by the component: there is no prop for how messy the line starts or for the ruler's shape beyond `accent`. Since you own the source, edit it in `components/remocn/ruler-align` if you need that.
+- Each step (letters, ruler, level, rise, drops, taps) is an element in `timeline.ts`, so the `timing` prop can move or stretch one by id.
+
+If only the letter spacing should tighten, use [Kerning Snap](/docs/typography/kerning-snap).
+
+## Good to know
+
+- Length: 151 frames of motion at 30 fps (302 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Geist (weight 300) itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
