@@ -1,5 +1,37 @@
 [
   {
+    "query": "short title typed in character by character, then the whole word compresses a bit",
+    "expect": ["squeeze-in"]
+  },
+  {
+    "query": "bold title letters rush in from outside the frame with a horizontal smear, stems keep their width",
+    "expect": ["stretch-in"]
+  },
+  {
+    "query": "cross out a problem statement with a drawn line and then fade in the solution",
+    "expect": ["strikethrough-replace"]
+  },
+  {
+    "query": "big verbs flashing on changing backgrounds that speed up, then land on a poster with the logo",
+    "expect": ["strobe-words"]
+  },
+  {
+    "query": "product name sliced into horizontal stripes sliding in from alternating left and right",
+    "expect": ["stripe-type"]
+  },
+  {
+    "query": "tagline words spring in and lock into a justified poster block with the logo under it",
+    "expect": ["tagline-justify"]
+  },
+  {
+    "query": "two-sentence bold statement appearing through angled stripes that uncover the text",
+    "expect": ["stripe-mask"]
+  },
+  {
+    "query": "tagline starts as vertical columns of words and rotates into a single horizontal line",
+    "expect": ["tategaki-turn"]
+  },
+  {
     "query": "i need show my contribution",
     "expect": ["contribution-heatmap"]
   },

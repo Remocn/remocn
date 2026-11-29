@@ -1,6 +1,6 @@
 ---
 title: Tategaki Turn
-description: "Words drop in as vertical columns, then swing upright into one horizontal line."
+description: "Reading-direction tagline for Remotion: words drop in as vertical columns, like Japanese tategaki, then each column rotates 90 degrees into a single horizontal line."
 component: tategaki-turn
 vibe: clean
 length: 86
@@ -19,15 +19,25 @@ askedAs:
   - "tagline that plays with reading direction"
   - "a culturally flavored beat that turns top to bottom text into normal text"
   - "viewer sees a stack of vertical writing rotate into a readable headline"
-  - "words drop in as vertical columns then rotate into one line"
+  - "vertical columns of words rotate into a horizontal line"
   - "japanese style vertical text that turns horizontal"
 ---
 
-In Remotion, Tategaki Turn drops the words of a tagline in as vertical columns, like Japanese vertical writing (tategaki), then swings them upright into one horizontal line. Use it for a tagline that plays on reading direction.
+For a tagline that starts as vertical columns of words and rotates into a single horizontal line, playing on reading direction, use Tategaki Turn. Each word drops in letter by letter as a vertical column, like Japanese vertical writing (tategaki), then every column swings 90 degrees on a spring, the letters staying upright, and the words travel into one line while the type grows.
 
 <ComponentPreview name="tategaki-turn" />
 
 <InstallBlock name="tategaki-turn" />
+
+## How to build this in Remotion
+
+You don't need `rotate()` with a hand-picked `transform-origin` and `measureText()` from `@remotion/layout-utils`. Install the component and pass the phrase:
+
+```bash
+npx shadcn@latest add @remocn/tategaki-turn
+```
+
+The letters are measured on a canvas once the font has loaded (under `delayRender`). Each word's letters sit on a column that pivots around its first letter: a `spring()` takes the column's angle from vertical to horizontal, while the column's anchor travels to its place in the final line, and the size eases from column scale to line scale. Only the letters' positions rotate, not the glyphs, so every letter stays readable throughout. Every letter is laid out once at its final place and carried there by `transform`, so the motion does not step on whole pixels.
 
 ## Good to know
 
@@ -130,3 +140,24 @@ Each word of `text` drops in as a vertical column, letter by letter. After a hol
     },
   ]}
 />
+
+## Common questions
+
+### How do I turn vertical columns of words into a horizontal line in Remotion?
+
+Install Tategaki Turn with `npx shadcn@latest add @remocn/tategaki-turn` and render `<TategakiTurn text="Read it both ways." />`. Each word becomes a column. Budget at least 86 frames at 30 fps (172 at 60 fps), plus a hold.
+
+### Does it need Japanese text?
+
+No. It is made for Latin text: the vertical columns borrow the look of tategaki, and the default font, Zen Kaku Gothic New, is loaded with its Latin subset only. Pass `fontFamily` for another face and load it in your project.
+
+### How long do the columns stay vertical?
+
+`hold` is the number of frames the columns rest before they turn, 16 by default.
+
+## Related effects
+
+- [Typewriter](/docs/typography/typewriter): a long phrase typed out naturally.
+- [Kinetic Center Build](/docs/typography/kinetic-center-build): words build into a phrase from the center.
+- [Turnabout](/docs/typography/turnabout): a sentence flips into its mirror image word by word.
+- [Staggered Fade Up](/docs/typography/staggered-fade-up): a simple staggered entrance with no rotation.

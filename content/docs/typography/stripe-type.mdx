@@ -1,6 +1,6 @@
 ---
 title: Stripe Type
-description: A word cut into horizontal bands, as in the IBM logo, slides together from alternating sides and locks, then can pass on through
+description: "Striped product name for Remotion: a word sliced into horizontal stripes, like the IBM logo, slides in from alternating left and right and locks into place on a flat background."
 component: stripe-type
 vibe: tech
 length: 30
@@ -19,11 +19,32 @@ askedAs:
   - "engineered graphic entrance for a product name on a flat color"
   - "IBM logo style striped lettering locking together"
   - "viewer sees a precise machined title snap into alignment"
+  - "product name sliced into stripes sliding in from left and right"
+  - "title in horizontal slices that lock together on a flat color"
 ---
+
+To slice a product name into horizontal stripes that slide in from alternating left and right and lock into place on a flat background, use Stripe Type. It cuts the word into bands, like the striped IBM logo, sends band 1 from the left, band 2 from the right and so on, and locks them into one word. It can stay striped, close into solid type, or let the bands pass on through as an exit.
 
 <ComponentPreview name="stripe-type" />
 
 <InstallBlock name="stripe-type" />
+
+## How to build this in Remotion
+
+You don't need a stack of `clip-path` copies with hand-measured offsets. Install the component and pass the word:
+
+```bash
+npx shadcn@latest add @remocn/stripe-type
+```
+
+Each band is a copy of the text clipped to its strip, so the bands always line up with the letters. The strips cover the word's ink, from the top of its tallest letter to the bottom of its lowest, measured on a canvas once the font has loaded. Bands enter two frames apart, each over 16 frames on an expo ease-out, so eight bands are whole at frame 30.
+
+## Good to know
+
+- Length: 30 frames of motion at 30 fps (60 at 60 fps) for the entrance with the default eight bands. With `exit` on, the bands hold for `hold` frames and then leave; `getStripeTypeDuration(props)` returns the full length. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion are doubled, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Inter itself through `@remotion/google-fonts`. To use your own face, load it first (for example `loadFont()` from `@remotion/google-fonts/<Family>`, or `@font-face` with a file in `public/`) and pass the loaded family name as `fontFamily`. The component waits for that font with `document.fonts.load` under `delayRender` before measuring, so the stripes match the new letter shapes.
+- No background: it paints no fill and centers the word in its parent, so put it on your own flat color, as in the example below.
 
 ## Usage
 
@@ -50,8 +71,7 @@ export const RemotionRoot = () => (
 );
 ```
 
-The bands cover the word's ink, from the top of its tallest letter to the
-bottom of its lowest, measured from the loaded font. With `stripes` bands and
+With `stripes` bands and
 a `gap` share of each pitch left empty, the first band starts at the top and
 the last ends at the bottom. Each band is a copy of the text clipped to its
 strip.
@@ -141,3 +161,24 @@ scale with `height / 720`.
     },
   ]}
 />
+
+## Common questions
+
+### How do I slice a product name into stripes that slide in from alternating sides?
+
+Install Stripe Type with `npx shadcn@latest add @remocn/stripe-type` and render `<StripeType text="Launch" />` on a colored `AbsoluteFill`. Set `stripes` for the number of bands and `gap` for how much of each band is empty.
+
+### Can the stripes close into solid text?
+
+Yes. `settle="solid"` closes the gaps over ten frames after the bands lock.
+
+### How do I keep the word on screen without the exit?
+
+Pass `exit={false}`. The bands lock and stay.
+
+## Related effects
+
+- [Typed Split Wipe](/docs/typography/typed-split-wipe): the word splits along its letters, not in horizontal bands.
+- [Type Wall](/docs/typography/type-wall): rows of one word scroll both ways and fill the frame.
+- [Stripe Mask](/docs/typography/stripe-mask): slanted stripes reveal a two-sentence statement.
+- [Mask Reveal Up](/docs/typography/mask-reveal-up): a quiet line-by-line rise from a mask.

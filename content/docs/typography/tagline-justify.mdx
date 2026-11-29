@@ -1,6 +1,6 @@
 ---
 title: Tagline Justify
-description: "A tagline springs in word by word and sets as a justified block, with one word in gradient serif italic."
+description: "End card tagline for Remotion: words spring in one by one and lock into a justified poster block, one word in italic gradient serif, with a hairline and your logo beneath."
 component: tagline-justify
 vibe: clean
 length: 112
@@ -13,26 +13,37 @@ avoidWhen:
   - "The text should crop in tight line by line over ruled lines — use `poster-crop`."
 askedAs:
   - "tagline in justified block"
-  - "words spring in forming poster"
+  - "words spring in and lock into a justified poster block"
   - "I want a tagline springing in word by word and setting as an aligned block with logo below"
   - "closing line that locks up neatly with one serif italic word in gradient"
   - "one-sentence slogan finishing as a tidy lockup"
   - "viewer sees the final message settle into a balanced poster"
-  - "closing tagline springs in word by word into a justified block"
+  - "end of video slogan set as a typographic poster with logo under it"
   - "end card tagline with one gradient serif italic word and logo"
 ---
 
-In Remotion, Tagline Justify springs a closing tagline in word by word and sets it as a tidy justified block, with one word in a gradient serif italic and a logo below. Use it for the last line of a launch video, locked up like a poster.
+For the end of a video, when a tagline's words should spring in and lock into a justified poster block with one word in italic gradient serif and the logo under it, use Tagline Justify. It breaks the tagline into lines, scales each line so all of them fill the same width, springs the words in one after another, then draws a hairline and lands your logo beneath. Use it as the closing card of a launch or product video.
 
 <ComponentPreview name="tagline-justify" />
 
 <InstallBlock name="tagline-justify" />
+
+## How to build this in Remotion
+
+You don't need `fitText()` or `fillTextBox()` from `@remotion/layout-utils` plus a `spring()` per word. Install the component and pass the tagline and the word to highlight:
+
+```bash
+npx shadcn@latest add @remocn/tagline-justify
+```
+
+The layout tries every way to break the words into a few lines (up to four) and keeps the one whose lines need the most similar sizes, with the highlight word on a large line and the block close to a 1.75:1 poster shape. Each line then gets the font size that makes it exactly the block's width, so the block is justified by scale, not by word spacing. Words land `stagger` frames apart, each on a `spring()` (damping 17, stiffness 170), then the hairline grows and the logo arrives.
 
 ## Good to know
 
 - Length: 112 frames of motion at 30 fps (224 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Serif, Inter Tight and Manrope itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- The highlight word is always Instrument Serif Italic filled with a warm orange-to-rose gradient (a deeper version on the light theme). The serif face and the gradient stops are not props: change the `loadSerif` import and the `swirl` colors in the copied file.
 
 ## Usage
 
@@ -146,3 +157,24 @@ Words spring in one after another and the line breaks stretch and scale so every
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a tagline's words spring in and lock into a justified block at the end of a video?
+
+Install Tagline Justify with `npx shadcn@latest add @remocn/tagline-justify` and render `<TaglineJustify text="Your launch deserves a film as good as the product." highlight="film" logo={<YourLogo />} />`. Budget at least 112 frames at 30 fps (224 at 60 fps), plus a hold.
+
+### Can I choose where the lines break?
+
+Not directly: the component picks the breaks that give the most even block. Pass `words` to control how the text is split into words, for example to keep two words together.
+
+### How do I replace the Remocn logo?
+
+Pass any React node as `logo`, such as `<Img src={staticFile("logo.svg")} />`.
+
+## Related effects
+
+- [Column Reflow](/docs/typography/column-reflow): a justified paragraph reflows as its column width changes.
+- [Word Stack](/docs/typography/word-stack): caps words push up into a poster stack, last one in serif italic.
+- [Parallax Lockup](/docs/typography/parallax-lockup): a three-line headline with parallax depth.
+- [Poster Crop](/docs/typography/poster-crop): text crops in tight, line by line, over ruled lines.
