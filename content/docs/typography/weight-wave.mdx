@@ -1,6 +1,6 @@
 ---
 title: Weight Wave
-description: "A wave of font weight travels across a line of text and settles on a highlighted word"
+description: "Font weight wave for Remotion: a ripple of boldness travels across the letters of a tagline with a variable font, then the line settles and one word takes a gradient color."
 component: weight-wave
 vibe: clean
 length: 132
@@ -19,8 +19,8 @@ askedAs:
   - "a variable font ripple that lands on the key word"
   - "playful emphasis where boldness travels through the sentence"
   - "typographic intro that feels alive, with thickness flowing through the headline"
-  - "wave of font weight change travels across a line"
-  - "variable font weight animation ending on one word"
+  - "font weight rippling across the letters like a wave"
+  - "variable font boldness wave on a tagline"
 ---
 
 In Remotion, Weight Wave sends a wave of font-weight change across a line of text with a variable font, then settles on one highlighted word. Use it for a tagline about motion or flexibility where the type itself should feel alive.
@@ -29,12 +29,25 @@ In Remotion, Weight Wave sends a wave of font-weight change across a line of tex
 
 <InstallBlock name="weight-wave" />
 
+## How to build this in Remotion
+
+You don't need `fontVariationSettings` keyframes for each letter. Install the component and pass your line:
+
+```bash
+npx shadcn@latest add @remocn/weight-wave
+```
+
+It is one scene. Every letter is its own span whose `fontWeight` is computed each frame from a crest moving across the line: `waves` crests cross it, `waveLength` frames each. Then the letters ease to the `settle` weight one by one, and the `highlight` word takes a gradient fill (`background-clip: text`). Letters never leave their place. The default Geist is loaded as a variable font through `@remotion/google-fonts`, so the weight changes smoothly. The schedule lives in `timeline.ts`.
+
 ## Good to know
 
 - Length: 132 frames of motion at 30 fps (264 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Geist itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - Weights run from `from` (100) to `peak` (500). The default Geist is loaded as a variable font; a custom `fontFamily` needs a variable weight axis too.
+- The weight is clamped to 100–500 in the source (`WGHT_MIN` and `WGHT_MAX`). For a heavier peak, raise `WGHT_MAX` in your copy of the file and use a font whose weight axis goes that far: the code is yours.
+- The highlighted word always gets a gradient fill; `accent` sets its deep end. There is no prop for a solid color; change the `beamFill` gradient in your copy if you need one.
+- The line never wraps: the font size shrinks so the whole tagline fits 80% of the frame width (and at most 32% of its height). Short taglines read best; a long sentence becomes small.
 
 ## Usage
 
@@ -162,3 +175,24 @@ A line of text swells in font weight as a wave sweeps across it twice, then each
     },
   ]}
 />
+
+## Common questions
+
+### How do I make the font weight ripple across the letters like a wave and rest on one emphasized word?
+
+Install Weight Wave with `npx shadcn@latest add @remocn/weight-wave`, pass `text` and the word to emphasize as `highlight` (by default the last word). `from`, `peak` and `settle` set the weight range, `waves` and `waveLength` the ripple.
+
+### Can the peak be bolder than 500?
+
+Not through props: weights are clamped to 100–500. Raise `WGHT_MAX` in the copied file and load a font that has the heavier weights.
+
+### What happens with a long tagline?
+
+It stays on one line and shrinks to fit. For copy that should wrap across several lines, use [Line by Line Slide](/docs/typography/line-by-line-slide).
+
+## Related effects
+
+- [Axis Flex](/docs/typography/axis-flex): width and weight flex on a single big word.
+- [Enhance Count](/docs/typography/enhance-count): blurry thin text that sharpens into a heavier weight.
+- [Chromatic Wave](/docs/typography/chromatic-wave): a wave with RGB fringes running down a title.
+- [Per-Character Rise](/docs/typography/per-character-rise): letters entering one by one.

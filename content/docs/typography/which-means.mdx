@@ -1,6 +1,6 @@
 ---
 title: Which Means
-description: "A feature tag leads into a chain of consequences, each introduced by a hinge phrase."
+description: "Benefit chain for Remotion: one feature name leads into a chain of benefits, each step linked to the last by a hinge phrase like which means, ending on a highlighted payoff."
 component: which-means
 vibe: clean
 length: 143
@@ -19,8 +19,8 @@ askedAs:
   - "explain how one capability turns into a bigger outcome"
   - "a logical chain showing why a small feature matters in the end"
   - "pitch beat where each line follows from the last with a connecting phrase"
-  - "feature followed by a chain of which means benefits"
-  - "capability to benefit chain text scene"
+  - "chain of benefits linked by which means"
+  - "one capability animated into a chain of consequences"
 ---
 
 In Remotion, Which Means shows a feature tag followed by a chain of consequences, each introduced by a hinge phrase such as which means. Use it for a feature beat that turns one capability into a chain of benefits.
@@ -29,11 +29,24 @@ In Remotion, Which Means shows a feature tag followed by a chain of consequences
 
 <InstallBlock name="which-means" />
 
+## How to build this in Remotion
+
+You don't need `TransitionSeries` or `fitText` from `@remotion/layout-utils`. Install the component and pass your feature and steps:
+
+```bash
+npx shadcn@latest add @remocn/which-means
+```
+
+It is one scene. The feature `name` and its `label` rise in, and the first step is written beside them. Each next step is written under the hinge phrase while the step before rises into the cause slot above it, dims, and its trailing comma turns into a full stop; the step before that leaves. The last step lights up in the accent color. Steps after the second spread over the clip, and the schedule lives in `timeline.ts`.
+
 ## Good to know
 
 - Length: 143 frames of motion at 30 fps (286 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Geologica itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- `hinge` is one string shared by every link of the chain; there is no per-step hinge. To vary it, change the hinge text per step in your copy of the file.
+- Only two steps are on screen at once (cause and effect), so a long chain does not pile up. Each step wraps into balanced lines, at most three, and the type shrinks until the tallest pair fits.
+- Steps after the second are spaced 44–72 frames apart, fitted to the clip. Trailing punctuation on each step is handled for you.
 
 ## Usage
 
@@ -145,3 +158,24 @@ A labeled feature name appears, then the hinge phrase and each step in `steps` u
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate one capability turning into a chain of benefits joined by a phrase like which means?
+
+Install Which Means with `npx shadcn@latest add @remocn/which-means`, pass the feature as `name`, a tag such as New as `label`, the benefits in order as `steps`, and the connecting phrase as `hinge` (default which means).
+
+### Can each step use a different hinge phrase?
+
+Not through props: `hinge` is a single string for the whole chain. Edit the copied component if you need a different phrase per step, such as so or which means.
+
+### How many steps can I use, and how long can each be?
+
+Any number; the default is three. Longer steps wrap to up to three lines and the text gets smaller, so a short clause per step reads best.
+
+## Related effects
+
+- [Less More](/docs/typography/less-more): a short before-and-after contrast.
+- [Tldr on Top](/docs/typography/tldr-on-top): a long paragraph with a summary on top.
+- [Feature Trio](/docs/typography/feature-trio): three benefit words in a row.
+- [Verbed](/docs/typography/verbed): the name defined as a word.
