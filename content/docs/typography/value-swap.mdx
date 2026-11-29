@@ -1,6 +1,6 @@
 ---
 title: Value Swap
-description: Swap a value in place with a vertical slide so the layout never shifts
+description: "A number, price or status slides out vertically and the new value slides in at an exact frame, holding its width so the layout never shifts."
 component: value-swap
 vibe: clean
 length: 100
@@ -17,7 +17,7 @@ askedAs:
   - "status or token change at a specific story beat"
   - "hex color or version updating inside a fixed sentence"
   - "viewer sees a value change cleanly while everything around stays still"
-  - "swap an old price for a new one with a vertical slide"
+  - "number or status slides out vertically and the new one replaces it"
   - "change a number or word in place without layout shift"
 ---
 
@@ -26,6 +26,16 @@ In Remotion, Value Swap replaces a value in place, such as an old price with a n
 <ComponentPreview name="value-swap" />
 
 <InstallBlock name="value-swap" />
+
+## How to build this in Remotion
+
+You don't need `AnimatePresence`, `@remotion/transitions` or two absolutely positioned spans. Install the component and drop it inside your own text:
+
+```bash
+npx shadcn@latest add @remocn/value-swap
+```
+
+It renders an inline `span` that inherits the surrounding typography. On each frame listed in `at`, the old value slides up by `distance` pixels and fades while the new one rides in from below over `duration` frames. An invisible sizer as wide as the longest value holds the line, so the words around it never move.
 
 ## Good to know
 
@@ -103,3 +113,24 @@ A tight before/after pair reads best with a snappier swap — try `duration={9} 
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a number or status changing without moving the layout?
+
+Install Value Swap with `npx shadcn@latest add @remocn/value-swap`, pass `values` and the swap frame in `at`. The width of the longest value is reserved, so nothing shifts.
+
+### Can the value slide down instead of up?
+
+Yes, pass `direction="down"`, for example for a price drop.
+
+### Can I chain more than two values?
+
+Yes. Pass three or more `values` and one frame per swap in `at`.
+
+## Related effects
+
+- [Rolodex Flip](/docs/typography/rolodex-flip): values cycle as a 3D card flip.
+- [Rolling Number](/docs/typography/rolling-number): a number counts up digit by digit.
+- [Number Wheel](/docs/typography/number-wheel): digits roll on wheels.
+- [Inline Word Roll](/docs/typography/inline-word-roll): a rotating word after a fixed prefix.

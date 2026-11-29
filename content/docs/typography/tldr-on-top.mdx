@@ -1,6 +1,6 @@
 ---
 title: Tldr on Top
-description: "A short TL;DR summary stacks above a dense paragraph that fades into the background."
+description: "A short TL;DR summary line stacks on top while a dense wall of text dims and recedes behind it, so the gist reads first."
 component: tldr-on-top
 vibe: clean
 length: 130
@@ -19,7 +19,7 @@ askedAs:
   - "admit the full story is long and give the quick summary first"
   - "launch recap beat where details blur out and the gist stays"
   - "viewer gets the point instantly while the fine print recedes"
-  - "short summary above a dense paragraph that fades back"
+  - "TL;DR line over a dense text block that recedes and fades"
   - "tldr line on top of a wall of text"
 ---
 
@@ -28,6 +28,16 @@ In Remotion, Tldr on Top stacks a short summary above a dense paragraph, and the
 <ComponentPreview name="tldr-on-top" />
 
 <InstallBlock name="tldr-on-top" />
+
+## How to build this in Remotion
+
+You don't need two text layers faded by hand with `spring()` and `interpolate()`. Install the component and pass the summary and the long text:
+
+```bash
+npx shadcn@latest add @remocn/tldr-on-top
+```
+
+The long paragraph reads alone for `read` frames (34 by default). Then the `label` (TL;DR) and each summary line open one by one above it. As they open they push the paragraph down and dim it from 0.86 to 0.42 opacity, and the paragraph then slides further toward the bottom of the frame. It is one component on the schedule in `timeline.ts`; the paragraph travels by `transform`, so its lines don't jitter while they are pushed.
 
 ## Good to know
 
@@ -139,3 +149,23 @@ A label and summary lines open one by one above a long body paragraph that dims 
     },
   ]}
 />
+
+## Common questions
+
+### How do I show a TL;DR line on top while a dense block of text recedes behind it?
+
+Install Tldr on Top with `npx shadcn@latest add @remocn/tldr-on-top`, pass the short version in `lines` and the long copy in `text`. The summary opens above the paragraph while it dims and slides back.
+
+### Does the paragraph blur or scale down?
+
+No. It dims and slides down; there is no blur filter or scale on it. If you want a blur, wrap the copied paragraph in your own filter.
+
+### Can I rename the TL;DR tag or change the font?
+
+Yes. Pass `label` for the tag and `fontFamily` for the copy; load that font in your project first.
+
+## Related effects
+
+- [Less More](/docs/typography/less-more): a two-line short-versus-long contrast without a body.
+- [What Sticks](/docs/typography/what-sticks): steps through points and dims them in sequence.
+- [Whole Page](/docs/typography/whole-page): the long copy itself is the hero.

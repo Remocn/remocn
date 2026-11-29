@@ -1,6 +1,6 @@
 ---
 title: Typo Fix
-description: "A misspelled word is caught and corrected in place inside a short line."
+description: "A misspelled word in a short line is caught by a red spell-check squiggle, then its letters hop into the right order and the word is corrected in place."
 component: typo-fix
 vibe: clean
 length: 80
@@ -19,7 +19,7 @@ askedAs:
   - "quick edit demo showing copy fix is easy"
   - "a humanizing joke about a mistake caught before shipping"
   - "viewer smiles as a wrong word is fixed on screen"
-  - "misspelled word gets corrected in place"
+  - "spell check catches a typo in a line and fixes it"
   - "typo correction text animation"
 ---
 
@@ -28,6 +28,16 @@ In Remotion, Typo Fix shows a misspelled word in a short sentence being noticed 
 <ComponentPreview name="typo-fix" />
 
 <InstallBlock name="typo-fix" />
+
+## How to build this in Remotion
+
+You don't need a typewriter that backspaces and retypes, or `@remotion/transitions`. Install the component and pass both spellings:
+
+```bash
+npx shadcn@latest add @remocn/typo-fix
+```
+
+The line rises in part by part, and a red spell-check squiggle draws under the `wrong` word. At `fixAt` (frame 44) the letters both spellings share hop into their new places one after another on a `spring()`; letters only in `wrong` fade out and letters only in `correct` fade in. The squiggle retracts and an accent rule draws under the fixed word. The schedule lives in `timeline.ts`.
 
 ## Good to know
 
@@ -151,3 +161,24 @@ The `wrong` word appears in a short line, gets flagged, and is corrected to `cor
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a typo being caught and corrected in a line of text?
+
+Install Typo Fix with `npx shadcn@latest add @remocn/typo-fix` and pass `wrong`, `correct` and the `before` and `after` text. The typo is underlined, then fixed in place.
+
+### Does it delete and retype the word?
+
+No. The letters rearrange in place. To select a phrase and type over it, use [Select Replace](/docs/typography/select-replace).
+
+### Do the two spellings need the same letters?
+
+No. Shared letters move; extra letters fade out and missing ones fade in.
+
+## Related effects
+
+- [Select Replace](/docs/typography/select-replace): select a whole phrase and rewrite it.
+- [Diff Swap](/docs/typography/diff-swap): a code-style before/after change.
+- [Word Insert](/docs/typography/word-insert): add a new word to the sentence.
+- [Strikethrough Replace](/docs/typography/strikethrough-replace): strike a claim and write the correction.

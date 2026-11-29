@@ -1,6 +1,6 @@
 ---
 title: Unmask Line
-description: "A monospace line is unmasked letter by letter, 'Out of stealth.', the last word in green"
+description: "A monospace line is unmasked letter by letter from dots, with no typing caret, the last line in green: 'Out of stealth.'"
 component: unmask-line
 vibe: tech
 length: 77
@@ -17,21 +17,33 @@ askedAs:
   - "developer tool announcement with a hacker-like decode"
   - "status change like beta to live shown by decrypting text"
   - "viewer sees hidden text unveiled in a terminal-like style"
-  - "monospace line revealed letter by letter, last word green"
+  - "dev tool announcement where a code-font line is unmasked and the final word turns green"
   - "reveal text letter by letter without a cursor"
 ---
 
-In Remotion, Unmask Line reveals a monospace line such as Out of stealth. letter by letter through a mask, with no typing cursor, and turns the last word green. Use it for a tech or developer-tool announcement.
+In Remotion, Unmask Line reveals monospace text such as "Out of stealth." letter by letter through a mask, with no typing cursor, and turns the last line green (by default the single word "stealth."). Use it for a tech or developer-tool announcement.
 
 <ComponentPreview name="unmask-line" />
 
 <InstallBlock name="unmask-line" />
+
+## How to build this in Remotion
+
+You don't need a `string.slice()` typewriter. Install the component and pass the lines:
+
+```bash
+npx shadcn@latest add @remocn/unmask-line
+```
+
+Each letter starts as a dot on a monospace grid. The dots breathe from frame 18, then from `openAt` (frame 38) each dot grows into a circular `clip-path` that uncovers its letter, `stagger` frames (2.2) apart. Letters sit on the grid by the font's advance width, so keep the font monospaced. The schedule lives in `timeline.ts`.
 
 ## Good to know
 
 - Length: 77 frames of motion at 30 fps (154 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads IBM Plex Mono itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Lines: each entry of `lines` is its own row, stacked and left-aligned. The default `["Out of", "stealth."]` renders on two rows.
+- Green: `highlight` tints a whole row, not a single word. The default green is `#00C805` on the dark theme and `#00873C` on light; pass `accent` for your brand green.
 
 ## Usage
 
@@ -129,3 +141,23 @@ Dots appear for each letter, breathe, then open into monospace characters line b
     },
   ]}
 />
+
+## Common questions
+
+### How do I unmask a monospace line letter by letter with the last word in green?
+
+Install Unmask Line with `npx shadcn@latest add @remocn/unmask-line` and put the last word on its own row: `lines={["Out of", "stealth."]}`. `highlight={-1}` tints the last row green.
+
+### Can it render on a single line?
+
+Yes, pass one entry in `lines`. The green then goes to that whole row, since `highlight` picks rows, not words.
+
+### Is there a typing cursor?
+
+No. Letters open from dots. For a classic caret, use [Typewriter](/docs/typography/typewriter).
+
+## Related effects
+
+- [Typewriter](/docs/typography/typewriter): classic typing with a cursor.
+- [Matrix Decode](/docs/typography/matrix-decode): scrambled characters decode into text.
+- [Staggered Fade Up](/docs/typography/staggered-fade-up): words rise in softly.
