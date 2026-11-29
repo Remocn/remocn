@@ -1,6 +1,6 @@
 ---
 title: Spine Turn
-description: "Titles rise in large, then turn 90 degrees to become book spines along the bottom rule."
+description: "Chapter titles rise in big, then turn sideways 90 degrees into book spines that stack along a baseline before the next title appears, an agenda that builds a shelf."
 component: spine-turn
 vibe: clean
 length: 138
@@ -19,11 +19,35 @@ askedAs:
   - "chapter or agenda sequence where each heading hands off and stacks"
   - "clean table of contents beat that builds a shelf of spines"
   - "viewer sees a series pile up like a library as each title turns sideways"
+  - "headings rotate sideways and line up like books on a shelf"
+  - "agenda where each chapter becomes a book spine"
 ---
+
+In Remotion, Spine Turn raises each chapter title in big, then turns it sideways into a book spine that stacks along a baseline before the next title appears. Use it for an agenda or chapter sequence that builds up like a shelf.
 
 <ComponentPreview name="spine-turn" />
 
 <InstallBlock name="spine-turn" />
+
+## How to turn chapter titles into book spines
+
+Chapter titles that rise in large, turn 90 degrees into book spines and stack along a bottom rule, one after another, are one component:
+
+```bash
+npx shadcn@latest add @remocn/spine-turn
+```
+
+- A hairline rule draws in, the first title rises in over 16 frames and holds for `hold` (26). It then turns onto its spine over `turn` (26) frames, and the next title starts rising 14 frames into that turn. The last title stays large.
+- Length in 30 fps frames: 16 + `hold` + (titles − 2) × (`hold` + `turn` + 14) + max(30, `turn`) for two or more titles, so 138 for the default three. Each extra title adds 66 frames at the defaults.
+- Title widths are measured on a canvas before the first frame (held with `delayRender`). Spine size is fitted to the frame height and the longest title. There is no hard cap on the number of titles, but the spines take width on the left, so the hero title gets smaller with each one; check long agendas in the preview.
+
+For a numbered list that highlights row by row use [Index List](/docs/typography/index-list); for one full beat per step, [Three Steps](/docs/typography/three-steps).
+
+## Good to know
+
+- Length: 138 frames of motion at 30 fps (276 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads IBM Plex Sans itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 ---
 title: Slide Doors
-description: "Two panels slide apart like doors to reveal 'Arriving in your repo.' with an accent word"
+description: "A rhythmic three-line pitch: each line splits like doors sliding apart, the next line pushes through the gap and out the previous one, and the last line lands on one highlighted word."
 component: slide-doors
 vibe: clean
 length: 138
@@ -17,11 +17,35 @@ askedAs:
   - "three line pitch where each line pushes out the previous one"
   - "arrival message like something landing in your repo, revealed through doors"
   - "viewer feels an opening or entry as panels part"
+  - "text splits like doors and the next line pushes through"
+  - "doors open on each new line of a pitch"
 ---
+
+In Remotion, Slide Doors reveals a pitch line by line: each line splits in two like doors sliding apart, the next line pushes through the gap, and the last line lands on one highlighted word. Use it for a rhythmic three-line pitch.
 
 <ComponentPreview name="slide-doors" />
 
 <InstallBlock name="slide-doors" />
+
+## How to make doors slide apart to reveal each line
+
+A rhythmic pitch where each line parts like a pair of sliding doors and the next line pushes the previous one out is one component:
+
+```bash
+npx shadcn@latest add @remocn/slide-doors
+```
+
+- The first line slides in over 20 frames and holds for `hold` (28). Then its halves crack open over 8 frames, the next line pushes through the gap and grows over 16, and the doors clear off over 14 more.
+- Length in 30 fps frames: 58 + `hold` + (lines − 2) × (24 + `hold`) for two or more lines, so 138 for the default three. Each extra line adds 52 frames at the default `hold`.
+- `highlight` colors one word of the last line in the accent; the match ignores case and punctuation. Words on earlier lines cannot be highlighted without editing the copied file.
+
+For a single line use [Scan Reveal](/docs/typography/scan-reveal); to rewrite lines in place, [Rewrite Bars](/docs/typography/rewrite-bars).
+
+## Good to know
+
+- Length: 138 frames of motion at 30 fps (276 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Plus Jakarta Sans itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 ---
 title: Short Slide Right
-description: The whole phrase glides in from the left while words reveal in sequence through opacity
+description: "A short headline slides in horizontally from the left as one group while its words appear in sequence through opacity, a compact entrance that reads as forward motion or progress."
 component: short-slide-right
 vibe: clean
 length: 60
@@ -19,11 +19,37 @@ askedAs:
   - "headline entering with momentum to suggest progress"
   - "a progress or next step message that moves left to right"
   - "viewer senses moving forward as the phrase slides across"
+  - "headline slides in from the left, words fade in one by one"
+  - "text nudges right while each word appears in order"
 ---
+
+In Remotion, Short Slide Right slides a short headline in horizontally from the left as one group while its words appear in sequence through opacity. Use it for a headline that should enter with a sense of forward motion or progress.
 
 <ComponentPreview name="short-slide-right" />
 
 <InstallBlock name="short-slide-right" />
+
+## How to slide a headline in horizontally with words appearing in sequence
+
+A short headline that slides in from the left while its words fade in one after another is one component:
+
+```bash
+npx shadcn@latest add @remocn/short-slide-right
+```
+
+- The whole line travels `distance` pixels (24 by default) from the left to its place over the first 8 frames and sharpens from a 1.2px blur over 16 frames.
+- Each word fades in over 6 frames; word `i` starts at `i × staggerDelay` frames (3 by default).
+- Easing is a fixed `Easing.bezier(0.2, 0.8, 0.2, 1)` on `interpolate()`, not a `spring()`, and is not a prop; edit it in the copied file. `speed` plays the entrance faster or slower, and `timing` moves or stretches the slide and single words.
+
+To swap one text for another use [Shared Axis Z](/docs/typography/shared-axis-z) or [Shared Axis Y](/docs/typography/shared-axis-y); to stack words on their own lines use [Short Slide Down](/docs/typography/short-slide-down).
+
+## Good to know
+
+- Length: 60 frames of motion at 30 fps (120 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- `staggerDelay` and the other frame counts are 30 fps frames at any composition frame rate: on a 60 fps composition a `staggerDelay` of 3 is still 0.1 s.
+- Installs: `remotion` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: none is loaded. The text uses `var(--font-geist-sans)` with a system sans fallback; set the font through `className` or edit the copied file.
+- Background: transparent, so it sits on whatever is behind it.
 
 ## Usage
 

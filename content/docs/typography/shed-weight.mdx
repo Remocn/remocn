@@ -1,6 +1,6 @@
 ---
 title: Shed Weight
-description: "One line repeats at growing sizes, each cut redrawn with its own optical weight, with size labels."
+description: "One line repeats at increasing sizes down a type specimen ladder, each row redrawn with its own optical weight from the opsz axis and tagged with a point-size label."
 component: shed-weight
 vibe: tech
 length: 60
@@ -19,11 +19,36 @@ askedAs:
   - "typeface showcase showing optical weights from small to large"
   - "design tool or font beat proving the type works at any size"
   - "viewer sees a scale ladder with each cut drawn differently"
+  - "same line repeated bigger with optical size labels"
+  - "type specimen ladder from 12 pt to 96 pt"
 ---
+
+In Remotion, Shed Weight repeats one line at increasing sizes, each row redrawn with a suited optical weight from the font's `opsz` axis and tagged with a size label. Use it for a type-focused beat that shows a typeface holding up from tiny to huge.
 
 <ComponentPreview name="shed-weight" />
 
 <InstallBlock name="shed-weight" />
+
+## How to animate one line at increasing sizes with optical weight and size labels
+
+One line repeated at increasingly larger sizes, each row redrawn with its own optical weight and tagged with a point-size label, is one component:
+
+```bash
+npx shadcn@latest add @remocn/shed-weight
+```
+
+- Each row sets `fontVariationSettings` to `"opsz" <n>, "wght" <fontWeight>, "wdth" 100`, with the optical size spread evenly from 12 to 96 down the ladder. The label beside the row shows that value (`12 pt` … `96 pt`); `showSizes={false}` hides it. Tracking tightens as the size grows.
+- Rows step up in size by `ratio` (1.42 by default). `sizes` sets the row count, from 2 to 9.
+- Stagger: the first row starts at frame 4, then each row starts 6 frames after the one before at the top of the ladder, widening to 11 frames at the bottom. Each row's hairline rule draws in over 14 frames, starting 4 frames before its line rises out of a mask over 16 frames. All in 30 fps frames.
+- Row widths are measured in the DOM before the first frame, so nothing reflows while it plays.
+
+For one word whose weight or width animates use [Axis Flex](/docs/typography/axis-flex); to switch a word between typefaces use [Font Cycle](/docs/typography/font-cycle).
+
+## Good to know
+
+- Length: 60 frames of motion at 30 fps (120 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: the component loads Bricolage Grotesque as a variable font itself (`loadVariableFont` from `@remotion/google-fonts/BricolageGrotesque`), optical-size axis included, so nothing else is needed for the default. A `fontFamily` of your own must be loaded in your project and needs an `opsz` axis, or every row gets the same cut.
 
 ## Usage
 

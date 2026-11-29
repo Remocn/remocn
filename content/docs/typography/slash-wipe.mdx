@@ -1,6 +1,6 @@
 ---
 title: Slash Wipe
-description: "A gradient slash wipes across and reveals a large title, '/transitions', with a one-line sub"
+description: "A glowing gradient diagonal slash sweeps across the frame and uncovers a large section title with a one-line sub, a title card for each product area."
 component: slash-wipe
 vibe: premium
 length: 60
@@ -17,11 +17,36 @@ askedAs:
   - "section title card for a docs or feature category"
   - "chapter heading that appears as a diagonal light cut crosses the screen"
   - "viewer sees a new section announced with a dramatic stroke"
+  - "glowing diagonal slash uncovers a heading"
+  - "section divider card with an angled light sweep"
 ---
+
+In Remotion, Slash Wipe sweeps a glowing gradient diagonal slash across the frame to uncover a large section title with a one-line sub. Use it for section title cards, one per product area.
 
 <ComponentPreview name="slash-wipe" />
 
 <InstallBlock name="slash-wipe" />
+
+## How to make a glowing diagonal slash uncover a title
+
+A section title card where a glowing diagonal slash sweeps across and uncovers a big title plus a one-line sub is one component:
+
+```bash
+npx shadcn@latest add @remocn/slash-wipe
+```
+
+- Pass `sections` as `{ title, sub? }` objects, up to five. Write the title without a leading `/`: the slash before it is drawn by the component as an SVG shape.
+- The first section rises in on its own. Each next one arrives with a wipe: the gradient slash stretches to full height, sweeps across, and the new title slides in 12 frames after the wipe starts. `every` (56) is the gap between wipes.
+- One section works too: `sections={[{ title: "captions", sub: "Styles that follow every word." }]}` plays only the rise-in, done at frame 24.
+- Length in 30 fps frames: 24 for one section; for two or more, 60 + (sections − 2) × `every`.
+
+For a single headline with no wipe use [Scan Reveal](/docs/typography/scan-reveal); for titles that scroll as a list, [Index List](/docs/typography/index-list).
+
+## Good to know
+
+- Length: 60 frames of motion at 30 fps (120 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Bricolage Grotesque and Manrope itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

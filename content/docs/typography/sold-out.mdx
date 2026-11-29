@@ -1,6 +1,6 @@
 ---
 title: Sold Out
-description: "A stock counter races to zero, then a tilted chrome 'SOLD OUT' band slams across."
+description: "A remaining-stock number races to zero with a LOW STOCK flash, then a slanted metallic chrome SOLD OUT banner slams over it, a scarcity beat for a product drop."
 component: sold-out
 vibe: playful
 length: 122
@@ -19,11 +19,36 @@ askedAs:
   - "limited drop launch moment with chrome stamp"
   - "create urgency that supply is running out"
   - "viewer should feel fear of missing out as the number hits zero"
+  - "inventory number drops to zero then sold out banner"
+  - "limited stock counter runs out with a stamp across it"
 ---
+
+In Remotion, Sold Out races a remaining-stock number down to zero, then slams a slanted metallic SOLD OUT banner over it. Use it for a scarcity beat in a product drop or limited-release video.
 
 <ComponentPreview name="sold-out" />
 
 <InstallBlock name="sold-out" />
+
+## How to race a stock number to zero, then slam a sold out banner
+
+A remaining-stock counter that races to zero, followed by a tilted chrome SOLD OUT band slamming across it, is one component:
+
+```bash
+npx shadcn@latest add @remocn/sold-out
+```
+
+- The counter punches in at `stock` with its `unit`, rolls fast down to ten, then ticks down one by one in red with the `warning` tag flashing. At zero it holds `hold` frames before the band slams in at `angle` (-11°) with the `stamp` text, and a subline of `lead` plus `tail` rises.
+- The band uses a fixed chrome gradient; `accent` does not change it. Edit the gradient in the copied file for another color.
+- There is no prop to hide the warning tag. Pass empty `lead` and `tail` to leave the subline blank, and remove the tag in the copied file if you do not want it.
+- `speed` changes how fast the whole beat plays (122 frames at 1, about 61 at 2). Frame counts stay in 30 fps frames at any composition frame rate.
+
+To count down to a live time use [Drop Timer](/docs/typography/drop-timer); for a number that simply eases to a target, [Number Wheel](/docs/typography/number-wheel).
+
+## Good to know
+
+- Length: 122 frames of motion at 30 fps (244 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Archivo and Instrument Serif itself through `@remotion/google-fonts`. Pass `fontFamily` to replace Archivo, and load that font in your project; the serif italic accent stays.
 
 ## Usage
 
