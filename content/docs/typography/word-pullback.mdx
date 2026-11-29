@@ -1,6 +1,6 @@
 ---
 title: Word Pullback
-description: "The camera pulls back from a big word to reveal \"The cinematic toolkit for every launch\""
+description: "Zoom-out text reveal for Remotion: open on one huge serif word, then the camera pulls back to show it is part of a longer sentence, ending on a logo as a gradient floods in."
 component: word-pullback
 vibe: premium
 length: 96
@@ -16,16 +16,26 @@ askedAs:
   - "I want a giant word and the view retreating to show the full tagline"
   - "start on one huge word then reveal the whole statement"
   - "cinematic opener where the big word turns out to be part of a slogan"
-  - "pull-out reveal that gives context to a single word"
+  - "open on a single huge word, camera pulls back to the whole sentence"
   - "start on one giant word and zoom out to the sentence"
   - "camera pulls back from a huge word to reveal the line"
 ---
 
-In Remotion, Word Pullback opens on one giant word and pulls the camera back to reveal the full sentence, such as The cinematic toolkit for every launch. Use it as an opener that starts close and zooms out.
+To open on a single huge word and then pull the camera back to show it is part of a longer sentence in Remotion, use Word Pullback: the accent word types in up close in a serif face, the view pulls back as the rest of its line rises around it, then a second pull reveals the full sentence, such as "The cinematic toolkit for every launch", with a logo above it as a gradient ground floods in. Use it as an opener that starts close and zooms out.
 
 <ComponentPreview name="word-pullback" />
 
 <InstallBlock name="word-pullback" />
+
+## How to build this in Remotion
+
+You don't have to animate `scale` with a hand-tuned `transform-origin` and measure the line with `@remotion/layout-utils`. Install the component and pass the sentence in three parts:
+
+```bash
+npx shadcn@latest add @remocn/word-pullback
+```
+
+The whole sentence is laid out once in its final place, measured after the fonts load, and the camera move is a transform on that layer, so the huge word and the finished line are the same text. The schedule in `timeline.ts` runs the typing, the first pull, the words of the line rising `stagger` frames apart, the next lines, the second pull, the ground flooding in and the logo popping up.
 
 ## Good to know
 
@@ -33,6 +43,8 @@ In Remotion, Word Pullback opens on one giant word and pulls the camera back to 
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Serif, Inter Tight and Manrope itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - Set `background` to a solid color to replace the shader ground.
+- Gradient flood: the flood is the shader ground coming up behind the text. Set `background` to a solid color, or `"transparent"`, and the shader and its flood are skipped; this also leaves out the shader's render cost, which isn't documented separately.
+- Logo: `logo` replaces the remocn mark with your own node. There is no prop that removes the logo slot; edit the copied source for that.
 
 ## Usage
 
@@ -155,3 +167,23 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     },
   ]}
 />
+
+## Common questions
+
+### How do I start on one giant word and zoom out to the full sentence?
+
+Install Word Pullback with `npx shadcn@latest add @remocn/word-pullback` and pass `before`, `accentWord` and `after`. It opens on `accentWord` filling the frame and pulls back to the whole line.
+
+### Can I turn off the gradient at the end?
+
+Yes: pass a solid `background` or `"transparent"`, which replaces the shader ground that floods in.
+
+### Can I use my own logo?
+
+Yes, pass it as `logo`. It replaces the remocn mark.
+
+## Related effects
+
+- [Word Gap Media](/docs/typography/word-gap-media): media slides into a gap inside the sentence.
+- [Staggered Fade Up](/docs/typography/staggered-fade-up): a plain line without camera motion.
+- [Zoom Words](/docs/typography/zoom-words): huge words appear one at a time with the camera following.

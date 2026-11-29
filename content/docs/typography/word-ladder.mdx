@@ -1,6 +1,6 @@
 ---
 title: Word Ladder
-description: "A word changes a letter or two per rung, climbing a ladder to the final word."
+description: "Word ladder animation for Remotion: a word changes a letter or two at each step, climbing rung by rung from a start word like idea to a final word like ship."
 component: word-ladder
 vibe: playful
 length: 154
@@ -18,22 +18,34 @@ askedAs:
   - "I want one word to turn into another by swapping a letter at a time"
   - "step by step word transformation climbing to the final word"
   - "clever wordplay beat showing small changes lead to a new meaning"
-  - "puzzle-like intro where each rung of a ladder edits the word"
+  - "word turns into another one letter at a time, step by step"
   - "word ladder from idea to ship one letter at a time"
   - "word changes a letter per step until it becomes another"
 ---
 
-In Remotion, Word Ladder changes a word one or two letters per rung, climbing from a start word such as idea to an end word such as ship. Use it for a transformation beat told in a few steps.
+To animate a word that changes a letter or two at each step until it becomes another word in Remotion, use Word Ladder: the word climbs rung by rung, such as idea → item → stem → step → ship, with the changing letters dropping out and new ones rising in, so an idea visibly becomes a shipped product. Use it for a transformation beat told in a few steps.
 
 <ComponentPreview name="word-ladder" />
 
 <InstallBlock name="word-ladder" />
+
+## How to build this in Remotion
+
+You don't have to build a `TransitionSeries` of words or compute the letter diff yourself. Install the component and pass the rungs:
+
+```bash
+npx shadcn@latest add @remocn/word-ladder
+```
+
+The words are compared letter slot by letter slot. On each rung only the slots that change animate: an accent mark shows under the slot about to change, the old letter drops, the new one rises, and the word glides to its new width. Letters that stay the same don't move. The schedule in `timeline.ts` starts a rung every `rung` frames (24 by default), with `stagger` frames between letters that change on the same rung, and a poster rule settles under the last word.
 
 ## Good to know
 
 - Length: 154 frames of motion at 30 fps (308 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Space Grotesk itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Words of different lengths: slots are compared by position, so a longer word adds a letter slot at the end and a shorter one empties it, while the word glides to its new width. The ladder reads best when neighbors differ by a letter or two, as in the classic puzzle; the component does not find the chain for you.
+- Brand look: set `fontFamily` (load the face in your project), `accent`, `ink` and `background` to match your palette.
 
 ## Usage
 
@@ -134,3 +146,23 @@ Each word in `words` replaces the last by changing a letter or two, stepping fro
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a word changing one letter at a time into another word?
+
+Install Word Ladder with `npx shadcn@latest add @remocn/word-ladder` and pass `words` as the chain, for example `["idea", "item", "stem", "step", "ship"]`. Each step swaps only the letters that differ.
+
+### Do all words need the same length?
+
+No. Letters are compared by position; extra slots appear or empty and the word glides to its new width.
+
+### How long is it?
+
+154 frames at 30 fps with the default five words (308 at 60 fps). Each extra rung adds about `rung` frames.
+
+## Related effects
+
+- [Anagram Shuffle](/docs/typography/anagram-shuffle): the letters are rearranged into one new word.
+- [Ruby Press](/docs/typography/ruby-press): unrelated words simply swap.
+- [Width Lock](/docs/typography/width-lock): a word swaps through a list while the line keeps its width.
