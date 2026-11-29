@@ -21,8 +21,10 @@ let componentUrls: Set<string> | undefined;
 
 /**
  * The docs search: full-text matches from fumadocs, with the components that
- * fit the query by meaning placed among them. The response keeps the fumadocs
- * shape, so the stock search dialog renders it unchanged.
+ * fit the query by meaning placed among them. A long or weak query gets
+ * components that cover its different topics rather than neighbours of one
+ * (MMR, `lib/search/mmr.ts`). The response keeps the fumadocs shape, so the
+ * stock search dialog renders it unchanged.
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -48,7 +50,7 @@ export async function GET(request: Request) {
     // ranking knows nothing about tags, so it stays out of a tagged search.
     tag
       ? { results: [], mode: undefined, top: undefined }
-      : searchCatalog({ query, limit: COMPONENT_RESULTS }),
+      : searchCatalog({ query, limit: COMPONENT_RESULTS, diversify: true }),
   ]);
 
   // The search dialog reports its own searches from the browser, where it

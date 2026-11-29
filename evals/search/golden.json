@@ -312,5 +312,243 @@
   { "query": "whip pan", "expect": ["whip-pan"], "kind": "keyword" },
   { "query": "stepper", "expect": ["stepper"], "kind": "keyword" },
   { "query": "toggle switch", "expect": ["switch"], "kind": "keyword" },
-  { "query": "button", "expect": ["button"], "kind": "keyword" }
+  { "query": "button", "expect": ["button"], "kind": "keyword" },
+  {
+    "query": "end card with logo website url call to action, lower third name plate, screen recording inside window frame mockup",
+    "source": "agent",
+    "queries": [
+      {
+        "query": "end card with logo and website url",
+        "expect": ["cta-collapse-mark", "url-bar-cta"]
+      },
+      { "query": "lower third name plate", "gap": true },
+      { "query": "screen recording in a window frame" }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "Subtle premium keyword emphasis, fine underline drawing, annotation labels on an existing screen recording; preserve readability, no large zoom, no full screen overlay",
+    "source": "agent",
+    "queries": [
+      {
+        "query": "subtle keyword emphasis",
+        "expect": [
+          "inline-highlight",
+          "marker-highlight",
+          "caption-highlight-box"
+        ]
+      },
+      {
+        "query": "fine underline drawing",
+        "expect": ["ink-underline", "caption-underline"]
+      },
+      {
+        "query": "annotation labels on a screen recording",
+        "expect": ["ui-callout", "caption-label-maker"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "gameplay video background with UI overlay, callout arrows, step-by-step guide, word captions for vertical short",
+    "source": "agent",
+    "queries": [
+      { "query": "gameplay video with UI overlay" },
+      {
+        "query": "callout arrows",
+        "expect": ["ink-arrow", "ui-callout", "flow-arrow"]
+      },
+      {
+        "query": "step-by-step guide",
+        "expect": [
+          "stepper",
+          "three-steps",
+          "onboarding-stepper-flow",
+          "indent-steps"
+        ]
+      },
+      {
+        "query": "word captions for vertical short",
+        "expect": [
+          "caption-active-pop",
+          "caption-word-pop",
+          "caption-bounce-in",
+          "caption-stack"
+        ]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "highlight marker wipe behind already visible multiline Chinese quote text sentence, reference annotation arrow path draw connector callout",
+    "source": "agent",
+    "queries": [
+      {
+        "query": "marker highlight wipe behind a quote",
+        "expect": ["marker-highlight", "caption-marker"]
+      },
+      {
+        "query": "annotation arrow drawing to a callout",
+        "expect": ["ink-arrow", "ui-callout", "flow-arrow"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "animated connectors glowing data flow path between nodes and two column comparison board",
+    "source": "agent",
+    "queries": [
+      {
+        "query": "glowing data flow between connected nodes",
+        "expect": ["flow-builder", "node-trail", "sankey-flow"]
+      },
+      {
+        "query": "two column comparison board",
+        "expect": ["versus-split", "before-after", "spec-sheet", "area-compare"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "Editorial Motion Graphics minimal deep-black photographic fine grain vignette dark clean matte texture, very faint graph paper engineering drawing blueprint grids calibration corner crop marks ticks f",
+    "source": "agent",
+    "queries": [
+      { "query": "dark film grain vignette background" },
+      {
+        "query": "faint blueprint grid with crop marks",
+        "expect": ["blueprint", "grid-cell"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "playful music lyric caption speech bubble, pixel art typography, title card, end credit outro transitions",
+    "source": "agent",
+    "queries": [
+      {
+        "query": "lyric captions in speech bubbles",
+        "expect": ["message-bubble", "caption-drop", "caption-bounce-in"]
+      },
+      { "query": "pixel art typography" },
+      {
+        "query": "title card",
+        "expect": ["title-converge", "feature-headline", "band-open"]
+      },
+      { "query": "end credits outro" }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "Line boil hand drawn chalk drawn reveal marker circle textured paper",
+    "source": "agent",
+    "queries": [
+      { "query": "hand drawn line boil", "expect": ["line-boil"] },
+      { "query": "marker circle around a word", "expect": ["scribble-circle"] },
+      { "query": "textured paper background", "expect": ["paper-wobble"] }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "whip pan camera zoom slide transition kinetic headline workflow diagram",
+    "source": "agent",
+    "queries": [
+      { "query": "whip pan transition", "expect": ["whip-pan"] },
+      { "query": "kinetic headline" },
+      { "query": "workflow diagram", "expect": ["flow-builder", "node-trail"] }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "logo reveal, then pricing table, then testimonial quotes",
+    "queries": [
+      {
+        "query": "logo reveal",
+        "expect": ["logo-construct", "logo-enter", "ink-bloom", "flood-sting"]
+      },
+      { "query": "pricing table", "expect": ["pricing-reveal", "price-page"] },
+      {
+        "query": "testimonial quotes",
+        "expect": ["testimonial-stack", "quote-hero", "said-who"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "typing terminal command; confetti when it succeeds; github stars counter",
+    "queries": [
+      {
+        "query": "typing a terminal command",
+        "expect": ["terminal-simulator", "terminal-cursor-zoom"]
+      },
+      { "query": "confetti on success", "expect": ["confetti"] },
+      { "query": "github stars counter", "expect": ["github-stars"] }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "sign our name in glowing neon handwriting, slow drifting shot over dashboard widgets",
+    "queries": [
+      {
+        "query": "glowing neon handwriting signature",
+        "expect": ["light-trail-write", "neon-sign"]
+      },
+      {
+        "query": "slow drift over dashboard widgets",
+        "expect": ["infinite-bento-pan"]
+      }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "whip pan / light leak",
+    "queries": [
+      { "query": "whip pan", "expect": ["whip-pan"] },
+      { "query": "light leak", "expect": ["light-leak"] }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "текст печатается как на машинке, а потом взрываются конфетти",
+    "lang": "ru",
+    "queries": [
+      {
+        "query": "текст печатается как на машинке",
+        "expect": ["typewriter", "caption-typewriter"]
+      },
+      { "query": "взрыв конфетти", "expect": ["confetti"] }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "заставка с логотипом, затем график роста выручки и в конце призыв скачать",
+    "lang": "ru",
+    "queries": [
+      {
+        "query": "заставка с логотипом",
+        "expect": ["logo-construct", "logo-enter", "bounce-logo"]
+      },
+      {
+        "query": "график роста выручки",
+        "expect": ["animated-bar-chart", "growth-line", "animated-line-chart"]
+      },
+      { "query": "призыв скачать в конце" }
+    ],
+    "kind": "brief"
+  },
+  {
+    "query": "打字机标题，然后数字计数器，最后是标志动画",
+    "lang": "zh",
+    "queries": [
+      { "query": "打字机标题", "expect": ["typewriter", "caption-typewriter"] },
+      {
+        "query": "数字计数器",
+        "expect": ["rolling-number", "counter-reveal", "number-wheel"]
+      },
+      {
+        "query": "标志动画",
+        "expect": ["logo-construct", "logo-enter", "bounce-logo"]
+      }
+    ],
+    "kind": "brief"
+  }
 ]

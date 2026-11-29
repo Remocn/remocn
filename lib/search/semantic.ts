@@ -114,21 +114,72 @@ function loadEmbedder(): Promise<Embed | null> {
 export async function semanticRank(
   query: string,
 ): Promise<SemanticHit[] | null> {
+  return (await semanticRankAll([query]))?.[0] ?? null;
+}
+
+/**
+ * `semanticRank` for several queries at once, the parts of one split query:
+ * all of them or none, so the parts of one answer never mix ranking modes.
+ */
+export async function semanticRankAll(
+  queries: string[],
+): Promise<SemanticHit[][] | null> {
   const loaded = loadIndex();
   if (!loaded) return null;
 
+  // Past the deadline the answer no longer waits for the vectors, so the
+  // loop stops instead of embedding the rest for nobody.
+  let expired = false;
   const timeout = new Promise<null>((resolve) => {
-    setTimeout(() => resolve(null), EMBED_TIMEOUT_MS).unref();
+    setTimeout(() => {
+      expired = true;
+      resolve(null);
+    }, EMBED_TIMEOUT_MS).unref();
   });
-  const vector = await Promise.race([
-    loadEmbedder().then((embed) =>
-      embed ? embed(QUERY_PREFIX + query) : null,
-    ),
+  const vectors = await Promise.race([
+    loadEmbedder().then(async (embed) => {
+      if (!embed) return null;
+      const out: Float32Array[] = [];
+      for (const query of queries) {
+        if (expired) return null;
+        out.push(await embed(QUERY_PREFIX + query));
+      }
+      return out;
+    }),
     timeout,
   ]).catch(() => null);
-  if (!vector) return null;
+  if (!vectors) return null;
 
-  return rankByVectors(vector, loaded.vectors, loaded.rows, loaded.dim);
+  return vectors.map((vector) =>
+    rankByVectors(vector, loaded.vectors, loaded.rows, loaded.dim),
+  );
+}
+
+let vectorOf: ((name: string) => Float32Array | undefined) | undefined;
+
+/**
+ * Each component's own vector, the one built from its title, description
+ * and `useWhen` (the first row the index holds for it), or `null` without
+ * an index. MMR compares components to each other with these.
+ */
+export function componentVectors():
+  | ((name: string) => Float32Array | undefined)
+  | null {
+  const loaded = loadIndex();
+  if (!loaded) return null;
+  if (!vectorOf) {
+    const first = new Map<string, number>();
+    loaded.rows.forEach((name, row) => {
+      if (!first.has(name)) first.set(name, row);
+    });
+    vectorOf = (name) => {
+      const row = first.get(name);
+      return row === undefined
+        ? undefined
+        : loaded.vectors.subarray(row * loaded.dim, (row + 1) * loaded.dim);
+    };
+  }
+  return vectorOf;
 }
 
 /**

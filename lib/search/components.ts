@@ -1,24 +1,26 @@
 import "server-only";
 
 import { getCatalog } from "@/lib/mcp/catalog";
+import { filterComponents, type SearchOptions } from "@/lib/mcp/search";
 import {
-  type ComponentRecord,
-  clampLimit,
-  filterComponents,
-  type SearchOptions,
-} from "@/lib/mcp/search";
-import { hybridSearch, type TopMatch, topMatch } from "@/lib/search/hybrid";
-import { semanticRank } from "@/lib/search/semantic";
+  type CatalogSearch,
+  type GroupSearch,
+  searchGroups,
+  searchOne,
+} from "@/lib/search/catalog-search";
+import { componentVectors, semanticRankAll } from "@/lib/search/semantic";
+
+export type { CatalogSearch, GroupSearch } from "@/lib/search/catalog-search";
 
 /** Callers are public endpoints; this bounds what one request can embed. */
 const MAX_QUERY_CHARS = 500;
 
-export interface CatalogSearch {
-  results: ComponentRecord[];
-  /** `keyword` when the semantic index or model was not available. */
-  mode: "hybrid" | "keyword";
-  /** How well the first result fits; \`undefined\` for an empty query or no results. */
-  top?: TopMatch;
+export interface CatalogSearchOptions extends SearchOptions {
+  /**
+   * Reorder a long or weak query's results by MMR so they cover its
+   * different topics (`lib/search/mmr.ts`). The docs search sets it.
+   */
+  diversify?: boolean;
 }
 
 /**
@@ -27,20 +29,30 @@ export interface CatalogSearch {
  * point, so both rank the same way.
  */
 export async function searchCatalog(
-  options: SearchOptions,
+  options: CatalogSearchOptions,
 ): Promise<CatalogSearch> {
-  const candidates = filterComponents(getCatalog().records, options);
-  const query = options.query.trim().slice(0, MAX_QUERY_CHARS);
-  const semantic = query ? await semanticRank(query) : null;
-  const results = hybridSearch(
-    candidates,
-    query,
-    semantic,
-    clampLimit(options.limit),
+  return searchOne(
+    filterComponents(getCatalog().records, options),
+    options.query.trim().slice(0, MAX_QUERY_CHARS),
+    semanticRankAll,
+    {
+      limit: options.limit,
+      vectorOf: options.diversify ? componentVectors() : null,
+    },
   );
-  return {
-    results,
-    mode: semantic ? "hybrid" : "keyword",
-    top: topMatch(query, results[0], semantic),
-  };
+}
+
+/**
+ * Several queries in one call, one group each: an agent's storyboard, split
+ * into scenes by the agent. Filters apply to every group.
+ */
+export async function searchCatalogGroups(
+  options: Omit<SearchOptions, "query"> & { queries: string[] },
+): Promise<{ mode: "hybrid" | "keyword"; groups: GroupSearch[] }> {
+  return searchGroups(
+    filterComponents(getCatalog().records, options),
+    options.queries.map((query) => query.trim().slice(0, MAX_QUERY_CHARS)),
+    semanticRankAll,
+    { limit: options.limit },
+  );
 }

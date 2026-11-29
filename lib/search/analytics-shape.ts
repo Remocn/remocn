@@ -62,6 +62,31 @@ export function topMatchShape(top: TopMatch): {
 }
 
 /**
+ * How a search with several queries (MCP `queries`) did, query by query, as
+ * event properties: how many, how many found nothing close, and each one's
+ * score in order. Still one event per call; a call with a single query
+ * counts as one, so `segments` is always there to group by. Such a call has
+ * no `top_score`/`weak` of its own: its weak share is `weak_segments` out
+ * of `segments`.
+ */
+export function segmentsShape(segments: { top?: TopMatch }[] | undefined): {
+  segments: number;
+  weak_segments?: number;
+  segment_scores?: string;
+} {
+  if (!segments) return { segments: 1 };
+  return {
+    segments: segments.length,
+    weak_segments: segments.filter((segment) => segment.top?.weak).length,
+    segment_scores: segments
+      .map((segment) =>
+        segment.top ? topMatchShape(segment.top).top_score : "",
+      )
+      .join(","),
+  };
+}
+
+/**
  * Crawlers and search bots, by User-Agent. Shared by the server events and the
  * browser filter. The named ones identify as crawlers without the word "bot":
  * Google's non-search fetchers, skill and agent-site indexers, Exa, Baidu.
