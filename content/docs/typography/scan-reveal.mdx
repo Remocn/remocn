@@ -1,6 +1,6 @@
 ---
 title: Scan Reveal
-description: "A scan line reveals a headline over an underline with a small subtitle below"
+description: "A horizontal scan line moves down a section heading and reveals it over an underline, then rises and parks while a small subtitle fades in below."
 component: scan-reveal
 vibe: premium
 length: 107
@@ -17,11 +17,35 @@ askedAs:
   - "section opener with a scanner effect and small subtitle below"
   - "tech feel title reveal using a laser line"
   - "viewer sees a new chapter begin as a scanner exposes the heading"
+  - "heading revealed by a horizontal scan line moving down"
+  - "section title uncovered by a scanner bar with an underline and subtitle"
 ---
+
+In Remotion, Scan Reveal uncovers a section heading with a horizontal scan line moving down, over an underline, then parks the line while a small subtitle fades in below. Use it for a chapter or section title with a precise, technical tone.
 
 <ComponentPreview name="scan-reveal" />
 
 <InstallBlock name="scan-reveal" />
+
+## How to reveal a heading with a horizontal scan line in Remotion
+
+A section title revealed by a scan line sweeping down, with an underline and a little subtitle, is one component. You don't need to animate a `clipPath` with `interpolate()` yourself. Install it and pass the two lines:
+
+```bash
+npx shadcn@latest add @remocn/scan-reveal
+```
+
+- Guide marks appear first, then the scan line travels down over `scan` frames (56 by default) and reveals the `title` above it. After the sweep it moves back up and parks while the `subtitle` fades in beneath the underline.
+- `guides` toggles the baseline guides and dot grid, `grain` the film grain; `accent` colors the line.
+- Each phase is an element in `timeline.ts`, so the `timing` prop can move or stretch it by id.
+
+For several headlines in a row use [Rewrite Bars](/docs/typography/rewrite-bars); for a soft blurred entrance use [Focus Blur Resolve](/docs/typography/focus-blur-resolve).
+
+## Good to know
+
+- Length: 107 frames of motion at 30 fps (214 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Space Grotesk itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

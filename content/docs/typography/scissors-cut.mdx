@@ -1,6 +1,6 @@
 ---
 title: Scissors Cut
-description: "Scissors cut a word out of a line, and a replacement word slides into the gap."
+description: "Scissors cut a word out of a sentence along a dashed outline, the cut piece falls away, and a replacement word slides into the hole, such as swapping a slow timeline for a fast one."
 component: scissors-cut
 vibe: playful
 length: 202
@@ -19,11 +19,36 @@ askedAs:
   - "tagline swapping slow timeline for a fast one by cutting"
   - "a crafty edit beat where something old is clipped out of the sentence"
   - "viewer sees an obvious before and after through a tactile cut"
+  - "scissors cut a word out and a new word slides into the gap"
+  - "snip one word from a sentence and replace it, papercraft style"
 ---
+
+In Remotion, Scissors Cut traces a dashed outline around one word of a sentence, snips it out with a pair of scissors and slides a replacement word into the hole, for example swapping a slow timeline for a fast one. Use it for a playful before and after tagline.
 
 <ComponentPreview name="scissors-cut" />
 
 <InstallBlock name="scissors-cut" />
+
+## How to animate scissors cutting a word out of a sentence in Remotion
+
+Scissors cutting a word out of a line and a replacement sliding into the gap is one component. You don't need a Lottie scissors file, `@remotion/paths` for the cut path or `measureText` from `@remotion/layout-utils`. Install it and pass the sentence in parts:
+
+```bash
+npx shadcn@latest add @remocn/scissors-cut
+```
+
+- Pass `before`, `cut`, `after` and `replacement`. The line fades in letter by letter, a dashed outline traces the `cut` phrase and the scissors snip along it.
+- The cut piece falls away, the line reflows, and the `replacement` slides into the gap.
+- Beyond `speed` and `delay`, the `timing` prop moves or stretches each step by id: `enter`, `room`, `dash`, `scissorsIn`, `cut`, `scissorsOut`, `lift`, `reflow`, `replacement`, `close`. Counts are 30 fps frames.
+- Letter widths are measured before the first frame (held with `delayRender`), so the reflow lands without a jump.
+
+For a quiet, fast swap use [Strikethrough Replace](/docs/typography/strikethrough-replace).
+
+## Good to know
+
+- Length: 202 frames of motion at 30 fps (404 at 60 fps) with the default props. Longer phrases take a little longer. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Onest (weight 300) itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

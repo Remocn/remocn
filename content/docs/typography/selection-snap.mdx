@@ -1,6 +1,6 @@
 ---
 title: Selection Snap
-description: A thin word in a loose viewfinder snaps into a design-tool selection while it goes from Thin to Black, pops its handles and counts up a size badge
+description: "A single word snaps into a design-tool selection box with handles, like a layer in Figma: it starts thin in a loose frame, gets bolder from Thin to Black, pops its resize handles and counts up a size badge."
 component: selection-snap
 vibe: tech
 length: 38
@@ -19,11 +19,36 @@ askedAs:
   - "Figma style type being designed, weight going from thin to heavy"
   - "a design system or type tool beat, a single word treated as an object"
   - "viewer sees a word get edited like a layer in a design app"
+  - "word snapping into a design selection box with handles"
+  - "text selected like a Figma layer, gets bolder, size number counts up"
 ---
+
+In Remotion, Selection Snap makes a single word look like it is being designed: it starts thin in a loose frame, snaps into a selection box with handles, gets bolder and a W × H size badge counts up. Use it for a design tool, component library or typography feature beat.
 
 <ComponentPreview name="selection-snap" />
 
 <InstallBlock name="selection-snap" />
+
+## How to animate a word snapping into a design selection box in Remotion
+
+A word that starts thin inside loose corner brackets, snaps into a selection box with resize handles, turns bold and shows a counting size number is one component. You don't need `fitText` from `@remotion/layout-utils` or your own count-up `interpolate()`. Install it and pass your word:
+
+```bash
+npx shadcn@latest add @remocn/selection-snap
+```
+
+- The frame snaps tight with a small overshoot while the weight runs from `fromWeight` to `toWeight` (Thin to Black by default) and the color turns to `accent`.
+- The bracket arms close into a one-pixel box in `selectionColor`, the eight handles pop in corners first, and the `badge` counts up to the box size.
+- The weight glides because Inter is a variable font and the component drives `font-variation-settings`; with a static font it steps through the weights you load.
+- It paints no background and centers the word in its parent. One short word reads best.
+
+If the word should enter with physical motion instead, use [Stretch In](/docs/typography/stretch-in).
+
+## Good to know
+
+- Length: 38 frames of motion at 30 fps (76 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Inter (variable) itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

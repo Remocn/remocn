@@ -1,6 +1,6 @@
 ---
 title: Run on
-description: "A breathless run-on sentence speeds up and scrolls away, then a full stop drops into a short promise line."
+description: "A breathless run-on sentence types in faster and faster and scrolls away, then a full stop drops in to end it and a short reassuring promise line appears."
 component: run-on
 vibe: clean
 length: 188
@@ -18,11 +18,36 @@ askedAs:
   - "pain point beat listing tedious steps in one breath"
   - "before the fix, show how tiring the old process is, then a full stop"
   - "viewer feels overwhelmed then relieved when a short line drops in"
+  - "accelerating run-on sentence ended by a full stop"
+  - "endless sentence speeds up and scrolls off, then a calm short line"
 ---
+
+In Remotion, Run On writes one exhausting run-on sentence that accelerates and scrolls away, then a full stop drops in to end it and a short reassuring line takes its place. Use it for a pain-point beat before the fix.
 
 <ComponentPreview name="run-on" />
 
 <InstallBlock name="run-on" />
+
+## How to animate an accelerating run-on sentence that ends with a full stop in Remotion
+
+A pain-point beat where one long sentence speeds up, scrolls off, and is cut short by a full stop is one component. You don't need to measure the text with `@remotion/layout-utils` or hand-tune `Easing.in` curves for the acceleration. Install it and pass your sentence and the answer:
+
+```bash
+npx shadcn@latest add @remocn/run-on
+```
+
+- The `text` runs in word by word at an accelerating pace and scrolls up as it fills the frame; `joiners` (and, then by default) are dimmed so the sentence reads as one breath.
+- An accent full stop slams in and holds for `hold` frames, the wall of text drains away, and the stop slides down to end the short `promise` line, whose `highlight` phrase lights up.
+- Pass `text` without its final period; the component adds the stop.
+- Word widths are measured on a canvas before the first frame (held with `delayRender`), so nothing reflows while it scrolls.
+
+If the pain is a repeating loop of short steps, use [Loop Break](/docs/typography/loop-break); to cross a chore list out instead, use [Filler Cut](/docs/typography/filler-cut).
+
+## Good to know
+
+- Length: 188 frames of motion at 30 fps (376 at 60 fps) with the default props. A longer `text` takes longer. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads DM Sans itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

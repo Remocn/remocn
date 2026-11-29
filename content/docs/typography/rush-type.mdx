@@ -1,6 +1,6 @@
 ---
 title: Rush Type
-description: White words blast into vertical RGB shutter trails generated entirely by motion
+description: "White words blast into vertical RGB shutter trails, one word of a short phrase at a time: red, green and blue streaks come only from the motion, and each word rests sharp and white in between."
 component: rush-type
 vibe: tech
 length: 104
@@ -19,11 +19,36 @@ askedAs:
   - "hype cycling of short phrases with red green blue motion smear"
   - "a loud opener with words slamming and color fringes from the motion"
   - "viewer gets a rush of speed from rapid single words"
+  - "words blasting into vertical red green blue streaks"
+  - "kinetic type with chromatic aberration trails from motion"
 ---
+
+In Remotion, Rush Type cycles a short phrase one forceful word at a time, and each white word blasts into vertical RGB shutter trails that come from the motion alone, then rests sharp and white. Use it for a loud, fast tech promo opener.
 
 <ComponentPreview name="rush-type" />
 
 <InstallBlock name="rush-type" />
+
+## How to make words blast into RGB shutter trails in Remotion
+
+Words that burst into vertical red, green and blue streaks and then settle back to white are one component. You don't need React Three Fiber, `@react-three/postprocessing`, three.js or GSAP for it: Rush Type draws the trails itself on a WebGL canvas inside the Remotion frame. Install it and pass your phrase:
+
+```bash
+npx shadcn@latest add @remocn/rush-type
+```
+
+- Each word rests pixel-sharp, then grows fast through a vertical move. The same white glyph is accumulated into the red, green and blue channels over different shutter lengths, so the color fringes exist only while it moves.
+- `phrase` sets the words, `verticalStretch` how far the streak reaches, `chromaticSpread` how far apart the three channels are (`0` gives no color).
+- `restDuration` and `peakHoldDuration` set how long a word stays readable and how long the blast holds.
+- It always paints an opaque background (`backgroundColor`, black by default).
+
+For a horizontal digital glitch use [RGB Glitch Text](/docs/typography/rgb-glitch-text); if the words must stay readable while they move, use [Word Push](/docs/typography/word-push).
+
+## Good to know
+
+- Length: 104 frames of motion at 30 fps with the default props; the component exports `rushTypeLength` for it, and the Usage example passes `rushTypeLength * 2` for a 60 fps composition. Props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: no web font is loaded; the default stack is Arial, Helvetica, sans-serif. Load your own face in the project and pass it as `fontFamily`.
 
 ## Usage
 
