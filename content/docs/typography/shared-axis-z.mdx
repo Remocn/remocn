@@ -1,6 +1,6 @@
 ---
 title: Shared Axis Z
-description: Scale-based shared-axis transition for focus shifts and context depth
+description: "Depth-style zoom text transition: the old phrase scales up and blurs away while the new one grows from smaller into focus, moving from a broad idea to a focused one."
 component: shared-axis-z
 vibe: clean
 length: 90
@@ -14,16 +14,38 @@ avoidWhen:
   - "The scene already has a lot of scale motion and you need variety — mix in `shared-axis-y` to alternate the spatial grammar."
 askedAs:
   - "zoom depth text change"
-  - "focus shift scale transition"
   - "I want text to scale as the context goes from broad to focused"
   - "zoom in narrative moving from big picture to a specific point"
   - "switching between related ideas with a sense of depth"
-  - "viewer feels getting closer to the subject as the words scale"
+  - "depth style zoom transition between two lines of text"
+  - "text zooms past the camera and the next phrase scales in"
+  - "focus shift scale transition"
 ---
+
+In Remotion, Shared Axis Z is a depth-style zoom transition between two lines of text: the old phrase scales up, blurs and fades as if passing the camera, while the new phrase grows from a smaller scale into focus. Use it to move from a broad idea to a focused one.
 
 <ComponentPreview name="shared-axis-z" />
 
 <InstallBlock name="shared-axis-z" />
+
+## How to make a depth-style zoom transition between two text lines
+
+A text swap that zooms in depth, scaling the old line out and the new one in, is one component. You do not need a custom `TransitionSeries` presentation:
+
+```bash
+npx shadcn@latest add @remocn/shared-axis-z
+```
+
+- `fromText` scales from 1 to 1.06 with a slight blur and fades out over 11 frames; `toText` starts 9 frames in and scales from 0.9 to 1 while its blur clears, over 16 frames. Both use `interpolate()` with Material-style `Easing.bezier` curves.
+- The swap runs at the start of its `Sequence` and is done by frame 25 (at 30 fps); the new line holds for the rest. Chain several in `Sequence`s for A → B → C.
+- `speed` scales the whole swap, and `timing` moves or stretches the `out` and `in` phases separately. The scale amounts and easing are constants in the copied file.
+- The font is Geist Sans through the `--font-geist-sans` CSS variable, set inline; change it in the copied file. The background is transparent.
+
+For a sideways topic change without depth use [Shared Axis Y](/docs/typography/shared-axis-y).
+
+## Good to know
+
+- Length: 90 frames at 30 fps (180 at 60 fps) including the hold; the zoom itself takes the first 25. The Usage example below is a 60 fps composition, so its `Sequence` lengths are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 
 ## Usage
 
@@ -126,6 +148,12 @@ export const RemotionRoot = () => (
       type: "string",
       default: "\"#171717\"",
       description: "Text color (any valid CSS color)",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Playback speed multiplier for the whole animation",
     },
     {
       name: "className",

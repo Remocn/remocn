@@ -1,6 +1,6 @@
 ---
 title: Sheen Slide In
-description: A title glides in from the right with a long settle while a gradient sheen sweeps through the glyphs
+description: "An intro title slides in from the right with momentum, a long ease-out settle and a tiny final drift to center, while a gradient shine sweeps once through the glyphs."
 component: sheen-slide-in
 vibe: premium
 length: 64
@@ -14,16 +14,38 @@ avoidWhen:
   - "The entrance should be soft and blurred rather than kinetic — use `soft-blur-in` or `focus-blur-resolve`."
 askedAs:
   - "title slides in with shine"
-  - "gradient gleam through letters"
   - "I want a headline gliding in from the right with a subtle highlight sweeping through"
   - "fast entrance and long settle for an intro title"
   - "a premium opening line with momentum and a quiet gleam"
-  - "viewer notices motion first then a soft shimmer on the glyphs"
+  - "title sliding in from the right with a gradient shine across the letters"
+  - "intro title with momentum, long ease out and a tiny drift to center"
+  - "gradient gleam through letters"
 ---
+
+In Remotion, Sheen Slide In brings an intro title in from the right with momentum, settles it with a long ease-out and a barely visible final drift to center, and sweeps a gradient shine once through the letters. Use it for an Introducing… title or brand moment.
 
 <ComponentPreview name="sheen-slide-in" />
 
 <InstallBlock name="sheen-slide-in" />
+
+## How to slide a title in with a gradient shine in Remotion
+
+A title that arrives from the right with momentum while a gradient shine passes through the glyphs is one component. You do not need `@remotion/motion-blur` or a tuned `spring()`:
+
+```bash
+npx shadcn@latest add @remocn/sheen-slide-in
+```
+
+- The slide is two exponential settles summed (a fast one and a slow creep), so it overshoots nothing and drifts into exact center. Travel distance scales with `fontSize`.
+- The shine is a `background-clip: text` gradient in `sheenColor` over `baseColor`, sweeping left to right over 48 frames and cooling down by frame 58.
+- At `exitAt` (frame 60) the title shrinks to 0.9 and hard-cuts away. `speed` scales all timing, and `timing` moves or stretches the slide, the sheen and the exit separately.
+- The font is set inline in the copied file; the background is transparent.
+
+For a repeating metallic shimmer use [Shimmer Sweep](/docs/typography/shimmer-sweep).
+
+## Good to know
+
+- Length: 64 frames of motion at 30 fps (128 at 60 fps) with the default props, exit included. The Usage example below is a 60 fps composition, so its `durationInFrames={140}` is 70 frames at 30 fps. Timings are counted in 30 fps frames and keep their duration in seconds at any frame rate. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 
 ## Usage
 
@@ -112,6 +134,12 @@ export const RemotionRoot = () => (
       type: "number",
       default: "400",
       description: "CSS font-weight",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Playback speed multiplier for the whole animation",
     },
     {
       name: "className",

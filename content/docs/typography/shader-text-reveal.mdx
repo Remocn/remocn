@@ -1,6 +1,6 @@
 ---
 title: Shader Text Reveal
-description: Reveal words through the original OpenShaders hero material, then settle into white type
+description: "A short headline revealed word by word through a flashy WebGL shader material (magenta-violet field with halftone texture) that then settles into clean white text."
 component: shader-text-reveal
 vibe: premium
 length: 48
@@ -12,16 +12,39 @@ avoidWhen:
   - "Words should physically morph into each other — use `kinetic-morph-text`."
 askedAs:
   - "words revealed through shader material"
-  - "animated gradient hero word"
   - "I want each word to appear through a swirling hero background material then turn white"
   - "short headline reveal using a shader effect one word at a time"
   - "hero moment where a fluid colorful texture fills the letters before settling"
-  - "viewer sees abstract motion texture resolving into clean text"
+  - "headline revealed word by word through a shader that settles into white text"
+  - "glsl text reveal one word at a time in a react video"
+  - "animated gradient hero word"
 ---
+
+In Remotion, Shader Text Reveal shows a short headline one word at a time: each word appears filled with a moving WebGL shader material (a magenta-violet field with halftone texture), settles into clean white type, and is cleared by a dark diagonal wave before the next word. The last word stays.
 
 <ComponentPreview name="shader-text-reveal" />
 
 <InstallBlock name="shader-text-reveal" />
+
+## How to reveal a headline word by word through a shader in Remotion
+
+A headline revealed word by word through a flashy shader material that settles into white text is one component. You do not need `@remotion/three`, React Three Fiber or a custom text material:
+
+```bash
+npx shadcn@latest add @remocn/shader-text-reveal
+```
+
+- `text` is split on spaces; use newlines to keep phrases together. `wordDuration` sets frames per word (30 by default, at least 12).
+- The component draws the text to a canvas texture and composites it in its own WebGL2 pass, with the shader clock driven by Remotion frames, so seeking and rendering are deterministic.
+- `intensity` scales the material and refraction (0 gives plain white letters). The colors are part of the GLSL; there is no palette prop, so edit the copied file to change them.
+- The background is transparent: put it over black like the preview, or over other layers.
+
+For a quiet entrance use [Soft Blur In](/docs/typography/soft-blur-in); for words that morph into each other use [Kinetic Morph Text](/docs/typography/kinetic-morph-text).
+
+## Good to know
+
+- Length: 48 frames of motion at 30 fps (96 at 60 fps) for the default two words; each extra word adds `wordDuration`. That is the minimum for its `Sequence`; add your own hold on top. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- WebGL2 is required, and shader or font errors fail the render. These docs do not list specific Remotion GL renderer flags; if your render machine has no GPU, check Remotion's own docs on the `--gl` option.
 
 ## Usage
 

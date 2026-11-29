@@ -1,6 +1,6 @@
 ---
 title: Scrub Reveal
-description: "A dim paragraph climbs as a soft front brightens it word by word, with one phrase in gradient italic."
+description: "A dim paragraph climbs up the frame while a soft moving front lights it word by word, like scrolling a page, with one phrase in a gradient serif italic: a manifesto or value statement beat."
 component: scrub-reveal
 vibe: premium
 length: 142
@@ -13,16 +13,37 @@ avoidWhen:
   - "You want a soft blurred fade-in of the whole line — use `soft-blur-in`."
 askedAs:
   - "paragraph lights up word by word"
-  - "manifesto highlight as you read"
   - "I want dim text that brightens as a soft front passes over each word"
   - "value statement that reads like scrolling and lighting up"
   - "a long paragraph beat with one phrase in gradient italic at the end"
-  - "viewer reads along as the copy illuminates, building conviction"
+  - "dim paragraph lit word by word by a soft moving front"
+  - "scroll style text where words brighten as you read with a gradient italic phrase"
+  - "manifesto highlight as you read"
 ---
+
+In Remotion, Scrub Reveal shows a dim paragraph that climbs up the frame while a soft front lights it word by word, like scrolling through a page, with one phrase switching to a gradient serif italic. Use it for a manifesto or value statement.
 
 <ComponentPreview name="scrub-reveal" />
 
 <InstallBlock name="scrub-reveal" />
+
+## How to light a dim paragraph word by word with a moving front
+
+A dim paragraph that climbs and gets lit word by word by a soft moving front, with one gradient italic phrase, is one component:
+
+```bash
+npx shadcn@latest add @remocn/scrub-reveal
+```
+
+- `text` is the paragraph; `highlight` is a phrase inside it set in Newsreader italic with a gradient fill ending in `accent`. Pass `""` for none.
+- `scrub` sets how many frames the front takes to cross the text. Word colors blend with `interpolateColors`, and the climb is a `translate`, so lines do not reflow.
+- Geist and Newsreader load through `@remotion/google-fonts` inside the component; `fontFamily` swaps the paragraph face.
+
+For a light sheen across muted text use [Shimmer Sweep](/docs/typography/shimmer-sweep); for a marker block behind a phrase use [Marker Highlight](/docs/typography/marker-highlight).
+
+## Good to know
+
+- Length: 142 frames of motion at 30 fps (284 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its numbers are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 
 ## Usage
 
