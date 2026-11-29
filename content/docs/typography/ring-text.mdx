@@ -1,6 +1,6 @@
 ---
 title: Ring Text
-description: Text runs around a tilted 3D band that spins, reading on the near side and mirrored on the far side
+description: "A tilted 3D ring spins beside a headline with a short phrase running around it, readable on the near side and mirrored on the far side, made with CSS 3D transforms."
 component: ring-text
 vibe: playful
 length: sustained
@@ -19,11 +19,37 @@ askedAs:
   - "headline next to a 3D object that itself carries mirrored text"
   - "a dimensional prop moment, a bracelet-like loop turning with the tagline"
   - "viewer sees a slick rotating object that doubles as typography"
+  - "tilted 3D ring spinning with a phrase wrapped around it, mirrored on the back"
+  - "rotating circular text band next to a title, no three.js"
 ---
+
+In Remotion, Ring Text wraps a short phrase around a tilted 3D ring that spins without stopping: the letters read left to right on the near side and show mirrored and dimmed on the far side. Use it as a dimensional accent beside a headline that carries a tagline, a feature name or a slogan.
 
 <ComponentPreview name="ring-text" />
 
 <InstallBlock name="ring-text" />
+
+## How to make a spinning 3D text ring in Remotion
+
+A tilted ring that spins and carries a phrase around it is one component, built from CSS 3D transforms. You don't need `@remotion/three`, three.js or React Three Fiber:
+
+```bash
+npx shadcn@latest add @remocn/ring-text
+```
+
+- Every character sits on its own panel placed with `rotateY(θ) translateZ(radius)`. The panel backgrounds form the band (`band`), the letters take `color`.
+- `tilt` (38°) leans the ring toward the camera and `roll` (-16°) rotates it in the frame; the tilt sways by six degrees as it turns. One full turn takes `period` frames (240, eight seconds at 30 fps).
+- The phrase and its `separator` repeat to fill the circumference. A phrase longer than one lap grows the radius.
+- It enters scaled down and spinning fast, settles into its cruise speed by frame 30, then keeps turning for as long as the `Sequence` runs.
+- The ring is centered in its parent. To put it beside a headline, wrap it in a positioned box next to your text.
+
+For a phrase that scrolls flat across the frame use [Infinite Marquee](/docs/typography/infinite-marquee).
+
+## Good to know
+
+- Length: sustained. A 30-frame entrance at 30 fps (60 at 60 fps), then the spin loops for the whole `Sequence`; make the clip as long as the moment needs. `period` is in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate` and `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Inter itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 ---
 title: Rubberband Word
-description: "A cursor grabs a word by its last letter, stretches it like elastic, and it snaps into a new word."
+description: "A mouse cursor grabs a word by its last letter, stretches it like a rubber band, lets go, and the word snaps back into a new word with an accent period."
 component: rubberband-word
 vibe: playful
 length: 90
@@ -19,11 +19,37 @@ askedAs:
   - "tension and release where one word turns into another"
   - "tagline whose first word is pulled tight then snaps to its resolution"
   - "viewer feels something tighten then pop into a new meaning"
+  - "mouse cursor grabs the end of a word and stretches it like a rubber band"
+  - "elastic word stretch that snaps back into a different word"
 ---
+
+In Remotion, Rubberband Word has a mouse cursor grab the last letter of a word and stretch it out like a rubber band; on release the word snaps back, overshoots and turns into a new word with an accent period. Use it for a tension-and-release beat or a tagline that changes one word with a physical gesture.
 
 <ComponentPreview name="rubberband-word" />
 
 <InstallBlock name="rubberband-word" />
+
+## How to stretch a word like a rubber band with a cursor in Remotion
+
+A cursor pulling a word by its end like elastic until it snaps into a new word is one component. You don't need `@remotion/paths` or `Easing.elastic`:
+
+```bash
+npx shadcn@latest add @remocn/rubberband-word
+```
+
+- `word` is the word the cursor grabs, `snapWord` what it becomes. An empty `snapWord` keeps the word and only accents it.
+- The cursor approaches, presses, and drags the last letter out on a band while the other letters spread and squash. After `hold` frames it lets go, the band fades, and the word springs back with `spring()` before swapping.
+- `stretch` sets how far the pull goes: 1 is a fifth of the frame width. Values above 1 are not clamped, so a large stretch can reach past the frame edge.
+- Long words shrink: the type size is the smaller of 27% of the frame height and what fits the longer of the two words in 54% of the frame width.
+- The cursor is a black arrow with a white outline. Its look is not a prop; change it in the copied file.
+
+For a smooth letter morph with no cursor use [Kinetic Morph Text](/docs/typography/kinetic-morph-text).
+
+## Good to know
+
+- Length: 90 frames of motion at 30 fps (180 at 60 fps) with the default props. The Usage example runs 260 frames at 60 fps, which adds a hold. The props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Sora through `@remotion/google-fonts`. There is no `fontFamily` prop: the letter widths of the stretch are tuned to Sora.
 
 ## Usage
 
