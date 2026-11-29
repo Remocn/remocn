@@ -1,6 +1,6 @@
 ---
 title: Slit Scan
-description: "A word is slit-scanned into view through fluted slices, with a speed stat in the caption"
+description: "A word comes into focus out of a streaked blur made of fluted vertical slices, slit-scan style, then a speed stat caption fades in under it."
 component: slit-scan
 vibe: premium
 length: 98
@@ -17,11 +17,35 @@ askedAs:
   - "speed or performance claim with a stat caption"
   - "benchmark moment where one word snaps out of a motion smear"
   - "viewer senses velocity as the blur sharpens into text"
+  - "word sharpens out of streaked vertical slices"
+  - "reeded glass streaks resolve into a word"
 ---
+
+In Remotion, Slit Scan brings a word into focus out of a streaked blur made of fluted vertical slices, then fades in a caption with a speed number. Use it for a speed or performance claim in a launch video.
 
 <ComponentPreview name="slit-scan" />
 
 <InstallBlock name="slit-scan" />
+
+## How to make a word come into focus out of streaked fluted slices
+
+A word that resolves out of a streaky, fluted-glass blur, with a speed stat in the caption, is one component:
+
+```bash
+npx shadcn@latest add @remocn/slit-scan
+```
+
+- The word is cut into `slices` vertical strips (120 by default). Every strip plays the same slide-in late by its share of `trail` (34 frames), so the word smears into streaks, then the strips catch up between frames 36 and 76 and the word settles sharp.
+- The ribbed, fluted look is plain CSS gradients over DOM strips: no WebGL, three.js or shader is involved.
+- At frame 78 a rule draws in and the `caption` fades in under the word. Put the stat in the caption text, for example `First render in 1.8s, down from 4.7s`; it is not counted up.
+
+To slow the word down on a key syllable use [Speed Ramp Word](/docs/typography/speed-ramp-word); for a plain blur resolve, [Focus Blur Resolve](/docs/typography/focus-blur-resolve).
+
+## Good to know
+
+- Length: 98 frames of motion at 30 fps (196 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames (`delay`, stagger, hold) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Bricolage Grotesque itself through `@remotion/google-fonts`, no setup needed. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
