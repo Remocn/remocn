@@ -1,6 +1,6 @@
 ---
 title: Tittle Drop
-description: "Dots of the i and j drop in last onto 'Ship it in minutes.' on a light ground"
+description: "Launch hero line where the dots of the i and j and the closing full stop fall into place after the words set in, on a light paper-like background."
 component: tittle-drop
 vibe: paper
 length: 175
@@ -19,8 +19,8 @@ askedAs:
   - "hero line where a small letter detail makes it memorable"
   - "light background launch title with a playful finishing touch"
   - "viewer smiles at a tiny detail landing after the sentence"
-  - "dots on the i and j drop in last on a headline"
-  - "headline where the period and letter dots fall into place"
+  - "dots on the i fall into place after the headline"
+  - "full stop drops in last at the end of the hero line"
 ---
 
 In Remotion, Tittle Drop sets a headline such as Ship it in minutes. and lets the dots of the i and j, and the closing period, drop in last on a light background. Use it for a launch hero line where a small, witty typographic detail makes it memorable.
@@ -28,6 +28,21 @@ In Remotion, Tittle Drop sets a headline such as Ship it in minutes. and lets th
 <ComponentPreview name="tittle-drop" />
 
 <InstallBlock name="tittle-drop" />
+
+## How to make the i dots and full stop fall into place
+
+A hero line where the little dots of the i's and j's, and the full stop, fall into place after the rest of the text is one component. You don't need opentype.js or a hand-built dotless font:
+
+```bash
+npx shadcn@latest add @remocn/tittle-drop
+```
+
+- The words set in with their i and j drawn dotless (`ı`, `ȷ`) and the trailing full stop left open.
+- A small bubble of dots appears, rises above the line, and the dots hop out one by one onto each i, j and the full stop. The stem gives a little as each dot lands.
+- Each dot's landing spot is read from the glyph's ink on a canvas before the first frame, so it fits whatever font you pass.
+- The default background is a light, near-white `#FAFAF9`; `theme="dark"` or `background` change it. `subline` adds a small grey line under the headline, and `accentDot` picks which dot takes the accent color.
+
+If the line has no i, j or full stop, nothing lands: use [Per-Word Crossfade](/docs/typography/per-word-crossfade).
 
 ## Good to know
 

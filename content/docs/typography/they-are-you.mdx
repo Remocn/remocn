@@ -1,6 +1,6 @@
 ---
 title: They Are You
-description: "Short statements about someone rise one by one, then the leading They flips to an accent You in each."
+description: "Third-person lines about someone rise in one by one, then the leading They on each line flips to You in an accent color, turning the description on the viewer."
 component: they-are-you
 vibe: playful
 length: 93
@@ -18,8 +18,8 @@ askedAs:
   - "speak about a character then turn it on the viewer"
   - "a relatable beat where the viewer realizes the statements are about them"
   - "viewer feels addressed directly as each line pivots to second person"
-  - "statements about someone rise, then They flips to You"
-  - "audience recognition text where the subject becomes you"
+  - "lines that start with They flip to You in an accent color"
+  - "describe a person in third person then switch the pronoun to you"
 ---
 
 In Remotion, They Are You raises short statements about a person one by one, then flips the leading word They into an accent-colored You on every line. Use it for an audience-recognition beat that describes the viewer and then turns it on them.
@@ -27,6 +27,21 @@ In Remotion, They Are You raises short statements about a person one by one, the
 <ComponentPreview name="they-are-you" />
 
 <InstallBlock name="they-are-you" />
+
+## How to make They flip to You in Remotion
+
+Lines that describe someone in the third person, then flip each leading They to You in an accent color, are one component. Install it and pass your lines:
+
+```bash
+npx shadcn@latest add @remocn/they-are-you
+```
+
+- The lines rise in one after another. Then, line by line, They lifts and fades out while You rises into its place in the `accent` color; the rest of the line stays put and closes up around the shorter word.
+- `from` and `to` set the two pronouns (They and You by default), `facts` the lines.
+- The swap is a vertical slide with `interpolate()` and `Easing.bezier`, not a 3D `rotateX` flip. Line widths are measured on a canvas before the first frame (held with `delayRender`), so nothing reflows while it plays.
+- Font: Gabarito through `@remotion/google-fonts`, or your own with `fontFamily`.
+
+For a list of audiences ending in a big and you use [And You](/docs/typography/and-you).
 
 ## Good to know
 
