@@ -1,6 +1,6 @@
 ---
 title: Wrapped Squash
-description: "Each caps line squashes to fill its own colored block, stacking into a full-frame poster"
+description: "Year-in-review typography poster for Remotion: short all-caps lines each squash to fit their own colored block, and the blocks stack into a full-frame poster."
 component: wrapped-squash
 vibe: playful
 length: 93
@@ -18,16 +18,26 @@ askedAs:
   - "I want each caps line stretched to fill its own colored rectangle"
   - "Spotify wrapped style typographic poster"
   - "year-in-review title card made of stacked colorful slabs"
-  - "loud full-frame typographic layout with squishing text"
+  - "recap where each all-caps line squashes to fit a colored block"
   - "year in review poster with caps lines filling color blocks"
   - "text squashed to fill its block, stacked full frame"
 ---
 
-In Remotion, Wrapped Squash builds a year-in-review style poster: two or three short caps lines each squash to fill their own colored block, and the blocks stack to fill the frame. Use it for a recap beat.
+To make a recap where each short all-caps line squashes to fit a colored block and the blocks stack into a full-frame poster in Remotion, use Wrapped Squash: the first line fills the whole frame, each next line arrives and squeezes the ones above it, and a spring locks all two or three blocks into a stacked poster. Use it for a year-in-review or shipped-this-quarter recap beat.
 
 <ComponentPreview name="wrapped-squash" />
 
 <InstallBlock name="wrapped-squash" />
+
+## How to build this in Remotion
+
+You don't need `fitText` or `fillTextBox` from `@remotion/layout-utils` to fit each line to its block. Install the component and pass the lines:
+
+```bash
+npx shadcn@latest add @remocn/wrapped-squash
+```
+
+Each line is SVG text scaled separately on x and y so its letters stretch or squash to fill the block exactly, whatever the block's height at that frame. The schedule in `timeline.ts` brings in a line every `beat` frames (26 by default), and the final lock settles every block with a `spring()`. Blocks alternate between a window onto one shared gradient and a solid fill; `colors` swaps the gradient for a flat two-color pair.
 
 ## Good to know
 
@@ -133,3 +143,23 @@ Line one grows to fill the frame, then each further line arrives on a 26-frame b
     },
   ]}
 />
+
+## Common questions
+
+### How do I make all-caps lines stretch to fill stacked colored blocks?
+
+Install Wrapped Squash with `npx shadcn@latest add @remocn/wrapped-squash` and pass two or three short `lines`. Each line squashes to fill its own block, and the blocks stack into a poster.
+
+### Can I use more than three lines?
+
+No, it is built for two or three. For more lines or longer phrases use [Word Stack](/docs/typography/word-stack).
+
+### Can I pick the block colors?
+
+Yes, pass `colors` as a flat two-color pair, or set `accent` for the dark theme's gradient.
+
+## Related effects
+
+- [Word Stack](/docs/typography/word-stack): more lines or longer phrases pushed up into a poster stack.
+- [Mask Reveal Up](/docs/typography/mask-reveal-up): calm lines rising from a mask.
+- [Round Slam](/docs/typography/round-slam): one big word hitting the frame.

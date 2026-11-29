@@ -1,6 +1,6 @@
 ---
 title: Whole Page
-description: "A manifesto of serif belief paragraphs fills the page in columns, one after another."
+description: "Manifesto or values page for Remotion: serif belief paragraphs fill a multi-column page one after another while the camera pans to each, then pulls back to the whole page."
 component: whole-page
 vibe: premium
 length: 344
@@ -20,20 +20,32 @@ askedAs:
   - "about-us or company beliefs moment with a long thoughtful read"
   - "brand philosophy section that feels like a printed essay"
   - "manifesto paragraphs fill the page in columns"
-  - "serif beliefs page that writes itself column by column"
+  - "values page where belief paragraphs fill several columns in turn"
 ---
 
-In Remotion, Whole Page animates a manifesto: serif paragraphs of beliefs fill the page in columns, one after another. Use it for a mission or values beat in a long-form brand film.
+To animate a values or manifesto page where serif belief paragraphs fill several columns one after another in Remotion, use Whole Page: a title opens the page, each belief writes itself into its place in the column grid while the camera pans to it, and the last move pulls back to show the whole page at once. Use it for a mission or values beat in a long-form brand film or a founder-letter scene.
 
 <ComponentPreview name="whole-page" />
 
 <InstallBlock name="whole-page" />
+
+## How to build this in Remotion
+
+You don't need GSAP SplitText, ScrollTrigger, Motion's `useInView` or a CSS `column-count` layout to get this. Install the component and pass your beliefs:
+
+```bash
+npx shadcn@latest add @remocn/whole-page
+```
+
+It lays the beliefs out on a grid and fills it row by row: up to three columns in a landscape frame, two in a portrait one, and one column per belief when there are fewer. The type size is the largest that fits every paragraph on the page, measured on a canvas once the font has loaded (held with `delayRender`). The schedule in `timeline.ts` gives each belief a slot; inside it the camera pans to the paragraph and its words come on one after another. The final element is the pull back to the full page, which then holds.
 
 ## Good to know
 
 - Length: 344 frames of motion at 30 fps (688 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Gloock itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Columns: there is no column-count prop. The count follows the number of beliefs and the frame shape, as described above.
+- Timeline for your own number of beliefs: the slots stretch to fit the composition. Each belief gets (composition length − `delay` − 6 − `pull` − `hold`) ÷ number of beliefs frames at 30 fps, and never less than 30. In the 390-frame demo the six default beliefs get about 51 frames each, so for the same pacing plan roughly 82 + 51 × beliefs frames at 30 fps (double it at 60 fps).
 
 ## Usage
 
@@ -133,3 +145,23 @@ A title opens a page that fills with `beliefs` paragraph by paragraph, flowing i
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate serif paragraphs filling multiple columns one after another?
+
+Install Whole Page with `npx shadcn@latest add @remocn/whole-page` and pass `beliefs` (one short paragraph each) and a `title`. The beliefs fill a grid of up to three columns in sequence, then the camera pulls back to the whole page.
+
+### Can I set the number of columns?
+
+Not directly. Up to three columns in landscape and two in portrait, fewer when there are fewer beliefs.
+
+### How long should the composition be for eight beliefs?
+
+At the demo's pacing, about 82 + 51 × 8 = 490 frames at 30 fps, or 980 at 60 fps. A shorter composition speeds up each belief down to 30 frames apiece.
+
+## Related effects
+
+- [Tldr on Top](/docs/typography/tldr-on-top): a short summary stacked above the details.
+- [What Sticks](/docs/typography/what-sticks): each claim appears and dims on its own until one stays lit.
+- [We Call It](/docs/typography/we-call-it): one statement that resolves into a product name.
