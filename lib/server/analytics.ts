@@ -1,6 +1,7 @@
 import "server-only";
 
 import { OpenPanel } from "@openpanel/sdk";
+import type { WeakHint } from "@/lib/mcp/format";
 import { requestedName } from "@/lib/mcp/search";
 import {
   classifyAgentClient,
@@ -80,6 +81,8 @@ export interface AgentSearch {
   top?: TopMatch;
   /** One group per query of an MCP `queries` call, from `searchCatalogGroups`. */
   segments?: { top?: TopMatch }[];
+  /** The weak-match hint the MCP answer opened with, from `weakHint`. */
+  hint?: WeakHint;
   latencyMs: number;
   vibe?: string;
   maxLength?: number;
@@ -111,6 +114,7 @@ export function trackAgentSearch(search: AgentSearch): void {
     ...(search.mode ? { mode: search.mode } : {}),
     ...(search.top ? topMatchShape(search.top) : {}),
     ...segmentsShape(search.segments),
+    ...(search.hint ? { hint: search.hint } : {}),
     latency_ms: Math.round(search.latencyMs),
     ...(search.vibe ? { vibe: search.vibe } : {}),
     ...(search.maxLength !== undefined ? { max_length: search.maxLength } : {}),
