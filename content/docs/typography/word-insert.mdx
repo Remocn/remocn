@@ -1,6 +1,6 @@
 ---
 title: Word Insert
-description: "A sentence edits itself, opening a gap and inserting new words in an accent gradient."
+description: "Growing tagline for Remotion: a plain noun opens space in the line and new words slide into the gap in a gradient color, step by step, until the sentence becomes a full promise."
 component: word-insert
 vibe: clean
 length: 116
@@ -19,21 +19,33 @@ askedAs:
   - "text edit where additions appear in a gradient"
   - "show a message being improved by adding a phrase live"
   - "before-after copy tweak where new words slide into an existing line"
-  - "sentence opens a gap and inserts new words"
+  - "tagline starts as one noun and words get inserted until it is a promise"
   - "tagline grows by inserting gradient words"
 ---
 
-In Remotion, Word Insert edits a sentence on screen: it opens a gap and inserts new words in an accent gradient, growing a plain noun into a full promise. Use it for a tagline that builds up by insertion.
+To make a tagline that starts as a single noun and opens space to insert extra words in a gradient color in Remotion, use Word Insert: each step pushes the existing words apart, the new words slide into the gap painted in a gradient, and the line grows until it reads as a full promise, such as "Launch videos." becoming "Launch videos, as code.". Use it for a tagline that builds up by insertion.
 
 <ComponentPreview name="word-insert" />
 
 <InstallBlock name="word-insert" />
+
+## How to build this in Remotion
+
+You don't have to measure words with `@remotion/layout-utils` and animate the gaps by hand. Install the component and pass each version of the sentence:
+
+```bash
+npx shadcn@latest add @remocn/word-insert
+```
+
+Every entry in `states` is the previous sentence with words added. The component works out which words are new, opens a gap for them and slides the existing words aside with `translate`, so the layout never reflows mid-move. One gradient spans the whole final line and is clipped to the inserted words' letters, so each word shows the slice of the band it sits on. The schedule in `timeline.ts` starts a new state every `beat` frames (50 by default), with `stagger` frames between inserted words.
 
 ## Good to know
 
 - Length: 116 frames of motion at 30 fps (232 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Manrope itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Gradient: each theme ships a fixed four-stop gradient and `accent` replaces one of its stops. The other colors are not separate props; change them in the copied source.
+- Line wrapping: the type size is chosen so the widest version fills the frame width, and a long tagline can break onto a second line where that gives larger type. It uses at most two lines, so very long taglines get smaller rather than wrapping further.
 
 ## Usage
 
@@ -134,3 +146,23 @@ Each entry in `states` is the same sentence with more words added, and the new w
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate words being inserted into a sentence?
+
+Install Word Insert with `npx shadcn@latest add @remocn/word-insert` and pass `states`, each one the previous sentence plus the new words. The line opens a gap and the added words slide in with a gradient.
+
+### Can I set the gradient colors?
+
+Only one stop, through `accent`. The rest of each theme's gradient is fixed in the source.
+
+### What if the tagline is long?
+
+It wraps onto at most two lines and the type shrinks to fit the frame width.
+
+## Related effects
+
+- [Select Replace](/docs/typography/select-replace): words are selected and replaced instead of added.
+- [Layout Swap](/docs/typography/layout-swap): the sentence resets its layout between versions.
+- [Typo Fix](/docs/typography/typo-fix): one word is corrected in place.

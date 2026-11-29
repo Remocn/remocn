@@ -1,6 +1,6 @@
 ---
 title: Stretch In
-description: Letters fly in from off-canvas and smear horizontally on the way — a vertex-lag deformation, not a scale
+description: "Bold title entrance for Remotion: letters rush in from outside the frame with a horizontal smear, crossbars stretch long while vertical stems keep their width, then snap crisp."
 component: stretch-in
 vibe: playful
 length: 48
@@ -14,20 +14,30 @@ avoidWhen:
   - "The look should be soft or blurred rather than elastic — use `soft-blur-in`."
 askedAs:
   - "letters smear in horizontally"
-  - "elastic heavy word entrance"
+  - "letters rush in from off frame with horizontal smear"
   - "I want letters flying in from off screen and stretching sideways as they travel"
   - "fast physical entrance for a heavy display word"
   - "letterforms deform with speed like rubber before locking"
   - "viewer feels velocity from stretched type slamming in"
-  - "heavy word flies in with letters smearing horizontally"
+  - "crossbars stretch but vertical stems stay the same width"
   - "glyph outline smear deformation, not a scale, for a display word"
 ---
 
-In Remotion, Stretch In flies a heavy display word in from off-screen and smears its letters horizontally on the way: horizontal bars stretch long while vertical stems keep their exact width, then everything snaps back. It deforms the real glyph outlines, so it is not a plain scale or motion blur.
+To make the letters of a bold title rush in from outside the frame with a horizontal smear, where crossbars stretch but vertical stems stay the same width, use Stretch In. It flies a heavy display word in from the right letter by letter, deforms the real glyph outlines on the way and snaps each letter back crisp. It is not a `scaleX` or motion blur, so stems never get fatter.
 
 <ComponentPreview name="stretch-in" />
 
 <InstallBlock name="stretch-in" />
+
+## How to build this in Remotion
+
+You don't have to write the `opentype.js` glyph parsing and per-vertex deformation yourself. Install the component and pass the word:
+
+```bash
+npx shadcn@latest add @remocn/stretch-in
+```
+
+It fetches the font file at `fontUrl` under `delayRender`, parses the outlines with `opentype.js` and draws each letter as an SVG `<path>`. Every point of a letter travels from off-canvas to rest with `interpolate()` on an ease-out bezier, but each point starts later in proportion to its distance from the letter's leading edge, up to `vertexLagFrames`. Horizontal strokes, whose points are spread along x, get pulled long; vertical stems, whose points share an x, move together and keep their width. Letters enter `entryStagger` frames apart, each over `travelFrames`.
 
 ## Good to know
 
@@ -163,3 +173,28 @@ render is held until the font file has loaded.
 />
 
 Inspired by [Stretched Type In After Effects](https://www.youtube.com/watch?v=H_z6XJ-b9bE) by Ben Marriott.
+
+## Common questions
+
+### How do I make letters rush in from off screen with a horizontal smear in Remotion?
+
+Install Stretch In with `npx shadcn@latest add @remocn/stretch-in` and render `<StretchIn text="REMOCN" />`. The smear comes from the outlines themselves, so it works with any `.ttf` or `.otf` you point `fontUrl` at.
+
+### Why do the vertical stems keep their width?
+
+The deformation delays each outline point by its horizontal position inside the letter. Points on a vertical stem share the same position, so they move as one; crossbars and bowls are spread out, so they stretch.
+
+### Can the smear be longer or shorter?
+
+Yes. `vertexLagFrames` is the lag between the leading and trailing edge, 3.5 frames by default. Raise it for a longer smear, lower it for a tighter one. `travelDistance` sets how far right of the frame the letters start.
+
+### Does it work for small text?
+
+It reads at display sizes. For body-size text use [Per-Character Rise](/docs/typography/per-character-rise).
+
+## Related effects
+
+- [Short Slide Right](/docs/typography/short-slide-right): a plain slide-in when you can't load a font file.
+- [Italic Speed](/docs/typography/italic-speed): a slanted caps word rides in on speed lines.
+- [Kinetic Warp](/docs/typography/kinetic-warp): a heavy word bends and snaps through a mesh warp.
+- [Full Bleed Type](/docs/typography/full-bleed-type): huge condensed words slam in one at a time.

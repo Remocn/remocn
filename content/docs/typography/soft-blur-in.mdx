@@ -1,6 +1,6 @@
 ---
 title: Soft Blur In
-description: Per-character fade-in with a gentle blur and upward motion
+description: "Per-letter fade-in where each character clears from a gentle blur while drifting slightly upward, an airy, cinematic hero headline reveal."
 component: soft-blur-in
 vibe: premium
 length: 60
@@ -19,11 +19,34 @@ askedAs:
   - "premium cinematic title entrance"
   - "opening line that feels light, dreamy and expensive"
   - "viewer should be calmed by gentle focusing text"
+  - "letters fade in one by one from blur and drift up"
+  - "dreamy title where each letter sharpens into focus"
 ---
+
+In Remotion, Soft Blur In reveals a headline letter by letter: each character fades in from a gentle blur and drifts slightly upward as it comes into focus, one frame after the one before. It is the airy, cinematic hero headline reveal you see in premium product films.
 
 <ComponentPreview name="soft-blur-in" />
 
 <InstallBlock name="soft-blur-in" />
+
+## How to build this in Remotion
+
+You don't have to split the string into letters and animate `opacity`, `filter: blur()` and `translateY` per character with `interpolate()`. Install the component and pass the text:
+
+```bash
+npx shadcn@latest add @remocn/soft-blur-in
+```
+
+Each character is its own `inline-block` span. The schedule in `timeline.ts` starts letter `i` at frame `i` (a one-frame stagger); over 27 frames its opacity goes from 0 to 1 and its blur from `blur` to 0, and over the first 9 of those it rises 16 px into place, all on the same `Easing.bezier(0.22, 1, 0.36, 1)` ease-out curve.
+
+## Good to know
+
+- Length: 60 frames of motion at 30 fps (120 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion are doubled, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Timing is frame-based on a 30 fps scale and keeps its speed in seconds at any composition frame rate. There are no props for stagger, per-letter duration or travel distance: change the whole reveal with `speed`, single letters with the `timing` prop, or the `STAGGER`, `LENGTH` and `TRAVEL` constants in the copied `timeline.ts`. A longer text takes one more frame per character.
+- `color` defaults to near-black `#171717`, made for a light background. On a dark or cinematic background, pass a light `color`.
+- The component renders transparent. It ships single-theme.
+- Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. The font is set inline, so change it in the copied file; a `className` font does not override an inline style.
 
 ## Usage
 
@@ -50,7 +73,7 @@ export const RemotionRoot = () => (
 
 ### With Backdrop
 
-The component renders transparent — supply the background via `Backdrop`. It ships single-theme; edit the copied file to re-theme colors.
+The component renders transparent — supply the background via `Backdrop`. It ships single-theme; edit the copied file to re-theme colors. On a dark backdrop, pass a light `color`.
 
 Pair with `Backdrop` to place the text inside a full-frame fill with a rounded, shadowed content frame:
 
@@ -110,9 +133,35 @@ export const RemotionRoot = () => (
       description: "Text color (any valid CSS color)",
     },
     {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Playback speed multiplier (1 = normal, 2 = twice as fast)",
+    },
+    {
       name: "className",
       type: "string",
       description: "Optional className passed to the underlying span",
     },
   ]}
 />
+
+## Common questions
+
+### How do I make letters fade in one by one with a blur in Remotion?
+
+Install Soft Blur In with `npx shadcn@latest add @remocn/soft-blur-in` and pass `text`. Every character clears from blur, fades in and rises into place one frame after the previous one.
+
+### Why is my text invisible on a dark background?
+
+The default `color` is `#171717`. Set `color="#ffffff"` (or any light color) for dark scenes.
+
+### How do I add an exit?
+
+Soft Blur In is an entrance only. Put [Blur Out Up](/docs/typography/blur-out-up) in a later `<Sequence>` for a matching exit.
+
+## Related effects
+
+- [Per-Character Rise](/docs/typography/per-character-rise): letters rise in one by one without the blur.
+- [Focus Blur Resolve](/docs/typography/focus-blur-resolve): the whole line pulls into focus at once.
+- [Tracking In](/docs/typography/tracking-in): letter spacing collapses while the blur clears.

@@ -1,6 +1,6 @@
 ---
 title: Yes Run
-description: "A string of short questions is each answered with the same bold Yes tag on bright orange."
+description: "Rapid-fire FAQ beat for Remotion: a run of quick product questions, each answered by the same bold Yes label on bright orange, getting faster with every question."
 component: yes-run
 vibe: playful
 length: 130
@@ -18,22 +18,33 @@ askedAs:
   - "I want a list of questions each answered with the same orange Yes"
   - "rapid-fire does it do X yes feature checklist"
   - "showing a product can do everything people ask, with repeated confirmation"
-  - "punchy beat where a stream of short questions all get a yes badge"
+  - "objection handling beat, quick questions each answered by the same Yes"
   - "series of questions each answered with a bold yes"
   - "faq beat where every question gets yes"
 ---
 
-In Remotion, Yes Run animates a series of short customer questions, each answered with the same bold Yes tag on a bright orange background. Use it for an objections-handling beat.
+To show a run of quick questions each answered by the same bold Yes label on orange in Remotion, use Yes Run: questions such as "Vertical?", "Captions?" and "Your fonts?" come one after another, the same Yes tag lands next to each, and every exchange is quicker than the one before. Use it for an objection-handling beat or a rapid feature checklist.
 
 <ComponentPreview name="yes-run" />
 
 <InstallBlock name="yes-run" />
+
+## How to build this in Remotion
+
+You don't have to chain `Series` or `TransitionSeries` items and tune `spring()` overshoot for each tag. Install the component and pass your questions:
+
+```bash
+npx shadcn@latest add @remocn/yes-run
+```
+
+The schedule in `timeline.ts` gives the first question `dwell` frames (32 by default) and each next one a little less, then holds the last answer for `hold` frames (44). The dwells are fitted to the composition after `delay`, so a longer clip slows the run instead of freezing at the end. Text is measured on a canvas once the font has loaded, so each question and its tag sit together without the layout jumping.
 
 ## Good to know
 
 - Length: 130 frames of motion at 30 fps (260 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Unbounded itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Colors: in the dark theme the frame is orange `#FF5A1F` with black text, and the Yes tag is black with orange letters. In the light theme the frame is white and the tag is orange `#E8480F` with white letters. `accent` replaces the orange in either theme; `background` and `ink` override the frame and the text.
 
 ## Usage
 
@@ -133,3 +144,23 @@ Each question in `questions` is answered by the `answer` tag landing next to it,
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a list of questions all answered with the same Yes?
+
+Install Yes Run with `npx shadcn@latest add @remocn/yes-run` and pass `questions` and `answer` ("Yes." by default). Each question is answered by the same tag, faster each time.
+
+### What is the default orange?
+
+`#FF5A1F` as the background in the dark theme and `#E8480F` for the tag in the light theme. Pass `accent` to use your brand color.
+
+### Can the answer be something other than Yes?
+
+Yes, set `answer`. It is the same for every question; for different answers use [Which Means](/docs/typography/which-means).
+
+## Related effects
+
+- [Which Means](/docs/typography/which-means): each answer is different and longer.
+- [Less More](/docs/typography/less-more): a two-line contrast instead of a list.
+- [Feature Chips Flow](/docs/typography/feature-chips-flow): the items listed as chips.

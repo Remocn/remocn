@@ -1,6 +1,6 @@
 ---
 title: Uncomment Line
-description: "Code-comment lines lose their comment markers one by one and light up as live copy."
+description: "Commented-out code lines lose their // markers one at a time and light up as live copy, the last line in an accent color."
 component: uncomment-line
 vibe: tech
 length: 74
@@ -19,7 +19,7 @@ askedAs:
   - "developer product beat where three promises get enabled like code"
   - "feature list shown as commented-out code coming alive"
   - "viewer sees dormant code turn live as each line is activated"
-  - "code comment lines lose their slashes and light up"
+  - "commented-out code lines uncommented one at a time and lit up"
   - "uncommenting lines of code as a text animation"
 ---
 
@@ -28,6 +28,16 @@ In Remotion, Uncomment Line shows lines of code comments losing their // markers
 <ComponentPreview name="uncomment-line" />
 
 <InstallBlock name="uncomment-line" />
+
+## How to build this in Remotion
+
+You don't need Code Hike, Shiki Magic Move or a syntax highlighter. Install the component and pass the lines:
+
+```bash
+npx shadcn@latest add @remocn/uncomment-line
+```
+
+The lines rise in dimmed to `dim` opacity (0.28) behind a monospace comment `marker`. From frame 34, every `stagger` frames (13) one marker slides away and fades and its line lights up to full opacity. The `highlight` line ends in the accent color: pink by default (`#F472B6` dark, `#C2185B` light), or your `accent`. The schedule lives in `timeline.ts`.
 
 ## Good to know
 
@@ -138,3 +148,23 @@ Lines appear dimmed behind a comment marker, then each marker drops away in turn
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate commented-out code lines being uncommented one at a time?
+
+Install Uncomment Line with `npx shadcn@latest add @remocn/uncomment-line` and pass `lines`. Each line drops its comment marker in turn and lights up.
+
+### Can I use # or -- instead of //?
+
+Yes. Pass any prefix as `marker`, for example `marker="# "`.
+
+### Is it a syntax-highlighted code block?
+
+No. The lines are copy set in Geist with a Geist Mono comment marker; there is no syntax highlighting.
+
+## Related effects
+
+- [What Sticks](/docs/typography/what-sticks): the same stepped reveal without code syntax.
+- [Diff Swap](/docs/typography/diff-swap): one line edited into another.
+- [Typewriter](/docs/typography/typewriter): typed characters instead of a reveal.
