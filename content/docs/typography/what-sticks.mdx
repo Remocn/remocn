@@ -1,6 +1,6 @@
 ---
 title: What Sticks
-description: "A column of claims dims one by one until a single line stays highlighted."
+description: "Claims fade out one by one for Remotion: a column of statements dims line by line under time captions until a single highlighted claim remains, a what-people-remember beat."
 component: what-sticks
 vibe: clean
 length: 170
@@ -19,8 +19,8 @@ askedAs:
   - "highlight the single takeaway among a column of statements"
   - "show that most ideas fade but one message stays in memory"
   - "focus moment narrowing a pile of points down to the winning line"
-  - "stack of claims dims one by one until one stays lit"
-  - "highlight the one message that sticks"
+  - "claims fading out one by one until one remains"
+  - "message discipline scene where only one point survives"
 ---
 
 In Remotion, What Sticks stacks a column of marketing claims and dims them one at a time until only one line stays bright and highlighted. Use it for a message-discipline beat that shows only one claim survives the viewer's memory.
@@ -29,11 +29,24 @@ In Remotion, What Sticks stacks a column of marketing claims and dims them one a
 
 <InstallBlock name="what-sticks" />
 
+## How to build this in Remotion
+
+You don't need one `Sequence` per line or a hand-rolled stagger. Install the component and pass your claims:
+
+```bash
+npx shadcn@latest add @remocn/what-sticks
+```
+
+It is one scene. The column rises in line by line, `stagger` frames apart. Above it, a time caption (a moment such as Tomorrow, about half.) turns over at each step, and at every step a share of the lines fades back to a faint ghost. After the last moment only the `keep` line is left, and it glows in the accent color. The moments spread over the clip you give it, and the schedule lives in `timeline.ts`.
+
 ## Good to know
 
 - Length: 170 frames of motion at 30 fps (340 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Rubik itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Steps: the first moment shows the full column, and every moment after it dims a share of the lines, so the lines other than `keep` are spread evenly over the later moments. Default: Tonight (all of it), Tomorrow (about half), Next week (just one).
+- Order: without `forget`, lines dim in a fixed shuffled order (the same on every render). `forget` lists the indices to dim first; list every index except `keep` to set the whole order.
+- Long lines split into two rows when that lets the column use larger type; the whole column shrinks to fit 80% of the frame height. A frame taller than it is wide gets a portrait layout.
 
 ## Usage
 
@@ -137,3 +150,24 @@ A stack of claims appears while timeline captions mark what you remember tonight
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a column of claims fading out one by one until just one remains highlighted?
+
+Install What Sticks with `npx shadcn@latest add @remocn/what-sticks`, pass your claims as `lines` and the index of the one that survives as `keep` (by default, the line about 70% of the way down).
+
+### Can I hide the time captions above the column?
+
+There is no switch for them, and an empty `moments` list falls back to the defaults. Pass blank strings instead, one per moment, for example `moments={["", "", ""]}`: the lines still dim over the second and third moments, and the caption's space above the column stays reserved.
+
+### Can I control which line dims at which step?
+
+`forget` sets the order. Each moment after the first dims about the same number of lines, so with six lines and three moments, the second moment dims three of the five that go and the third dims the other two. Add moments for finer steps.
+
+## Related effects
+
+- [Tldr on Top](/docs/typography/tldr-on-top): a summary on top of the full copy.
+- [Index List](/docs/typography/index-list): a numbered list where a band parks on the most important row.
+- [Less More](/docs/typography/less-more): a single before-and-after contrast pair.
+- [And You](/docs/typography/and-you): an audience list that ends on the viewer.

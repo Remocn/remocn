@@ -1,6 +1,6 @@
 ---
 title: We Call It
-description: "Short descriptive lines build up to a large product name introduced by a lead-in phrase."
+description: "Product name reveal for Remotion: loose descriptions of what the product is build up word by word and fold away, then a lead-in like We call it a lands on a large product name."
 component: we-call-it
 vibe: paper
 length: 164
@@ -19,8 +19,8 @@ askedAs:
   - "lead-in phrases that lead up to the big brand reveal"
   - "moment where the viewer finally learns the name of the thing"
   - "naming reveal after teasing what the product does"
-  - "descriptive lines build up into a big product name reveal"
-  - "we call it lead in before the name"
+  - "loose descriptions landing on a big product name"
+  - "several takes on what it is, then the name"
 ---
 
 In Remotion, We Call It builds a few short descriptive lines, then resolves them into a big product name introduced by a lead-in such as we call it. Use it for a category-naming beat.
@@ -29,11 +29,24 @@ In Remotion, We Call It builds a few short descriptive lines, then resolves them
 
 <InstallBlock name="we-call-it" />
 
+## How to build this in Remotion
+
+You don't need `TransitionSeries` or `fitText` from `@remotion/layout-utils`. Install the component and pass your descriptions and name:
+
+```bash
+npx shadcn@latest add @remocn/we-call-it
+```
+
+It is one scene. Each description writes in word by word, holds, then folds up into a small kicker line, making room for the next. After the last one, the `lead` phrase appears, a rule draws across, and the `name` rises in large type, row by row. Lines are measured on a canvas before the first frame and wrap without jumping. The schedule lives in `timeline.ts` and is paced to the clip you give it (0.5× to 1.5× its natural speed).
+
 ## Good to know
 
 - Length: 164 frames of motion at 30 fps (328 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Bitter itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Defaults: three descriptions, `lead` We call it a, `name` video registry.
+- Timing: at natural pace each description adds `beat` frames (40) and the lead-in and name about 40 more. To play at full pace, give the `Sequence` roughly 40 × descriptions + 80 frames; the scene can squeeze into about half of that before it runs past the clip.
+- Descriptions wrap to at most two lines (three in portrait), with type shrinking to fit; a frame taller than it is wide gets a portrait layout.
 
 ## Usage
 
@@ -138,3 +151,23 @@ Description lines stack up one at a time, then a lead-in phrase lands and the bi
     },
   ]}
 />
+
+## Common questions
+
+### How do I show several loose descriptions of the product and then land on a large product name?
+
+Install We Call It with `npx shadcn@latest add @remocn/we-call-it`, pass `descriptions` (one string each), `lead` for the lead-in phrase and `name` for the payoff.
+
+### How many descriptions can I use?
+
+Any number; three to five read best. Each one costs about 40 frames at natural pace, so add frames to the clip as you add descriptions (see Good to know).
+
+### Can I change the lead-in phrase?
+
+Yes, `lead` is any string, for example Meet or Introducing.
+
+## Related effects
+
+- [Verbed](/docs/typography/verbed): the name defined like a dictionary entry.
+- [Your Name Here](/docs/typography/your-name-here): the name dropped into a fill-in-the-blank caption.
+- [Name Gloss](/docs/typography/name-gloss): big name words, each with a short gloss.
