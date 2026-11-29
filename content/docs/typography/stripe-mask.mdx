@@ -1,6 +1,6 @@
 ---
 title: Stripe Mask
-description: "Slanted stripes mask a two-sentence bold headline into view"
+description: "Bold statement reveal for Remotion: angled stripes sweep across and uncover a two-sentence headline, merge into one slab, then slide aside into a striped mark."
 component: stripe-mask
 vibe: clean
 length: 100
@@ -18,14 +18,24 @@ askedAs:
   - "graphic reveal with a striped mask opening onto text"
   - "viewer sees a statement slice into view in bold diagonal slats"
   - "reveal a bold headline through slanted diagonal stripes"
-  - "diagonal striped wipe text reveal"
+  - "angled stripes uncover a bold statement"
 ---
 
-In Remotion, Stripe Mask reveals a bold two-sentence headline through slanted diagonal stripes that wipe it into view one band after another. Use it when a statement should arrive with a graphic, striped reveal instead of a fade.
+To have a bold two-sentence statement appear through angled stripes that uncover the text, use Stripe Mask. Three slanted bars sweep in one after another and the headline shows only inside them, then the bars widen into one solid slab, and finally break back into thin stripes that slide aside and park as a mark beside the text. Use it for a punchy claim mid-video, in a clean, sporty style.
 
 <ComponentPreview name="stripe-mask" />
 
 <InstallBlock name="stripe-mask" />
+
+## How to build this in Remotion
+
+You don't need to animate CSS `clip-path: polygon()` or `mask-image` by hand. Install the component and pass the statement:
+
+```bash
+npx shadcn@latest add @remocn/stripe-mask
+```
+
+The bars are SVG polygons slanted by `slant` degrees, and the same polygons form a `clipPath` over a copy of the headline, so the text is visible only inside the stripes. While the bars sweep in from the left over the first 40 frames, the headline drifts the other way, so its letters slide through the windows. Frames 44 to 60 widen the bars into one slab, the slab holds, and from frame 70 to 96 it breaks back into three thin bars that move left and wipe the headline to plain ink. The bars are filled with one gradient in frame space, so they read as windows onto the same beam of light.
 
 ## Good to know
 
@@ -130,3 +140,24 @@ Slanted stripes sweep in and mask the headline into view, then widen and retract
     },
   ]}
 />
+
+## Common questions
+
+### How do I reveal a two-sentence statement through angled stripes in Remotion?
+
+Install Stripe Mask with `npx shadcn@latest add @remocn/stripe-mask` and render `<StripeMask title="Faster. Every frame." />`. Each sentence goes on its own line. Budget at least 100 frames at 30 fps (200 at 60 fps).
+
+### How do I change the angle of the stripes?
+
+`slant` sets the angle in degrees, 18 by default, leaning right.
+
+### Can it reveal a single word?
+
+The headline breaks after each sentence, so a single sentence gives a single line. For one bold word slamming in use [Full Bleed Type](/docs/typography/full-bleed-type).
+
+## Related effects
+
+- [Stripe Type](/docs/typography/stripe-type): a word sliced into horizontal stripes that slide in from alternating sides.
+- [Mask Reveal Up](/docs/typography/mask-reveal-up): a soft line-by-line reveal from a mask.
+- [Full Bleed Type](/docs/typography/full-bleed-type): huge condensed words slam in one at a time.
+- [Embargo Lift](/docs/typography/embargo-lift): black redaction bars lift off an announcement.

@@ -1,6 +1,6 @@
 ---
 title: Strikethrough Replace
-description: Draws a strike line through the old text, then fades the new text in beneath it for an editorial correction
+description: "Problem-to-solution text swap for Remotion: a strikethrough line is drawn across the old statement, then the old words fade out and the solution fades in, like an editorial correction."
 component: strikethrough-replace
 vibe: clean
 length: 120
@@ -14,26 +14,38 @@ avoidWhen:
   - "Both strings are long — the struck line gets hard to read and the full animation runs 120 frames"
 askedAs:
   - "cross out old text new below"
-  - "editorial correction line"
+  - "draw a line through the problem then fade in the fix"
   - "I want a line struck through then a new phrase appearing under it"
   - "problem replaced by solution, crossing out the old way on purpose"
   - "before and after copy where the old version is deliberately deleted"
   - "viewer sees a correction being made, bad crossed off and better written"
-  - "cross out old text and fade new text in below it"
+  - "animated strikethrough then solution fades in"
   - "show a correction with a line drawn through the old words"
 ---
 
-In Remotion, Strikethrough Replace draws a line through the old text, then fades the new text in beneath it, like an editorial correction. Use it to show a problem being crossed out and replaced by your solution.
+To cross out a problem statement with a drawn line and then fade in the solution, use Strikethrough Replace. It draws a strike line across the old text from left to right, then fades the old words out while the new ones fade in and rise into the same spot, like an editorial correction. Use it for a problem-to-solution beat, an old price struck out for a new one, or "old way vs. new way" copy.
 
 <ComponentPreview name="strikethrough-replace" />
 
 <InstallBlock name="strikethrough-replace" />
 
+## How to build this in Remotion
+
+You don't need `@remotion/rough-notation`, an `evolvePath()` SVG line or `measureText()` from `@remotion/layout-utils` to size the strike. Install the component and pass both strings:
+
+```bash
+npx shadcn@latest add @remocn/strikethrough-replace
+```
+
+The strike is a bar inside the old text's own box, so it always matches the text width without measuring. Its `width` goes from 0% to 100% with `interpolate()` over the first 40% of the composition. From 40% to 60% the old text fades out while the new text fades in and rises 8 px; the rest is a hold. The phases are shares of the composition length, so a longer `durationInFrames` gives a slower strike.
+
 ## Good to know
 
 - Length: 120 frames of motion at 30 fps (240 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
-- Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. The font is set inline, so change it in the copied file; a `className` font does not override an inline style.
+- Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. There is no `fontFamily` prop: the font is set inline, so change it in the copied file; a `className` font does not override an inline style.
+- Strike and fade timing: besides `speed`, the `timing` prop moves or stretches each phase on its own, by the ids `strike` and `swap`, in 30 fps frames. For example `timing={{ strike: { stretch: 1.5 }, swap: { length: 12 } }}` draws the line slower and shortens the crossfade.
+- The component paints a white background behind the text. For another color, edit the background in the copied file.
 
 ## Usage
 
@@ -66,7 +78,7 @@ for both phases. Under-budgeting cuts the reveal.
 
 ### With Backdrop
 
-The component renders transparent — supply the background via `Backdrop`.
+Center it on your own scene with `Backdrop`. The component paints its own white background, so on a dark scene edit that color in the copied file.
 
 ```tsx
 import { Composition } from "remotion";
@@ -125,9 +137,35 @@ const StrikethroughScene = () => (
       description: "Time multiplier applied as frame × speed.",
     },
     {
+      name: "timing",
+      type: "Timing<\"strike\" | \"swap\">",
+      description: "Per-phase overrides: { start, length, stretch } for the strike line and the crossfade, in 30 fps frames.",
+    },
+    {
       name: "className",
       type: "string",
-      description: "Optional className passed to the root element.",
+      description: "Optional className passed to both text spans.",
     },
   ]}
 />
+
+## Common questions
+
+### How do I cross out a problem statement and fade in the solution in Remotion?
+
+Install Strikethrough Replace with `npx shadcn@latest add @remocn/strikethrough-replace` and render `<StrikethroughReplace from="Manual video editing" to="One-click export" />`. Give the composition at least 120 frames at 30 fps (240 at 60 fps) so both phases play.
+
+### Is the line hand-drawn?
+
+No. It is a straight, rounded bar in `lineColor`. For a hand-drawn underline use [Ink Underline](/docs/typography/ink-underline); for a highlighter block use [Marker Highlight](/docs/typography/marker-highlight).
+
+### Can the new text appear below the struck line instead of replacing it?
+
+Not with the props. The new text takes the old text's place. To keep both visible, show the old line as a [Diff Swap](/docs/typography/diff-swap).
+
+## Related effects
+
+- [Diff Swap](/docs/typography/diff-swap): old line marked deleted, new line added with the change highlighted.
+- [Typo Fix](/docs/typography/typo-fix): a misspelled word corrected in place.
+- [Value Swap](/docs/typography/value-swap): an old price slides out for a new one with no layout shift.
+- [Block Swap](/docs/typography/block-swap): solid blocks wipe over words and rewrite the line.
