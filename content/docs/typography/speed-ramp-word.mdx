@@ -1,6 +1,6 @@
 ---
 title: Speed Ramp Word
-description: "Time slows on the key word as it warms to a gradient, with a timecode HUD"
+description: "A sentence zips across the frame, then drops into slow motion on one key word that warms to a gradient, with a small timecode HUD slowing alongside, then snaps back to speed."
 component: speed-ramp-word
 vibe: premium
 length: 119
@@ -17,11 +17,33 @@ askedAs:
   - "performance message where one word warms to a gradient with a timecode overlay"
   - "emphasis beat that mimics a video speed ramp"
   - "viewer feels time stretch exactly on the important word"
+  - "sentence zips past then goes slow-mo on one emphasized word"
+  - "time remapping on text with a timecode and speed readout"
 ---
+
+In Remotion, Speed Ramp Word makes a sentence zip across the frame at full speed and then drop into slow motion on one emphasized word: the key word turns to a warm gradient in serif italic, ghost copies trail behind it and a small timecode HUD slows down with the shot, then time snaps back and the line rushes off. Use it for a performance or "instant" message where one word needs all the weight.
 
 <ComponentPreview name="speed-ramp-word" />
 
 <InstallBlock name="speed-ramp-word" />
+
+## How to build this in Remotion
+
+You don't need to remap time on footage or hand-tune a variable playback speed with `interpolate()` and `useCurrentFrame()`. Install the component and pass the sentence and the word to slow down on:
+
+```bash
+npx shadcn@latest add @remocn/speed-ramp-word
+```
+
+There is no video inside: the speed ramp is drawn from text. The schedule in `timeline.ts` has three elements, `ramp`, `hang` and `snap`. The phrase rushes in from the right, a smooth velocity curve brings it down to about 0.5% speed, the key word hangs and drifts a few pixels while the rest of the line dims and defocuses, then time snaps back on an accelerating curve and the phrase exits left at full speed.
+
+## Good to know
+
+- Length: 119 frames of motion at 30 fps (238 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion are doubled, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Fast versus slow, in 30 fps frames at `speed` 1: the rush runs 0–20, the ramp down 20–48 (28 frames), the slow-motion hang 48–100 (52 frames), the snap back 100–110, and the phrase exits at full speed after that. `speed` scales all of it; the `timing` prop moves, trims or stretches `ramp`, `hang` and `snap` one by one.
+- The key word's gradient is a fixed palette in the copied file (`SWIRL`): cream `#FFE2C4`, orange `#FF9A4D` and rose `#D2456B` on the dark theme; orange, rose and deep violet `#3A1F6B` on the light theme. Edit that constant to recolor it. `accent` does not touch the word: it is the color the timecode readout warms to as time slows.
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Fonts: loads Schibsted Grotesk for the phrase, Instrument Serif italic for the key word and JetBrains Mono for the HUD through `@remotion/google-fonts`. `fontFamily` changes the phrase only.
 
 ## Usage
 
@@ -84,7 +106,7 @@ The phrase rushes across the frame, then time slows on the key word as it warms 
       name: "accent",
       type: "string",
       default: "\"#3B5BFD\"",
-      description: "Accent colour (any CSS colour).",
+      description: "Color the timecode readout warms to as time slows (any CSS color). The key word's gradient is fixed in the copied file.",
     },
     {
       name: "ink",
@@ -134,3 +156,23 @@ The phrase rushes across the frame, then time slows on the key word as it warms 
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a sentence zip past and go slow-mo on one word in Remotion?
+
+Install Speed Ramp Word with `npx shadcn@latest add @remocn/speed-ramp-word`, then pass the sentence as `text` and the word to emphasize as `keyWord`. The word should appear in `text`; without `keyWord` the last word is used.
+
+### Can I hide the timecode HUD?
+
+Yes. Set `hud={false}`. `ghosts={false}` removes the trailing copies of the key word.
+
+### How long is the slow-motion part?
+
+With the default props the ramp down takes 28 frames and the hang 52 frames at 30 fps, so the key word is in slow motion for about 2.7 seconds of the 4-second scene. Change the pace with `speed`, or one phase with `timing`.
+
+## Related effects
+
+- [Slit Scan](/docs/typography/slit-scan): a streaked blur that resolves into a word.
+- [Typewriter](/docs/typography/typewriter): the line is typed in instead of rushing past.
+- [Inline Highlight](/docs/typography/inline-highlight): recolor one word in a sentence without the slow motion.

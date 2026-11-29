@@ -1,6 +1,6 @@
 ---
 title: Spotlight Text
-description: "A spotlight travels across a dark headline, 'Launch videos, in code.', with a mono eyebrow"
+description: "A headline sits dim in the dark and is revealed only where a moving spotlight passes over it, with a small mono eyebrow label, for developer-tool and tech openers."
 component: spotlight-text
 vibe: tech
 length: 132
@@ -17,11 +17,32 @@ askedAs:
   - "tech opener revealing words as light passes"
   - "dramatic headline lit by a roaming beam on black"
   - "viewer is drawn along the line as the light reveals each word"
+  - "headline hidden in the dark, lit only where a moving light passes"
+  - "flashlight reveal of a title with a radial mask"
 ---
+
+In Remotion, Spotlight Text reveals a headline with a moving spotlight: the line sits dim in the dark, a soft circle of light glides across it and lights each word as it passes, then widens until the whole line is lit, with a small monospace eyebrow label above. Use it for a developer-tool or tech opener.
 
 <ComponentPreview name="spotlight-text" />
 
 <InstallBlock name="spotlight-text" />
+
+## How to build this in Remotion
+
+You don't have to build the radial-gradient mask and its path with `interpolate()` yourself. Install the component and pass the headline and the eyebrow:
+
+```bash
+npx shadcn@latest add @remocn/spotlight-text
+```
+
+The headline is drawn twice: a dim copy, and a lit copy painted with a moving `radial-gradient` and clipped to the letters with `background-clip: text`. A faint wash in the `accent` color follows the light on the ground. The schedule in `timeline.ts` brings the dim line in (`enter`), then the eyebrow, glides the light across in `sweep` frames (`glide`) and widens it to light the whole line (`widen`). The headline width is measured on a canvas before the first frame, so the light's path fits the text.
+
+## Good to know
+
+- Length: 132 frames of motion at 30 fps (264 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion are doubled, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Fonts: loads Geist for the headline and Geist Mono for the eyebrow through `@remotion/google-fonts`. `fontFamily` changes the headline only; the eyebrow stays in Geist Mono unless you edit the copied file.
+- The headline is a single line. For a headline that wraps, use [Line by Line Slide](/docs/typography/line-by-line-slide).
 
 ## Usage
 
@@ -122,3 +143,18 @@ A soft spotlight enters and glides across the single-line headline, lighting it 
     },
   ]}
 />
+
+## Common questions
+
+### How do I reveal a headline with a moving spotlight in Remotion?
+
+Install Spotlight Text with `npx shadcn@latest add @remocn/spotlight-text` and pass `title`. Set `eyebrow` for the small mono label, or an empty string to hide it. `sweep` sets how many frames the light takes to cross the line and `spotSize` its radius.
+
+### Does it work on a light background?
+
+Yes. `theme="light"` dims the line on an off-white ground and lights it dark.
+
+## Related effects
+
+- [Shimmer Sweep](/docs/typography/shimmer-sweep): a bright band of shine over text that is already visible.
+- [Line by Line Slide](/docs/typography/line-by-line-slide): a headline over several lines.
