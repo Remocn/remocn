@@ -1,6 +1,6 @@
 ---
 title: Squeeze In
-description: Characters appear one by one, then the whole word squeezes as the last one lands
+description: "Typed-on title for Remotion: characters appear one by one, left to right, and when the last letter arrives the whole word compresses its letter gaps and settles tighter."
 component: squeeze-in
 vibe: premium
 length: 34
@@ -13,27 +13,38 @@ avoidWhen:
   - "Characters should rise or drop into place — use `per-character-rise` or `top-down-letters`."
   - "You need a typing rhythm with a caret — use `typewriter`."
 askedAs:
-  - "letters appear then word squeezes"
+  - "typed title compresses when last letter lands"
   - "clean wipe uncover wordmark"
   - "I want characters showing one by one and the word tightening when the last arrives"
   - "short title uncovered as if a cover slid away"
   - "brand name entrance with a tidy squeeze at the end"
   - "viewer sees a word assemble and compress into its final shape"
-  - "letters appear one at a time then the word squeezes together"
+  - "I want a short title typed in letter by letter that tightens up at the end"
   - "per character reveal where the word tightens on the last letter"
 ---
 
-In Remotion, Squeeze In reveals a word one character at a time, and as the last letter lands the whole word squeezes its letter gaps together and settles tighter. Use it for a wordmark, brand name or short title that should arrive cleanly, with no blur or bounce.
+To type a short title in character by character and have the whole word compress a little when the last letter arrives, use Squeeze In. It reveals the word one character at a time, left to right, then collapses every letter gap at once so the word settles tighter, with no caret, blur or bounce. Use it for a wordmark, brand name or short title in a product video or logo sting.
 
 <ComponentPreview name="squeeze-in" />
 
 <InstallBlock name="squeeze-in" />
 
+## How to build this in Remotion
+
+You don't need a typewriter `string.slice()` loop plus a separate `letterSpacing` tween. Install the component and pass the word:
+
+```bash
+npx shadcn@latest add @remocn/squeeze-in
+```
+
+It is one `interpolate()` for the reveal and one for the squeeze, both clamped. The reveal is a `clip-path: inset()` wipe that uncovers one character every `stagger` frames, so the text never reflows while it types. The squeeze starts once the last character is uncovered: every character's right margin shrinks from `squeeze` em to zero over 16 frames with an ease-out cubic curve, and a `translate` keeps the word centered while it tightens. The schedule lives in `timeline.ts`, so the reveal and the squeeze can be moved or stretched separately through the `timing` prop (ids `reveal` and `squeeze`).
+
 ## Good to know
 
 - Length: 34 frames of motion at 30 fps (68 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion` from npm, plus the remocn helpers `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
-- Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. The font is set inline, so change it in the copied file; a `className` font does not override an inline style.
+- Font: Geist Sans through the `--font-geist-sans` CSS variable, with a system sans fallback. There is no `fontFamily` prop: the font is set inline, so change it in the copied file; a `className` font does not override an inline style.
+- There is no blinking caret. For a typed line with a cursor use [Typewriter](/docs/typography/typewriter).
 
 ## Usage
 
@@ -130,3 +141,24 @@ export const RemotionRoot = () => (
     },
   ]}
 />
+
+## Common questions
+
+### How do I type a title letter by letter and compress the word when the last letter arrives?
+
+Install Squeeze In with `npx shadcn@latest add @remocn/squeeze-in` and render `<SqueezeIn text="Remocn" />`. The characters are uncovered one by one, and the moment the last one lands every letter gap closes together.
+
+### How long does it take?
+
+`stagger` frames per character plus 16 frames of squeeze, at 30 fps. "Remocn" with the default `stagger` of 3 runs 6 × 3 + 16 = 34 frames. The exported `squeezeInLength(text, stagger)` returns the number for any word.
+
+### Can I make the squeeze stronger?
+
+Yes. `squeeze` is the extra gap per character in em before it collapses. Raise it from `0.03` to `0.08` for a more visible tightening.
+
+## Related effects
+
+- [Tracking In](/docs/typography/tracking-in): the whole word collapses from wide letter spacing with blur, no typing.
+- [Typewriter](/docs/typography/typewriter): typed text with a caret.
+- [Per-Character Rise](/docs/typography/per-character-rise): letters rise into place one by one.
+- [Squeeze Out](/docs/typography/squeeze-out): condensed lines relax out to full width.

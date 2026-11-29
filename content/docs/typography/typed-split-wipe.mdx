@@ -1,6 +1,6 @@
 ---
 title: Typed Split Wipe
-description: A centered cursorless type build exits through opposing fixed-layout glyph wipes
+description: "A centered line types on with no cursor, then exits through two opposing directional wipes that slice the letters apart without reflow."
 component: typed-split-wipe
 vibe: tech
 length: 75
@@ -20,7 +20,7 @@ askedAs:
   - "controlled text exit where halves wipe away"
   - "viewer sees tidy typing followed by a sharp divided exit"
   - "text types itself without a cursor then splits apart"
-  - "cursorless typing with opposing wipe exit"
+  - "typewriter without a caret that exits with two directional wipes"
 ---
 
 In Remotion, Typed Split Wipe types a line in place with no visible cursor, then exits by splitting it: the start wipes away in one direction and the end in the other while the layout stays fixed. Use it for a product or feature intro that types cleanly and leaves with a directional exit.
@@ -28,6 +28,16 @@ In Remotion, Typed Split Wipe types a line in place with no visible cursor, then
 <ComponentPreview name="typed-split-wipe" />
 
 <InstallBlock name="typed-split-wipe" />
+
+## How to build this in Remotion
+
+You don't need a `string.slice()` typewriter plus a separate clip-path exit, `Sequence` or `TransitionSeries`. Install the component and pass the line in three parts:
+
+```bash
+npx shadcn@latest add @remocn/typed-split-wipe
+```
+
+The type-on renders only the typed substring on each frame, centered, with no caret. At `exitAt` it switches to a fixed layout that looks identical, so nothing reflows during the exit: the `prefix` is clipped right to left, the `suffix` words left to right with a `wordStagger`, and the `anchor` slides by `anchorShift` before it closes last from both sides. The schedule lives in `timeline.ts`.
 
 ## Good to know
 
@@ -177,3 +187,23 @@ export const RemotionRoot = () => (
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a typewriter effect without a cursor in Remotion?
+
+Install Typed Split Wipe with `npx shadcn@latest add @remocn/typed-split-wipe` and pass `prefix`, `anchor` and `suffix`. The line types on in `typeFrames` frames with no caret.
+
+### How does the typed line leave the screen?
+
+Through two directional wipes: the prefix wipes one way, the suffix words the other, and the anchor closes last. Set when it starts with `exitAt` and how long it takes with `exitFrames`.
+
+### Can I keep the typing and skip the exit?
+
+There is no switch for it. End your `Sequence` before `exitAt`, or use [Typewriter](/docs/typography/typewriter) for a classic type-on with a blinking caret.
+
+## Related effects
+
+- [Typewriter](/docs/typography/typewriter): classic type-on with a blinking caret.
+- [Caret Swap](/docs/typography/caret-swap): a caret eats one phrase and types another.
+- [Per Character Rise](/docs/typography/per-character-rise): each character rises on its own.
