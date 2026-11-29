@@ -26,6 +26,7 @@ import {
   componentPage,
   formatRow,
   previewLink,
+  weakHint,
   withPreviewLink,
 } from "@/lib/mcp/format";
 import { mcpRequestContext } from "@/lib/mcp/request-context";
@@ -352,6 +353,7 @@ export function createRemocnMcpServer(): McpServer {
         maxLength,
         limit,
       });
+      const hint = results.length ? weakHint(query, top) : undefined;
       trackAgentSearch({
         surface: "mcp",
         userAgent: callerUserAgent(),
@@ -359,6 +361,7 @@ export function createRemocnMcpServer(): McpServer {
         results: results.map((r) => r.name),
         mode,
         top,
+        hint: hint?.kind,
         latencyMs: performance.now() - started,
         vibe,
         maxLength,
@@ -369,7 +372,7 @@ export function createRemocnMcpServer(): McpServer {
           { results: [] },
         );
       }
-      const header = `${results.length} Remocn components for "${query}"${filters ? ` (${filters})` : ""}. ${timing}`;
+      const header = `${results.length} Remocn components for "${query}"${filters ? ` (${filters})` : ""}. ${timing}${hint ? `\n${hint.text}` : ""}`;
       return text(
         `${header}\n\n${results.map((r) => formatRow(r, source)).join("\n")}`,
         { results: results.map((r) => compactRow(r, source)) },
