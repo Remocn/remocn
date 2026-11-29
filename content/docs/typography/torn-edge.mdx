@@ -1,6 +1,6 @@
 ---
 title: Torn Edge
-description: "A torn paper sheet rips away to reveal a bold headline printed on the gradient stage"
+description: "A gradient paper sheet with a ragged torn edge rips in two and pulls away to uncover a bold headline on the stage underneath."
 component: torn-edge
 vibe: paper
 length: 76
@@ -17,8 +17,8 @@ askedAs:
   - "tactile handmade reveal on a gradient background"
   - "scrapbook style moment where the cover is torn away"
   - "viewer feels something physical being opened to expose the message"
-  - "torn paper rips away to reveal a headline"
-  - "paper tear reveal intro on a gradient background"
+  - "rip off a paper sheet to uncover the headline"
+  - "ragged paper edge tearing across the screen"
 ---
 
 In Remotion, Torn Edge rips a torn paper sheet away to reveal a bold headline printed on a gradient background. Use it for an intro or reveal that should feel physical and tactile instead of a clean wipe.
@@ -26,6 +26,21 @@ In Remotion, Torn Edge rips a torn paper sheet away to reveal a bold headline pr
 <ComponentPreview name="torn-edge" />
 
 <InstallBlock name="torn-edge" />
+
+## How to rip a torn paper sheet off a headline
+
+A paper sheet with a ragged torn edge that is ripped off to uncover a bold headline is one component. You don't need `@remotion/noise`, `@remotion/paths` or your own `feTurbulence` filter:
+
+```bash
+npx shadcn@latest add @remocn/torn-edge
+```
+
+- A tear runs across the sheet over `tear` frames, then the two halves pull apart (`spread`) and the headline sits on the stage underneath.
+- The ragged edge is a polygon built from value noise, roughened with SVG `feTurbulence` and `feDisplacementMap`, with paper fibre along the rip.
+- Colors: the sheet is a gradient from `#1D2A8F` through `accent` (`#3B5BFD` by default) and `#FF7A3D` to `#FFE2C4`. The stage under it is a solid `#0E0E10` (dark, the default) or `#F2F0EA` (`theme="light"`); `background` replaces it.
+- Font: Bricolage Grotesque through `@remotion/google-fonts`, or your own with `fontFamily`.
+
+For a clean wipe without paper, use [Slash Wipe](/docs/typography/slash-wipe).
 
 ## Good to know
 

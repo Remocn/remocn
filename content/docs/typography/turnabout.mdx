@@ -1,6 +1,6 @@
 ---
 title: Turnabout
-description: "One sentence turns into its mirror image as words flip, ending with an accent-colored phrase."
+description: "A sentence turns around into its reverse: the shared words lift, travel to their new places and land as the reversed line, ending on an accent-colored phrase."
 component: turnabout
 vibe: clean
 length: 106
@@ -19,8 +19,8 @@ askedAs:
   - "positioning that reverses who does the work"
   - "reframe the message like effort for the tool becomes effort from the tool"
   - "viewer has an aha as the same words reorder into new meaning"
-  - "sentence flips into its mirror version word by word"
-  - "reframe a phrase by flipping words, last phrase in accent color"
+  - "words turn around into the reversed sentence"
+  - "reorder the words of a line to say the opposite"
 ---
 
 In Remotion, Turnabout flips one sentence into its mirror image word by word, for example effort for the tool turning into effort from the tool, and ends on an accent-colored phrase. Use it for a positioning beat that reverses the framing.
@@ -28,6 +28,21 @@ In Remotion, Turnabout flips one sentence into its mirror image word by word, fo
 <ComponentPreview name="turnabout" />
 
 <InstallBlock name="turnabout" />
+
+## How to turn words around into a reversed sentence
+
+A positioning line whose words turn around into the reverse sentence, for example You work for the video. becoming The video works for you., is one component. You don't need `@remotion/layout-utils` or a FLIP library:
+
+```bash
+npx shadcn@latest add @remocn/turnabout
+```
+
+- Pass `before`, `after` and `highlight`. The two lines should reuse most of the same words.
+- The first line rises in word by word. In the turn, every word the lines share lifts into a lane, travels to its place in the second line and drops back; new words rise in, and the `highlight` phrase lights up in the `accent` color.
+- Word positions are measured on a canvas before the first frame (held with `delayRender`), and words move only by `transform`, so nothing reflows.
+- Font: DM Sans through `@remotion/google-fonts`, or your own with `fontFamily`.
+
+If the two lines share no words, use [Layout Swap](/docs/typography/layout-swap).
 
 ## Good to know
 

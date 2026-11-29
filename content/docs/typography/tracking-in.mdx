@@ -1,6 +1,6 @@
 ---
 title: Tracking In
-description: Letter-spacing collapses and blur clears with a springy entrance
+description: "A brand name snaps into focus: wide letter-spacing tightens and the blur fades with a spring, all letters moving together as one word."
 component: tracking-in
 vibe: premium
 length: 90
@@ -19,8 +19,8 @@ askedAs:
   - "title entrance like a camera pulling focus"
   - "wide-spaced letters pulling together to form the word"
   - "viewer feels the word sharpen and settle"
-  - "letter spacing collapses from wide while blur clears"
-  - "title tracking in animation with blur and spring"
+  - "brand name snaps into focus as letter spacing tightens"
+  - "wide spaced blurry title that sharpens with a spring"
 ---
 
 In Remotion, Tracking In collapses the letter spacing of a title from wide to normal while the blur clears, with a springy feel, and moves all the letters together as one unit. Use it for a title or brand name that should feel like it is focusing into place.
@@ -28,6 +28,18 @@ In Remotion, Tracking In collapses the letter spacing of a title from wide to no
 <ComponentPreview name="tracking-in" />
 
 <InstallBlock name="tracking-in" />
+
+## How to make a brand name snap into focus
+
+A brand name that snaps into focus as wide letter-spacing tightens and the blur fades, with a bit of spring, is one component:
+
+```bash
+npx shadcn@latest add @remocn/tracking-in
+```
+
+- One `spring()` drives both: `letter-spacing` goes from `startTracking` (0.5em by default) to -0.03em, and `filter: blur()` from `startBlur` (12px) to 0, while the word fades in.
+- The spring config is fixed at `damping: 18, stiffness: 90` and is not a prop; to change the springiness, edit it in the copied file. `speed` plays the whole entrance faster or slower.
+- All letters move as one unit. For a per-letter blur-and-rise stagger use [Soft Blur In](/docs/typography/soft-blur-in).
 
 ## Good to know
 

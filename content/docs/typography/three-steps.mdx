@@ -1,6 +1,6 @@
 ---
 title: Three Steps
-description: "Three large numerals light up along a line as a dot travels, each with a title and detail."
+description: "How-it-works explainer in three steps: big numerals 01, 02, 03 light up one by one as a dot travels along a line, each with a title and detail, ending on an outcome line."
 component: three-steps
 vibe: clean
 length: 118
@@ -18,8 +18,8 @@ askedAs:
   - "explain install, compose, render as a simple process"
   - "product walkthrough summary in three beats with titles and details"
   - "viewer understands how easy it is in three clear stages"
-  - "how it works scene with three numbered steps on a line"
-  - "three big numbers light up as a dot travels between them"
+  - "product explainer step one two three with numbers lighting up in turn"
+  - "install, compose, render beat with a dot moving along a line"
 ---
 
 In Remotion, Three Steps builds a how-it-works scene: three large numerals light up along a line as a dot travels between them, each with a title and a short detail, ending on an outcome line. Use it to explain a product in three steps, such as install, compose, render.
@@ -27,6 +27,21 @@ In Remotion, Three Steps builds a how-it-works scene: three large numerals light
 <ComponentPreview name="three-steps" />
 
 <InstallBlock name="three-steps" />
+
+## How to build a three-step explainer in Remotion
+
+A how-it-works beat where big numerals light up one by one as a dot moves along a line is a single component. You don't need Motion for React, `useScroll` or GSAP ScrollTrigger: a Remotion video is driven by the frame number, not by scroll. Install it and pass your three steps:
+
+```bash
+npx shadcn@latest add @remocn/three-steps
+```
+
+- A dot travels along a horizontal line from step to step; each numeral (01, 02, 03) lights up with a gradient as the dot reaches it, and its title and detail appear under it.
+- `travel` sets the frames the dot takes between steps, `pause` how long it rests on each one.
+- An optional serif `outcome` line closes the last step, for example Your launch video, shipped.
+- Everything runs on `interpolate()` with `Easing.bezier` curves, scheduled in `timeline.ts`.
+
+For a longer feature list use [Index List](/docs/typography/index-list); for three one-word features with notes use [Feature Trio](/docs/typography/feature-trio).
 
 ## Good to know
 
