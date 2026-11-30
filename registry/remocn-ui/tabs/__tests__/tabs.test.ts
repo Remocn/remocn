@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { tabsConfig } from "../config";
 import { type TabsState, tabsStyle, tabsStyleContext } from "../index";
 import { DEFAULT_DURATION, tweenTabsStyle } from "../use-tabs-transition";
+
+const tabsControls = schemaToControls(tabsConfig.controls);
 
 const VALID_STATES: readonly TabsState[] = ["Account", "Password", "Settings"];
 
@@ -22,22 +25,22 @@ const ctx = tabsStyleContext(
 
 describe("TabsState / state options", () => {
   it("controls.state is a select control", () => {
-    expect(tabsConfig.controls.state.type).toBe("select");
+    expect(tabsControls.state.type).toBe("select");
   });
 
   it("contains exactly the three documented states", () => {
-    const control = tabsConfig.controls.state;
+    const control = tabsControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["Account", "Password", "Settings"]);
   });
 
   it("defaults to 'Account' so the preview opens on the first tab", () => {
-    expect(tabsConfig.controls.state.default).toBe("Account");
+    expect(tabsControls.state.default).toBe("Account");
   });
 
   it("every VALID_STATES entry is present in the options list (no typos in fixture)", () => {
-    const control = tabsConfig.controls.state;
+    const control = tabsControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(3);
@@ -47,20 +50,20 @@ describe("TabsState / state options", () => {
   });
 });
 
-describe("tabsConfig.controls.variant", () => {
+describe("tabsControls.variant", () => {
   it("is a select control", () => {
-    expect(tabsConfig.controls.variant.type).toBe("select");
+    expect(tabsControls.variant.type).toBe("select");
   });
 
   it("has exactly the two variant options in order", () => {
-    const control = tabsConfig.controls.variant;
+    const control = tabsControls.variant;
     if (control.type !== "select")
       throw new Error("variant control must be a select");
     expect(control.options).toEqual(["pill", "underline"]);
   });
 
   it("defaults to 'pill'", () => {
-    expect(tabsConfig.controls.variant.default).toBe("pill");
+    expect(tabsControls.variant.default).toBe("pill");
   });
 });
 
@@ -78,7 +81,7 @@ describe("tabsConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = tabsConfig.controls.state;
+    const control = tabsControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

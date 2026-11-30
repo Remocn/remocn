@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { clamp01, defaultDarkTheme, defaultLightTheme } from "@/lib/remocn-ui";
 import { sliderConfig } from "../config";
 import {
@@ -12,6 +13,8 @@ import {
   sliderStyleAt,
   tweenSliderStyle,
 } from "../use-slider-transition";
+
+const sliderControls = schemaToControls(sliderConfig.controls);
 
 const VALID_THUMB_STATES: readonly SliderThumbState[] = [
   "idle",
@@ -429,35 +432,35 @@ describe("sliderStyleAt: past last with both channels", () => {
   });
 });
 
-describe("sliderConfig.controls: value", () => {
+describe("sliderControls: value", () => {
   it("value is a number control", () => {
-    expect(sliderConfig.controls.value.type).toBe("number");
+    expect(sliderControls.value.type).toBe("number");
   });
   it("value default is 40", () => {
-    expect(sliderConfig.controls.value.default).toBe(40);
+    expect(sliderControls.value.default).toBe(40);
   });
   it("value min=0, max=100", () => {
-    const ctrl = sliderConfig.controls.value;
+    const ctrl = sliderControls.value;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(0);
     expect(ctrl.max).toBe(100);
   });
 });
 
-describe("sliderConfig.controls: thumbState", () => {
+describe("sliderControls: thumbState", () => {
   it("thumbState is a select control", () => {
-    expect(sliderConfig.controls.thumbState.type).toBe("select");
+    expect(sliderControls.thumbState.type).toBe("select");
   });
   it("thumbState options are ['idle', 'hover', 'press']", () => {
-    const ctrl = sliderConfig.controls.thumbState;
+    const ctrl = sliderControls.thumbState;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["idle", "hover", "press"]);
   });
   it("thumbState default is 'idle'", () => {
-    expect(sliderConfig.controls.thumbState.default).toBe("idle");
+    expect(sliderControls.thumbState.default).toBe("idle");
   });
   it("every thumbState option is a valid SliderThumbState", () => {
-    const ctrl = sliderConfig.controls.thumbState;
+    const ctrl = sliderControls.thumbState;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_THUMB_STATES).toContain(opt as SliderThumbState);
@@ -465,17 +468,17 @@ describe("sliderConfig.controls: thumbState", () => {
   });
 });
 
-describe("sliderConfig.controls: width", () => {
+describe("sliderControls: width", () => {
   it("width is a number control with default=320", () => {
-    expect(sliderConfig.controls.width.type).toBe("number");
-    expect(sliderConfig.controls.width.default).toBe(320);
+    expect(sliderControls.width.type).toBe("number");
+    expect(sliderControls.width.default).toBe(320);
   });
 });
 
-describe("sliderConfig.controls: showValue", () => {
+describe("sliderControls: showValue", () => {
   it("showValue is a boolean control with default=true", () => {
-    expect(sliderConfig.controls.showValue.type).toBe("boolean");
-    expect(sliderConfig.controls.showValue.default).toBe(true);
+    expect(sliderControls.showValue.type).toBe("boolean");
+    expect(sliderControls.showValue.default).toBe(true);
   });
 });
 
@@ -544,7 +547,7 @@ describe("sliderConfig.snippet: non-default props are emitted", () => {
 
 describe("sliderConfig.snippet: thumbState options round-trip", () => {
   it("emits correct thumbState for every non-default option", () => {
-    const ctrl = sliderConfig.controls.thumbState;
+    const ctrl = sliderControls.thumbState;
     if (ctrl.type !== "select") throw new Error("expected select");
     const nonDefault = ctrl.options.filter((o) => o !== "idle");
     for (const thumbState of nonDefault) {

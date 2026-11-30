@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { switchConfig } from "../config";
 import { type SwitchState, switchStyle, switchStyleContext } from "../index";
 import { tweenSwitchStyle } from "../use-switch-transition";
+
+const switchControls = schemaToControls(switchConfig.controls);
 
 const VALID_STATES: readonly SwitchState[] = ["unchecked", "checked"];
 
@@ -18,14 +21,14 @@ const snippet = (values: SnippetValues): string =>
 
 describe("SwitchState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -35,25 +38,25 @@ describe("SwitchState union", () => {
   });
 });
 
-describe("switchConfig.controls.state", () => {
+describe("switchControls.state", () => {
   it("is a select control", () => {
-    expect(switchConfig.controls.state.type).toBe("select");
+    expect(switchControls.state.type).toBe("select");
   });
 
   it("has exactly the two SwitchState options in order", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("defaults to 'checked' so the preview shows the filled track and slid thumb", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     expect(control.default).toBe("checked");
   });
 
   it("every option is a member of the SwitchState union", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -72,7 +75,7 @@ describe("switchConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = switchConfig.controls.state;
+    const control = switchControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { defaultLightTheme, easings } from "@/lib/remocn-ui";
 import { comboboxConfig } from "../config";
@@ -13,6 +14,8 @@ import {
   DEFAULT_DURATION,
   tweenComboboxStyle,
 } from "../use-combobox-transition";
+
+const comboboxControls = schemaToControls(comboboxConfig.controls);
 
 const VALID_STATES: readonly ComboboxState[] = ["opened", "closed"];
 
@@ -466,23 +469,23 @@ describe("resolveComboboxTransition: speed contract", () => {
   });
 });
 
-describe("comboboxConfig.controls: state", () => {
+describe("comboboxControls: state", () => {
   it("state is a select control", () => {
-    expect(comboboxConfig.controls.state.type).toBe("select");
+    expect(comboboxControls.state.type).toBe("select");
   });
 
   it("state options are ['opened','closed']", () => {
-    const ctrl = comboboxConfig.controls.state;
+    const ctrl = comboboxControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["opened", "closed"]);
   });
 
   it("state default is 'opened' (panel visible in preview)", () => {
-    expect(comboboxConfig.controls.state.default).toBe("opened");
+    expect(comboboxControls.state.default).toBe("opened");
   });
 
   it("every state option is a valid ComboboxState", () => {
-    const ctrl = comboboxConfig.controls.state;
+    const ctrl = comboboxControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as ComboboxState);
@@ -490,41 +493,41 @@ describe("comboboxConfig.controls: state", () => {
   });
 });
 
-describe("comboboxConfig.controls: query", () => {
+describe("comboboxControls: query", () => {
   it("query is a text control", () => {
-    expect(comboboxConfig.controls.query.type).toBe("text");
+    expect(comboboxControls.query.type).toBe("text");
   });
 
   it("query default is empty string", () => {
-    expect(comboboxConfig.controls.query.default).toBe("");
+    expect(comboboxControls.query.default).toBe("");
   });
 });
 
-describe("comboboxConfig.controls: revealCount", () => {
+describe("comboboxControls: revealCount", () => {
   it("revealCount is a number control", () => {
-    expect(comboboxConfig.controls.revealCount.type).toBe("number");
+    expect(comboboxControls.revealCount.type).toBe("number");
   });
 
   it("revealCount default is 0", () => {
-    expect(comboboxConfig.controls.revealCount.default).toBe(0);
+    expect(comboboxControls.revealCount.default).toBe(0);
   });
 
   it("revealCount min is 0", () => {
-    const ctrl = comboboxConfig.controls.revealCount;
+    const ctrl = comboboxControls.revealCount;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(0);
   });
 });
 
-describe("comboboxConfig.controls: selectedIndex and highlightedIndex", () => {
+describe("comboboxControls: selectedIndex and highlightedIndex", () => {
   it("selectedIndex is a number control with default -1", () => {
-    expect(comboboxConfig.controls.selectedIndex.type).toBe("number");
-    expect(comboboxConfig.controls.selectedIndex.default).toBe(-1);
+    expect(comboboxControls.selectedIndex.type).toBe("number");
+    expect(comboboxControls.selectedIndex.default).toBe(-1);
   });
 
   it("highlightedIndex is a number control with default 0 (first row pre-highlighted)", () => {
-    expect(comboboxConfig.controls.highlightedIndex.type).toBe("number");
-    expect(comboboxConfig.controls.highlightedIndex.default).toBe(0);
+    expect(comboboxControls.highlightedIndex.type).toBe("number");
+    expect(comboboxControls.highlightedIndex.default).toBe(0);
   });
 });
 
@@ -616,7 +619,7 @@ describe("comboboxConfig.snippet: non-default props are emitted", () => {
 
 describe("comboboxConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = comboboxConfig.controls.state;
+    const ctrl = comboboxControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { alertDialogConfig } from "../config";
 import {
@@ -10,6 +11,8 @@ import {
   DEFAULT_DURATION,
   tweenAlertDialogStyle,
 } from "../use-alert-dialog-transition";
+
+const alertDialogControls = schemaToControls(alertDialogConfig.controls);
 
 const VALID_STATES: readonly AlertDialogState[] = ["opened", "closed"];
 
@@ -28,14 +31,14 @@ const ctx = alertDialogStyleContext(defaultLightTheme);
 
 describe("AlertDialogState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -45,25 +48,25 @@ describe("AlertDialogState union", () => {
   });
 });
 
-describe("alertDialogConfig.controls.state", () => {
+describe("alertDialogControls.state", () => {
   it("is a select control", () => {
-    expect(alertDialogConfig.controls.state.type).toBe("select");
+    expect(alertDialogControls.state.type).toBe("select");
   });
 
   it("has exactly the two AlertDialogState options in order", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview showcases the popup", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the AlertDialogState union", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -82,7 +85,7 @@ describe("alertDialogConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = alertDialogConfig.controls.state;
+    const control = alertDialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

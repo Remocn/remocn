@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { accordionConfig } from "../config";
 import {
@@ -10,6 +11,8 @@ import {
   DEFAULT_DURATION,
   tweenAccordionStyle,
 } from "../use-accordion-transition";
+
+const accordionControls = schemaToControls(accordionConfig.controls);
 
 const VALID_STATES: readonly AccordionState[] = ["opened", "closed"];
 
@@ -27,14 +30,14 @@ const ctx = accordionStyleContext("default", defaultLightTheme);
 
 describe("AccordionState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -44,25 +47,25 @@ describe("AccordionState union", () => {
   });
 });
 
-describe("accordionConfig.controls.state", () => {
+describe("accordionControls.state", () => {
   it("is a select control", () => {
-    expect(accordionConfig.controls.state.type).toBe("select");
+    expect(accordionControls.state.type).toBe("select");
   });
 
   it("has exactly the two AccordionState options in order", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview showcases the revealed panel", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the AccordionState union", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -71,20 +74,20 @@ describe("accordionConfig.controls.state", () => {
   });
 });
 
-describe("accordionConfig.controls.variant", () => {
+describe("accordionControls.variant", () => {
   it("is a select control", () => {
-    expect(accordionConfig.controls.variant.type).toBe("select");
+    expect(accordionControls.variant.type).toBe("select");
   });
 
   it("has exactly the two variant options in order", () => {
-    const control = accordionConfig.controls.variant;
+    const control = accordionControls.variant;
     if (control.type !== "select")
       throw new Error("variant control must be a select");
     expect(control.options).toEqual(["default", "ghost"]);
   });
 
   it("defaults to 'default'", () => {
-    expect(accordionConfig.controls.variant.default).toBe("default");
+    expect(accordionControls.variant.default).toBe("default");
   });
 });
 
@@ -98,7 +101,7 @@ describe("accordionConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = accordionConfig.controls.state;
+    const control = accordionControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

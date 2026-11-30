@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { selectConfig } from "../config";
 import { type SelectState, selectStyle, selectStyleContext } from "../index";
 import { DEFAULT_DURATION, tweenSelectStyle } from "../use-select-transition";
+
+const selectControls = schemaToControls(selectConfig.controls);
 
 const VALID_STATES: readonly SelectState[] = ["opened", "closed"];
 
@@ -20,14 +23,14 @@ const ctx = selectStyleContext(defaultLightTheme);
 
 describe("SelectState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -37,25 +40,25 @@ describe("SelectState union", () => {
   });
 });
 
-describe("selectConfig.controls.state", () => {
+describe("selectControls.state", () => {
   it("is a select control", () => {
-    expect(selectConfig.controls.state.type).toBe("select");
+    expect(selectControls.state.type).toBe("select");
   });
 
   it("has exactly the two SelectState options in order", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview shows the revealed panel", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the SelectState union", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -74,7 +77,7 @@ describe("selectConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = selectConfig.controls.state;
+    const control = selectControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

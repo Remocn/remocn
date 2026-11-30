@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { checkboxConfig } from "../config";
 import {
@@ -7,6 +8,8 @@ import {
   checkboxStyleContext,
 } from "../index";
 import { tweenCheckboxStyle } from "../use-checkbox-transition";
+
+const checkboxControls = schemaToControls(checkboxConfig.controls);
 
 const VALID_STATES: readonly CheckboxState[] = ["unchecked", "checked"];
 
@@ -22,14 +25,14 @@ const snippet = (values: SnippetValues): string =>
 
 describe("CheckboxState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -39,25 +42,25 @@ describe("CheckboxState union", () => {
   });
 });
 
-describe("checkboxConfig.controls.state", () => {
+describe("checkboxControls.state", () => {
   it("is a select control", () => {
-    expect(checkboxConfig.controls.state.type).toBe("select");
+    expect(checkboxControls.state.type).toBe("select");
   });
 
   it("has exactly the two CheckboxState options in order", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("defaults to 'checked' so the preview shows the filled box and checkmark", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     expect(control.default).toBe("checked");
   });
 
   it("every option is a member of the CheckboxState union", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -76,7 +79,7 @@ describe("checkboxConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = checkboxConfig.controls.state;
+    const control = checkboxControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

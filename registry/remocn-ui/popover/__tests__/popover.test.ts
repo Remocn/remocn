@@ -1,9 +1,12 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { easings } from "@/lib/remocn-ui";
 import { popoverConfig } from "../config";
 import { type PopoverSide, type PopoverState, popoverStyle } from "../index";
 import { DEFAULT_DURATION, tweenPopoverStyle } from "../use-popover-transition";
+
+const popoverControls = schemaToControls(popoverConfig.controls);
 
 const VALID_STATES: readonly PopoverState[] = ["opened", "closed"];
 const VALID_SIDES: readonly PopoverSide[] = ["top", "bottom", "left", "right"];
@@ -347,23 +350,23 @@ describe("resolvePopoverTransition: speed contract", () => {
   });
 });
 
-describe("popoverConfig.controls: state", () => {
+describe("popoverControls: state", () => {
   it("state is a select control", () => {
-    expect(popoverConfig.controls.state.type).toBe("select");
+    expect(popoverControls.state.type).toBe("select");
   });
 
   it("state options are ['opened','closed']", () => {
-    const ctrl = popoverConfig.controls.state;
+    const ctrl = popoverControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["opened", "closed"]);
   });
 
   it("state default is 'opened' (shows the resting card in preview)", () => {
-    expect(popoverConfig.controls.state.default).toBe("opened");
+    expect(popoverControls.state.default).toBe("opened");
   });
 
   it("every state option is a valid PopoverState", () => {
-    const ctrl = popoverConfig.controls.state;
+    const ctrl = popoverControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as PopoverState);
@@ -371,23 +374,23 @@ describe("popoverConfig.controls: state", () => {
   });
 });
 
-describe("popoverConfig.controls: side", () => {
+describe("popoverControls: side", () => {
   it("side is a select control", () => {
-    expect(popoverConfig.controls.side.type).toBe("select");
+    expect(popoverControls.side.type).toBe("select");
   });
 
   it("side options are ['top','bottom','left','right']", () => {
-    const ctrl = popoverConfig.controls.side;
+    const ctrl = popoverControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["top", "bottom", "left", "right"]);
   });
 
   it("side default is 'bottom'", () => {
-    expect(popoverConfig.controls.side.default).toBe("bottom");
+    expect(popoverControls.side.default).toBe("bottom");
   });
 
   it("every side option is a valid PopoverSide", () => {
-    const ctrl = popoverConfig.controls.side;
+    const ctrl = popoverControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_SIDES).toContain(opt as PopoverSide);
@@ -395,39 +398,39 @@ describe("popoverConfig.controls: side", () => {
   });
 });
 
-describe("popoverConfig.controls: title", () => {
+describe("popoverControls: title", () => {
   it("title is a text control", () => {
-    expect(popoverConfig.controls.title.type).toBe("text");
+    expect(popoverControls.title.type).toBe("text");
   });
 
   it("title default is 'Dimensions'", () => {
-    expect(popoverConfig.controls.title.default).toBe("Dimensions");
+    expect(popoverControls.title.default).toBe("Dimensions");
   });
 });
 
-describe("popoverConfig.controls: description", () => {
+describe("popoverControls: description", () => {
   it("description is a text control", () => {
-    expect(popoverConfig.controls.description.type).toBe("text");
+    expect(popoverControls.description.type).toBe("text");
   });
 
   it("description default is 'Set the dimensions for the layer.'", () => {
-    expect(popoverConfig.controls.description.default).toBe(
+    expect(popoverControls.description.default).toBe(
       "Set the dimensions for the layer.",
     );
   });
 });
 
-describe("popoverConfig.controls: width", () => {
+describe("popoverControls: width", () => {
   it("width is a number control", () => {
-    expect(popoverConfig.controls.width.type).toBe("number");
+    expect(popoverControls.width.type).toBe("number");
   });
 
   it("width default is 288", () => {
-    expect(popoverConfig.controls.width.default).toBe(288);
+    expect(popoverControls.width.default).toBe(288);
   });
 
   it("width min is 160", () => {
-    const ctrl = popoverConfig.controls.width;
+    const ctrl = popoverControls.width;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(160);
   });
@@ -514,7 +517,7 @@ describe("popoverConfig.snippet: non-default props are emitted", () => {
 
 describe("popoverConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = popoverConfig.controls.state;
+    const ctrl = popoverControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);
@@ -524,7 +527,7 @@ describe("popoverConfig.snippet: state options round-trip", () => {
 
 describe("popoverConfig.snippet: side options round-trip", () => {
   it("emits the correct side for every non-default side option", () => {
-    const ctrl = popoverConfig.controls.side;
+    const ctrl = popoverControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     const nonDefault = ctrl.options.filter((o) => o !== "bottom");
     for (const side of nonDefault) {

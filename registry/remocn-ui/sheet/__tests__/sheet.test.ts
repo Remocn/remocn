@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { sheetConfig } from "../config";
 import { type SheetState, sheetStyle, sheetStyleContext } from "../index";
 import { DEFAULT_DURATION, tweenSheetStyle } from "../use-sheet-transition";
+
+const sheetControls = schemaToControls(sheetConfig.controls);
 
 const VALID_STATES: readonly SheetState[] = ["opened", "closed"];
 
@@ -21,14 +24,14 @@ const ctx = sheetStyleContext(defaultLightTheme);
 
 describe("SheetState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -38,25 +41,25 @@ describe("SheetState union", () => {
   });
 });
 
-describe("sheetConfig.controls.state", () => {
+describe("sheetControls.state", () => {
   it("is a select control", () => {
-    expect(sheetConfig.controls.state.type).toBe("select");
+    expect(sheetControls.state.type).toBe("select");
   });
 
   it("has exactly the two SheetState options in order", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview showcases the panel", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the SheetState union", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -75,7 +78,7 @@ describe("sheetConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = sheetConfig.controls.state;
+    const control = sheetControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {
