@@ -4,14 +4,14 @@ import remocnIconsRegistry from "@/registry/remocn-icons/registry.json";
 export type MegaMenuItem = {
   label: string;
   href: string;
-  /** Ключ из registry/__index__, который играет в preview-панели при ховере строки. */
+  /** Key from registry/__index__ that plays in the preview panel while the row is hovered. */
   preview: string;
 };
 
 export type MegaMenuSection = {
-  /** href пункта NAV_LINKS, к которому привязана секция. */
+  /** href of the NAV_LINKS item this section belongs to. */
   href: string;
-  /** Ширина колонки списка в px; панель анимирует ширину между секциями. */
+  /** Width of the list column in px; the panel animates the width between sections. */
   listWidth: number;
   items: MegaMenuItem[];
 };
@@ -65,8 +65,8 @@ const SHADER_ITEMS: MegaMenuItem[] = shadersMeta.pages.map((slug) => ({
 }));
 
 /**
- * Курируемая выборка: весь каталог (100 иконок) в меню без скролла не влезает,
- * а каждая строка всё равно ведёт в галерею.
+ * A curated pick: the whole catalog (100 icons) does not fit the menu without
+ * scrolling, and every row leads to the gallery anyway.
  */
 const FEATURED_ICONS = [
   "icon-check",
