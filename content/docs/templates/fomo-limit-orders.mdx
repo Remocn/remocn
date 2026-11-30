@@ -86,15 +86,7 @@ Use short copy for the close-up interface shots.
 Audio is optional: provide `audioSrc` and `volume` for your own licensed soundtrack.
 The template is silent by default. Bundled Manrope works offline.
 
-## Compatibility and preview
+## Compatibility
 
 The registry ID `fomo-limit-orders`, the `FomoLimitOrders` export, and existing props
 remain supported. `OrderFlow` is the preferred export; existing imports do not break.
-
-```bash
-bun run studio:fomo
-bun run review:independent-templates --only=order-flow
-bun run render:independent-templates --only=order-flow
-```
-
-The independent render writes `out/order-flow.mp4`.
