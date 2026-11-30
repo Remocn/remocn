@@ -122,16 +122,7 @@ The template is silent by default; no reference audio is distributed.
 `motion.ts` owns the cut points and camera curve. `scenes/` contains the shots;
 `screens.tsx` contains the product demos. Animation is frame-driven and seek-safe.
 
-## Compatibility and preview
+## Compatibility
 
 The registry ID `launch-anything`, `LaunchAnything` export, media keys, and
 existing props remain supported. `ProductShowcase` is the preferred export.
-
-```bash
-bun run studio:launch-anything
-bun run review:independent-templates --only=product-showcase
-bun run render:independent-templates --only=product-showcase
-```
-
-The independent render writes `out/product-showcase.mp4`. The existing Studio
-entry includes controls for copy, colors, media, logos, screens, and audio.

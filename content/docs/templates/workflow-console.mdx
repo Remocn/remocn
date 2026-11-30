@@ -114,15 +114,7 @@ The default install is silent, self-contained, and needs no source MP4.
 All animation derives from the current frame. The 18 explicit sequences remain
 individually visible in Studio. The 480×270 design space scales uniformly.
 
-## Compatibility and preview
+## Compatibility
 
 Install with the registry ID `workflow-console` and import `WorkflowConsole`.
 The former X Ads MCP registry item has been renamed. The scene IDs remain stable.
-
-```bash
-bun run studio:workflow-console
-bun run review:independent-templates --only=workflow-console
-bun run render:independent-templates --only=workflow-console
-```
-
-The independent render writes `out/workflow-console.mp4`.

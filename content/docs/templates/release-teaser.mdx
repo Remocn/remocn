@@ -113,15 +113,3 @@ included. For another frame rate use `Math.round(16.016 * fps)` frames. The
 960×540 design space scales uniformly and letterboxes at other aspect ratios;
 it does not reflow to portrait. For embedded players, wire the viewer's motion
 preference to `reducedMotion` and disable autoplay when that preference is set.
-
-## Local preview
-
-```bash
-bun run studio:release-teaser
-bun run review:release-teaser
-bun run render:release-teaser
-```
-
-The review command captures 32 timeline samples, eight customization samples, and
-two repeated-seek checks under `out/release-teaser/`. The optional render command
-exports `out/release-teaser.mp4` through an atomic staging file.
