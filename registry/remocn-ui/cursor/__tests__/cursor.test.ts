@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { cursorConfig } from "../config";
 import {
   CLICK_FRAMES,
@@ -9,6 +10,8 @@ import {
   PRESS_FRAMES,
   ripplePhase,
 } from "../use-cursor-path";
+
+const cursorControls = schemaToControls(cursorConfig.controls);
 
 function pathAt(waypoints: CursorWaypoint[], raw: number, speed = 1) {
   return cursorPathAt(waypoints, raw, { speed });
@@ -492,51 +495,51 @@ describe("cursorPathAt: three waypoints — segment selection", () => {
   });
 });
 
-describe("cursorConfig.controls: variant", () => {
+describe("cursorControls: variant", () => {
   it("variant is a select control", () => {
-    expect(cursorConfig.controls.variant.type).toBe("select");
+    expect(cursorControls.variant.type).toBe("select");
   });
 
   it("variant options are ['arrow', 'pointer']", () => {
-    const ctrl = cursorConfig.controls.variant;
+    const ctrl = cursorControls.variant;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["arrow", "pointer"]);
   });
 
   it("variant default is 'arrow'", () => {
-    expect(cursorConfig.controls.variant.default).toBe("arrow");
+    expect(cursorControls.variant.default).toBe("arrow");
   });
 });
 
-describe("cursorConfig.controls: size", () => {
+describe("cursorControls: size", () => {
   it("size is a number control", () => {
-    expect(cursorConfig.controls.size.type).toBe("number");
+    expect(cursorControls.size.type).toBe("number");
   });
 
   it("size default is 28", () => {
-    expect(cursorConfig.controls.size.default).toBe(28);
+    expect(cursorControls.size.default).toBe(28);
   });
 
   it("size min is 16", () => {
-    const ctrl = cursorConfig.controls.size;
+    const ctrl = cursorControls.size;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(16);
   });
 
   it("size max is 64", () => {
-    const ctrl = cursorConfig.controls.size;
+    const ctrl = cursorControls.size;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.max).toBe(64);
   });
 });
 
-describe("cursorConfig.controls: rippleColor", () => {
+describe("cursorControls: rippleColor", () => {
   it("rippleColor is a color control", () => {
-    expect(cursorConfig.controls.rippleColor.type).toBe("color");
+    expect(cursorControls.rippleColor.type).toBe("color");
   });
 
   it("rippleColor default is '#171717'", () => {
-    expect(cursorConfig.controls.rippleColor.default).toBe("#171717");
+    expect(cursorControls.rippleColor.default).toBe("#171717");
   });
 });
 

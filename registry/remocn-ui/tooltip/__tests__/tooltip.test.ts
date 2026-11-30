@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { tooltipConfig } from "../config";
 import { type TooltipSide, type TooltipState, tooltipStyle } from "../index";
 import { DEFAULT_DURATION, tweenTooltipStyle } from "../use-tooltip-transition";
+
+const tooltipControls = schemaToControls(tooltipConfig.controls);
 
 const VALID_STATES: readonly TooltipState[] = ["hidden", "visible"];
 const VALID_SIDES: readonly TooltipSide[] = ["top", "bottom", "left", "right"];
@@ -344,23 +347,23 @@ describe("resolveTooltipTransition: speed contract", () => {
   });
 });
 
-describe("tooltipConfig.controls: state", () => {
+describe("tooltipControls: state", () => {
   it("state is a select control", () => {
-    expect(tooltipConfig.controls.state.type).toBe("select");
+    expect(tooltipControls.state.type).toBe("select");
   });
 
   it("state options are ['hidden', 'visible']", () => {
-    const ctrl = tooltipConfig.controls.state;
+    const ctrl = tooltipControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["hidden", "visible"]);
   });
 
   it("state default is 'visible' (shows the resting tooltip in the preview)", () => {
-    expect(tooltipConfig.controls.state.default).toBe("visible");
+    expect(tooltipControls.state.default).toBe("visible");
   });
 
   it("every state option is a valid TooltipState", () => {
-    const ctrl = tooltipConfig.controls.state;
+    const ctrl = tooltipControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as TooltipState);
@@ -368,23 +371,23 @@ describe("tooltipConfig.controls: state", () => {
   });
 });
 
-describe("tooltipConfig.controls: side", () => {
+describe("tooltipControls: side", () => {
   it("side is a select control", () => {
-    expect(tooltipConfig.controls.side.type).toBe("select");
+    expect(tooltipControls.side.type).toBe("select");
   });
 
   it("side options are ['top', 'bottom', 'left', 'right']", () => {
-    const ctrl = tooltipConfig.controls.side;
+    const ctrl = tooltipControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["top", "bottom", "left", "right"]);
   });
 
   it("side default is 'top'", () => {
-    expect(tooltipConfig.controls.side.default).toBe("top");
+    expect(tooltipControls.side.default).toBe("top");
   });
 
   it("every side option is a valid TooltipSide", () => {
-    const ctrl = tooltipConfig.controls.side;
+    const ctrl = tooltipControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_SIDES).toContain(opt as TooltipSide);
@@ -392,13 +395,13 @@ describe("tooltipConfig.controls: side", () => {
   });
 });
 
-describe("tooltipConfig.controls: label", () => {
+describe("tooltipControls: label", () => {
   it("label is a text control", () => {
-    expect(tooltipConfig.controls.label.type).toBe("text");
+    expect(tooltipControls.label.type).toBe("text");
   });
 
   it("label default is 'Add to library'", () => {
-    expect(tooltipConfig.controls.label.default).toBe("Add to library");
+    expect(tooltipControls.label.default).toBe("Add to library");
   });
 });
 
@@ -475,7 +478,7 @@ describe("tooltipConfig.snippet: non-default props are emitted", () => {
 
 describe("tooltipConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = tooltipConfig.controls.state;
+    const ctrl = tooltipControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);
@@ -485,7 +488,7 @@ describe("tooltipConfig.snippet: state options round-trip", () => {
 
 describe("tooltipConfig.snippet: side options round-trip", () => {
   it("emits the correct side for every non-default side option", () => {
-    const ctrl = tooltipConfig.controls.side;
+    const ctrl = tooltipControls.side;
     if (ctrl.type !== "select") throw new Error("expected select");
     const nonDefault = ctrl.options.filter((o) => o !== "top");
     for (const side of nonDefault) {

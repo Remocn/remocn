@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { dropdownMenuItemConfig } from "../config";
 import {
@@ -10,6 +11,10 @@ import {
   DEFAULT_DURATION,
   tweenDropdownMenuItemStyle,
 } from "../use-dropdown-menu-item-transition";
+
+const dropdownMenuItemControls = schemaToControls(
+  dropdownMenuItemConfig.controls,
+);
 
 const VALID_STATES: readonly DropdownMenuItemState[] = [
   "idle",
@@ -29,14 +34,14 @@ const ctx = dropdownMenuItemStyleContext(defaultLightTheme);
 
 describe("DropdownMenuItemState union", () => {
   it("contains exactly the three documented states", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["idle", "hover", "press"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(3);
@@ -46,25 +51,25 @@ describe("DropdownMenuItemState union", () => {
   });
 });
 
-describe("dropdownMenuItemConfig.controls.state", () => {
+describe("dropdownMenuItemControls.state", () => {
   it("is a select control", () => {
-    expect(dropdownMenuItemConfig.controls.state.type).toBe("select");
+    expect(dropdownMenuItemControls.state.type).toBe("select");
   });
 
   it("has exactly the three DropdownMenuItemState options in order", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["idle", "hover", "press"]);
   });
 
   it("defaults to 'hover' so the preview shows the highlighted row", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     expect(control.default).toBe("hover");
   });
 
   it("every option is a member of the DropdownMenuItemState union", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -87,7 +92,7 @@ describe("dropdownMenuItemConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = dropdownMenuItemConfig.controls.state;
+    const control = dropdownMenuItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

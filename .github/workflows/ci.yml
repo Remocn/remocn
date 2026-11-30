@@ -16,13 +16,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run typecheck
-      # TODO: make blocking once the 14 pre-existing failures documented in
-      # PR #61 (12 remocn-ui suites + 2 real source bugs) are fixed.
+      # Includes lib/docs-meta.test.ts, which guards the registry <-> docs
+      # contract the remocn skill reads at runtime.
       - run: bun run test
-        continue-on-error: true
-      # Blocking on its own, because the suite above is not. Guards the
-      # registry <-> docs contract the remocn skill reads at runtime.
-      - run: bun test lib/docs-meta.test.ts
       # Component tests in jsdom (vitest), kept out of `bun test` by bunfig.toml.
       - run: bun run test:dom
       - run: bun run registry:check

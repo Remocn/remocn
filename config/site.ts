@@ -89,7 +89,7 @@ export function externalLinkProps(link: NavLink, cta: CtaId) {
   };
 }
 
-// Единый источник топ-навигации для landing / sponsors / docs.
+// Single source of the top navigation for landing / sponsors / docs.
 export const NAV_LINKS: NavLink[] = [
   // Every docs page highlights Docs, Components and Templates included.
   {

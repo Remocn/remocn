@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { inputConfig } from "../config";
 import { type InputState, inputStyle, inputStyleContext } from "../index";
 import { tweenInputStyle } from "../use-input-transition";
+
+const inputControls = schemaToControls(inputConfig.controls);
 
 const VALID_STATES: readonly InputState[] = [
   "idle",
@@ -26,7 +29,7 @@ const snippet = (values: SnippetValues): string =>
 
 describe("InputState union", () => {
   it("contains exactly the six documented states", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual([
@@ -40,7 +43,7 @@ describe("InputState union", () => {
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(6);
@@ -50,13 +53,13 @@ describe("InputState union", () => {
   });
 });
 
-describe("inputConfig.controls.state", () => {
+describe("inputControls.state", () => {
   it("is a select control", () => {
-    expect(inputConfig.controls.state.type).toBe("select");
+    expect(inputControls.state.type).toBe("select");
   });
 
   it("has exactly the six InputState options in order", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual([
@@ -70,12 +73,12 @@ describe("inputConfig.controls.state", () => {
   });
 
   it("defaults to 'typing' so the preview shows the caret + revealed value", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     expect(control.default).toBe("typing");
   });
 
   it("every option is a member of the InputState union", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -110,7 +113,7 @@ describe("inputConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = inputConfig.controls.state;
+    const control = inputControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

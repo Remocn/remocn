@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { skeletonConfig } from "../config";
 import {
@@ -10,6 +11,8 @@ import {
   DEFAULT_DURATION,
   tweenSkeletonStyle,
 } from "../use-skeleton-transition";
+
+const skeletonControls = schemaToControls(skeletonConfig.controls);
 
 const VALID_STATES: readonly SkeletonState[] = ["loading", "loaded"];
 const VALID_LAYOUTS: readonly SkeletonLayout[] = ["lines", "card"];
@@ -374,23 +377,23 @@ describe("resolveSkeletonTransition: speed contract", () => {
   });
 });
 
-describe("skeletonConfig.controls: state", () => {
+describe("skeletonControls: state", () => {
   it("state is a select control", () => {
-    expect(skeletonConfig.controls.state.type).toBe("select");
+    expect(skeletonControls.state.type).toBe("select");
   });
 
   it("state options are ['loading', 'loaded']", () => {
-    const ctrl = skeletonConfig.controls.state;
+    const ctrl = skeletonControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["loading", "loaded"]);
   });
 
   it("state default is 'loading' (shows live shimmer in preview)", () => {
-    expect(skeletonConfig.controls.state.default).toBe("loading");
+    expect(skeletonControls.state.default).toBe("loading");
   });
 
   it("every state option is a valid SkeletonState", () => {
-    const ctrl = skeletonConfig.controls.state;
+    const ctrl = skeletonControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as SkeletonState);
@@ -398,23 +401,23 @@ describe("skeletonConfig.controls: state", () => {
   });
 });
 
-describe("skeletonConfig.controls: layout", () => {
+describe("skeletonControls: layout", () => {
   it("layout is a select control", () => {
-    expect(skeletonConfig.controls.layout.type).toBe("select");
+    expect(skeletonControls.layout.type).toBe("select");
   });
 
   it("layout options are ['lines', 'card']", () => {
-    const ctrl = skeletonConfig.controls.layout;
+    const ctrl = skeletonControls.layout;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["lines", "card"]);
   });
 
   it("layout default is 'card'", () => {
-    expect(skeletonConfig.controls.layout.default).toBe("card");
+    expect(skeletonControls.layout.default).toBe("card");
   });
 
   it("every layout option is a valid SkeletonLayout", () => {
-    const ctrl = skeletonConfig.controls.layout;
+    const ctrl = skeletonControls.layout;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_LAYOUTS).toContain(opt as SkeletonLayout);
@@ -468,7 +471,7 @@ describe("skeletonConfig.snippet: non-default props are emitted", () => {
 
 describe("skeletonConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = skeletonConfig.controls.state;
+    const ctrl = skeletonControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);
@@ -478,7 +481,7 @@ describe("skeletonConfig.snippet: state options round-trip", () => {
 
 describe("skeletonConfig.snippet: layout options round-trip", () => {
   it("emits the correct layout for every non-default layout option", () => {
-    const ctrl = skeletonConfig.controls.layout;
+    const ctrl = skeletonControls.layout;
     if (ctrl.type !== "select") throw new Error("expected select");
     const nonDefault = ctrl.options.filter((o) => o !== "lines");
     for (const layout of nonDefault) {

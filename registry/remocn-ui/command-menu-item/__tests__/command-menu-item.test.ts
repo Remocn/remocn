@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultDarkTheme, defaultLightTheme } from "@/lib/remocn-ui";
 import { commandMenuItemConfig } from "../config";
 import {
@@ -10,6 +11,10 @@ import {
   DEFAULT_DURATION,
   tweenCommandMenuItemStyle,
 } from "../use-command-menu-item-transition";
+
+const commandMenuItemControls = schemaToControls(
+  commandMenuItemConfig.controls,
+);
 
 const VALID_STATES: readonly CommandMenuItemState[] = [
   "idle",
@@ -347,23 +352,23 @@ describe("tweenCommandMenuItemStyle: all four fields are present in the result",
   });
 });
 
-describe("commandMenuItemConfig.controls: state", () => {
+describe("commandMenuItemControls: state", () => {
   it("state is a select control", () => {
-    expect(commandMenuItemConfig.controls.state.type).toBe("select");
+    expect(commandMenuItemControls.state.type).toBe("select");
   });
 
   it("state options are ['idle','hover','press','selected']", () => {
-    const ctrl = commandMenuItemConfig.controls.state;
+    const ctrl = commandMenuItemControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["idle", "hover", "press", "selected"]);
   });
 
   it("state default is 'selected'", () => {
-    expect(commandMenuItemConfig.controls.state.default).toBe("selected");
+    expect(commandMenuItemControls.state.default).toBe("selected");
   });
 
   it("every state option is a valid CommandMenuItemState", () => {
-    const ctrl = commandMenuItemConfig.controls.state;
+    const ctrl = commandMenuItemControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as CommandMenuItemState);
@@ -371,33 +376,33 @@ describe("commandMenuItemConfig.controls: state", () => {
   });
 });
 
-describe("commandMenuItemConfig.controls: icon", () => {
+describe("commandMenuItemControls: icon", () => {
   it("icon is a select control", () => {
-    expect(commandMenuItemConfig.controls.icon.type).toBe("select");
+    expect(commandMenuItemControls.icon.type).toBe("select");
   });
 
   it("icon options are ['search','settings','user','file']", () => {
-    const ctrl = commandMenuItemConfig.controls.icon;
+    const ctrl = commandMenuItemControls.icon;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["search", "settings", "user", "file"]);
   });
 
   it("icon default is 'settings'", () => {
-    expect(commandMenuItemConfig.controls.icon.default).toBe("settings");
+    expect(commandMenuItemControls.icon.default).toBe("settings");
   });
 });
 
-describe("commandMenuItemConfig.controls: label and shortcut", () => {
+describe("commandMenuItemControls: label and shortcut", () => {
   it("label is a text control", () => {
-    expect(commandMenuItemConfig.controls.label.type).toBe("text");
+    expect(commandMenuItemControls.label.type).toBe("text");
   });
 
   it("label default is 'Settings'", () => {
-    expect(commandMenuItemConfig.controls.label.default).toBe("Settings");
+    expect(commandMenuItemControls.label.default).toBe("Settings");
   });
 
   it("shortcut is a text control", () => {
-    expect(commandMenuItemConfig.controls.shortcut.type).toBe("text");
+    expect(commandMenuItemControls.shortcut.type).toBe("text");
   });
 });
 
@@ -479,7 +484,7 @@ describe("commandMenuItemConfig.snippet: non-default props are emitted", () => {
 
 describe("commandMenuItemConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = commandMenuItemConfig.controls.state;
+    const ctrl = commandMenuItemControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

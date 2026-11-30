@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { defaultDarkTheme, defaultLightTheme } from "@/lib/remocn-ui";
 import { toastConfig } from "../config";
@@ -9,6 +10,8 @@ import {
   toastStyleContext,
 } from "../index";
 import { DEFAULT_DURATION, tweenToastStyle } from "../use-toast-transition";
+
+const toastControls = schemaToControls(toastConfig.controls);
 
 const VALID_STATES: readonly ToastState[] = ["hidden", "visible"];
 const VALID_VARIANTS: readonly ToastVariant[] = ["default", "success", "error"];
@@ -393,23 +396,23 @@ describe("resolveToastTransition: speed contract", () => {
   });
 });
 
-describe("toastConfig.controls: state", () => {
+describe("toastControls: state", () => {
   it("state is a select control", () => {
-    expect(toastConfig.controls.state.type).toBe("select");
+    expect(toastControls.state.type).toBe("select");
   });
 
   it("state options are ['hidden', 'visible']", () => {
-    const ctrl = toastConfig.controls.state;
+    const ctrl = toastControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["hidden", "visible"]);
   });
 
   it("state default is 'visible' (shows the resting toast in the preview)", () => {
-    expect(toastConfig.controls.state.default).toBe("visible");
+    expect(toastControls.state.default).toBe("visible");
   });
 
   it("every state option is a valid ToastState", () => {
-    const ctrl = toastConfig.controls.state;
+    const ctrl = toastControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as ToastState);
@@ -417,23 +420,23 @@ describe("toastConfig.controls: state", () => {
   });
 });
 
-describe("toastConfig.controls: variant", () => {
+describe("toastControls: variant", () => {
   it("variant is a select control", () => {
-    expect(toastConfig.controls.variant.type).toBe("select");
+    expect(toastControls.variant.type).toBe("select");
   });
 
   it("variant options are ['default', 'success', 'error']", () => {
-    const ctrl = toastConfig.controls.variant;
+    const ctrl = toastControls.variant;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["default", "success", "error"]);
   });
 
   it("variant default is 'success'", () => {
-    expect(toastConfig.controls.variant.default).toBe("success");
+    expect(toastControls.variant.default).toBe("success");
   });
 
   it("every variant option is a valid ToastVariant", () => {
-    const ctrl = toastConfig.controls.variant;
+    const ctrl = toastControls.variant;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_VARIANTS).toContain(opt as ToastVariant);
@@ -441,17 +444,17 @@ describe("toastConfig.controls: variant", () => {
   });
 });
 
-describe("toastConfig.controls: title and description", () => {
+describe("toastControls: title and description", () => {
   it("title is a text control", () => {
-    expect(toastConfig.controls.title.type).toBe("text");
+    expect(toastControls.title.type).toBe("text");
   });
 
   it("description is a text control", () => {
-    expect(toastConfig.controls.description.type).toBe("text");
+    expect(toastControls.description.type).toBe("text");
   });
 
   it("title default is 'Changes saved'", () => {
-    expect(toastConfig.controls.title.default).toBe("Changes saved");
+    expect(toastControls.title.default).toBe("Changes saved");
   });
 });
 
@@ -532,7 +535,7 @@ describe("toastConfig.snippet: non-default props are emitted", () => {
 
 describe("toastConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = toastConfig.controls.state;
+    const ctrl = toastControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

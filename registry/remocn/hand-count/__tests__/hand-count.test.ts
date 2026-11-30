@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 
 import { handCountConfig } from "../config";
 import {
@@ -286,8 +287,8 @@ describe("handCountConfig", () => {
     expect(fits(24, 6)).toBe(false);
   });
 
-  it("exposes ease as the two the component accepts", () => {
-    const ease = handCountConfig.controls.ease;
+  it("exposes ease as the three the component accepts", () => {
+    const ease = schemaToControls(handCountConfig.controls).ease;
     if (ease.type !== "select") {
       throw new Error("ease is not a select control");
     }

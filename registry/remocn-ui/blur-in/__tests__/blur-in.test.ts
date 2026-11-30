@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { blurInConfig } from "../config";
 import {
   type BlurInDirection,
@@ -7,6 +8,8 @@ import {
   blurInStyleContext,
 } from "../index";
 import { tweenBlurInStyle } from "../use-blur-in-transition";
+
+const blurInControls = schemaToControls(blurInConfig.controls);
 
 const VALID_STATES: readonly BlurInState[] = ["hidden", "revealed"];
 
@@ -29,14 +32,14 @@ const snippet = (values: SnippetValues): string =>
 
 describe("BlurInState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = blurInConfig.controls.state;
+    const control = blurInControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["hidden", "revealed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = blurInConfig.controls.state;
+    const control = blurInControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -46,26 +49,26 @@ describe("BlurInState union", () => {
   });
 });
 
-describe("blurInConfig.controls.state", () => {
+describe("blurInControls.state", () => {
   it("is a select control", () => {
-    expect(blurInConfig.controls.state.type).toBe("select");
+    expect(blurInControls.state.type).toBe("select");
   });
 
   it("has exactly the two BlurInState options in order", () => {
-    const control = blurInConfig.controls.state;
+    const control = blurInControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["hidden", "revealed"]);
   });
 
   it("defaults to 'revealed' so the preview shows the settled child", () => {
-    expect(blurInConfig.controls.state.default).toBe("revealed");
+    expect(blurInControls.state.default).toBe("revealed");
   });
 });
 
-describe("blurInConfig.controls.direction", () => {
+describe("blurInControls.direction", () => {
   it("is a select with the four directions, default 'up'", () => {
-    const control = blurInConfig.controls.direction;
+    const control = blurInControls.direction;
     if (control.type !== "select")
       throw new Error("direction control must be a select");
     expect(control.options).toEqual(["up", "down", "left", "right"]);
@@ -73,9 +76,9 @@ describe("blurInConfig.controls.direction", () => {
   });
 });
 
-describe("blurInConfig.controls numeric knobs", () => {
+describe("blurInControls numeric knobs", () => {
   it("blur defaults to 8 within [0, 40]", () => {
-    const control = blurInConfig.controls.blur;
+    const control = blurInControls.blur;
     if (control.type !== "number")
       throw new Error("blur control must be a number");
     expect(control.default).toBe(8);
@@ -84,7 +87,7 @@ describe("blurInConfig.controls numeric knobs", () => {
   });
 
   it("distance defaults to 12 within [0, 80]", () => {
-    const control = blurInConfig.controls.distance;
+    const control = blurInControls.distance;
     if (control.type !== "number")
       throw new Error("distance control must be a number");
     expect(control.default).toBe(12);

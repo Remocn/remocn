@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { dialogConfig } from "../config";
 import { type DialogState, dialogStyle, dialogStyleContext } from "../index";
 import { DEFAULT_DURATION, tweenDialogStyle } from "../use-dialog-transition";
+
+const dialogControls = schemaToControls(dialogConfig.controls);
 
 const VALID_STATES: readonly DialogState[] = ["opened", "closed"];
 
@@ -21,14 +24,14 @@ const ctx = dialogStyleContext(defaultLightTheme);
 
 describe("DialogState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -38,25 +41,25 @@ describe("DialogState union", () => {
   });
 });
 
-describe("dialogConfig.controls.state", () => {
+describe("dialogControls.state", () => {
   it("is a select control", () => {
-    expect(dialogConfig.controls.state.type).toBe("select");
+    expect(dialogControls.state.type).toBe("select");
   });
 
   it("has exactly the two DialogState options in order", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview showcases the popup", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the DialogState union", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -75,7 +78,7 @@ describe("dialogConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = dialogConfig.controls.state;
+    const control = dialogControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

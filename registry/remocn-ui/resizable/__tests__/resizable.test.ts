@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultDarkTheme, defaultLightTheme } from "@/lib/remocn-ui";
 import { resizableConfig } from "../config";
 import {
@@ -13,6 +14,8 @@ import {
   resizableStyleAt,
   tweenResizableStyle,
 } from "../use-resizable-transition";
+
+const resizableControls = schemaToControls(resizableConfig.controls);
 
 const VALID_HANDLE_STATES: readonly ResizableHandleState[] = [
   "idle",
@@ -562,35 +565,35 @@ describe("resizableStyleAt: custom defaultDuration override", () => {
   });
 });
 
-describe("resizableConfig.controls: ratio", () => {
+describe("resizableControls: ratio", () => {
   it("ratio is a number control", () => {
-    expect(resizableConfig.controls.ratio.type).toBe("number");
+    expect(resizableControls.ratio.type).toBe("number");
   });
   it("ratio default is 0.5", () => {
-    expect(resizableConfig.controls.ratio.default).toBe(0.5);
+    expect(resizableControls.ratio.default).toBe(0.5);
   });
   it("ratio min=0, max=1", () => {
-    const ctrl = resizableConfig.controls.ratio;
+    const ctrl = resizableControls.ratio;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(0);
     expect(ctrl.max).toBe(1);
   });
 });
 
-describe("resizableConfig.controls: handleState", () => {
+describe("resizableControls: handleState", () => {
   it("handleState is a select control", () => {
-    expect(resizableConfig.controls.handleState.type).toBe("select");
+    expect(resizableControls.handleState.type).toBe("select");
   });
   it("handleState options are ['idle', 'hover', 'press']", () => {
-    const ctrl = resizableConfig.controls.handleState;
+    const ctrl = resizableControls.handleState;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["idle", "hover", "press"]);
   });
   it("handleState default is 'idle'", () => {
-    expect(resizableConfig.controls.handleState.default).toBe("idle");
+    expect(resizableControls.handleState.default).toBe("idle");
   });
   it("every handleState option is a valid ResizableHandleState", () => {
-    const ctrl = resizableConfig.controls.handleState;
+    const ctrl = resizableControls.handleState;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_HANDLE_STATES).toContain(opt as ResizableHandleState);
@@ -598,18 +601,18 @@ describe("resizableConfig.controls: handleState", () => {
   });
 });
 
-describe("resizableConfig.controls: direction", () => {
+describe("resizableControls: direction", () => {
   it("direction is a select control", () => {
-    expect(resizableConfig.controls.direction.type).toBe("select");
+    expect(resizableControls.direction.type).toBe("select");
   });
   it("direction options include 'horizontal' and 'vertical'", () => {
-    const ctrl = resizableConfig.controls.direction;
+    const ctrl = resizableControls.direction;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toContain("horizontal");
     expect(ctrl.options).toContain("vertical");
   });
   it("direction default is 'horizontal'", () => {
-    expect(resizableConfig.controls.direction.default).toBe("horizontal");
+    expect(resizableControls.direction.default).toBe("horizontal");
   });
 });
 
@@ -668,7 +671,7 @@ describe("resizableConfig.snippet: non-default props are emitted", () => {
 
 describe("resizableConfig.snippet: handleState options round-trip", () => {
   it("emits correct handleState for every non-default option", () => {
-    const ctrl = resizableConfig.controls.handleState;
+    const ctrl = resizableControls.handleState;
     if (ctrl.type !== "select") throw new Error("expected select");
     const nonDefault = ctrl.options.filter((o) => o !== "idle");
     for (const handleState of nonDefault) {

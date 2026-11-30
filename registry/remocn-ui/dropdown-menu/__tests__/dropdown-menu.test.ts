@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { dropdownMenuConfig } from "../config";
 import {
@@ -10,6 +11,8 @@ import {
   DEFAULT_DURATION,
   tweenDropdownMenuStyle,
 } from "../use-dropdown-menu-transition";
+
+const dropdownMenuControls = schemaToControls(dropdownMenuConfig.controls);
 
 const VALID_STATES: readonly DropdownMenuState[] = ["opened", "closed"];
 
@@ -26,14 +29,14 @@ const ctx = dropdownMenuStyleContext(defaultLightTheme);
 
 describe("DropdownMenuState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -43,25 +46,25 @@ describe("DropdownMenuState union", () => {
   });
 });
 
-describe("dropdownMenuConfig.controls.state", () => {
+describe("dropdownMenuControls.state", () => {
   it("is a select control", () => {
-    expect(dropdownMenuConfig.controls.state.type).toBe("select");
+    expect(dropdownMenuControls.state.type).toBe("select");
   });
 
   it("has exactly the two DropdownMenuState options in order", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview shows the panel", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the DropdownMenuState union", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -80,7 +83,7 @@ describe("dropdownMenuConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = dropdownMenuConfig.controls.state;
+    const control = dropdownMenuControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { defaultDarkTheme, defaultLightTheme, easings } from "@/lib/remocn-ui";
 import { commandMenuConfig } from "../config";
@@ -13,6 +14,8 @@ import {
   DEFAULT_DURATION,
   tweenCommandMenuStyle,
 } from "../use-command-menu-transition";
+
+const commandMenuControls = schemaToControls(commandMenuConfig.controls);
 
 const VALID_STATES: readonly CommandMenuState[] = ["opened", "closed"];
 
@@ -553,23 +556,23 @@ describe("resolveCommandMenuTransition: speed contract", () => {
   });
 });
 
-describe("commandMenuConfig.controls: state", () => {
+describe("commandMenuControls: state", () => {
   it("state is a select control", () => {
-    expect(commandMenuConfig.controls.state.type).toBe("select");
+    expect(commandMenuControls.state.type).toBe("select");
   });
 
   it("state options are ['opened','closed']", () => {
-    const ctrl = commandMenuConfig.controls.state;
+    const ctrl = commandMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["opened", "closed"]);
   });
 
   it("state default is 'opened'", () => {
-    expect(commandMenuConfig.controls.state.default).toBe("opened");
+    expect(commandMenuControls.state.default).toBe("opened");
   });
 
   it("every state option is a valid CommandMenuState", () => {
-    const ctrl = commandMenuConfig.controls.state;
+    const ctrl = commandMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as CommandMenuState);
@@ -577,41 +580,41 @@ describe("commandMenuConfig.controls: state", () => {
   });
 });
 
-describe("commandMenuConfig.controls: query", () => {
+describe("commandMenuControls: query", () => {
   it("query is a text control", () => {
-    expect(commandMenuConfig.controls.query.type).toBe("text");
+    expect(commandMenuControls.query.type).toBe("text");
   });
 
   it("query default is empty string", () => {
-    expect(commandMenuConfig.controls.query.default).toBe("");
+    expect(commandMenuControls.query.default).toBe("");
   });
 });
 
-describe("commandMenuConfig.controls: revealCount", () => {
+describe("commandMenuControls: revealCount", () => {
   it("revealCount is a number control", () => {
-    expect(commandMenuConfig.controls.revealCount.type).toBe("number");
+    expect(commandMenuControls.revealCount.type).toBe("number");
   });
 
   it("revealCount default is 0", () => {
-    expect(commandMenuConfig.controls.revealCount.default).toBe(0);
+    expect(commandMenuControls.revealCount.default).toBe(0);
   });
 
   it("revealCount min is 0", () => {
-    const ctrl = commandMenuConfig.controls.revealCount;
+    const ctrl = commandMenuControls.revealCount;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(0);
   });
 });
 
-describe("commandMenuConfig.controls: selectedIndex and highlightedIndex", () => {
+describe("commandMenuControls: selectedIndex and highlightedIndex", () => {
   it("selectedIndex is a number control with default -1", () => {
-    expect(commandMenuConfig.controls.selectedIndex.type).toBe("number");
-    expect(commandMenuConfig.controls.selectedIndex.default).toBe(-1);
+    expect(commandMenuControls.selectedIndex.type).toBe("number");
+    expect(commandMenuControls.selectedIndex.default).toBe(-1);
   });
 
   it("highlightedIndex is a number control with default 0", () => {
-    expect(commandMenuConfig.controls.highlightedIndex.type).toBe("number");
-    expect(commandMenuConfig.controls.highlightedIndex.default).toBe(0);
+    expect(commandMenuControls.highlightedIndex.type).toBe("number");
+    expect(commandMenuControls.highlightedIndex.default).toBe(0);
   });
 });
 
@@ -691,7 +694,7 @@ describe("commandMenuConfig.snippet: non-default props are emitted", () => {
 
 describe("commandMenuConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = commandMenuConfig.controls.state;
+    const ctrl = commandMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { defaultDarkTheme, defaultLightTheme, easings } from "@/lib/remocn-ui";
 import { contextMenuConfig } from "../config";
@@ -12,6 +13,8 @@ import {
   DEFAULT_DURATION,
   tweenContextMenuStyle,
 } from "../use-context-menu-transition";
+
+const contextMenuControls = schemaToControls(contextMenuConfig.controls);
 
 const VALID_STATES: readonly ContextMenuState[] = ["opened", "closed"];
 
@@ -378,23 +381,23 @@ describe("resolveContextMenuTransition: speed contract", () => {
   });
 });
 
-describe("contextMenuConfig.controls: state", () => {
+describe("contextMenuControls: state", () => {
   it("state is a select control", () => {
-    expect(contextMenuConfig.controls.state.type).toBe("select");
+    expect(contextMenuControls.state.type).toBe("select");
   });
 
   it("state options are ['opened','closed']", () => {
-    const ctrl = contextMenuConfig.controls.state;
+    const ctrl = contextMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["opened", "closed"]);
   });
 
   it("state default is 'opened' (shows the revealed menu in preview)", () => {
-    expect(contextMenuConfig.controls.state.default).toBe("opened");
+    expect(contextMenuControls.state.default).toBe("opened");
   });
 
   it("every state option is a valid ContextMenuState", () => {
-    const ctrl = contextMenuConfig.controls.state;
+    const ctrl = contextMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as ContextMenuState);
@@ -402,17 +405,17 @@ describe("contextMenuConfig.controls: state", () => {
   });
 });
 
-describe("contextMenuConfig.controls: highlightedIndex", () => {
+describe("contextMenuControls: highlightedIndex", () => {
   it("highlightedIndex is a number control", () => {
-    expect(contextMenuConfig.controls.highlightedIndex.type).toBe("number");
+    expect(contextMenuControls.highlightedIndex.type).toBe("number");
   });
 
   it("highlightedIndex default is 1 (second row pre-highlighted)", () => {
-    expect(contextMenuConfig.controls.highlightedIndex.default).toBe(1);
+    expect(contextMenuControls.highlightedIndex.default).toBe(1);
   });
 
   it("highlightedIndex min is -1", () => {
-    const ctrl = contextMenuConfig.controls.highlightedIndex;
+    const ctrl = contextMenuControls.highlightedIndex;
     if (ctrl.type !== "number") throw new Error("expected number");
     expect(ctrl.min).toBe(-1);
   });
@@ -473,7 +476,7 @@ describe("contextMenuConfig.snippet: non-default props are emitted", () => {
 
 describe("contextMenuConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = contextMenuConfig.controls.state;
+    const ctrl = contextMenuControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

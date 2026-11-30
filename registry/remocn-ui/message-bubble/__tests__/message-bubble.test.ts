@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import type { Step } from "@/lib/remocn-ui";
 import { defaultDarkTheme, defaultLightTheme } from "@/lib/remocn-ui";
 import { messageBubbleConfig } from "../config";
@@ -13,6 +14,8 @@ import {
   DEFAULT_DURATION,
   tweenMessageBubbleStyle,
 } from "../use-message-bubble-transition";
+
+const messageBubbleControls = schemaToControls(messageBubbleConfig.controls);
 
 const VALID_STATES: readonly MessageBubbleState[] = ["hidden", "visible"];
 const VALID_VARIANTS: readonly MessageBubbleVariant[] = [
@@ -452,23 +455,23 @@ describe("resolveMessageBubbleTransition: speed contract", () => {
   });
 });
 
-describe("messageBubbleConfig.controls: variant", () => {
+describe("messageBubbleControls: variant", () => {
   it("variant is a select control", () => {
-    expect(messageBubbleConfig.controls.variant.type).toBe("select");
+    expect(messageBubbleControls.variant.type).toBe("select");
   });
 
   it("variant options are ['incoming', 'outgoing']", () => {
-    const ctrl = messageBubbleConfig.controls.variant;
+    const ctrl = messageBubbleControls.variant;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["incoming", "outgoing"]);
   });
 
   it("variant default is 'incoming'", () => {
-    expect(messageBubbleConfig.controls.variant.default).toBe("incoming");
+    expect(messageBubbleControls.variant.default).toBe("incoming");
   });
 
   it("every variant option is a valid MessageBubbleVariant", () => {
-    const ctrl = messageBubbleConfig.controls.variant;
+    const ctrl = messageBubbleControls.variant;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_VARIANTS).toContain(opt as MessageBubbleVariant);
@@ -476,23 +479,23 @@ describe("messageBubbleConfig.controls: variant", () => {
   });
 });
 
-describe("messageBubbleConfig.controls: state", () => {
+describe("messageBubbleControls: state", () => {
   it("state is a select control", () => {
-    expect(messageBubbleConfig.controls.state.type).toBe("select");
+    expect(messageBubbleControls.state.type).toBe("select");
   });
 
   it("state options are ['hidden', 'visible']", () => {
-    const ctrl = messageBubbleConfig.controls.state;
+    const ctrl = messageBubbleControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     expect(ctrl.options).toEqual(["hidden", "visible"]);
   });
 
   it("state default is 'visible'", () => {
-    expect(messageBubbleConfig.controls.state.default).toBe("visible");
+    expect(messageBubbleControls.state.default).toBe("visible");
   });
 
   it("every state option is a valid MessageBubbleState", () => {
-    const ctrl = messageBubbleConfig.controls.state;
+    const ctrl = messageBubbleControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const opt of ctrl.options) {
       expect(VALID_STATES).toContain(opt as MessageBubbleState);
@@ -500,13 +503,13 @@ describe("messageBubbleConfig.controls: state", () => {
   });
 });
 
-describe("messageBubbleConfig.controls: text and reaction", () => {
+describe("messageBubbleControls: text and reaction", () => {
   it("text is a text control", () => {
-    expect(messageBubbleConfig.controls.text.type).toBe("text");
+    expect(messageBubbleControls.text.type).toBe("text");
   });
 
   it("reaction is a text control", () => {
-    expect(messageBubbleConfig.controls.reaction.type).toBe("text");
+    expect(messageBubbleControls.reaction.type).toBe("text");
   });
 });
 
@@ -577,7 +580,7 @@ describe("messageBubbleConfig.snippet: reaction emitted when provided", () => {
 
 describe("messageBubbleConfig.snippet: state options round-trip", () => {
   it("emits the correct state for every control option", () => {
-    const ctrl = messageBubbleConfig.controls.state;
+    const ctrl = messageBubbleControls.state;
     if (ctrl.type !== "select") throw new Error("expected select");
     for (const state of ctrl.options) {
       expect(snippet({ state })).toContain(`state="${state}"`);

@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { drawerConfig } from "../config";
 import { type DrawerState, drawerStyle, drawerStyleContext } from "../index";
 import { DEFAULT_DURATION, tweenDrawerStyle } from "../use-drawer-transition";
+
+const drawerControls = schemaToControls(drawerConfig.controls);
 
 const VALID_STATES: readonly DrawerState[] = ["opened", "closed"];
 
@@ -21,14 +24,14 @@ const ctx = drawerStyleContext(defaultLightTheme);
 
 describe("DrawerState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -38,25 +41,25 @@ describe("DrawerState union", () => {
   });
 });
 
-describe("drawerConfig.controls.state", () => {
+describe("drawerControls.state", () => {
   it("is a select control", () => {
-    expect(drawerConfig.controls.state.type).toBe("select");
+    expect(drawerControls.state.type).toBe("select");
   });
 
   it("has exactly the two DrawerState options in order", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["opened", "closed"]);
   });
 
   it("defaults to 'opened' so the preview showcases the panel", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     expect(control.default).toBe("opened");
   });
 
   it("every option is a member of the DrawerState union", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -75,7 +78,7 @@ describe("drawerConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = drawerConfig.controls.state;
+    const control = drawerControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

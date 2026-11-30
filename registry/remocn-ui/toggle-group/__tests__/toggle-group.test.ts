@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { toggleGroupConfig } from "../config";
 import {
@@ -11,6 +12,8 @@ import {
   DEFAULT_DURATION,
   tweenToggleGroupStyle,
 } from "../use-toggle-group-transition";
+
+const toggleGroupControls = schemaToControls(toggleGroupConfig.controls);
 
 const DEFAULT_ITEMS: ToggleGroupItem[] = [
   { value: "Monthly", label: "Monthly" },
@@ -321,34 +324,34 @@ describe("resolveToggleGroupTransition: speed contract", () => {
   });
 });
 
-describe("toggleGroupConfig.controls.state", () => {
+describe("toggleGroupControls.state", () => {
   it("is a select control", () => {
-    expect(toggleGroupConfig.controls.state.type).toBe("select");
+    expect(toggleGroupControls.state.type).toBe("select");
   });
 
   it("defaults to 'Monthly' so the preview opens on the first segment", () => {
-    expect(toggleGroupConfig.controls.state.default).toBe("Monthly");
+    expect(toggleGroupControls.state.default).toBe("Monthly");
   });
 
   it("has exactly the two documented state options in order", () => {
-    const control = toggleGroupConfig.controls.state;
+    const control = toggleGroupControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["Monthly", "Yearly"]);
   });
 });
 
-describe("toggleGroupConfig.controls.size", () => {
+describe("toggleGroupControls.size", () => {
   it("is a select control", () => {
-    expect(toggleGroupConfig.controls.size.type).toBe("select");
+    expect(toggleGroupControls.size.type).toBe("select");
   });
 
   it("defaults to 'default'", () => {
-    expect(toggleGroupConfig.controls.size.default).toBe("default");
+    expect(toggleGroupControls.size.default).toBe("default");
   });
 
   it("has exactly the two size options in order", () => {
-    const control = toggleGroupConfig.controls.size;
+    const control = toggleGroupControls.size;
     if (control.type !== "select")
       throw new Error("size control must be a select");
     expect(control.options).toEqual(["default", "sm"]);
@@ -373,7 +376,7 @@ describe("toggleGroupConfig.snippet: state prop always emitted", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = toggleGroupConfig.controls.state;
+    const control = toggleGroupControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

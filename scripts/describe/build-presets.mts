@@ -82,7 +82,7 @@ function registryFacts(): Map<string, Facts> {
       });
     }
   }
-  // The docs frontmatter says what a component is for (CLAUDE.md, "Документация").
+  // The docs frontmatter says what a component is for (CLAUDE.md, "Docs are the source of truth for agents").
   const walk = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
       entry.isDirectory()

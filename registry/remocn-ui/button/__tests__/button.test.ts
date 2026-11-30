@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { buttonConfig } from "../config";
 import { type ButtonState, buttonStyle, buttonStyleContext } from "../index";
 import { tweenButtonStyle } from "../use-button-transition";
+
+const buttonControls = schemaToControls(buttonConfig.controls);
 
 const VALID_STATES: readonly ButtonState[] = [
   "idle",
@@ -25,7 +28,7 @@ const snippet = (values: SnippetValues): string =>
 
 describe("ButtonState union", () => {
   it("contains exactly the five documented states", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual([
@@ -38,7 +41,7 @@ describe("ButtonState union", () => {
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(5);
@@ -48,13 +51,13 @@ describe("ButtonState union", () => {
   });
 });
 
-describe("buttonConfig.controls.state", () => {
+describe("buttonControls.state", () => {
   it("is a select control", () => {
-    expect(buttonConfig.controls.state.type).toBe("select");
+    expect(buttonControls.state.type).toBe("select");
   });
 
   it("has exactly the five ButtonState options in order", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual([
@@ -67,12 +70,12 @@ describe("buttonConfig.controls.state", () => {
   });
 
   it("defaults to 'loading' so the preview showcases the live Spinner", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     expect(control.default).toBe("loading");
   });
 
   it("every option is a member of the ButtonState union", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -103,7 +106,7 @@ describe("buttonConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = buttonConfig.controls.state;
+    const control = buttonControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

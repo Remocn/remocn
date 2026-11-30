@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { radioConfig } from "../config";
 import { type RadioState, radioStyle, radioStyleContext } from "../index";
 import { tweenRadioStyle } from "../use-radio-transition";
+
+const radioControls = schemaToControls(radioConfig.controls);
 
 const VALID_STATES: readonly RadioState[] = ["unchecked", "checked"];
 
@@ -18,14 +21,14 @@ const snippet = (values: SnippetValues): string =>
 
 describe("RadioState union", () => {
   it("contains exactly the two documented states", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(2);
@@ -35,25 +38,25 @@ describe("RadioState union", () => {
   });
 });
 
-describe("radioConfig.controls.state", () => {
+describe("radioControls.state", () => {
   it("is a select control", () => {
-    expect(radioConfig.controls.state.type).toBe("select");
+    expect(radioControls.state.type).toBe("select");
   });
 
   it("has exactly the two RadioState options in order", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["unchecked", "checked"]);
   });
 
   it("defaults to 'checked' so the preview shows the filled dot", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     expect(control.default).toBe("checked");
   });
 
   it("every option is a member of the RadioState union", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -72,7 +75,7 @@ describe("radioConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = radioConfig.controls.state;
+    const control = radioControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {

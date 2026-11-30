@@ -18,8 +18,9 @@ export default function MegaMenuPreview({ name }: { name: string }) {
   const background =
     backdrop && backdrop.type !== "image" ? backdrop.value : "#f5f5f5";
 
-  // Слот в панели всегда 16:9, композиции — нет (иконки 48×48). Плеер получает
-  // бокс с аспектом композиции, вписанный в слот, — иначе Remotion обрезает.
+  // The panel slot is always 16:9, compositions are not (icons are 48×48). The
+  // player gets a box with the composition's aspect fitted into the slot;
+  // otherwise Remotion crops it.
   const wide = preview.compositionWidth / preview.compositionHeight >= 16 / 9;
 
   return (

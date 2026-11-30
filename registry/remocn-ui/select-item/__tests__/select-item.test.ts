@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { schemaToControls } from "@/lib/customizer-config";
 import { defaultLightTheme } from "@/lib/remocn-ui";
 import { selectItemConfig } from "../config";
 import {
@@ -10,6 +11,8 @@ import {
   DEFAULT_DURATION,
   tweenSelectItemStyle,
 } from "../use-select-item-transition";
+
+const selectItemControls = schemaToControls(selectItemConfig.controls);
 
 const VALID_STATES: readonly SelectItemState[] = [
   "idle",
@@ -30,14 +33,14 @@ const ctx = selectItemStyleContext(defaultLightTheme);
 
 describe("SelectItemState union", () => {
   it("contains exactly the four documented states", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["idle", "hover", "press", "selected"]);
   });
 
   it("every VALID_STATES entry is assignable (no typos in the fixture)", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(VALID_STATES).toHaveLength(4);
@@ -47,25 +50,25 @@ describe("SelectItemState union", () => {
   });
 });
 
-describe("selectItemConfig.controls.state", () => {
+describe("selectItemControls.state", () => {
   it("is a select control", () => {
-    expect(selectItemConfig.controls.state.type).toBe("select");
+    expect(selectItemControls.state.type).toBe("select");
   });
 
   it("has exactly the four SelectItemState options in order", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     expect(control.options).toEqual(["idle", "hover", "press", "selected"]);
   });
 
   it("defaults to 'selected' so the preview shows the check icon + accent", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     expect(control.default).toBe("selected");
   });
 
   it("every option is a member of the SelectItemState union", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const option of control.options) {
@@ -92,7 +95,7 @@ describe("selectItemConfig.snippet: state prop emission", () => {
   });
 
   it("emits the correct state for every control option", () => {
-    const control = selectItemConfig.controls.state;
+    const control = selectItemControls.state;
     if (control.type !== "select")
       throw new Error("state control must be a select");
     for (const state of control.options) {
