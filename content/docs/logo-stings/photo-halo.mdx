@@ -19,11 +19,31 @@ askedAs:
   - "community beat: loved by real people, thumbnails forming a ring next to the brand"
   - "social proof moment before the logo end card"
   - "avatars circle logo reveal"
+  - "headline pops up over scattered photos that gather next to the logo"
+  - "community beat with photos gathering into round thumbnails by the logo"
 ---
+
+To do a community beat where a headline pops up over scattered photos and then the photos gather into a row of round thumbnails next to the logo, use Photo Halo. It is a Remotion scene: the headline rises word by word while photo cards pop in around it, the headline blurs away, and the photos converge into a halo of up to five ringed, circular thumbnails as the logo reveals beside them.
 
 <ComponentPreview name="photo-halo" />
 
 <InstallBlock name="photo-halo" />
+
+## How to build this in Remotion
+
+You don't need `fitText()` from `@remotion/layout-utils`, a `TransitionSeries` or your own `<Img>` preloading. Install the component and pass your words and image URLs:
+
+```bash
+npx shadcn@latest add @remocn/photo-halo
+```
+
+## Good to know
+
+- Length: about 114 frames of motion at 30 fps (228 at 60 fps); the row lands at frame 96 and keeps a slow push-in until frame 138. The docs preview runs 276 frames at 60 fps. Props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` and `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate` and `timeline`. The default headline font (Inter Tight) is loaded by the component.
+- Photos: the scene scatters 11 photo cards (12 in a portrait frame). With fewer `images` the URLs repeat across the cards; up to 5 photos end in the thumbnail row. Without `images` it uses Remocn's demo photos, which only exist in the Remocn repo, so pass your own URLs.
+- Background: the default ground is a live gradients.sh shader. Pass `background` with a color (or `"transparent"`) to drop the shader and use a plain fill.
+- Phase timing: besides `speed`, the `timing` prop moves or stretches each phase by the ids `word:<i>`, `photos`, `converge`, `text-out`, `logo` and `land`, in 30 fps frames.
 
 ## Usage
 
@@ -55,6 +75,19 @@ export const RemotionRoot = () => (
 A line of words appears while photo cards pop around it, then the text drops away and the photos converge into a row of circular thumbnails with the logo landing beside them. Pass `words`, `accentWord` for the highlighted word, and `images` as URLs (the default photos only exist in the Remocn repo). Ships light and dark.
 
 The ground is a live gradients.sh shader (`GshGround`), installed with the component as `@remocn/gsh`. Pick another look with the `ground` preset prop.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` with the default six words:
+
+| Frames | Motion |
+| --- | --- |
+| 0–21 | Headline words rise one after another, `stagger` (3) frames apart |
+| 6–72 | Photo cards pop in around the headline and drift |
+| 72–80 | The headline blurs out |
+| 72–90 | The photos converge into a row of round thumbnails |
+| 90–102 | The logo reveals beside the row |
+| 96–138 | The row lands and the shot pushes in |
 
 <PropsTable title="Props"
   rows={[
@@ -145,6 +178,11 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
       name: "groundParams",
       type: "Partial<GradientParams>",
       description: "Custom shader parameters for the ground, used instead of the theme default.",
+    },
+    {
+      name: "timing",
+      type: "Timing<`word:${number}` | \"photos\" | \"converge\" | \"text-out\" | \"logo\" | \"land\">",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />
