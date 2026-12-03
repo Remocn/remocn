@@ -26,6 +26,7 @@ import {
   componentPage,
   formatRow,
   previewLink,
+  surveyHint,
   weakHint,
   withPreviewLink,
 } from "@/lib/mcp/format";
@@ -56,7 +57,9 @@ import { previewManifest } from "@/registry/__manifest__";
 
 const SERVER_INFO = { name: "remocn", version: "1.0.0" };
 
-const INSTRUCTIONS = `Remocn is a shadcn registry of Remotion video components. Find components with search_components: describe what the scene should show or say (in any language), or pass a name or keywords; for several scenes or effects, pass one per item in \`queries\` and get a group for each. Read one with get_component before writing code against it, and use plan_video to turn a brief into a beat-by-beat storyboard. When you pick components, show the user their preview links (the "Preview & customize" URLs) so they can watch and tweak each one. Install with \`npx shadcn@latest add @remocn/<name>\`. Full index: ${SITE_URL}/llms-components.txt`;
+const COMPONENT_INDEX = `${SITE_URL}/llms-components.txt`;
+
+const INSTRUCTIONS = `Remocn is a shadcn registry of Remotion video components. Find components with search_components: describe what the scene should show or say (in any language), or pass a name or keywords; for several scenes or effects, pass one per item in \`queries\` and get a group for each. Read one with get_component before writing code against it, and use plan_video to turn a brief into a beat-by-beat storyboard. When you pick components, show the user their preview links (the "Preview & customize" URLs) so they can watch and tweak each one. Install with \`npx shadcn@latest add @remocn/<name>\`. If the task covers the whole catalog or dozens of scenes at once, read ${COMPONENT_INDEX} first (every component in one table, with descriptions and lengths) and call get_component only for the ones you pick, instead of a search and a fetch per component.`;
 
 const MAX_PROPS_JSON = 4000;
 // The endpoint is public and unauthenticated; every text input is bounded so
@@ -260,8 +263,7 @@ export function createRemocnMcpServer(): McpServer {
     "search_components",
     {
       title: "Search Remocn components",
-      description:
-        "Search Remocn Remotion components by what they do or by the need they serve; matches by meaning as well as by words. Returns name, docs .md URL, a preview page link to show the user, vibe, length (frames @30fps; double it in a 60 fps composition), use/avoid notes and install command. Put one scene or effect per item in `queries` (2–8 words each). For a whole video brief, call plan_video instead.",
+      description: `Search Remocn Remotion components by what they do or by the need they serve; matches by meaning as well as by words. Returns name, docs .md URL, a preview page link to show the user, vibe, length (frames @30fps; double it in a 60 fps composition), use/avoid notes and install command. Put one scene or effect per item in \`queries\` (2–8 words each). For a whole video brief, call plan_video instead. To go through the whole catalog, read ${COMPONENT_INDEX} rather than searching component by component.`,
       inputSchema: z.object({
         query: z
           .string()
@@ -332,7 +334,8 @@ export function createRemocnMcpServer(): McpServer {
         const ignored = query?.trim()
           ? " The query string was ignored because queries was given."
           : "";
-        const header = `${groups.length} searches, one group per item of queries${filters ? ` (${filters})` : ""}.${ignored} ${timing}`;
+        const survey = surveyHint({ queries, limit }, COMPONENT_INDEX);
+        const header = `${groups.length} searches, one group per item of queries${filters ? ` (${filters})` : ""}.${ignored} ${timing}${survey ? `\n${survey}` : ""}`;
         return text(formatGroups(groups, header, source), {
           groups: groups.map((group) => ({
             query: group.query,
@@ -368,11 +371,12 @@ export function createRemocnMcpServer(): McpServer {
       });
       if (results.length === 0) {
         return text(
-          `No components match "${query}"${filters ? ` (${filters})` : ""}. Try fewer words${filters ? " or drop the filters" : ""}. Vibes: ${VIBES.join(", ")}. Full index: ${SITE_URL}/llms-components.txt`,
+          `No components match "${query}"${filters ? ` (${filters})` : ""}. Try fewer words${filters ? " or drop the filters" : ""}. Vibes: ${VIBES.join(", ")}. Full index: ${COMPONENT_INDEX}`,
           { results: [] },
         );
       }
-      const header = `${results.length} Remocn components for "${query}"${filters ? ` (${filters})` : ""}. ${timing}${hint ? `\n${hint.text}` : ""}`;
+      const survey = surveyHint({ limit }, COMPONENT_INDEX);
+      const header = `${results.length} Remocn components for "${query}"${filters ? ` (${filters})` : ""}. ${timing}${hint ? `\n${hint.text}` : ""}${survey ? `\n${survey}` : ""}`;
       return text(
         `${header}\n\n${results.map((r) => formatRow(r, source)).join("\n")}`,
         { results: results.map((r) => compactRow(r, source)) },

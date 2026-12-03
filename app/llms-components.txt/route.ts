@@ -1,11 +1,12 @@
 import { formatLength, SITE_URL } from "@/lib/get-llm-text";
+import { agentFileResponse } from "@/lib/server/agent-files";
 import remocnRegistry from "@/registry/remocn/registry.json";
 import iconsRegistry from "@/registry/remocn-icons/registry.json";
 import templatesRegistry from "@/registry/remocn-templates/registry.json";
 import remocnUiRegistry from "@/registry/remocn-ui/registry.json";
 import { source } from "@/source";
 
-export const revalidate = false;
+export const dynamic = "force-dynamic";
 
 const TIERS = [
   { tier: "remocn", items: remocnRegistry.items },
@@ -43,7 +44,11 @@ function cell(value: string | undefined): string {
     .trim();
 }
 
-export function GET() {
+export function GET(request: Request) {
+  return agentFileResponse(request, "/llms-components.txt", componentIndex);
+}
+
+function componentIndex(): Response {
   const lines: string[] = [
     "# Remocn Component Index",
     "",

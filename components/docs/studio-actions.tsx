@@ -1,18 +1,22 @@
 "use client";
 
 import {
+  type InstallInStudioErrorCode,
   installInStudio,
   isInsideStudio,
   type StudioElementPayload,
   setStudioDragData,
   subscribeToCaptionStyleSelection,
 } from "@remotion/studio-protocol";
-import { Loader2Icon } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Loader2Icon, XIcon } from "lucide-react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useTrackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { CopyButton } from "./copy-button";
 
 type Status = "idle" | "pending" | "success" | "error";
+
+type Failure = { code: InstallInStudioErrorCode; message: string };
 
 /** Raised button on the dark player toolbar. */
 const STUDIO_BUTTON =
@@ -37,6 +41,7 @@ export function StudioActions({
   const trackEvent = useTrackEvent();
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const [failure, setFailure] = useState<Failure | null>(null);
   const [isEmbeddedInStudio, setIsEmbeddedInStudio] = useState<boolean | null>(
     null,
   );
@@ -52,24 +57,24 @@ export function StudioActions({
     if (!isCaptionPicker) return;
     return subscribeToCaptionStyleSelection(setSelectedSlug);
   }, [isCaptionPicker]);
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useLayoutEffect(() => {
     setIsEmbeddedInStudio(isInsideStudio());
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-    };
   }, []);
 
   const handleInstall = async () => {
     if (status === "pending") return;
     setStatus("pending");
     setMessage(null);
+    setFailure(null);
     trackEvent("studio_install_clicked", { component: name });
     const result = await installInStudio({ payload });
+    trackEvent(
+      "studio_install_result",
+      result.success
+        ? { component: name, ok: true }
+        : { component: name, ok: false, reason: result.code },
+    );
     if (result.success) {
       setStatus("success");
       setMessage(
@@ -79,12 +84,7 @@ export function StudioActions({
       );
     } else {
       setStatus("error");
-      setMessage(result.message);
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-      resetTimer.current = setTimeout(() => {
-        setStatus("idle");
-        setMessage(null);
-      }, 6000);
+      setFailure({ code: result.code, message: result.message });
     }
   };
 
@@ -94,13 +94,23 @@ export function StudioActions({
   };
 
   return (
-    <div className="flex min-w-0 items-center gap-1">
+    <div className="relative flex min-w-0 items-center gap-1">
       <output
         aria-live="polite"
         className="truncate text-mono text-dark-subtle max-md:sr-only"
       >
         {message}
       </output>
+      {failure ? (
+        <StudioFailureHint
+          name={name}
+          failure={failure}
+          onClose={() => {
+            setFailure(null);
+            setStatus("idle");
+          }}
+        />
+      ) : null}
       <button
         type="button"
         onClick={handleInstall}
@@ -154,6 +164,68 @@ export function StudioActions({
           </svg>
         </button>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * What to do when Studio didn't take the component: start Studio, or install
+ * it with the shadcn command, which works without Studio. Stays until it is
+ * closed or the next attempt, and shows on phones, where Studio never runs.
+ */
+function StudioFailureHint({
+  name,
+  failure,
+  onClose,
+}: {
+  name: string;
+  failure: Failure;
+  onClose: () => void;
+}) {
+  const trackEvent = useTrackEvent();
+  const command = `npx shadcn@latest add @remocn/${name}`;
+  return (
+    <div
+      role="alert"
+      className="absolute top-full right-0 z-20 mt-2 flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2.5 rounded-control border border-dark-border bg-dark-raised p-3 text-caption text-[#fafafa] shadow-lg dark:border-hairline dark:bg-secondary"
+    >
+      <div className="flex items-start gap-2">
+        <p className="min-w-0 flex-1 text-pretty">
+          {failure.code === "no-compatible-studio" ? (
+            <>
+              Remotion Studio isn’t running. Start it with{" "}
+              <code className="font-mono">npx remotion studio</code> and try
+              again, or install the component with this command:
+            </>
+          ) : (
+            <>{failure.message} Or install the component with this command:</>
+          )}
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="-m-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-dark-subtle outline-none hover:text-[#fafafa] focus-visible:ring-2 focus-visible:ring-white/40"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      </div>
+      <div className="flex items-center gap-2 max-md:flex-col max-md:items-stretch">
+        <code className="min-w-0 flex-1 rounded-control-sm bg-dark-surface px-2.5 py-1.5 font-mono text-mono [overflow-wrap:break-word] dark:bg-surface">
+          {command}
+        </code>
+        <CopyButton
+          value={command}
+          variant="light"
+          onCopy={() =>
+            trackEvent("install_command_copied", {
+              component: name,
+              package_manager: "npm",
+              surface: "studio_hint",
+            })
+          }
+        />
+      </div>
     </div>
   );
 }

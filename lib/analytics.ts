@@ -1,6 +1,7 @@
 "use client";
 
 import { useOpenPanel } from "@openpanel/nextjs";
+import type { InstallInStudioErrorCode } from "@remotion/studio-protocol";
 import { useCallback } from "react";
 
 export type PreviewSurface =
@@ -36,7 +37,7 @@ type AnalyticsEvents = {
   install_command_copied: {
     component: string;
     package_manager: "pnpm" | "npm" | "yarn" | "bun" | "prompt";
-    surface: "docs" | "landing" | "bento" | "customizer";
+    surface: "docs" | "landing" | "bento" | "customizer" | "studio_hint";
   };
   install_prompt_opened: {
     component: string;
@@ -92,6 +93,12 @@ type AnalyticsEvents = {
   };
   studio_install_clicked: {
     component: string;
+  };
+  /** What `installInStudio` answered to the click before it; `reason` is its error code. */
+  studio_install_result: {
+    component: string;
+    ok: boolean;
+    reason?: InstallInStudioErrorCode;
   };
   studio_drag_started: {
     component: string;

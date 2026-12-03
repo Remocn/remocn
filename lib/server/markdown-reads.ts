@@ -8,9 +8,10 @@ import { isCrawler, sendEvent } from "@/lib/server/analytics";
 // client that the registry and MCP tests mock.
 
 /**
- * An agent read the Markdown copy of a page, or an llms*.txt index. Counted in
- * proxy.ts per request: the Markdown routes are cached after the first render,
- * so a counter inside them would see one read per deploy.
+ * An agent read the Markdown copy of a page, or an llms*.txt index. proxy.ts
+ * marks the request and the route counts it in lib/server/agent-files.ts,
+ * only when it answers with the body: a 304 to a conditional request is a
+ * monitor checking for changes, not a read.
  *
  * Crawlers are kept, unlike in the search events: a search-index bot reading
  * llms.txt is exactly what this event is for. `crawler` tells them apart.

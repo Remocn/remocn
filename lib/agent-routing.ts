@@ -60,6 +60,36 @@ export function markdownPathFor(pathname: string): string | null {
  */
 export type MarkdownVia = "url" | "accept" | "user_agent";
 
+export type MarkdownRead = {
+  /** The page the Markdown is a copy of (`/docs/x` for `/docs/x.md`). */
+  page: string;
+  /** The URL as requested. */
+  path: string;
+  via: MarkdownVia;
+};
+
+/**
+ * Set by proxy.ts on a request for Markdown: the read to count if the route
+ * answers with the body. The route counts it, because only the route knows
+ * whether the answer is a 304.
+ */
+export const READ_HEADER = "x-remocn-markdown-read";
+
+export function encodeMarkdownRead(read: MarkdownRead): string {
+  return new URLSearchParams(read).toString();
+}
+
+export function decodeMarkdownRead(value: string | null): MarkdownRead | null {
+  if (!value) return null;
+  const params = new URLSearchParams(value);
+  const page = params.get("page");
+  const path = params.get("path");
+  const via = params.get("via");
+  if (!page || !path) return null;
+  if (via !== "url" && via !== "accept" && via !== "user_agent") return null;
+  return { page, path, via };
+}
+
 const AGENT_INDEX_FILES = new Set([
   "/llms.txt",
   "/llms-full.txt",

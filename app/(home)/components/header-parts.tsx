@@ -13,6 +13,7 @@ import { NAV_LINKS } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { GithubButton } from "./github-button";
 import { NavMobile } from "./header-nav";
+import { GetStartedLink } from "./landing/header/get-started-link";
 import { StarsButton } from "./stars-button";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -46,18 +47,16 @@ export function HeaderActions({ cta = false }: { cta?: boolean }) {
       </div>
       <ThemeToggle />
       {cta && (
-        <Link
-          href="/docs/getting-started/introduction"
+        <GetStartedLink
           data-track="cta_clicked"
           data-cta="get_started_header"
-          data-destination="/docs/getting-started/introduction"
           className={cn(
             buttonVariants({ size: "sm" }),
             "hidden h-9 rounded-full px-4 sm:inline-flex",
           )}
         >
           Get started
-        </Link>
+        </GetStartedLink>
       )}
 
       <Sheet>

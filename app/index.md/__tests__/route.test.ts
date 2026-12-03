@@ -17,6 +17,10 @@ const PAGES = [
   },
 ];
 
+mock.module("server-only", () => ({}));
+mock.module("@/lib/server/markdown-reads", () => ({
+  trackMarkdownRead: () => Promise.resolve(),
+}));
 mock.module("@/source", () => ({
   source: {
     getPages: () => PAGES,
@@ -32,20 +36,22 @@ const { GET: docPage } = await import("@/app/llms.md/[[...slug]]/route");
 
 describe("/index.md", () => {
   test("is the llms.txt index served as text/markdown", async () => {
-    const res = home();
+    const res = await home(new Request("https://remocn.dev/index.md"));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe(
       "text/markdown; charset=utf-8",
     );
     const body = await res.text();
     expect(body).toStartWith("# Remocn");
-    expect(body).toBe(await llmsTxt().text());
+    expect(body).toBe(
+      await (await llmsTxt(new Request("https://remocn.dev/llms.txt"))).text(),
+    );
   });
 });
 
 describe("/llms.txt", () => {
   test("stays text/plain and lists the docs", async () => {
-    const res = llmsTxt();
+    const res = await llmsTxt(new Request("https://remocn.dev/llms.txt"));
     expect(res.headers.get("content-type")).toBe("text/plain; charset=utf-8");
     expect(await res.text()).toContain(
       "- [Introduction](https://remocn.dev/docs/getting-started/introduction.md): What Remocn is",
