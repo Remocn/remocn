@@ -248,6 +248,74 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Mouse cursor stretches a word like a rubber band until it snaps into a new word | [Rubberband Word](/docs/typography/rubberband-word) | 90f |
 | Headline settles in with a restrained scale-down and fade, gentle fade exit | [Scale Down Fade](/docs/typography/scale-down-fade) | 90f |
 
+## How do I make these text animations in Remotion?
+
+These are the questions people ask when they describe an effect instead of naming it. Each answer is one install; the source lands in your project, so you can edit it.
+
+### How do I make capital letters tumble down and stack into place?
+
+Use [Stack Letters](/docs/typography/stack-letters): the capital letters of one word tumble down onto a stack, the tower topples, and each letter lands into place in a row with a small squash, over a warm gradient. The motion is keyframed, so you don't need matter-js or another physics engine, and every render is identical. `background` swaps the gradient for a flat fill; its colors live in the copied file.
+
+```bash
+npx shadcn@latest add @remocn/stack-letters
+```
+
+### How do I make words pop in with a bouncy spring overshoot?
+
+Use [Spring Scale In](/docs/typography/spring-scale-in): each word pops in, scales past full size with a bouncy overshoot and settles, one after another. The overshoot is a back-out easing curve rather than `spring()` damping, so each word lands on an exact frame. It renders on a transparent background, so put it over your own scene or a `Backdrop`.
+
+```bash
+npx shadcn@latest add @remocn/spring-scale-in
+```
+
+### How do I make the words of a long headline slide up and fade in as a wave?
+
+Use [Staggered Fade Up](/docs/typography/staggered-fade-up): each word slides up a few pixels and fades in a few frames after the one before, so a long headline or sentence arrives as a wave. `staggerDelay` sets the gap between words and `distance` how far each one rises.
+
+```bash
+npx shadcn@latest add @remocn/staggered-fade-up
+```
+
+### How do I make condensed text press out line by line and relax to full width?
+
+Use [Squeeze Out](/docs/typography/squeeze-out): each line comes out condensed, line by line, and every letter relaxes to its full width, like a fresh print. It scales each glyph horizontally, so you don't need a variable font with a `wdth` axis or `font-stretch`; any font works.
+
+```bash
+npx shadcn@latest add @remocn/squeeze-out
+```
+
+### How do I fly a heavy display word in with a horizontal smear where stems keep their width?
+
+Use [Stretch In](/docs/typography/stretch-in): the letters of a heavy display word fly in from off screen with a horizontal smear, crossbars stretch long while vertical stems keep their width, then each letter snaps crisp. It reads the glyph outlines with `opentype.js` and moves each outline point, so it is not a `scaleX`. Point `fontUrl` at a `.ttf` or `.otf` file.
+
+```bash
+npx shadcn@latest add @remocn/stretch-in
+```
+
+### How do I draw a line through old text and fade in the new text?
+
+Use [Strikethrough Replace](/docs/typography/strikethrough-replace): a line is drawn through the old text from left to right, then the old words fade out while the new text fades in and rises into the same spot, like an editorial correction. If the struck line should stay on screen with the new text below it, see [the page](/docs/typography/strikethrough-replace#can-the-new-text-appear-below-the-struck-line-instead-of-replacing-it) for the edit, or use [Diff Swap](/docs/typography/diff-swap).
+
+```bash
+npx shadcn@latest add @remocn/strikethrough-replace
+```
+
+### How do I strobe big verbs on flashing color fields and end on a logo poster?
+
+Use [Strobe Words](/docs/typography/strobe-words): big verbs such as Plan, Write, Render, Ship strobe on hard cuts across flashing color fields, the cuts speed up, and the last word lands on a poster with your logo. It is one scene, not a `Series` or `TransitionSeries` of one-word clips, and the word size is fitted to the longest word.
+
+```bash
+npx shadcn@latest add @remocn/strobe-words
+```
+
+### How do I cut a word into horizontal bands that slide in from alternating sides?
+
+Use [Stripe Type](/docs/typography/stripe-type): the word is cut into horizontal bands, like the striped IBM logo, and the bands slide in from alternating left and right sides and lock together on a flat background. It can stay striped, close into solid type with `settle="solid"`, or exit through the other side.
+
+```bash
+npx shadcn@latest add @remocn/stripe-type
+```
+
 Install any of them the same way, for example `npx shadcn@latest add @remocn/strikethrough-replace`.
 
 Agents can read this whole section, every component's props and usage included, as one file at

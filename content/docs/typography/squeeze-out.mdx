@@ -150,6 +150,10 @@ Each glyph leaves its line as a narrow squeezed shape and relaxes into full widt
 
 Install Squeeze Out with `npx shadcn@latest add @remocn/squeeze-out` and pass `text`. `squeeze` sets how narrow each letter starts and `relax` how many frames it takes to reach full width.
 
+### Can I control the line breaks and the gap between lines?
+
+Not with props. The text is balanced across up to five lines automatically, and each line starts when the one above is 60% through its press (the `OVERLAP` constant in the copied file). Raise `OVERLAP` toward 1 for a slower line-by-line rhythm, or lower it to start lines closer together. `relax` sets how long each letter takes to reach full width.
+
 ### Do I need a variable-width font?
 
 No. The effect scales each glyph horizontally, so any font works. Pass `fontFamily` and load that font in your project.
