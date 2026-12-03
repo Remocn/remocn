@@ -20,6 +20,7 @@ askedAs:
   - "depth style zoom transition between two lines of text"
   - "text zooms past the camera and the next phrase scales in"
   - "focus shift scale transition"
+  - "scale based text transition from broad context to a focused point"
 ---
 
 In Remotion, Shared Axis Z is a depth-style zoom transition between two lines of text: the old phrase scales up, blurs and fades as if passing the camera, while the new phrase grows from a smaller scale into focus. Use it to move from a broad idea to a focused one.
@@ -28,9 +29,9 @@ In Remotion, Shared Axis Z is a depth-style zoom transition between two lines of
 
 <InstallBlock name="shared-axis-z" />
 
-## How to make a depth-style zoom transition between two text lines
+## How to make a scale-based zoom transition between text in Remotion
 
-A text swap that zooms in depth, scaling the old line out and the new one in, is one component. You do not need a custom `TransitionSeries` presentation:
+A scale-based transition between two lines of text that feels like zooming from broad context into a focused point, with depth, is one component. You do not need a custom `TransitionSeries` presentation or a full-frame zoom such as `zoomBlur` or `crossZoom` from `@remotion/transitions`; this swaps the text inside one scene:
 
 ```bash
 npx shadcn@latest add @remocn/shared-axis-z
