@@ -1,6 +1,6 @@
 ---
 title: Flood Sting
-description: "A row of icons is picked through, then a flood of colour fills the frame and the logo lands."
+description: "Logo sting for Remotion: a highlight hops across a row of app icons and picks one, then a flood of brand colour bursts out of it, fills the frame and the logo lands. An opener or closer for an integrations teaser."
 component: flood-sting
 vibe: premium
 length: 104
@@ -13,17 +13,40 @@ avoidWhen:
   - "A tagline must sit under the logo — use `introducing`."
   - "The rhythm should come from words rather than icons — use `blink-cut`."
 askedAs:
-  - "icons then colour flood"
-  - "colour fill reveals logo"
-  - "I want a row of icons picked through then colour flooding the frame"
+  - "selector cycling through tool icons"
+  - "app icons then color fill"
+  - "I want a highlight to hop across app icons before one gets chosen"
+  - "I want our brand color to fill the screen and reveal the logo"
+  - "integrations teaser that ends on our brand"
   - "tool picker beat ending on the brand"
-  - "playful integrations moment that floods into the logo"
   - "viewer sees a choice among apps turning into our colour"
 ---
+
+For a row of tool icons that gets cycled through by a selector, then a flood of brand colour that fills the frame before the logo lands, use Flood Sting. A highlight hops from tile to tile while the glyphs roll like a slot machine, presses the picked tile, and a circle of animated colour grows out of it to cover the frame; the logo then springs in between two dots. Use it for an integrations teaser or a tool-picker opener.
 
 <ComponentPreview name="flood-sting" />
 
 <InstallBlock name="flood-sting" />
+
+## How to build this in Remotion
+
+You don't need to hand-build it from `spring()`, `interpolate()`, `@remotion/paths` or a `@remotion/transitions` wipe. Install the component and pass the icons, the pick and your colour:
+
+```bash
+npx shadcn@latest add @remocn/flood-sting
+```
+
+It is one scene with its schedule in `timeline.ts` (30 fps frames). The row pops in tile by tile, `stagger` frames apart; its springs start 12 frames before the scene, so the row is already arriving at frame 0. The selection box and its four corner dots spring in at frame 0. The highlight makes five hops on springs at frames 6, 18, 28, 36 and 42: to the second tile, the fourth, the first, the last, then the picked one, and on the last hop it tints to the flood colour over 4 frames. The glyphs roll to the next set twice, at 22 and 38, each over 8 frames, rippling outwards from the pick one frame per tile. The picked tile is pressed at 48. The flood is a `clip-path` circle that grows from the picked tile to the whole frame over 54–69, revealing an animated shader; the picked glyph blurs away over 58–65. At 62 the logo springs up into place while the corner dots slide beside it, and the dots shrink away over 96–104. A slow camera push scales everything by 4% over 120 frames.
+
+## Good to know
+
+- Length: 104 frames of motion at 30 fps (208 at 60 fps): the flood ends at 69, the logo lands from 62 and the dots finish tucking away at 104. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames={240}` is the 120-frame demo at 30 fps doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate). To move single beats (a hop, the flood, the logo), pass `timing` with the ids from `timeline.ts`, such as `flood` or `logo`.
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh` (a WebGL2 animated gradient ground), `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Manrope 600 through `@remotion/google-fonts` for the default Remocn wordmark only. There is no other text, so there is no `fontFamily` prop.
+- Icons: `icons` and `rolls` take names from the built-in set of eight glyphs (cluster, download, globe, gear, brackets, spark, grid, diamonds), not your own components. For your own tool icons, add a name to `FloodStingGlyph` in the copied `timeline.ts` and a 24×24 SVG for it in the `Glyph` function of `index.tsx`, drawn in the `color` it receives: the glyph colour changes as the highlight passes over it.
+- Fixed structure: the five hops and their tile order, and at most two rolls, are constants in `timeline.ts` and `index.tsx`; `hops` sets only the highlight colours. `pick` is clamped to the row.
+- Ground: the shader is visible only inside the flood; before it the stage is the flat `paper` colour. No prop turns the shader off. `theme="light"` gives a light paper stage and an orange flood (dark is a blue flood), `flood` recolours the shader's base, the highlight's final tint and the dots, `ground` picks another gradients.sh preset and `groundParams` sets shader parameters directly. For a flat colour fill, replace the `<GshGround>` element in the copied file with a solid fill.
+- `logo` takes any React node in place of the Remocn wordmark, centred where it lands: `logo={<Img src={staticFile("logo.svg")} style={{ height: 108 }} />}`. Size it yourself; the default wordmark is 15% of the frame height (of the width in portrait).
 
 ## Usage
 
@@ -61,14 +84,14 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     {
       name: "icons",
       type: "GlyphName[]",
-      default: "DEFAULT_ICONS",
-      description: "Glyph names for the tiles in the row.",
+      default: "[\"cluster\", \"download\", \"globe\", \"gear\", \"brackets\"]",
+      description: "Built-in glyph names for the tiles in the row.",
     },
     {
       name: "rolls",
       type: "GlyphName[][]",
       default: "DEFAULT_ROLLS",
-      description: "Glyph names each tile cycles through, one list per roll.",
+      description: "Glyphs the tiles roll to: one list per roll (up to two), one name per tile.",
     },
     {
       name: "pick",
@@ -102,12 +125,12 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     {
       name: "ink",
       type: "string",
-      description: "Colour of the tiles and glyphs.",
+      description: "Colour of the glyphs.",
     },
     {
       name: "flood",
       type: "string",
-      description: "Colour of the flood that fills the frame.",
+      description: "Colour of the flood that fills the frame; also the shader base, the last highlight tint and the dots.",
     },
     {
       name: "logoColor",
@@ -154,3 +177,28 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a row of tool icons get cycled through by a selector, then a flood of brand colour fills the frame and the logo lands?
+
+Install Flood Sting with `npx shadcn@latest add @remocn/flood-sting` and render `<FloodSting icons={["cluster", "globe", "gear"]} pick={1} flood="#3B5BFD" logo={<YourLogo />} />`. Budget at least 104 frames at 30 fps (208 at 60 fps).
+
+### Can I use my own app icons in the row?
+
+Not as a prop: `icons` takes the eight built-in glyph names. Add your own SVG to the `Glyph` function in the copied file and its name to `FloodStingGlyph` in `timeline.ts`.
+
+### Can I turn off the animated shader?
+
+There is no prop for it. Pick a calmer `ground` preset or set `groundParams`, or swap `<GshGround>` for a solid fill in the copied file; `theme="light"` keeps the stage light.
+
+### How long does each beat take?
+
+At 30 fps: hops at 6, 18, 28, 36 and 42, press at 48, flood from 54 to 69, logo from 62, dots tucked by 104. Shift any of them with the `timing` prop.
+
+## Related effects
+
+- [Ink Bloom](/docs/logo-stings/ink-bloom): a drop of ink blooms across the page into the logo.
+- [Liquid Fill](/docs/logo-stings/liquid-fill): liquid rises inside an outlined mark until it is solid.
+- [Icon Scatter](/docs/transitions/icon-scatter): a field of icons scattered over a cut.
+- [Ecosystem Constellation](/docs/compositions/ecosystem-constellation): a product logo orbited by integration satellites.
