@@ -1,19 +1,16 @@
-import {
-  type NextFetchEvent,
-  type NextRequest,
-  NextResponse,
-} from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { negotiate, notAcceptableBody } from "@/lib/accept";
 import {
   DOCS_HOME,
+  encodeMarkdownRead,
   FETCHER_USER_AGENT,
-  type MarkdownVia,
+  type MarkdownRead,
   markdownLinkFor,
   markdownPathFor,
   markdownUrlPage,
+  READ_HEADER,
   VARIANT_HEADER,
 } from "@/lib/agent-routing";
-import { trackMarkdownRead } from "@/lib/server/markdown-reads";
 
 const VARY = "Accept, User-Agent";
 
@@ -24,9 +21,11 @@ const VARY = "Accept, User-Agent";
  * header, so a 404 comes back as Markdown to a client that asked for it (see
  * the fallback rewrite in lib/agent-routing.ts).
  *
- * Every Markdown read is counted here (`markdown_read`), whichever way it came.
+ * Every Markdown read is marked here, whichever way it came (`READ_HEADER`).
+ * The route counts it (`markdown_read`) when it answers with the body, so a
+ * 304 to a monitor's conditional request is not a read.
  */
-export function proxy(request: NextRequest, event?: NextFetchEvent) {
+export function proxy(request: NextRequest) {
   // Only reads negotiate. Server Actions POST with their own Accept.
   if (request.method !== "GET" && request.method !== "HEAD") {
     return NextResponse.next();
@@ -39,15 +38,18 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
   });
   const { pathname } = request.nextUrl;
   const markdownPath = markdownPathFor(pathname);
-  const countRead = (page: string, via: MarkdownVia) => {
-    const sent = trackMarkdownRead({ page, path: pathname, via, userAgent });
-    event?.waitUntil(sent);
-  };
 
   if (!markdownPath) {
     const page = markdownUrlPage(pathname);
-    if (page) countRead(page, "url");
-    return tagVariant(request, variant);
+    return NextResponse.next({
+      request: {
+        headers: tagRequest(
+          request,
+          variant,
+          page ? { page, path: pathname, via: "url" } : null,
+        ),
+      },
+    });
   }
 
   if (variant === "none") {
@@ -62,12 +64,15 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
   }
 
   if (variant === "markdown") {
-    // Markdown without the fetcher preference means the Accept header chose it.
-    countRead(
-      pathname.replace(/(.)\/+$/, "$1"),
-      negotiate(accept) === "markdown" ? "accept" : "user_agent",
-    );
-    const response = NextResponse.rewrite(new URL(markdownPath, request.url));
+    const read: MarkdownRead = {
+      page: pathname.replace(/(.)\/+$/, "$1"),
+      path: pathname,
+      // Markdown without the fetcher preference means the Accept header chose it.
+      via: negotiate(accept) === "markdown" ? "accept" : "user_agent",
+    };
+    const response = NextResponse.rewrite(new URL(markdownPath, request.url), {
+      request: { headers: tagRequest(request, variant, read) },
+    });
     response.headers.set("Vary", VARY);
     return response;
   }
@@ -83,12 +88,21 @@ export function proxy(request: NextRequest, event?: NextFetchEvent) {
   return response;
 }
 
-/** Pass the variant on, dropping any value the client sent itself. */
-function tagVariant(request: NextRequest, variant: string) {
+/**
+ * Pass the variant and the read to count on, dropping any value the client
+ * sent itself.
+ */
+function tagRequest(
+  request: NextRequest,
+  variant: string,
+  read: MarkdownRead | null,
+) {
   const headers = new Headers(request.headers);
   if (variant === "markdown") headers.set(VARIANT_HEADER, "markdown");
   else headers.delete(VARIANT_HEADER);
-  return NextResponse.next({ request: { headers } });
+  if (read) headers.set(READ_HEADER, encodeMarkdownRead(read));
+  else headers.delete(READ_HEADER);
+  return headers;
 }
 
 export const config = {
