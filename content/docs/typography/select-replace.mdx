@@ -38,6 +38,7 @@ npx shadcn@latest add @remocn/select-replace
 
 - `text` is the starting sentence; `edits` is a list of `{ from, to }` pairs applied in order. For each one a caret moves to `from`, a selection band sweeps over it, holds for `hold` frames, and `to` is typed in key by key.
 - Typed words are set in an italic serif (Newsreader) in the `accent` color; the rest of the line uses `fontFamily` (Geist by default). Both fonts load through `@remotion/google-fonts` inside the component, so there is no font setup step. To change the typed words beyond `accent` and `fontWeight`, edit the copied file.
+- The `timing` prop moves or stretches the `intro`, each `select:<n>` (caret and highlight) and each `type:<n>` (delete and retype) by id, in 30 fps frames.
 - The line is measured on a canvas, so it recenters as its width changes instead of reflowing; motion uses `interpolate()` with `Easing.bezier`.
 
 For a single typo fixed in place use [Typo Fix](/docs/typography/typo-fix); for a code-style diff use [Diff Swap](/docs/typography/diff-swap).
@@ -142,6 +143,11 @@ The `text` shows, then each `edits` item selects a `from` phrase and swaps in it
       type: "number",
       default: "1",
       description: "Playback speed multiplier for the whole timeline.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"intro\" | `select:${number}` | `type:${number}`>",
+      description: "Moves, trims or stretches the intro, each selection and each retyping by id, in 30 fps frames.",
     },
   ]}
 />

@@ -36,7 +36,10 @@ npx shadcn@latest add @remocn/scan-reveal
 ```
 
 - Guide marks appear first, then the scan line travels down over `scan` frames (56 by default) and reveals the `title` above it. After the sweep it moves back up and parks while the `subtitle` fades in beneath the underline.
-- `guides` toggles the baseline guides and dot grid, `grain` the film grain; `accent` colors the line.
+- The underline is the scan line itself: once the sweep is done it parks under the headline and stretches across the frame into a thin rule. Its color is `accent` (`#3B5BFD` by default); there is no separate underline width or style prop, so edit the copied file for that.
+- Before the line passes, the headline is a halftone dot pattern in `ink`; above the line it develops into a solid fill with a soft silk gradient (peach to violet on dark, blue to violet on light) that drifts slightly during the hold.
+- Final frame: the gradient headline, the accent rule under it, and the subtitle in a muted gray below; the guides have faded out.
+- `guides` toggles the baseline guides and dot grid, `grain` the film grain.
 - Each phase is an element in `timeline.ts`, so the `timing` prop can move or stretch it by id.
 
 For several headlines in a row use [Rewrite Bars](/docs/typography/rewrite-bars); for a soft blurred entrance use [Focus Blur Resolve](/docs/typography/focus-blur-resolve).
@@ -149,6 +152,11 @@ Guide marks appear, a scan line travels down to reveal the headline, then it mov
       type: "number",
       default: "1",
       description: "Playback multiplier; above 1 plays faster.",
+    },
+    {
+      name: "timing",
+      type: "Timing<`guide:${number}` | \"line\" | \"down\" | \"up\" | \"park\">",
+      description: "Moves, trims or stretches each guide, the line drawing in, the sweep down, the rise back up and the park into the underline, in 30 fps frames.",
     },
   ]}
 />

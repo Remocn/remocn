@@ -4,7 +4,7 @@ navTitle: Typography
 description: "256 free, MIT-licensed animated text effects for Remotion: reveals, highlights, word swaps, counters, glitches and kinetic type. Install any one with npx shadcn@latest add @remocn/<name>."
 ---
 
-_Last updated: November 29, 2026_
+_Last updated: December 3, 2026_
 
 Remocn has 256 free, MIT-licensed text animation components for Remotion: word and letter
 reveals, highlights, typewriters, word swaps, counters, glitches, kinetic posters and pull quotes.
@@ -249,6 +249,23 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Headline settles in with a restrained scale-down and fade, gentle fade exit | [Scale Down Fade](/docs/typography/scale-down-fade) | 90f |
 
 Install any of them the same way, for example `npx shadcn@latest add @remocn/strikethrough-replace`.
+
+## Quote, title and edit scenes you don't have to build from fonts, fitText or three.js
+
+These eight scenes are often rebuilt by hand with `loadFont` from `@remotion/google-fonts`, `fitText` and `measureText` from `@remotion/layout-utils`, `@remotion/paths`, `TransitionSeries` or `@remotion/three`. Each one is a single component that loads its own font, measures its own text and is timed in frames.
+
+| If you are asking how to build | Use | Install |
+|---|---|---|
+| A big serif pull quote that reveals piece by piece, with a small attribution such as a backend engineer | [Said Who](/docs/typography/said-who) | `npx shadcn@latest add @remocn/said-who` |
+| A section title where a scan line sweeps down and uncovers the headline on an underline, small subtitle below | [Scan Reveal](/docs/typography/scan-reveal) | `npx shadcn@latest add @remocn/scan-reveal` |
+| Scissors snipping one word out of a tagline and a new word sliding into the gap, slow swapped for fast | [Scissors Cut](/docs/typography/scissors-cut) | `npx shadcn@latest add @remocn/scissors-cut` |
+| A thin word snapping into a design-tool selection box, thickening from Thin to Black, handles and a size badge | [Selection Snap](/docs/typography/selection-snap) | `npx shadcn@latest add @remocn/selection-snap` |
+| One line of script sliced by accent ticks into shots, each piece flying up to fill the frame | [Script Cut](/docs/typography/script-cut) | `npx shadcn@latest add @remocn/script-cut` |
+| An editor-style rewrite: a phrase highlighted like a text selection, deleted and retyped | [Select Replace](/docs/typography/select-replace) | `npx shadcn@latest add @remocn/select-replace` |
+| A large elegant serif line rising into place with the ending phrase in red | [Serif Rise](/docs/typography/serif-rise) | `npx shadcn@latest add @remocn/serif-rise` |
+| A short headline revealed one word at a time through a shader material, settling into white type | [Shader Text Reveal](/docs/typography/shader-text-reveal) | `npx shadcn@latest add @remocn/shader-text-reveal` |
+
+Shader Text Reveal draws with its own WebGL2 pass, so it needs no `@remotion/three`, React Three Fiber or troika text. Serif Rise draws its serifs onto a variable sans instead of loading a serif font.
 
 Agents can read this whole section, every component's props and usage included, as one file at
 [/llms-full/typography.txt](https://remocn.dev/llms-full/typography.txt).

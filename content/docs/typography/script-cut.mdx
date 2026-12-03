@@ -38,7 +38,9 @@ npx shadcn@latest add @remocn/script-cut
 
 - The whole script appears small along the bottom, then accent ticks drop in between the phrases of `shots`.
 - Each shot lights up in turn and its words fly up from the row (`stagger` frames apart) to fill the frame at large size, then exit for the next one. The last shot holds for `hold` frames.
-- Timing adapts to the composition length: the shots share the `durationInFrames` you give it.
+- Timing adapts to the composition length: the shots share the `durationInFrames` you give it, spaced 34 to 84 frames apart (30 fps).
+- Per-shot timing: the `timing` prop moves, trims or stretches the `row`, each `cut:<n>` and each `shot:<n>` by id, for example `timing={{ "shot:1": { stretch: 1.5 } }}` to hold the second shot longer.
+- Long phrases and many shots: the script row breaks over up to four lines and shrinks to fit the bottom of the frame, and each shot breaks over up to four balanced lines and shrinks to fill the area above the row. Three or four short phrases read best.
 
 To remove filler words from a transcript use [Filler Cut](/docs/typography/filler-cut); to cut one word out and replace it use [Scissors Cut](/docs/typography/scissors-cut).
 
@@ -145,6 +147,11 @@ The whole script appears as a small line along the bottom, then accent ticks dro
       type: "\"dark\" | \"light\"",
       default: "\"dark\"",
       description: "Light or dark palette.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"row\" | `cut:${number}` | `shot:${number}`>",
+      description: "Per-shot timing: moves, trims or stretches the script row, each cut and each shot by id, in 30 fps frames.",
     },
   ]}
 />
