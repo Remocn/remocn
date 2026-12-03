@@ -12,7 +12,17 @@ export type SearchActor = "human" | "agent";
 /** Where the search came from: the ⌘K dialog, an MCP tool call, or a direct call to `/api/search`. */
 export type SearchSurface = "docs_dialog" | "mcp" | "api";
 
-export type QueryScript = "latin" | "cyrillic" | "cjk" | "other" | "mixed";
+export type QueryScript =
+  | "latin"
+  | "cyrillic"
+  | "cjk"
+  | "arabic"
+  | "hebrew"
+  | "devanagari"
+  | "thai"
+  | "greek"
+  | "other"
+  | "mixed";
 
 /** Longest query text an event carries; the rest of a pasted paragraph is noise. */
 export const MAX_LOGGED_QUERY = 200;
@@ -24,24 +34,51 @@ export interface QueryShape {
   query_script: QueryScript;
 }
 
+/**
+ * By Script_Extensions: a sign shared by scripts (the Japanese long-vowel
+ * mark ー is Common by Script) counts with the scripts that use it.
+ */
 const SCRIPTS: [QueryScript, RegExp][] = [
-  ["latin", /\p{Script=Latin}/u],
-  ["cyrillic", /\p{Script=Cyrillic}/u],
+  ["latin", /\p{Script_Extensions=Latin}/u],
+  ["cyrillic", /\p{Script_Extensions=Cyrillic}/u],
   [
     "cjk",
-    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u,
+    /[\p{Script_Extensions=Han}\p{Script_Extensions=Hiragana}\p{Script_Extensions=Katakana}\p{Script_Extensions=Hangul}]/u,
   ],
+  ["arabic", /\p{Script_Extensions=Arabic}/u],
+  ["hebrew", /\p{Script_Extensions=Hebrew}/u],
+  ["devanagari", /\p{Script_Extensions=Devanagari}/u],
+  ["thai", /\p{Script_Extensions=Thai}/u],
+  ["greek", /\p{Script_Extensions=Greek}/u],
 ];
+
+/**
+ * Share of the letters one script needs to name the query. A brand or a
+ * component name in Latin inside an Arabic paragraph keeps it Arabic; a
+ * short query split between two scripts ("переход для logo") stays mixed.
+ */
+const DOMINANT_SCRIPT = 0.8;
 
 export function describeQuery(query: string): QueryShape {
   const text = query.trim();
-  const found = SCRIPTS.filter(([, pattern]) => pattern.test(text)).map(
-    ([script]) => script,
-  );
+  const letters = new Map<QueryScript, number>();
+  let total = 0;
+  for (const char of text) {
+    if (!/\p{L}/u.test(char)) continue;
+    total++;
+    const script =
+      SCRIPTS.find(([, pattern]) => pattern.test(char))?.[0] ?? "other";
+    letters.set(script, (letters.get(script) ?? 0) + 1);
+  }
+  const [top, count] = [...letters].sort((a, b) => b[1] - a[1])[0] ?? [
+    "other",
+    0,
+  ];
   return {
     query_words: text ? text.split(/\s+/).length : 0,
     query_chars: text.length,
-    query_script: found.length > 1 ? "mixed" : (found[0] ?? "other"),
+    query_script:
+      total === 0 || count >= total * DOMINANT_SCRIPT ? top : "mixed",
   };
 }
 

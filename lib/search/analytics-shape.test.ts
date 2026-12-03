@@ -26,6 +26,35 @@ describe("describeQuery", () => {
     expect(describeQuery("переход для logo").query_script).toBe("mixed");
     expect(describeQuery("123").query_script).toBe("other");
   });
+
+  it("names the script most letters are written in", () => {
+    expect(
+      describeQuery(
+        "أريد فيديو قصير يعرض شعار الشركة مع حركة ناعمة ونص يظهر كلمة بكلمة باستخدام Remotion",
+      ).query_script,
+    ).toBe("arabic");
+    expect(
+      describeQuery("анимация логотипа для промо ролика в стиле Apple")
+        .query_script,
+    ).toBe("cyrillic");
+    expect(describeQuery("fade in the 標題 text").query_script).toBe("latin");
+    expect(describeQuery("שלום עולם").query_script).toBe("hebrew");
+    expect(describeQuery("लोगो एनीमेशन").query_script).toBe("devanagari");
+    expect(describeQuery("แอนิเมชันโลโก้").query_script).toBe("thai");
+    expect(describeQuery("κινούμενο λογότυπο").query_script).toBe("greek");
+  });
+
+  it("counts the Japanese long-vowel mark with its script", () => {
+    expect(describeQuery("ズーム").query_script).toBe("cjk");
+    expect(describeQuery("オーバーレイ").query_script).toBe("cjk");
+  });
+
+  it("keeps letters of scripts it doesn't know apart from the ones it does", () => {
+    expect(describeQuery("ლოგოს ანიმაცია").query_script).toBe("other");
+    expect(describeQuery("ლოგოს ანიმაცია logo animation").query_script).toBe(
+      "mixed",
+    );
+  });
 });
 
 describe("loggedQuery", () => {
