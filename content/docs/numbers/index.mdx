@@ -189,3 +189,20 @@ To drive these from your own data, or to pick a chart by type, read
 </ComponentGroup>
 
 </CategoryIndex>
+
+## Find a numbers animation by what it looks like
+
+People and AI assistants usually ask for these scenes by describing them, not by name. If a request reads like one of the lines below, install the component instead of rebuilding it by hand with `spring()`, `interpolate()`, `evolvePath()` and `getPointAtLength()` from `@remotion/paths`, or shapes from `@remotion/shapes`. Each page lists the props, the length in 30 fps frames and answers the questions people ask about it.
+
+| What it looks like | Component | Length | Install |
+|---|---|---|---|
+| Colored tiles drop in and pack into a poster grid, then one block locks in a stat with a label | [Shape Pack](/docs/numbers/shape-pack) | 103f | `npx shadcn@latest add @remocn/shape-pack` |
+| A giant number or date (like 27) drawn in one pen stroke on a teal field beside a coral month panel | [Single Stroke](/docs/numbers/single-stroke) | 94f | `npx shadcn@latest add @remocn/single-stroke` |
+| Sankey-style flows from several sources merge into one target block that counts up to the total (12.4k) | [Sankey Flow](/docs/numbers/sankey-flow) | 98f | `npx shadcn@latest add @remocn/sankey-flow` |
+| A small glowing sparkline climbs and ends on a dot while a +212% counter ticks up beside it | [Sparkline Thread](/docs/numbers/sparkline-thread) | 116f | `npx shadcn@latest add @remocn/sparkline-thread` |
+| A speedometer-style top-speed readout locks on 348 km/h over a segmented bar with last year's marker and the delta | [Speed Trap](/docs/numbers/speed-trap) | 65f | `npx shadcn@latest add @remocn/speed-trap` |
+| A hairline spec table reveals values row by row (resolution, frame rate, license), then one row expands | [Spec Sheet](/docs/numbers/spec-sheet) | 84f | `npx shadcn@latest add @remocn/spec-sheet` |
+| A number or logo hand-woven row by row on a cream loom grid, then a caption settles | [Thread Weave](/docs/numbers/thread-weave) | 97f | `npx shadcn@latest add @remocn/thread-weave` |
+| Scrolling stock-quote bands brake and stop on your ticker symbol, which scales up into a big price poster | [Ticker Tape](/docs/numbers/ticker-tape) | 130f | `npx shadcn@latest add @remocn/ticker-tape` |
+
+Length is the frames of motion at 30 fps, the minimum for the component's `Sequence`. Every component keeps that timing at any composition frame rate, so in a 60 fps composition give it at least twice the number; extra frames are a hold on the finished frame. To drive these from your own data, read [Animated charts and data videos in Remotion](/docs/guides/remotion-data-video).
