@@ -2,6 +2,9 @@ import { describe, expect, test } from "bun:test";
 import {
   formatRow,
   SPLIT_HINT_WORDS,
+  SURVEY_LIMIT,
+  SURVEY_QUERIES,
+  surveyHint,
   weakHint,
   withPreviewLink,
 } from "@/lib/mcp/format";
@@ -97,5 +100,33 @@ describe("weakHint", () => {
     expect(SPLIT_HINT_WORDS).toBe(9);
     expect(weakHint(words(8), WEAK)?.kind).toBe("rephrase");
     expect(weakHint(`  ${words(9)}  `, WEAK)?.kind).toBe("split");
+  });
+});
+
+describe("surveyHint", () => {
+  const INDEX = "https://remocn.dev/llms-components.txt";
+
+  test("says nothing to a call for one scene", () => {
+    expect(surveyHint({}, INDEX)).toBeUndefined();
+    expect(surveyHint({ limit: 5 }, INDEX)).toBeUndefined();
+    expect(
+      surveyHint({ queries: ["logo reveal", "end card"] }, INDEX),
+    ).toBeUndefined();
+  });
+
+  test("points a batch of scenes at the component index", () => {
+    const queries = Array.from(
+      { length: SURVEY_QUERIES },
+      (_, i) => `scene ${i}`,
+    );
+    expect(surveyHint({ queries }, INDEX)).toContain(INDEX);
+  });
+
+  test("points a long list of rows at the component index", () => {
+    expect(surveyHint({ limit: SURVEY_LIMIT }, INDEX)).toContain(INDEX);
+  });
+
+  test("leaves the index URL without UTM tags", () => {
+    expect(surveyHint({ limit: SURVEY_LIMIT }, INDEX)).not.toContain("utm_");
   });
 });

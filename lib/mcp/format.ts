@@ -82,3 +82,26 @@ export function weakHint(
     text: `${fit} nothing fits closely. Name the effect in a few concrete words (what moves and how), or build this part in plain Remotion.`,
   };
 }
+
+/**
+ * A call that surveys the catalog instead of picking for one scene: a batch
+ * of scenes (`queries` with this many items) or a long list of rows
+ * (`limit`, per group with `queries`). On 2026-12-02 one run made 211
+ * searches and 227 `get_component` calls in 30 minutes; the component index
+ * holds every row such a run reads, in one fetch.
+ */
+export const SURVEY_QUERIES = 3;
+export const SURVEY_LIMIT = 10;
+
+/**
+ * The line that points a catalog-wide call at the component index. The index
+ * is fetched as data, so its URL stays bare.
+ */
+export function surveyHint(
+  { queries, limit }: { queries?: string[]; limit?: number },
+  indexUrl: string,
+): string | undefined {
+  const batch = (queries?.length ?? 0) >= SURVEY_QUERIES;
+  if (!batch && (limit ?? 0) < SURVEY_LIMIT) return undefined;
+  return `Working through the whole catalog or dozens of scenes? Read ${indexUrl} once: every component in one table with what it looks like, use/avoid notes and length. Then call get_component only for the ones you pick.`;
+}
