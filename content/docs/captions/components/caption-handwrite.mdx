@@ -18,6 +18,8 @@ askedAs:
   - "personal vlog or founder story with journal-like text"
   - "voice memo feel where each word sits at a slight angle"
   - "viewer feels the captions were scribbled in real time"
+  - "remotion subtitles revealed like pen ink per word"
+  - "vlog voiceover text that looks written in a diary"
 ---
 
 <ComponentPreview name="caption-handwrite" />
@@ -131,3 +133,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- The ink is a soft-edged mask that wipes across each word, not a stroke path, so any font works. A handwriting font from `@remotion/google-fonts` suits it.
+- A word is written over the time it is spoken, at least 200 ms. Needs a start and end time on every word. An `.srt` file parsed with `parseSrt()` times whole lines, so the effect moves one line at a time.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.
