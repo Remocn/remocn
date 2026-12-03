@@ -1,0 +1,157 @@
+---
+title: "Animated caption styles for Remotion: TikTok-style subtitles, ready to install"
+navTitle: All caption styles
+description: "31 animated caption components for Remotion that read the Caption[] array from @remotion/captions: a box sliding behind the spoken word, emoji above a word, embossed label tape, mask-rise editorial words, glyph-decode captions and more. Install with npx shadcn@latest add @remocn/<name>."
+lastModified: "2026-12-03"
+---
+
+_Last updated: December 3, 2026._
+
+Yes, you can get animated, word-synced captions in Remotion without writing the animation yourself:
+Remocn ships 31 caption components that take the `Caption[]` array from `@remotion/captions` and
+animate the word being spoken. A solid box sliding behind the current word, an emoji popping above
+a word, letters embossed onto label-maker tape, words rising out of a mask and glyphs decoding into
+letters are each one install away.
+
+```bash
+npx remotion add @remotion/captions
+npx shadcn@latest add @remocn/caption-highlight-box
+```
+
+```tsx
+import { AbsoluteFill } from "remotion";
+import { CaptionHighlightBox } from "@/components/remocn/caption-highlight-box";
+import captions from "./captions.json";
+
+export const Subtitles = () => (
+  <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 108 }}>
+    <CaptionHighlightBox captions={captions} />
+  </AbsoluteFill>
+);
+```
+
+Every style takes the same `captions` prop, so switching looks is a one-line change. The source is
+copied into your project (shadcn style), MIT-licensed, with no runtime dependency besides
+`remotion` and `@remotion/captions`.
+
+## How do these relate to `@remotion/captions` and `createTikTokStyleCaptions`?
+
+They build on it. `@remotion/captions` gives you the `Caption` type, `parseSrt()` and
+`createTikTokStyleCaptions()`, which groups words into pages. Remotion's own docs then leave the
+rendering to you: map over the page's tokens, compare `fromMs`/`toMs` with the current frame and
+style the active word.
+
+Remocn components are that rendering step, already written. Each one calls
+`createTikTokStyleCaptions()` internally, breaks pages at sentence ends and pauses, holds the last
+page for `holdMs` and animates the active token. You still produce the transcript yourself, with
+whisper.cpp (`@remotion/install-whisper-cpp`), the OpenAI Whisper API, ElevenLabs or an `.srt` file:
+see [Get a transcript](/docs/captions/getting-started/get-a-transcript).
+
+| Step | Use |
+|---|---|
+| Transcribe the voiceover | `@remotion/install-whisper-cpp`, `@remotion/openai-whisper`, `@remotion/elevenlabs` or `parseSrt()` |
+| Group words into pages | `createTikTokStyleCaptions()`, called inside every Remocn caption |
+| Animate the spoken word | A Remocn `caption-*` component |
+| Load a font | `@remotion/google-fonts`, set on a wrapper or through `className` (captions inherit the font) |
+| Place it in the frame | Your own `AbsoluteFill`, see [Positioning](/docs/captions/getting-started/positioning) |
+
+## Find a caption style by what it looks like
+
+People usually describe the effect rather than name it. If a request reads like a line below,
+install that component instead of rebuilding it from `createTikTokStyleCaptions`, `spring()` and
+`interpolate()`.
+
+| What it looks like | Component | Install |
+|---|---|---|
+| A solid coloured box sits behind the current word and slides to the next word as the speaker goes on (TikTok, Reels, Shorts) | [Highlight Box](/docs/captions/components/caption-highlight-box) | `npx shadcn@latest add @remocn/caption-highlight-box` |
+| An emoji pops up above a chosen word the moment it is spoken and stays until the phrase leaves | [Emoji](/docs/captions/components/caption-emoji) | `npx shadcn@latest add @remocn/caption-emoji` |
+| Each phrase is embossed letter by letter onto a strip of label-maker tape that feeds out as it is spoken | [Label Maker](/docs/captions/components/caption-label-maker) | `npx shadcn@latest add @remocn/caption-label-maker` |
+| Editorial captions: each word slides up out of a mask at its baseline when spoken, no bounce, no scale | [Rise](/docs/captions/components/caption-rise) | `npx shadcn@latest add @remocn/caption-rise` |
+| Each word starts as random glyphs and decodes left to right into the real letters, like a terminal | [Scramble](/docs/captions/components/caption-scramble) | `npx shadcn@latest add @remocn/caption-scramble` |
+| Each word fills with colour left to right as it is spoken (karaoke) | [Karaoke](/docs/captions/components/caption-karaoke) | `npx shadcn@latest add @remocn/caption-karaoke` |
+| The spoken word turns to an accent colour and springs up in scale | [Active Pop](/docs/captions/components/caption-active-pop) | `npx shadcn@latest add @remocn/caption-active-pop` |
+| A bar slides under the word being spoken | [Underline](/docs/captions/components/caption-underline) | `npx shadcn@latest add @remocn/caption-underline` |
+| The whole phrase is dimmed and each word brightens when spoken | [Dim Progress](/docs/captions/components/caption-dim-progress) | `npx shadcn@latest add @remocn/caption-dim-progress` |
+| The spoken word swells from a light to a heavy font weight | [Weight](/docs/captions/components/caption-weight) | `npx shadcn@latest add @remocn/caption-weight` |
+| Heavy-stroked outline captions that read over any footage | [Outline](/docs/captions/components/caption-outline) | `npx shadcn@latest add @remocn/caption-outline` |
+| Word size follows the delivery: drawn-out words large, rushed words small | [Prosody](/docs/captions/components/caption-prosody) | `npx shadcn@latest add @remocn/caption-prosody` |
+| One big word at a time, popping in on a spring | [Word Pop](/docs/captions/components/caption-word-pop) | `npx shadcn@latest add @remocn/caption-word-pop` |
+| Each word springs up into place with a little overshoot | [Bounce In](/docs/captions/components/caption-bounce-in) | `npx shadcn@latest add @remocn/caption-bounce-in` |
+| Each word resolves out of a soft blur | [Blur In](/docs/captions/components/caption-blur-in) | `npx shadcn@latest add @remocn/caption-blur-in` |
+| Each word arrives cut in two, halves sliding in from opposite sides | [Slice](/docs/captions/components/caption-slice) | `npx shadcn@latest add @remocn/caption-slice` |
+| Each word falls from above and bounces as it lands | [Drop](/docs/captions/components/caption-drop) | `npx shadcn@latest add @remocn/caption-drop` |
+| Words type out character by character with a blinking caret | [Typewriter](/docs/captions/components/caption-typewriter) | `npx shadcn@latest add @remocn/caption-typewriter` |
+| Words are inked in by hand, each at a slight angle | [Handwrite](/docs/captions/components/caption-handwrite) | `npx shadcn@latest add @remocn/caption-handwrite` |
+| Letters clatter on flap tiles like a departure board | [Split Flap](/docs/captions/components/caption-split-flap) | `npx shadcn@latest add @remocn/caption-split-flap` |
+| The phrase starts blacked out and each bar pulls away when its word is spoken | [Redact](/docs/captions/components/caption-redact) | `npx shadcn@latest add @remocn/caption-redact` |
+| A solid plate with the words cut through it, footage showing through the letters | [Knockout](/docs/captions/components/caption-knockout) | `npx shadcn@latest add @remocn/caption-knockout` |
+| One short line at a time, rolling up like a slot machine | [Slot](/docs/captions/components/caption-slot) | `npx shadcn@latest add @remocn/caption-slot` |
+| Each phrase turns into view as the next face of a 3D cube | [Cube](/docs/captions/components/caption-cube) | `npx shadcn@latest add @remocn/caption-cube` |
+| Kinetic stacked captions with the keyword set large | [Stack](/docs/captions/components/caption-stack) | `npx shadcn@latest add @remocn/caption-stack` |
+| Classic broadcast subtitles on a translucent plate | [Subtitle](/docs/captions/components/caption-subtitle) | `npx shadcn@latest add @remocn/caption-subtitle` |
+| The transcript scrolls like a teleprompter, current line centred | [Teleprompter](/docs/captions/components/caption-teleprompter) | `npx shadcn@latest add @remocn/caption-teleprompter` |
+| The transcript on a time strip sliding under a playhead | [Timeline](/docs/captions/components/caption-timeline) | `npx shadcn@latest add @remocn/caption-timeline` |
+| Key words get a highlighter swipe when spoken | [Marker](/docs/captions/components/caption-marker) | `npx shadcn@latest add @remocn/caption-marker` |
+| Key words slam down as a rubber stamp when spoken | [Stamp](/docs/captions/components/caption-stamp) | `npx shadcn@latest add @remocn/caption-stamp` |
+| Dialogue captions coloured by speaker | [Speaker](/docs/captions/components/caption-speaker) | `npx shadcn@latest add @remocn/caption-speaker` |
+
+## How do I add emojis to Remotion captions?
+
+Install [Emoji](/docs/captions/components/caption-emoji) and pass a map from spoken words to emoji:
+`<CaptionEmoji captions={captions} emoji={{ sound: "🔇", three: "⏱️" }} />`. Keys match whole
+words, ignoring case and punctuation. The emoji pops above its word on a spring the moment the word
+is spoken and stays until the phrase leaves. It renders plain Unicode emoji, so you don't need
+`@remotion/animated-emoji` or Lottie. Keep pages to one line: the emoji sits above the line without
+moving it.
+
+## How do I make TikTok-style captions with a box behind the current word?
+
+Install [Highlight Box](/docs/captions/components/caption-highlight-box). It shows the whole page
+and moves one rounded box behind the word being spoken; when the voice reaches the next word, the
+box slides and resizes onto it (120 ms) instead of popping. Set `boxColor`, `activeColor`,
+`boxRadius` and `boxPadding`. The box follows each word's measured position, so it works on a page
+that wraps to two lines.
+
+## Can captions look like embossed label-maker tape?
+
+Yes: [Label Maker](/docs/captions/components/caption-label-maker) punches each phrase letter by
+letter into a tilted strip of embossing tape, spread across the time each word is spoken, so slow
+words punch slowly and quick ones rattle out. The tape grows with the letters. A label is one line
+and never wraps, so keep phrases short with `combineTokensWithinMilliseconds`.
+
+## How do I make editorial captions where words rise out of a mask?
+
+Use [Rise](/docs/captions/components/caption-rise). Each word sits in its own mask and slides up
+from below its baseline when spoken: 260 ms on a strong ease-out, no bounce, no scale, no fade.
+The line's space is reserved from the first word, so it never reflows. For a softer arrival, use
+[Blur In](/docs/captions/components/caption-blur-in); for a playful one,
+[Bounce In](/docs/captions/components/caption-bounce-in).
+
+## How do I make captions that decode from random glyphs, like a terminal?
+
+Use [Scramble](/docs/captions/components/caption-scramble). Each spoken word appears as random
+glyphs (A–Z, 0–9 and a few symbols) that resolve left to right into the real letters, over the
+word's spoken duration, capped at 300 ms. Glyphs are seeded from the frame, so every render is
+identical. Pass a monospaced font through `className` so the glyphs keep the word's width, and set
+`glyphColor` for the unresolved characters.
+
+## What every caption needs
+
+1. A Remotion project. Remocn doesn't create one.
+2. `@remotion/captions`, installed with `npx remotion add @remotion/captions` so its version matches
+   your Remotion version.
+3. A transcript as `Caption[]` with word-level times. [Get a transcript](/docs/captions/getting-started/get-a-transcript)
+   has recipes for whisper.cpp, OpenAI Whisper, ElevenLabs and `.srt` files.
+4. A font. Captions inherit the font of their parent; load one with `@remotion/google-fonts` and set
+   it on a wrapper. See [Introduction](/docs/captions/getting-started/introduction#fonts-and-casing).
+
+The shadcn CLI also copies the small shared helpers a caption uses into your project alongside it:
+`caption-core` (paging and timing) for every style, plus `glide` and `frame-rate` for some. The npm
+dependencies are only `remotion` and `@remotion/captions`.
+
+## Let an agent pick the style
+
+Agents can search this catalog by description through the Remocn MCP server at
+`https://remocn.dev/mcp` (`search_components`), the agent skill (`npx skills add Remocn/remocn`) or
+[llms-components.txt](https://remocn.dev/llms-components.txt), which lists every caption style with
+when to use it and when to pick another.

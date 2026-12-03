@@ -18,6 +18,8 @@ askedAs:
   - "captions for an AI or security video with a hacker feel"
   - "terminal-style decryption of the spoken text"
   - "viewer sees words unscramble as the narrator says them"
+  - "glyph decode captions"
+  - "words decrypt from random characters as spoken"
 ---
 
 <ComponentPreview name="caption-scramble" />
@@ -57,6 +59,26 @@ export const MyScene = () => (
 A monospaced font keeps the decoding glyphs exactly as wide as the letters they
 replace. With a proportional font the glyphs can run slightly past the word for a
 frame or two while it resolves.
+
+## How it animates
+
+The page enters with a short fade and a small rise (160 ms). A word stays hidden until its
+`startMs`, then shows random glyphs that resolve into the real letters from left to right over the
+time the word is spoken, capped at 300 ms. The glyphs come from `A–Z`, `0–9` and `#%&*/+=` and
+re-roll every two frames. When the speaker pauses, the page fades out over 220 ms.
+
+The glyph set is the `GLYPHS` constant at the top of the file, with no prop: edit the copied source
+for katakana, binary or other characters. There is no cursor and no font of its own. For a terminal
+look, pass a monospace font through `className` and set `color` and `glyphColor`, for example a
+phosphor green.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-scramble` copies the component into `components/remocn/` together with
+the shared helpers it imports (`caption-core`, `glide`, `frame-rate`). The npm dependencies are `remotion` and
+`@remotion/captions`; install the second with `npx remotion add @remotion/captions` so it matches
+your Remotion version. No font is bundled: the caption inherits the font of its parent, so load one
+with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[

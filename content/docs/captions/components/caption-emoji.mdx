@@ -18,6 +18,8 @@ askedAs:
   - "a few words in my video deserve an emoji punchline"
   - "social video where an emoji lands on the beat of a joke"
   - "emoji stays over the caption until the phrase leaves"
+  - "add emoji to captions in Remotion"
+  - "emoji above the spoken word"
 ---
 
 <ComponentPreview name="caption-emoji" />
@@ -63,6 +65,27 @@ export const MyScene = () => (
   </AbsoluteFill>
 );
 ```
+
+## How it animates
+
+The page enters with a short fade and a small rise (160 ms). When a mapped word is spoken, its emoji
+scales up from nothing above the word on a spring (`damping: 9`, `stiffness: 180`, `mass: 0.6`), so
+it overshoots slightly, and swings from a 14° tilt to a resting angle of about −6°. It stays until
+the page leaves, then fades out with the text. The spring and the angles are constants at the top of
+the file: there is no prop for them, so edit the copied source to change the pop.
+
+The emoji is a plain Unicode character drawn in the caption's font stack, not an animated emoji or a
+Lottie file, so no `@remotion/animated-emoji` or `@remotion/lottie` is needed. A page is one line by
+default; if a page wraps, an emoji on the second line overlaps the first, so lower
+`combineTokensWithinMilliseconds` or narrow the text rather than widen the page.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-emoji` copies the component into `components/remocn/` together with
+the shared helpers it imports (`caption-core`, `glide`, `frame-rate`). The npm dependencies are `remotion` and
+`@remotion/captions`; install the second with `npx remotion add @remotion/captions` so it matches
+your Remotion version. No font is bundled: the caption inherits the font of its parent, so load one
+with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[
