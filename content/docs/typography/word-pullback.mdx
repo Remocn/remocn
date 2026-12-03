@@ -27,15 +27,15 @@ To open on a single huge word and then pull the camera back to show it is part o
 
 <InstallBlock name="word-pullback" />
 
-## How to build this in Remotion
+## How to start on one giant word and pull the camera back to the full sentence in Remotion
 
-You don't have to animate `scale` with a hand-tuned `transform-origin` and measure the line with `@remotion/layout-utils`. Install the component and pass the sentence in three parts:
+You don't have to animate `scale` with `spring()` and a hand-tuned `transform-origin`, measure the line with `fitText` or `measureText` from `@remotion/layout-utils`, or add `@remotion/motion-blur`. Install the component and pass the sentence in three parts:
 
 ```bash
 npx shadcn@latest add @remocn/word-pullback
 ```
 
-The whole sentence is laid out once in its final place, measured after the fonts load, and the camera move is a transform on that layer, so the huge word and the finished line are the same text. The schedule in `timeline.ts` runs the typing, the first pull, the words of the line rising `stagger` frames apart, the next lines, the second pull, the ground flooding in and the logo popping up.
+The whole sentence is laid out once in its final place, measured after the fonts load, and the camera move is a transform on that layer, so the huge word and the finished line are the same text. The schedule in `timeline.ts` runs the typing, the first pull, the words of the line rising `stagger` frames apart, the next lines, the second pull, the ground flooding in and the logo popping up. Blur on the moving text is computed from the camera's speed on each frame, so the pull reads as motion without `@remotion/motion-blur`.
 
 ## Good to know
 

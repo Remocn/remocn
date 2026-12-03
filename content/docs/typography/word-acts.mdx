@@ -29,7 +29,7 @@ To have each word in a feature list demonstrate itself with its own little anima
 
 <InstallBlock name="word-acts" />
 
-## How to build this in Remotion
+## How to make a kinetic feature list where each word acts out its meaning in Remotion
 
 You don't have to build a `Series` or `TransitionSeries` with a separate `spring()` animation per word. Install the component and list the acts:
 
@@ -44,6 +44,7 @@ It is one scene, not a `Sequence` per word: the schedule in `timeline.ts` places
 - Length: 139 frames of motion at 30 fps (278 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Geist itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
+- Your own feature words: put them in `acts` as `{ word, act }`, or keep the default acts and pass `words`, which replaces each act's word in order.
 - Acts: there are five built-in kinds, `stretch`, `split`, `heavy`, `faster` and `rebuilt`. You can put any word on any act, but custom act kinds are not supported. `rebuilt` draws its word from geometric strokes, so it takes lowercase a–z only.
 - Default frames per act at 30 fps: `stretch` 26, `split` 26, `heavy` 28, `faster` 22, `rebuilt` 42, plus `hold` (32) on the last word. Set `frames` on an act to make it longer or shorter; the act's motion stretches with it.
 
