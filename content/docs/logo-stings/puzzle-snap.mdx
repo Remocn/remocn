@@ -20,6 +20,7 @@ askedAs:
   - "fun brand intro where scattered shapes spin in and click together with sparks"
   - "assembly animation that builds a mark then slides the name beside it"
   - "geometric tangram logo build"
+  - "scattered tangram bits click together with little bursts of light"
 ---
 
 <ComponentPreview name="puzzle-snap" />
@@ -75,6 +76,13 @@ In 30 fps frames, at `speed={1}` and `square` on:
 With `square={false}` there are three pieces and everything after the last
 contact starts 3 frames earlier. The docs preview runs 132 frames at 60 fps. `speed`
 scales the timeline.
+
+## Good to know
+
+- **What it looks like:** geometric pieces snap into a mark, like a tangram or jigsaw logo build, with sparks at every contact. Use it when you need a Remotion logo animation but only have a wordmark.
+- **Dependencies:** only `remotion`, plus the `@remocn/frame-rate` and `@remocn/timeline` helpers that `npx shadcn@latest add @remocn/puzzle-snap` installs with it. No `@remotion/shapes` or `@remotion/motion-blur`.
+- **Custom shapes:** there is no prop for your own pieces; the four shapes are drawn in the component file, which you own and can edit. For your real logo, use [Orbit Lock](/docs/logo-stings/orbit-lock) or [Spotlight](/docs/logo-stings/spotlight).
+- **Sound:** the component plays no audio. The four contact frames in the timing table above are where clicks land.
 
 <PropsTable title="Props"
   rows={[

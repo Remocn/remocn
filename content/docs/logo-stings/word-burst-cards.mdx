@@ -1,6 +1,6 @@
 ---
 title: Word Burst Cards
-description: "A headline bursts word by word into floating cards and photos, then the logo and caption land."
+description: "A headline bursts word by word into flying screenshot cards and photos, then the logo and caption land."
 component: word-burst-cards
 vibe: premium
 length: 80
@@ -19,6 +19,7 @@ askedAs:
   - "everything we built beat: many visuals fly out from the headline then the logo lands"
   - "feature recap opener with a collage of cards and a caption"
   - "floating cards collage reveal"
+  - "title appears one word at a time while app screens fly outward"
 ---
 
 <ComponentPreview name="word-burst-cards" />
@@ -55,6 +56,13 @@ export const RemotionRoot = () => (
 The headline sits centred, then its words burst outward while cards and photos spread through 3D space; the logo and caption land last. Pass `line`, `caption` and `images` (your own URLs; the default photos only exist in the Remocn repo). `reverse` plays the whole timeline backwards and `showLogo` toggles the mark. Ships light and dark.
 
 The ground is a live gradients.sh shader (`GshGround`), installed with the component as `@remocn/gsh`. Pick another look with the `ground` preset prop.
+
+## Good to know
+
+- **What it looks like:** a word-by-word headline with flying screenshots and photos bursting out of it, ending on your logo and a caption.
+- **Length:** 80 frames at 30 fps is the motion up to the caption landing. The example's 252 frames is the 126-frame docs preview doubled for a 60 fps composition, with a hold at the end.
+- **Your own logo and images:** pass `logo` and `images`; `showLogo={false}` drops the end card.
+- **Render cost of the ground:** the shader ground has no documented benchmark. If renders are slow, pass a solid `background`, which replaces the shader.
 
 <PropsTable title="Props"
   rows={[

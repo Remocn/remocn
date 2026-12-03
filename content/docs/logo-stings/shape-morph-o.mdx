@@ -19,6 +19,7 @@ askedAs:
   - "playful design-tool launch where one letter starts as a changing shape"
   - "brand reveal with a morphing blob settling into the wordmark"
   - "morphing o logo"
+  - "blob changes form and ends as a character of our brand name"
 ---
 
 <ComponentPreview name="shape-morph-o" />
@@ -53,6 +54,14 @@ export const RemotionRoot = () => (
 ```
 
 A single shape appears centred and morphs through circle, cookie, clover, burst, pill and square, then flies into the first o of the word as the other letters reveal and the counter opens. Pass `word` and `mark`, which sets a leading r as the R mark. Ships light and dark.
+
+## Good to know
+
+- **What it looks like:** a shape morphs into the O of your wordmark: one blob changes form on a beat, then becomes a letter of the logo.
+- **How the morph works:** every outline is sampled to the same number of points, so the shapes interpolate one to one without flubber. Dependencies are `remotion`, `@remotion/paths` and `@remotion/google-fonts`, installed by `npx shadcn@latest add @remocn/shape-morph-o`.
+- **Length:** 123 frames at 30 fps with the default `beat` of 16; a longer `beat` slows the morph. The example's 320 frames is the 160-frame docs preview doubled for 60 fps.
+- **The R mark:** pass your own mark through `logo`, or set `mark={false}` to keep the word as plain text.
+- **Fonts:** the `fontFamily` font must be loaded in your project; the counter of the o is traced from that font at `fontWeight`.
 
 <PropsTable title="Props"
   rows={[
