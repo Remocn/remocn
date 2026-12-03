@@ -5,6 +5,7 @@ import { NAV_LINKS } from "@/config/site";
 import { HEADER_LAYOUT, headerLayoutVars } from "@/lib/header-layout";
 import { cn } from "@/lib/utils";
 import { DocsDirectory } from "./landing/header/docs-directory";
+import { GetStartedLink } from "./landing/header/get-started-link";
 import { GitHubStarsLink } from "./landing/header/github-stars-link";
 import {
   LandingMenu,
@@ -16,8 +17,6 @@ import { MobileMenu } from "./landing/header/mobile-menu";
 import { HeaderPill } from "./landing/header/pill-track";
 import { RegistryHealthBadge } from "./landing/header/registry-health-badge";
 import { landingButtonVariants } from "./landing/ui/landing-button";
-
-const GET_STARTED_HREF = "/docs/getting-started/introduction";
 
 const CAPSULE = "flex items-center bg-capsule";
 
@@ -76,11 +75,9 @@ export function SiteHeader({
             />
             <RegistryHealthBadge />
           </div>
-          <Link
-            href={GET_STARTED_HREF}
+          <GetStartedLink
             data-track="cta_clicked"
             data-cta="get_started_header"
-            data-destination={GET_STARTED_HREF}
             data-pill="behind"
             className={cn(
               landingButtonVariants({ variant: "ink", size: "nav" }),
@@ -89,7 +86,7 @@ export function SiteHeader({
             )}
           >
             Get started
-          </Link>
+          </GetStartedLink>
           {mobileAction && <div className="lg:hidden">{mobileAction}</div>}
           <div className="lg:hidden">
             <MobileMenu />

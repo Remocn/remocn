@@ -11,13 +11,12 @@ import { cn } from "@/lib/utils";
 import { NavBadge } from "../../header-nav";
 import { XLogoIcon } from "../ui/brand-icons";
 import { landingButtonVariants } from "../ui/landing-button";
+import { GetStartedLink } from "./get-started-link";
 import { GitHubStarsLink } from "./github-stars-link";
 import { LandingWordmark } from "./landing-wordmark";
 
 const ICON_BUTTON =
   "flex size-11 shrink-0 items-center justify-center rounded-control bg-capsule text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring";
-
-const GET_STARTED_HREF = "/docs/getting-started/introduction";
 
 /**
  * Mobile menu (below `lg`): a hamburger capsule that opens a full-screen sheet
@@ -114,8 +113,7 @@ export function MobileMenu() {
             <SheetClose
               nativeButton={false}
               render={
-                <Link
-                  href={GET_STARTED_HREF}
+                <GetStartedLink
                   className={cn(
                     landingButtonVariants({ variant: "ink" }),
                     "h-14 w-full gap-2 text-[17px] leading-5 font-medium",
