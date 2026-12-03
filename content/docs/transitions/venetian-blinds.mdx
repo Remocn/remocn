@@ -1,6 +1,6 @@
 ---
 title: Venetian Blinds
-description: Split the outgoing scene into horizontal slats that turn edge-on in a staggered ripple to reveal the next one
+description: Venetian blinds transition for Remotion - the outgoing scene splits into horizontal slats that flip edge-on in a staggered ripple to reveal the next scene
 component: venetian-blinds
 vibe: premium
 length: 26
@@ -19,11 +19,32 @@ askedAs:
   - "editorial magazine spread feel with visible structure"
   - "brand reel cut where horizontal strips rotate one after another"
   - "slats turn edge on in a ripple and the new scene shows through"
+  - "slats flipping in a ripple to reveal the next shot"
+  - "staggered strips rotate away like window shutters"
 ---
+
+In Remotion, Venetian Blinds is a transition where the outgoing scene splits into horizontal slats that flip edge-on in a staggered ripple, like window blinds, to reveal the next scene. It is a `TransitionSeries` presentation for graphic, editorial cuts such as a brand reel.
 
 <ComponentPreview name="venetian-blinds" />
 
 <InstallBlock name="venetian-blinds" />
+
+## How to flip a scene away in slats like blinds in Remotion
+
+You don't need to write a custom `TransitionPresentation` with `presentationProgress` math. Install the presentation and pass it to `TransitionSeries.Transition`:
+
+```bash
+npx shadcn@latest add @remocn/venetian-blinds
+```
+
+- `slats` sets how many strips (12 by default), `stagger` how far the ripple spreads, `direction` where it starts (`"top-down"`, `"bottom-up"` or `"center"`), `shadeColor` the tint a slat picks up as it turns.
+- The incoming scene settles from a 1.06 zoom to rest behind the slats. That zoom is built in, not a prop; since the source is in your project, change it in `components/remocn/venetian-blinds.tsx` if you want a flat reveal.
+
+## Good to know
+
+- Length: 26 frames at 30 fps, the value for `linearTiming`; the example below is a 60 fps composition and passes 52. see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` and `@remotion/transitions` from npm, plus the remocn helpers `glide` and `frame-rate`. Plain CSS 3D transforms, no WebGL.
+- Render cost: the outgoing scene is mounted once per slat, so a heavy scene costs about `slats` times as much during the cut. These docs don't give render-time numbers; lower `slats` if renders slow down, or use [Zoom Blur](/docs/transitions/zoom-blur) for a cheap cut.
 
 ## Usage
 
@@ -44,6 +65,7 @@ export const MyVideo = () => (
     <TransitionSeries.Sequence durationInFrames={140}>
       <SceneA />
     </TransitionSeries.Sequence>
+    {/* 60 fps composition: 26 frames at 30 fps = 52 here */}
     <TransitionSeries.Transition
       timing={linearTiming({ durationInFrames: 52 })}
       presentation={venetianBlinds({ direction: "center" })}
