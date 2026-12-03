@@ -8,6 +8,22 @@ When the point of the beat is a number: a metric that grew, a price, a countdown
 To drive these from your own data, or to pick a chart by type, read
 [Animated charts and data videos in Remotion](/docs/guides/remotion-data-video).
 
+## Find a number animation in Remotion by how it looks
+
+Each of these is one component: install it with `npx shadcn@latest add @remocn/<name>` instead of
+building it from `interpolate()`, `spring()` and `@remotion/google-fonts` by hand.
+
+| The effect you want | Component | Install |
+| --- | --- | --- |
+| Retro arcade leaderboard: a pixel high score table where a new top entry climbs past four lower scores with a "NEW HIGH SCORE" flash | [High Score](/docs/numbers/high-score) | `npx shadcn@latest add @remocn/high-score` |
+| Glowing metric with reflection: one big number counts up with a soft glow, a floor reflection and a caption below | [Lumen Count](/docs/numbers/lumen-count) | `npx shadcn@latest add @remocn/lumen-count` |
+| Figure resolving from moire lines: a 10x claim locks sharp out of a rotating line pattern, with a pill caption | [Moire Reveal](/docs/numbers/moire-reveal) | `npx shadcn@latest add @remocn/moire-reveal` |
+| Bar overshooting target: quarterly bars where the last bar breaks through its axis and past the target line, such as 260% of plan | [Off The Charts](/docs/numbers/off-the-charts) | `npx shadcn@latest add @remocn/off-the-charts` |
+| Digit-by-digit packed counter: views or downloads gain one digit at a time, digits packed tight, then a blue fill sweeps across | [Packed Count](/docs/numbers/packed-count) | `npx shadcn@latest add @remocn/packed-count` |
+| Pixel tile painted number: a 10x painted in pixelated tiles, warm to blue, as a scan line sweeps across | [Raster Paint](/docs/numbers/raster-paint) | `npx shadcn@latest add @remocn/raster-paint` |
+| Pixels sharpening into a number: coarse blocks snap through higher resolutions into a crisp glowing figure | [Res Climb](/docs/numbers/res-climb) | `npx shadcn@latest add @remocn/res-climb` |
+| Number rolling across ruled rows: a count into the millions adds a ruled row for each thousands group | [Row Count](/docs/numbers/row-count) | `npx shadcn@latest add @remocn/row-count` |
+
 <CategoryIndex section="/docs/numbers">
 
 <ComponentGroup
