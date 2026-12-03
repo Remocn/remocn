@@ -43,6 +43,7 @@ It is one scene. The waveform is an SVG path built every frame from a few summed
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Sans and Instrument Serif itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - The waveform is drawn by the component; it does not read an audio file.
+- Colors: the aurora gradient of the wave (mint, teal, indigo, magenta) is a constant, `AURORA`, in the source, with a slightly deeper set for the light theme. `accent` colors only the playhead dot. Edit the constant in your copy for brand colors.
 - The title stays on one line, it does not wrap. Its size shrinks with the title's length (between 92 and 112 px at 720p) and the line is clipped to the middle 80% of the frame, so keep it to a few words. The layout is made for landscape frames.
 
 ## Usage
@@ -154,6 +155,10 @@ Install Waveform Title with `npx shadcn@latest add @remocn/waveform-title` and p
 ### Does the waveform react to my audio track?
 
 No. The wave is drawn from a formula and looks like voice audio, but it does not read an audio file. For bars driven by real audio, Remotion's `visualizeAudio()` from `@remotion/media-utils` is the tool.
+
+### Can I change the aurora colors of the wave?
+
+Not through props. The gradient stops live in the `AURORA` constant (and the light theme's `line` colors) in the copied file, so change them there. `accent` only sets the color of the playhead dot.
 
 ### Can I use it for a voice, podcast or captions feature?
 

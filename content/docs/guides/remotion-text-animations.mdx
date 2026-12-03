@@ -4,7 +4,7 @@ navTitle: Text animations
 description: "How to animate text in Remotion, and 256 ready-made, MIT-licensed text animation components you install with the shadcn CLI: word reveals, typewriter, highlights, word swaps, counters, glitch and kinetic type."
 ---
 
-_Last updated: November 9, 2026_
+_Last updated: December 3, 2026_
 
 To make animated text effects in Remotion, every style value of the text (opacity, position,
 blur, letter spacing) has to be computed from the current frame with `useCurrentFrame()` and
@@ -137,6 +137,24 @@ all 256 text animation components.
 
 For subtitles timed to speech, see the [captions](/docs/captions/getting-started/introduction)
 section: 31 caption styles that render from a transcript.
+
+## Text effects people describe without a name
+
+If you can describe the effect but not name it, start here. Each of these is one finished scene,
+so you don't need `TransitionSeries`, `@remotion/light-leaks` or `visualizeAudio()` to build it.
+
+| What you want | Component | Length | Install |
+|---|---|---|---|
+| A monospace line revealed letter by letter without a cursor, last line in green ("Out of stealth.") | [Unmask Line](/docs/typography/unmask-line) | 77f | `npx shadcn@latest add @remocn/unmask-line` |
+| A boxing-style fighter intro: a name slams in line by line, a light streak sweeps through, then a record and a nickname | [Walkout Name](/docs/typography/walkout-name) | 78f | `npx shadcn@latest add @remocn/walkout-name` |
+| A dictionary entry that defines the product name as a noun, then as a verb, with inflected forms and an example sentence | [Verbed](/docs/typography/verbed) | 174f | `npx shadcn@latest add @remocn/verbed` |
+| A headline rising over a glowing aurora-colored audio waveform that flattens into an underline | [Waveform Title](/docs/typography/waveform-title) | 114f | `npx shadcn@latest add @remocn/waveform-title` |
+| Three pitch lines, each wiped away by a trailing wake, the last with a gradient accent word | [Wake Wipe](/docs/typography/wake-wipe) | 155f | `npx shadcn@latest add @remocn/wake-wipe` |
+| A stack of marketing claims that dim one at a time until one line stays bright and highlighted | [What Sticks](/docs/typography/what-sticks) | 170f | `npx shadcn@latest add @remocn/what-sticks` |
+| A font-weight wave traveling across a line of text, ending on one highlighted word | [Weight Wave](/docs/typography/weight-wave) | 132f | `npx shadcn@latest add @remocn/weight-wave` |
+| A weekly recap: each weekday rolls in with heavy bold type, followed by what shipped that day | [Week Shipped](/docs/typography/week-shipped) | 116f | `npx shadcn@latest add @remocn/week-shipped` |
+
+Lengths are frames of motion at 30 fps; add your own hold on top.
 
 ## Remocn vs Remotion Bits vs snapcn vs hand-rolled
 
