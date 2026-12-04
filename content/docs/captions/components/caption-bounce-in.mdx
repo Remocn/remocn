@@ -18,6 +18,8 @@ askedAs:
   - "energetic subtitles that build the sentence word by word"
   - "fun short-form video with hoppy lively text"
   - "the phrase assembles itself as the voice speaks, each word bouncing"
+  - "remotion subtitles with spring overshoot per word"
+  - "react short-form video where every word hops on the beat of speech"
 ---
 
 <ComponentPreview name="caption-bounce-in" />
@@ -117,3 +119,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- `bounce` maps to the `spring()` damping; stiffness and mass are constants in the copied file.
+- There is no separate colour for the active word. For that, use [Active Pop](/docs/captions/components/caption-active-pop).
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

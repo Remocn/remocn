@@ -2,6 +2,7 @@
   "title": "Captions",
   "collapsible": false,
   "pages": [
+    "index",
     "caption-karaoke",
     "caption-highlight-box",
     "caption-active-pop",
