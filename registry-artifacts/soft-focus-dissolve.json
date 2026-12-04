@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "soft-focus-dissolve",
+  "title": "Soft Focus Dissolve",
+  "description": "Reusable scene-to-scene transition presentation reconstructed from the product-film opening.",
+  "dependencies": ["remotion", "@remotion/transitions"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/remocn/soft-focus-dissolve/index.tsx",
+      "content": "\"use client\";\nimport type {\n  TransitionPresentation,\n  TransitionPresentationComponentProps,\n} from \"@remotion/transitions\";\nimport { AbsoluteFill } from \"remotion\";\nexport type SoftFocusDissolveProps = { blur?: number };\nfunction Presentation({\n  children,\n  presentationProgress: p,\n  presentationDirection,\n  passedProps: { blur = 24 },\n}: TransitionPresentationComponentProps<SoftFocusDissolveProps>) {\n  const entering = presentationDirection === \"entering\";\n  const eased = 1 - (1 - p) ** 3;\n  return (\n    <AbsoluteFill\n      style={{\n        opacity: entering ? eased : 1 - p * p,\n        filter: `blur(${entering ? (1 - eased) * blur : p * 4}px)`,\n      }}\n    >\n      {children}\n    </AbsoluteFill>\n  );\n}\nexport function softFocusDissolve(\n  props: SoftFocusDissolveProps = {},\n): TransitionPresentation<SoftFocusDissolveProps> {\n  return { component: Presentation, props };\n}\n",
+      "type": "registry:component",
+      "target": "components/remocn/soft-focus-dissolve/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

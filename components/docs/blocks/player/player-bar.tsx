@@ -12,7 +12,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { formatTime } from "@/app/(home)/components/landing/ui/roll-player/roll-buttons";
+import {
+  formatFrame,
+  toOutputFrames,
+  toReferenceFrames,
+} from "@/lib/frame-time";
 import { PlayerRuler } from "./player-ruler";
 
 function PlayKey({
@@ -64,14 +68,14 @@ export function PlayerBar({
   fps: number;
 }) {
   const [playing, setPlaying] = useState(false);
-  const [second, setSecond] = useState(0);
+  const [referenceFrame, setReferenceFrame] = useState(0);
   const wantsPlay = useRef(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const brightRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const lastFrame = Math.max(durationInFrames - 1, 1);
-  const duration = durationInFrames / fps;
+  const duration = toReferenceFrames(durationInFrames, fps);
 
   const paint = useCallback(
     (frame: number) => {
@@ -82,7 +86,9 @@ export function PlayerBar({
       if (headRef.current) {
         headRef.current.style.transform = `translateX(${progress * 100}%)`;
       }
-      setSecond(Math.floor(frame / fps));
+      setReferenceFrame(
+        Number(toReferenceFrames(Math.floor(frame), fps).toFixed(2)),
+      );
     },
     [lastFrame, fps],
   );
@@ -213,7 +219,7 @@ export function PlayerBar({
     const player = playerRef.current;
     if (!player) return;
     const frame = player.getCurrentFrame();
-    const stepBy = event.shiftKey ? 1 : fps;
+    const stepBy = Math.max(1, toOutputFrames(event.shiftKey ? 30 : 1, fps));
     const next: Record<string, number> = {
       ArrowRight: frame + stepBy,
       ArrowUp: frame + stepBy,
@@ -229,7 +235,7 @@ export function PlayerBar({
 
   const time = (
     <span className="shrink-0 text-mono text-[#fafafa] tabular-nums max-md:text-caption">
-      {formatTime(second)} / {formatTime(duration)}
+      {formatFrame(referenceFrame)} / {formatFrame(duration)}
     </span>
   );
 
@@ -241,7 +247,7 @@ export function PlayerBar({
         <PlayerRuler
           label={label}
           duration={duration}
-          current={second}
+          current={referenceFrame}
           trackRef={trackRef}
           frameRef={frameRef}
           brightRef={brightRef}

@@ -50,7 +50,8 @@
     "bounce-logo",
     "cta-collapse-mark",
     "flood-sting",
-    "paper-plane"
+    "paper-plane",
+    "logo-focus-cycle"
   ],
   "icon": "Award01Icon"
 }

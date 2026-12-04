@@ -27,7 +27,8 @@
     "---Generative---",
     "pattern-tile",
     "---Shapes---",
-    "venn-merge"
+    "venn-merge",
+    "soft-blue-background"
   ],
   "icon": "GeometricShapes01Icon"
 }

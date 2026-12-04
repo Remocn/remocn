@@ -3,6 +3,11 @@
 // `bun run previews:build`) from the keys of registry/__index__.tsx.
 
 export const previewNames = [
+  "white-zoom-dissolve",
+  "soft-focus-dissolve",
+  "character-blur-cycle",
+  "soft-blue-background",
+  "logo-focus-cycle",
   "release-teaser",
   "brand-guidelines",
   "workflow-console",

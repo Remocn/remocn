@@ -264,7 +264,8 @@
     "deadpan-box",
     "overheard",
     "quote-hero",
-    "said-who"
+    "said-who",
+    "character-blur-cycle"
   ],
   "icon": "TextFontIcon"
 }

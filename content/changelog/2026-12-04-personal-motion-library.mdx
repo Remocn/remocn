@@ -1,0 +1,23 @@
+---
+title: Personal motion library
+date: 2026-12-04
+---
+
+### New components
+
+- Character Blur Cycle: per-character focus reveal, hold and seeded exit.
+- Soft Blue Background: independent background entrance, drift and exit.
+- Logo Focus Cycle: inline vector logo, focus entrance and zoom-blur exit.
+
+The public collection now contains personal components and showcases only. The logo preview uses the owner-provided MerchUp artwork.
+
+- Soft Focus Dissolve: reusable opening scene handoff.
+- White Zoom Dissolve: reusable zoom-blur handoff into a white scene.
+
+The original category navigation, card gallery and component preview layout are retained. Only owner-published entries are visible in navigation and search.
+
+### Improvements
+
+Soft Blue Background now keeps the blue field present until the reference-matched exit, then defocuses, washes to white and becomes fully transparent. Exit style, blur and wash color are configurable. Timing was corrected from 114 native recording frames between 4 and 6 seconds.
+
+All visible timing controls, phase records and player coordinates now use 30fps reference frames. Existing second-based customization links migrate automatically. Arrow keys seek one reference frame; Shift + Arrow seeks 30.

@@ -8,7 +8,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { AgentsLink } from "./agents-link";
 import { CloseIcon } from "./docs-icons";
 import { LibrarySwitcher } from "./library-switcher";
 import type { SidebarModel } from "./sidebar-model";
@@ -70,7 +69,6 @@ export function SectionsSheet({
               onNavigate={close}
             />
           </div>
-          <AgentsLink className="px-4" />
         </div>
       </SheetContent>
     </Sheet>

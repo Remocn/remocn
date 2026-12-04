@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { CategoryIndex } from "@/components/docs/index/category/category-index";
 import { docsPageComponents } from "@/components/docs/mdx-page-components";
 import { DocsRail, RailCards } from "@/components/docs/shell/docs-rail";
 import { KeyboardNav } from "@/components/docs/shell/keyboard-nav";
@@ -8,6 +9,7 @@ import { PageFooter } from "@/components/docs/shell/page-footer";
 import { PageHeader } from "@/components/docs/shell/page-header";
 import { getPageLinks } from "@/components/docs/shell/page-links";
 import { JsonLd } from "@/components/json-ld";
+import { PERSONAL_CATEGORIES } from "@/config/personal-library";
 import { docsSeoDescription, docsSeoTitle } from "@/lib/docs-seo";
 import { docsPageJsonLd, faqFromMdx } from "@/lib/structured-data";
 import { getMDXComponents } from "@/mdx-components";
@@ -25,6 +27,9 @@ export default async function Page(props: {
   if (!page) notFound();
 
   const data = page.data;
+  const isPersonalCategory = PERSONAL_CATEGORIES.some(
+    (c) => page.url === `/docs/${c.slug}`,
+  );
   const { body: MDX } = await data.load();
   const { crumbs, previous, next } = getPageContext(page.url);
   const links = params.slug?.length ? getPageLinks(page.url) : undefined;
@@ -64,7 +69,11 @@ export default async function Page(props: {
             next={next}
           />
           <div className="typeset typeset-docs mt-6 flex-1 lg:mt-8 [&_:is(h2,h3,h4)[id]]:scroll-mt-20 xl:[&_:is(h2,h3,h4)[id]]:scroll-mt-6">
-            <MDX components={getMDXComponents(docsPageComponents)} />
+            {isPersonalCategory ? (
+              <CategoryIndex section={page.url} />
+            ) : (
+              <MDX components={getMDXComponents(docsPageComponents)} />
+            )}
           </div>
           <PageFooter
             previous={previous}
@@ -105,6 +114,7 @@ export async function generateMetadata(props: {
   const page = source.getPage(params.slug);
   if (!page) notFound();
   const data = page.data;
+
   const slug = params.slug ?? [];
   if (slug.length === 0) {
     return {

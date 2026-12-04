@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AgentsLink } from "./agents-link";
 import { LibrarySwitcher } from "./library-switcher";
 import type { SidebarModel } from "./sidebar-model";
 import { SidebarTree } from "./sidebar-tree";
@@ -47,7 +46,6 @@ export function DocsSidebar({
           className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain pt-3 pb-10 [mask-image:linear-gradient(to_bottom,transparent,#000_12px)]"
         >
           <SidebarTree model={model} activeUrl={activeUrl} />
-          <AgentsLink className="pt-2" />
         </div>
       </div>
     </aside>

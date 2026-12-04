@@ -57,7 +57,7 @@ export default async function ShowcasesPage() {
       ) : (
         <div className="landing-container pb-section">
           <p className="rounded-card bg-surface-muted px-6 py-20 text-center text-small text-muted-foreground">
-            No showcases yet. The first videos are on their way.
+            完整视频完成后会展示在这里。
           </p>
         </div>
       )}

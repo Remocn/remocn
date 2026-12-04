@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isHiddenLibraryPath } from "@/config/personal-library";
 import { negotiate, notAcceptableBody } from "@/lib/accept";
 import {
   DOCS_HOME,
@@ -11,6 +12,7 @@ import {
   READ_HEADER,
   VARIANT_HEADER,
 } from "@/lib/agent-routing";
+import { migrateMotionFrameQuery } from "@/lib/motion-frame-query";
 
 const VARY = "Accept, User-Agent";
 
@@ -26,6 +28,13 @@ const VARY = "Accept, User-Agent";
  * 304 to a monitor's conditional request is not a read.
  */
 export function proxy(request: NextRequest) {
+  const migrated = request.nextUrl.clone();
+  if (migrateMotionFrameQuery(migrated))
+    return NextResponse.redirect(migrated, 307);
+  if (isHiddenLibraryPath(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL("/components", request.url), 307);
+  }
+
   // Only reads negotiate. Server Actions POST with their own Accept.
   if (request.method !== "GET" && request.method !== "HEAD") {
     return NextResponse.next();

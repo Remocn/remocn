@@ -12,6 +12,11 @@ export interface RegistryEntry {
 }
 
 const registry: Record<string, RegistryEntry> = {
+  "white-zoom-dissolve": {load:()=>import("@/registry/remocn/white-zoom-dissolve/preview").then(m=>({default:m.WhiteZoomDissolveDemo})),loadConfig:()=>import("@/registry/remocn/white-zoom-dissolve/config").then(m=>m.config)},
+  "soft-focus-dissolve": {load:()=>import("@/registry/remocn/soft-focus-dissolve/preview").then(m=>({default:m.SoftFocusDissolveDemo})),loadConfig:()=>import("@/registry/remocn/soft-focus-dissolve/config").then(m=>m.config)},
+  "character-blur-cycle": {load: () => import("@/registry/remocn/character-blur-cycle").then(m => ({default:m.CharacterBlurCycle})),loadConfig: () => import("@/registry/remocn/character-blur-cycle/config").then(m=>m.config)},
+  "soft-blue-background": {load: () => import("@/registry/remocn/soft-blue-background").then(m => ({default:m.SoftBlueBackground})),loadConfig: () => import("@/registry/remocn/soft-blue-background/config").then(m=>m.config)},
+  "logo-focus-cycle": {load: () => import("@/registry/remocn/logo-focus-cycle").then(m => ({default:m.LogoFocusCycle})),loadConfig: () => import("@/registry/remocn/logo-focus-cycle/config").then(m=>m.config)},
   "release-teaser": {
     load: () =>
       import("@/registry/remocn-templates/release-teaser").then((m) => ({

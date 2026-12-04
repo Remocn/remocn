@@ -8,7 +8,8 @@ import {
   PlayGlyph,
 } from "../../../components/site-page/play-glyph";
 import type { Reel } from "../../lib/reel-types";
-import { SUBMIT_SHOWCASE_URL } from "../showcases-header";
+
+const SUBMIT_SHOWCASE_URL = "/components";
 
 /** Thumbnail strip scale: 2px per second, like the editor's zoomed-in view. */
 const STRIP_PX_PER_SECOND = 2;

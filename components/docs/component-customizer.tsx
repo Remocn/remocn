@@ -27,7 +27,7 @@ const GROUPS: Group[] = [
 
 /** Keys or labels that describe when and how fast things move. */
 const TIMING =
-  /speed|frame|duration|delay|interval|accelerat|stagger|hold|loop|timing|tempo|\(ms\)|seconds|fps|pause/i;
+  /speed|frame|duration|delay|interval|accelerat|stagger|hold|loop|timing|tempo|\((?:ms|s)\)|seconds|fps|pause/i;
 
 function groupOf(key: string, ctrl: ControlType): Group["id"] {
   if (ctrl.type === "text" || ctrl.type === "list") return "content";

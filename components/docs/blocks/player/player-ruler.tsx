@@ -1,49 +1,14 @@
 "use client";
 
 import type { KeyboardEvent, PointerEvent, Ref } from "react";
-import { formatTime } from "@/app/(home)/components/landing/ui/roll-player/roll-buttons";
+import { type FrameMark, formatFrame, frameRulerMarks } from "@/lib/frame-time";
 import { cn } from "@/lib/utils";
 
 /** Labels sit 6px inside the frame's travel so "0s" clears the frame edge. */
 const MARKS_BOX = "absolute inset-y-0 inset-x-1.5";
 const CLIP_START = "inset(0 100% 0 0)";
 
-const LABEL_STEPS = [1, 2, 5, 10, 15, 30, 60];
-const MAX_LABELS = 6;
-
-type Mark = { at: number; label?: string; phone?: boolean; desktop?: boolean };
-
-const seconds = (value: number) =>
-  `${Number.isInteger(value) ? value : value.toFixed(1).replace(/\.0$/, "")}s`;
-
-/**
- * Second labels on a round step that fits the clip (0s, 1s, 2s … and the exact
- * end), with ticks at thirds of a step on desktop and halves on phones.
- */
-function rulerMarks(duration: number): Mark[] {
-  const step =
-    LABEL_STEPS.find((s) => duration / s <= MAX_LABELS) ?? LABEL_STEPS.at(-1);
-  if (!step || duration <= 0) return [];
-  const marks: Mark[] = [];
-  for (let t = 0; t < duration - step * 0.4; t += step) {
-    marks.push({ at: t, label: seconds(t) });
-  }
-  marks.push({ at: duration, label: seconds(duration) });
-
-  for (let t = 0; t + step <= duration; t += step) {
-    marks.push(
-      { at: t + step / 3, desktop: true },
-      { at: t + (step * 2) / 3, desktop: true },
-      { at: t + step / 2, phone: true },
-    );
-  }
-  // A short last stretch (3s → 3.5s) gets one centred tick when it has room.
-  const rest = duration % step;
-  if (rest >= step * 0.6) {
-    marks.push({ at: duration - rest / 2 });
-  }
-  return marks;
-}
+type Mark = FrameMark;
 
 function Marks({
   marks,
@@ -86,7 +51,7 @@ function Marks({
 }
 
 /**
- * The seek track: second labels and ticks, a soft frame from the start up to
+ * The seek track: 30 fps reference-frame labels and ticks, a soft frame from the start up to
  * the playhead with the labels inside it lit, and the white playhead itself.
  * Progress is written straight to the DOM by the bar (`frameRef`, `brightRef`,
  * `headRef`); `trackRef` is the seek target so playback never re-renders React.
@@ -116,7 +81,7 @@ export function PlayerRuler({
   onPointerMove: (event: PointerEvent<HTMLDivElement>) => void;
   onPointerUp: (event: PointerEvent<HTMLDivElement>) => void;
 }) {
-  const marks = rulerMarks(duration);
+  const marks = frameRulerMarks(duration);
   const total = Math.max(duration, 0);
 
   return (
@@ -125,9 +90,9 @@ export function PlayerRuler({
       tabIndex={0}
       aria-label={`Seek ${label}`}
       aria-valuemin={0}
-      aria-valuemax={Math.round(total * 10) / 10}
-      aria-valuenow={Math.round(current * 10) / 10}
-      aria-valuetext={`${formatTime(current)} of ${formatTime(total)}`}
+      aria-valuemax={Number(total.toFixed(2))}
+      aria-valuenow={Number(current.toFixed(2))}
+      aria-valuetext={`${formatFrame(current)} of ${formatFrame(total)} (30 fps reference)`}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

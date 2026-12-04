@@ -1,0 +1,55 @@
+---
+title: Soft Blue Background
+description: "由代码绘制的蓝色柔光背景，包含完整显现、流动与退场。"
+component: soft-blue-background
+vibe: premium
+length: 89
+useWhen:
+  - "A reusable element needs an entrance, reading hold and complete exit."
+avoidWhen:
+  - "Only a static element is needed."
+askedAs:
+  - "animate an entire lifecycle"
+  - "I want an entrance and exit with a longer hold"
+  - "let the element appear pause and disappear"
+  - "reuse a complete product film motion"
+  - "change the content without changing the motion"
+---
+
+<ComponentPreview name="soft-blue-background" />
+
+The component renders independently. Its hold can be extended without stretching the entrance or exit. The interactive preview recalculates its duration from the current text and timing props.
+
+<InstallBlock name="soft-blue-background" />
+
+
+## 完整变化记录
+
+默认参数下的组件局部帧坐标（30fps）；Hold 只延长停留，后续退场与总时长自动后移。
+
+| 局部帧坐标（30fps） | 变化 |
+|---|---|
+| 0–3.6f | 透明空场 |
+| 3.6–13.2f | 背景从模糊中显现 |
+| 13.2–83.4f | 蓝白光带缓慢流动 |
+| 83.4–88.8f | 先失焦与白化，最后淡出至完全透明 |
+
+所有视觉元素均由代码绘制。Logo 使用用户提供的 MerchUp 矢量路径；预览背景与 Logo 组件独立。
+
+## 120–180f逐帧核对后的退场修正
+
+本次读取录屏 120–179.499f的 114 个原始解码帧，保留时间戳，没有补帧。之前按秒抽样估计的退场时间偏早，以下记录以这次检查为准。
+
+| 原片基准坐标（30fps） | 背景状态 |
+|---|---|
+| 4.0000–约 135.501f | 蓝色与斜向光带仍然可见。此时主要是 Logo 放大，不应让背景同时提前消失。 |
+| 约 135.999–138.501f | 光带边缘开始明显失焦，蓝色逐渐变浅。 |
+| 约 138.999–141f | 白化加速，斜向结构失去辨识度，进入近白场。 |
+| 约 141.501–144.999f | 近白场停顿。 |
+| 约 145.5f 起 | 下一幕的灰蓝色、淡暖色背景出现。这属于下一场景，不属于本蓝色背景。 |
+
+默认 `Exit style = white-wash`：增加失焦 → 向浅白色融合 → 尾段透明退出。`fade` 保留普通透明淡出选项。`Exit blur` 与 `Exit wash color` 可单独调节。这是依据可见画面的代码复现，并非原作者参数。
+
+组件局部帧坐标（30fps）默认约在 83.4f开始退场、88.8f完全消失。若放在全片约 52.5f的位置，即约 135.9–141.3f退场。白场停顿与下一幕灰蓝背景应由总时间线或场景交接负责；背景组件不会主动绘制下一幕 UI。
+
+所有时间参数均以 30fps 基准帧编辑：`30f` 为一格。60fps 播放／导出时自动换算，动画速度保持一致。允许小数帧，以保留原片的细微时间差；Hold frames 只延长停留，不拉伸入场与出场。

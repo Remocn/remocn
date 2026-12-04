@@ -1,0 +1,29 @@
+---
+title: White Zoom Dissolve
+description: "完整的场景交接，可调整时长与模糊强度；可用于任意两幕。"
+component: white-zoom-dissolve
+vibe: premium
+length: 15
+useWhen:
+  - "A clean product film needs a complete handoff between two scenes."
+avoidWhen:
+  - "The scene should stay static."
+askedAs:
+  - "soft focus between two screens"
+  - "I want a complete cinematic handoff"
+  - "make the previous scene disappear into the next"
+  - "blur and fade to a new scene"
+  - "reuse the opening scene transition"
+---
+
+<ComponentPreview name="white-zoom-dissolve" />
+
+## 完整交接过程
+
+蓝色品牌场景停留 → 画面围绕中心放大并模糊 → 白色下一幕显现 → 下一幕稳定停留。参考原片约 120–138f；演示保留完整交接，包含边界后的收尾。
+
+这是独立的 Remotion `TransitionPresentation`。演示中的文字、背景与 MerchUp Logo 是两幕的内容，不属于转场本身。将任意两个场景放在 `TransitionSeries.Sequence` 中，使用 Code 标签中的交接代码即可复用。时长以 30fps 基准帧配置，Code 示例自动换算为 60 fps 的帧数。
+
+<InstallBlock name="white-zoom-dissolve" />
+
+所有时间参数均以 30fps 基准帧编辑：`30f` 为一格。60fps 播放／导出时自动换算，动画速度保持一致。允许小数帧，以保留原片的细微时间差；Hold frames 只延长停留，不拉伸入场与出场。

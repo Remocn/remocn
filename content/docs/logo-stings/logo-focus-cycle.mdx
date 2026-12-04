@@ -1,0 +1,39 @@
+---
+title: Logo Focus Cycle
+description: "MerchUp Logo 从模糊到清晰，居中停留，再放大模糊消失。"
+component: logo-focus-cycle
+vibe: premium
+length: 82
+useWhen:
+  - "A reusable element needs an entrance, reading hold and complete exit."
+avoidWhen:
+  - "Only a static element is needed."
+askedAs:
+  - "animate an entire lifecycle"
+  - "I want an entrance and exit with a longer hold"
+  - "let the element appear pause and disappear"
+  - "reuse a complete product film motion"
+  - "change the content without changing the motion"
+---
+
+<ComponentPreview name="logo-focus-cycle" />
+
+The component renders independently. Its hold can be extended without stretching the entrance or exit. The interactive preview recalculates its duration from the current text and timing props.
+
+<InstallBlock name="logo-focus-cycle" />
+
+
+## 完整变化记录
+
+默认参数下的组件局部帧坐标（30fps）；Hold 只延长停留，后续退场与总时长自动后移。
+
+| 局部帧坐标（30fps） | 变化 |
+|---|---|
+| 0–5.4f | 透明空场 |
+| 5.4–14.4f | MerchUp 矢量 Logo 从模糊到清晰，对应原片约 63–69f |
+| 14.4–66.9f | 居中、小尺寸停留，对应原片约 69–120f |
+| 66.9–81.3f | 中心放大、加重模糊、淡出至透明，对应原片约 120–135f |
+
+所有视觉元素均由代码绘制。Logo 使用用户提供的 MerchUp 矢量路径；预览背景与 Logo 组件独立。
+
+所有时间参数均以 30fps 基准帧编辑：`30f` 为一格。60fps 播放／导出时自动换算，动画速度保持一致。允许小数帧，以保留原片的细微时间差；Hold frames 只延长停留，不拉伸入场与出场。

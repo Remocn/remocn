@@ -17585,6 +17585,101 @@
           "target": "components/remocn/design-audit/timeline.ts"
         }
       ]
+    },
+    {
+      "name": "character-blur-cycle",
+      "type": "registry:component",
+      "title": "CharacterBlurCycle",
+      "description": "Full lifecycle: entrance, hold and complete exit.",
+      "dependencies": ["remotion"],
+      "files": [
+        {
+          "path": "character-blur-cycle/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/character-blur-cycle/index.tsx"
+        },
+        {
+          "path": "character-blur-cycle/timing.ts",
+          "type": "registry:component",
+          "target": "components/remocn/character-blur-cycle/timing.ts"
+        }
+      ],
+      "registryDependencies": ["@remocn/frame-rate"]
+    },
+    {
+      "name": "soft-blue-background",
+      "type": "registry:component",
+      "title": "SoftBlueBackground",
+      "description": "Full lifecycle: entrance, hold and complete exit.",
+      "dependencies": ["remotion"],
+      "files": [
+        {
+          "path": "soft-blue-background/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/soft-blue-background/index.tsx"
+        },
+        {
+          "path": "soft-blue-background/timing.ts",
+          "type": "registry:component",
+          "target": "components/remocn/soft-blue-background/timing.ts"
+        }
+      ],
+      "registryDependencies": ["@remocn/frame-rate"]
+    },
+    {
+      "name": "logo-focus-cycle",
+      "type": "registry:component",
+      "title": "LogoFocusCycle",
+      "description": "Full lifecycle: entrance, hold and complete exit.",
+      "dependencies": ["remotion"],
+      "files": [
+        {
+          "path": "logo-focus-cycle/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/logo-focus-cycle/index.tsx"
+        },
+        {
+          "path": "logo-focus-cycle/timing.ts",
+          "type": "registry:component",
+          "target": "components/remocn/logo-focus-cycle/timing.ts"
+        },
+        {
+          "path": "logo-focus-cycle/merchup-paths.ts",
+          "type": "registry:component",
+          "target": "components/remocn/logo-focus-cycle/merchup-paths.ts"
+        }
+      ],
+      "registryDependencies": ["@remocn/glide", "@remocn/frame-rate"]
+    },
+    {
+      "name": "soft-focus-dissolve",
+      "type": "registry:component",
+      "title": "Soft Focus Dissolve",
+      "description": "Reusable scene-to-scene transition presentation reconstructed from the product-film opening.",
+      "dependencies": ["remotion", "@remotion/transitions"],
+      "files": [
+        {
+          "path": "soft-focus-dissolve/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/soft-focus-dissolve/index.tsx"
+        }
+      ],
+      "registryDependencies": []
+    },
+    {
+      "name": "white-zoom-dissolve",
+      "type": "registry:component",
+      "title": "White Zoom Dissolve",
+      "description": "Reusable scene-to-scene transition presentation reconstructed from the product-film opening.",
+      "dependencies": ["remotion", "@remotion/transitions"],
+      "files": [
+        {
+          "path": "white-zoom-dissolve/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/white-zoom-dissolve/index.tsx"
+        }
+      ],
+      "registryDependencies": ["@remocn/glide"]
     }
   ]
 }

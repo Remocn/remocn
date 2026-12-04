@@ -1,0 +1,39 @@
+---
+title: Character Blur Cycle
+description: "文字逐字显现、完整停留，再按固定随机顺序消失。"
+component: character-blur-cycle
+vibe: premium
+length: 54
+useWhen:
+  - "A reusable element needs an entrance, reading hold and complete exit."
+avoidWhen:
+  - "Only a static element is needed."
+askedAs:
+  - "animate an entire lifecycle"
+  - "I want an entrance and exit with a longer hold"
+  - "let the element appear pause and disappear"
+  - "reuse a complete product film motion"
+  - "change the content without changing the motion"
+---
+
+<ComponentPreview name="character-blur-cycle" />
+
+The component renders independently. Its hold can be extended without stretching the entrance or exit. The interactive preview recalculates its duration from the current text and timing props.
+
+<InstallBlock name="character-blur-cycle" />
+
+
+## 完整变化记录
+
+默认参数下的组件局部帧坐标（30fps）；Hold 只延长停留，后续退场与总时长自动后移。
+
+| 局部帧坐标（30fps） | 变化 |
+|---|---|
+| 0–4.5f | 空场 |
+| 4.5–15f | 逐字符模糊显现，文字居中展开 |
+| 15–42.9f | 清晰停留，可单独延长 |
+| 42.9–53.7f | 固定随机顺序消失，保留原字位 |
+
+所有视觉元素均由代码绘制。Logo 使用用户提供的 MerchUp 矢量路径；预览背景与 Logo 组件独立。
+
+所有时间参数均以 30fps 基准帧编辑：`30f` 为一格。60fps 播放／导出时自动换算，动画速度保持一致。允许小数帧，以保留原片的细微时间差；Hold frames 只延长停留，不拉伸入场与出场。

@@ -10,7 +10,7 @@ export const PEACH = "#FFB38E";
 export const LAVENDER = "#D4B3FF";
 export const MINT = "#A1EEBD";
 
-export const GITHUB_URL = "https://github.com/Remocn/remocn";
+export const GITHUB_URL = "https://github.com/janennnnnnnn/remocn";
 
 export const X_URL = "https://x.com/_remocn";
 
@@ -91,17 +91,8 @@ export function externalLinkProps(link: NavLink, cta: CtaId) {
 
 // Single source of the top navigation for landing / sponsors / docs.
 export const NAV_LINKS: NavLink[] = [
-  // Every docs page highlights Docs, Components and Templates included.
-  {
-    href: "/docs/getting-started/introduction",
-    label: "Docs",
-    current: "/docs",
-  },
-  { href: "/docs/typography", label: "Components", current: null },
-  { href: "/docs/templates", label: "Templates", current: null },
+  { href: "/docs/typography", label: "Components", current: "/docs" },
   { href: "/showcases", label: "Showcases" },
-  { href: "/sponsors", label: "Sponsors" },
-  { href: STUDIO_URL, label: "Studio", external: true, badge: "New" },
 ];
 
 /**

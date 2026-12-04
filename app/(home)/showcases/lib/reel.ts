@@ -64,6 +64,7 @@ function topTracks(clips: ReelClip[]): ReelTrack[] {
  */
 export const getReel = cache(async (): Promise<Reel> => {
   const showcases = await getShowcases();
+  if (!showcases.length) return { clips: [], total: 0, tracks: [] };
   const durations = await Promise.all(
     showcases.map((showcase) => getVideoDuration(showcase.videoUrl)),
   );

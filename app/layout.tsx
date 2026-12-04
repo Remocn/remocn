@@ -6,7 +6,10 @@ import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import { OpenPanelComponent } from "@openpanel/nextjs";
-import { SITE_DESCRIPTION } from "@/config/site";
+import {
+  LIBRARY_NAME,
+  LIBRARY_DESCRIPTION as SITE_DESCRIPTION,
+} from "@/config/personal-library";
 import { OPENPANEL_FILTER } from "@/lib/analytics-filter";
 import { cn } from "@/lib/utils";
 import { ThemeShortcut } from "./theme-shortcut";
@@ -31,23 +34,22 @@ const paperMono = localFont({
   display: "swap",
 });
 
-const SITE_URL = "https://remocn.dev";
-const SITE_TITLE = "Remocn - Make a product demo video with your AI agent";
-const SEARCH_TITLE =
-  "Remocn - shadcn/ui for Remotion: AI-made product demo videos";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_TITLE = LIBRARY_NAME;
+const SEARCH_TITLE = LIBRARY_NAME;
 
 export const metadata: Metadata = {
   // Resolves the relative `/hero.png` below into an absolute URL for crawlers.
   metadataBase: new URL(SITE_URL),
   title: {
     default: SEARCH_TITLE,
-    template: "%s · Remocn",
+    template: `%s · ${LIBRARY_NAME}`,
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Remocn",
+    siteName: LIBRARY_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     locale: "en_US",
@@ -75,7 +77,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(
