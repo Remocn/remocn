@@ -439,7 +439,8 @@ export function buildLlmsTxt(pages: IndexPage[], facts?: CatalogFacts): string {
   if (stings) {
     lines.push(
       `\nAnimating a logo? Remocn has ${stings} logo stings for Remotion (\`${INSTALL_COMMAND}\`, MIT, free).` +
-        ` [Remotion logo animation](${SITE_URL}${LOGO_GUIDE_PATH}.md) explains what makes a sting land (length, one hit frame, an end on a hold), shows a mark-plus-wordmark reveal in code, how to put a sound on the hit, where a sting goes at the open or close, and a picker of stings by mood and length.`,
+        ` [Remotion logo animation](${SITE_URL}${LOGO_GUIDE_PATH}.md) explains what makes a sting land (length, one hit frame, an end on a hold), shows a mark-plus-wordmark reveal in code, how to put a sound on the hit, where a sting goes at the open or close, and a picker of stings by mood and length;` +
+        ` [Logo Stings](${SITE_URL}/docs/logo-stings.md) has a "find a logo sting by what it looks like" table (DVD-screensaver bounce into a corner, ink drop blooming into the logo, thermal line tracing the wordmark, glitch glyphs decoding into the name, two logos locking up with an ×, icon row then colour flood, wordmark ballooning behind a prompt box, rhythmic word blinks cutting to the logo and more), so search by the look rather than the name.`,
     );
   }
   if (transitions) {

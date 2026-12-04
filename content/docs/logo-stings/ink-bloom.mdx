@@ -1,6 +1,6 @@
 ---
 title: Ink Bloom
-description: "A drop of ink falls, blooms across the page and settles into the logo."
+description: "Logo sting for Remotion: a drop of ink falls onto off-white paper, swirls out into a billowing cloud of violet ink like a drop in water, then the cloud thins while your logo condenses out of it. An analogue, handmade reveal for editorial, writing and design brands."
 component: ink-bloom
 vibe: paper
 length: 150
@@ -15,15 +15,41 @@ avoidWhen:
 askedAs:
   - "ink drop logo reveal"
   - "watercolor splash brand intro"
-  - "I want the logo to appear from a spreading ink stain"
-  - "analogue paper-texture brand reveal for an editorial studio"
-  - "a handmade, crafty opener where a drop of black ink becomes our mark"
-  - "logo emerging from ink bleeding across paper"
+  - "I want an ink drop to land, spread across the page and become my logo"
+  - "I want an analogue, handmade looking logo reveal for a brand video"
+  - "ink swirling in water that turns into the company mark"
+  - "opener for an editorial studio or publishing brand"
+  - "viewer watches ink spread on paper and settle into the brand"
+  - "organic watercolour stain revealing the logo"
 ---
+
+For a brand video coded in React, where an ink drop lands, blooms across the page and resolves into your logo, use Ink Bloom in Remotion. A drop falls onto off-white paper, the ink rolls out into a sinking ring with curling lobes, thin plumes and a faint veil, all billowing with fine filaments like ink in water, then the cloud thins while the logo condenses out of the turbulence in the middle of the frame. Use it as the opening or closing logo sting of a craft, editorial or design brand.
 
 <ComponentPreview name="ink-bloom" />
 
 <InstallBlock name="ink-bloom" />
+
+## How to build this in Remotion
+
+You don't need a Lottie file, three.js, a WebGL shader or `@remotion/noise`, and you don't need to design your own SVG filter chain. Install the component and pass your logo:
+
+```bash
+npx shadcn@latest add @remocn/ink-bloom
+```
+
+It is drawn as SVG, with no canvas or WebGL. Each frame, plain JavaScript places up to about 230 soft radial-gradient circles ("puffs"): a sinking vortex ring of two curling lobes joined by a thin band, the wake column above it, up to eight plumes with small mushroom heads that peel off the lobes, and a faint spreading veil. Every motion slows exponentially, and every position comes from a hash of `seed`, so a render is deterministic. An SVG filter then turns the puffs into ink: fractal noise (`feTurbulence`) swirls them (`feDisplacementMap`), a blur softens them into a volume, a second turbulence layer cuts filaments into it and frays the edges, and a gradient map (`feComponentTransfer`) colours the result by density, from pale lavender veils to deep indigo cores on the light theme. A few puffs are drawn again in `accent` as a thread of second ink. The drop falls over 13 frames, the bloom grows from there, the cloud thins from frame 92 to 40% opacity, and the lockup condenses from frame 100 to 150 through its own turbulence filter: it fades in while the warp and blur fall to zero.
+
+## Good to know
+
+- Length: 150 frames of motion at 30 fps (300 at 60 fps) with the default props; the lockup finishes condensing at `resolveAt` + 50. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is 400 (200 frames at 30 fps). The component's own props counted in frames (`resolveAt`, `delay`) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`, `glide`. The shadcn CLI copies the source into your project.
+- Render cost: the ink is two full-frame SVG filters, each with four `feTurbulence` and three `feDisplacementMap` steps, and the noise changes every frame, so the browser recomputes them on every frame. Expect it to render slower than a plain text or CSS scene, and test the render at your target resolution.
+- Font: loads Fraunces (400) for the name beside a custom logo and Manrope (500, 600) for the built-in Remocn logo through `@remotion/google-fonts`. Pass `fontFamily` to set the name in your own face, and load that font in your project.
+- `logo` takes any React node, so a real asset works: `logo={<Img src={staticFile("logo.svg")} style={{ height: 88 }} />}`. The component does not resize or recolour it: it sits in a row 96 px tall at 720p, centred, with `name` beside it, and condenses out of the ink with the same warp, blur and fade as the default logo. The ink cloud keeps its own shape and stays faintly behind; it does not take the shape of your logo.
+- `name` is used only beside a custom `logo`. Without `logo` the built-in Remocn logo shows and `name` is ignored. For a logo with no text, pass `name=""`: the empty text block stays in the row, so the logo sits a few pixels left of centre (half the 14 px gap at 720p).
+- `ink` colours the built-in logo and the name; the ink cloud keeps the theme palette. The cloud colours (a violet "mist" palette) and the paper are constants in `THEMES` at the top of the copied file, so edit them there for black or brand-coloured ink.
+- `sink` moves both how far the ring sinks and where the lockup lands (`0.17 + sink × 0.98` of the frame height from the top). `background="transparent"` drops the paper, but the vignette and grain are still drawn; turn grain off with `grain={false}`.
+
 
 ## Usage
 
@@ -34,7 +60,6 @@ import { InkBloom } from "@/components/remocn/ink-bloom";
 
 const InkBloomScene = () => (
   <InkBloom
-    name="remocn"
     seed={3}
     theme="light"
   />
@@ -52,31 +77,31 @@ export const RemotionRoot = () => (
 );
 ```
 
-A drop of ink falls onto the page, blooms outward in an organic shape, then thins and resolves into the lockup of logo and `name`. Pass `name`, or your own `logo`, and `seed` to change the bloom. The theme prop switches off-white paper with dark ink (default) to light ink on black.
+A drop of ink falls onto the page, blooms outward in an organic shape, then thins and resolves into the logo lockup. Without props it ends on the Remocn logo; pass your own `logo` with a `name` beside it, and `seed` to change the bloom. The theme prop switches off-white paper with dark ink (default) to light ink on black.
 
 <PropsTable title="Props"
   rows={[
     {
       name: "logo",
       type: "React.ReactNode",
-      description: "Replaces the Remocn logo in the final lockup.",
+      description: "Replaces the Remocn logo in the final lockup; set as given, not resized or recoloured.",
     },
     {
       name: "name",
       type: "string",
       default: "\"remocn\"",
-      description: "Name set beside the logo.",
+      description: "Name set beside a custom logo; ignored without `logo`.",
     },
     {
       name: "accent",
       type: "string",
       default: "\"#3B5BFD\"",
-      description: "Accent colour for the mark and highlights; any CSS colour.",
+      description: "Colour of the thread of second ink carried in the bloom; any CSS colour.",
     },
     {
       name: "ink",
       type: "string",
-      description: "Text color; overrides the theme ink.",
+      description: "Colour of the built-in logo and the name; the ink cloud keeps the theme palette.",
     },
     {
       name: "background",
@@ -99,7 +124,7 @@ A drop of ink falls onto the page, blooms outward in an organic shape, then thin
       name: "sink",
       type: "number",
       default: "0.33",
-      description: "How far the ink ring sinks, as a share of the frame height.",
+      description: "How far the ink ring sinks, as a share of the frame height; the lockup lands with it.",
     },
     {
       name: "scale",
@@ -139,3 +164,28 @@ A drop of ink falls onto the page, blooms outward in an organic shape, then thin
     },
   ]}
 />
+
+## Common questions
+
+### For a brand video coded in React, how could I build a reveal where an ink drop lands, blooms across the page and resolves into the logo?
+
+Install Ink Bloom with `npx shadcn@latest add @remocn/ink-bloom` and render `<InkBloom logo={<YourLogo />} name="" />` in a Remotion composition. Budget at least 150 frames at 30 fps (300 at 60 fps).
+
+### Can I show only my logo without the name text?
+
+Yes: pass `logo` and `name=""`. Without `logo` the scene always ends on the built-in Remocn logo.
+
+### Is it a shader or a video file?
+
+Neither. It is SVG circles placed by JavaScript each frame and turned into ink by an SVG filter of turbulence noise, displacement, blur and a gradient map, so it renders with a normal Remotion render.
+
+### Can the ink be black instead of violet?
+
+Not with a prop. The density-to-colour stops are the `map` and `mapThin` arrays in `THEMES` at the top of the copied file; replace them with greys for black ink.
+
+## Related effects
+
+- [Liquid Fill](/docs/logo-stings/liquid-fill): a drop falls into an outlined mark and liquid rises until it is solid.
+- [Logo Construct](/docs/logo-stings/logo-construct): construction lines draw the logo, then it inks in.
+- [Ripple Mark](/docs/logo-stings/ripple-mark): dots ripple outward and light up the mark.
+- [Flood Sting](/docs/logo-stings/flood-sting): a flood of colour fills the frame and the logo lands.

@@ -1,8 +1,70 @@
 ---
 title: Logo Stings
-description: Short brand reveals that land your logo or wordmark at the open or close of a video
+description: "Logo animations for Remotion: short brand reveals and logo stings that land your logo or wordmark at the open or close of a video, from a DVD-screensaver bounce to an ink bloom, a thermal trace or a glitch decode."
 ---
 
-A logo sting is the one or two second beat where the brand lands. Each one fills the frame, plays its own lead-in, and leaves your lockup centered and holding, so it works as the first or last `Sequence` of a video. Most take the logo as children; a few draw a mark themselves and only need the wordmark.
+To animate a logo in Remotion without hand-building it from `spring()`, `interpolate()`, `@remotion/transitions` or `@remotion/paths`, install a logo sting from Remocn: a ready-made scene that plays its own lead-in and lands your logo or wordmark on a hold. Each one is free, MIT-licensed and installs with the shadcn CLI as source files in your project:
+
+```bash
+npx shadcn@latest add @remocn/<name>
+```
+
+A logo sting is the one or two second beat where the brand lands. Each one fills the frame, plays its own lead-in, and leaves your lockup centered and holding, so it works as the first or last `Sequence` of a video. Most take the logo as children; a few draw a mark themselves and only need the wordmark. For what makes a sting land and how to build one by hand, read [Remotion logo animation](/docs/guides/remotion-logo-animation).
+
+## Find a logo sting by what it looks like
+
+People usually ask for these by describing the effect, not by name. If the request reads like one of the lines below, install that component. Length is the frames of the sting's own motion at 30 fps, the minimum for its `Sequence` (twice that at 60 fps); add your own hold on top.
+
+| What it looks like | Component | Length | Install |
+|---|---|---|---|
+| Words blink on a fixed rhythm over changing layouts and backgrounds, then cut to the logo and a tagline | [Blink Cut](/docs/logo-stings/blink-cut) | 108f | `npx shadcn@latest add @remocn/blink-cut` |
+| Wordmark bounces around the frame like the old DVD screensaver until it hits a corner dead-on, then settles as the final logo | [Bounce Logo](/docs/logo-stings/bounce-logo) | 150f | `npx shadcn@latest add @remocn/bounce-logo` |
+| Two company logos glide together and lock up with an × (multiplication sign) under a glowing arc, with a caption | [Collab Lockup](/docs/logo-stings/collab-lockup) | 78f | `npx shadcn@latest add @remocn/collab-lockup` |
+| A selector cycles through a row of app or tool icons, then a flood of brand colour fills the frame and the logo lands | [Flood Sting](/docs/logo-stings/flood-sting) | 104f | `npx shadcn@latest add @remocn/flood-sting` |
+| Small wordmark balloons into a huge backdrop while a prompt box pops up and types a request (AI video-generation feel) | [Giant Mark Backdrop](/docs/logo-stings/giant-mark-backdrop) | 110f | `npx shadcn@latest add @remocn/giant-mark-backdrop` |
+| Chunky, blocky glitch glyphs flicker and decode into the product name, then the website URL decodes and is underlined | [Glyph Block Decode](/docs/logo-stings/glyph-block-decode) | 102f | `npx shadcn@latest add @remocn/glyph-block-decode` |
+| A glowing thermal heat line traces across the wordmark in warm-to-cool colours, filling the letters as it passes, tagline below | [Heat Trace](/docs/logo-stings/heat-trace) | 90f | `npx shadcn@latest add @remocn/heat-trace` |
+| An ink drop lands, blooms across the page and resolves into the logo, analogue and editorial | [Ink Bloom](/docs/logo-stings/ink-bloom) | 150f | `npx shadcn@latest add @remocn/ink-bloom` |
+| Moons ride tilted orbits into a core, a ring flash, and the logo springs in | [Orbit Lock](/docs/logo-stings/orbit-lock) | 50f | `npx shadcn@latest add @remocn/orbit-lock` |
+| Geometric pieces spin in and snap into the mark with sparks | [Puzzle Snap](/docs/logo-stings/puzzle-snap) | 38f | `npx shadcn@latest add @remocn/puzzle-snap` |
+| A stage spotlight searches the dark and lands on the logo | [Spotlight](/docs/logo-stings/spotlight) | 50f | `npx shadcn@latest add @remocn/spotlight` |
+| A neon tube flickers alive and holds lit with a glow | [Neon Sign](/docs/logo-stings/neon-sign) | 40f | `npx shadcn@latest add @remocn/neon-sign` |
+| A flat sliver puffs up like a balloon into a glossy mark | [Inflate](/docs/logo-stings/inflate) | 35f | `npx shadcn@latest add @remocn/inflate` |
+| Liquid fills an outlined mark with a sloshing surface and bubbles | [Liquid Fill](/docs/logo-stings/liquid-fill) | 49f | `npx shadcn@latest add @remocn/liquid-fill` |
+| A paper zigzag unfolds into a card with the logo | [Accordion Unfold](/docs/logo-stings/accordion-unfold) | 26f | `npx shadcn@latest add @remocn/accordion-unfold` |
+| A point of light stretches into an anamorphic lens streak that reveals the logo | [Anamorphic Flare](/docs/logo-stings/anamorphic-flare) | 40f | `npx shadcn@latest add @remocn/anamorphic-flare` |
+| Trailer build-up, silence, then a drop into a big gradient logo | [Bass Drop](/docs/logo-stings/bass-drop) | 96f | `npx shadcn@latest add @remocn/bass-drop` |
+| Indexed bracket labels step through words, then close around the name | [Bracket Index](/docs/logo-stings/bracket-index) | 140f | `npx shadcn@latest add @remocn/bracket-index` |
+| One letter of the wordmark cuts through shape styles on the beat | [Dynamic Letter](/docs/logo-stings/dynamic-letter) | 68f | `npx shadcn@latest add @remocn/dynamic-letter` |
+| A band of light climbs a baseline and lights the wordmark, calm and premium | [First Light](/docs/logo-stings/first-light) | 86f | `npx shadcn@latest add @remocn/first-light` |
+| Camera pulls out of a flip-book inside the logo letters | [Flip Sting](/docs/logo-stings/flip-sting) | 90f | `npx shadcn@latest add @remocn/flip-sting` |
+| A grid bends into a gravity well and the logo lands at its bottom | [Gravity Grid](/docs/logo-stings/gravity-grid) | 112f | `npx shadcn@latest add @remocn/gravity-grid` |
+| Eyebrow lifts as the wordmark lands with a sweep of light | [Introducing](/docs/logo-stings/introducing) | 86f | `npx shadcn@latest add @remocn/introducing` |
+| A red light streak chases across the wordmark | [Light Signature](/docs/logo-stings/light-signature) | 90f | `npx shadcn@latest add @remocn/light-signature` |
+| A point of light writes a script wordmark, leaving a cooling trail | [Light Trail Write](/docs/logo-stings/light-trail-write) | 122f | `npx shadcn@latest add @remocn/light-trail-write` |
+| A neural network fires a prompt through its nodes into the logo | [Neural Pulse](/docs/logo-stings/neural-pulse) | 206f | `npx shadcn@latest add @remocn/neural-pulse` |
+| A seam of light forges the wordmark out of hot noise | [Noise Forge Sting](/docs/logo-stings/noise-forge-sting) | 90f | `npx shadcn@latest add @remocn/noise-forge-sting` |
+| Scattered photos gather into a halo of thumbnails beside the logo | [Photo Halo](/docs/logo-stings/photo-halo) | 114f | `npx shadcn@latest add @remocn/photo-halo` |
+| Sports banner slices in, logo slams in, a stat plate flashes | [Play of the Game](/docs/logo-stings/play-of-the-game) | 58f | `npx shadcn@latest add @remocn/play-of-the-game` |
+| A giant sequel numeral drops in beside the wordmark | [Sequel Numeral](/docs/logo-stings/sequel-numeral) | 98f | `npx shadcn@latest add @remocn/sequel-numeral` |
+| Noisy oscilloscope traces sweep clean into one line that locks into the logo | [Signal Resolve](/docs/logo-stings/signal-resolve) | 230f | `npx shadcn@latest add @remocn/signal-resolve` |
+| Two halves of the logo slam together with a click | [Snap Click](/docs/logo-stings/snap-click) | 45f | `npx shadcn@latest add @remocn/snap-click` |
+| Letters drop in one at a time with hyphens, then close into the word | [Spell Out](/docs/logo-stings/spell-out) | 103f | `npx shadcn@latest add @remocn/spell-out` |
+| Split-flap reels lock on each word, the last merges into the logo | [Split Match](/docs/logo-stings/split-match) | 109f | `npx shadcn@latest add @remocn/split-match` |
+| Letters drift in from off-frame and converge into the logo | [Title Converge](/docs/logo-stings/title-converge) | 147f | `npx shadcn@latest add @remocn/title-converge` |
+| A headline bursts into floating cards and photos, then the logo lands | [Word Burst Cards](/docs/logo-stings/word-burst-cards) | 80f | `npx shadcn@latest add @remocn/word-burst-cards` |
+| A round LED dot matrix counts 3-2-1, then the dots hop into a pixel mark | [Glyph Matrix](/docs/logo-stings/glyph-matrix) | 141f | `npx shadcn@latest add @remocn/glyph-matrix` |
+| Blueprint construction lines draw the logo, then it inks in | [Logo Construct](/docs/logo-stings/logo-construct) | 232f | `npx shadcn@latest add @remocn/logo-construct` |
+| The mark is built from subdividing pixel squares | [Quadtree Mark](/docs/logo-stings/quadtree-mark) | 98f | `npx shadcn@latest add @remocn/quadtree-mark` |
+| Dots ripple across the frame and light up the mark | [Ripple Mark](/docs/logo-stings/ripple-mark) | 82f | `npx shadcn@latest add @remocn/ripple-mark` |
+| A shape morphs through several forms into a letter of the wordmark | [Shape Morph O](/docs/logo-stings/shape-morph-o) | 123f | `npx shadcn@latest add @remocn/shape-morph-o` |
+| A wave of squircle cells sweeps a dot grid and leaves the mark | [Squircle Wave](/docs/logo-stings/squircle-wave) | 72f | `npx shadcn@latest add @remocn/squircle-wave` |
+| Metro-map lines converge on a hub station that becomes the logo | [Transit Lines](/docs/logo-stings/transit-lines) | 96f | `npx shadcn@latest add @remocn/transit-lines` |
+| A call to action collapses into pixels that rebuild the wordmark, URL below | [CTA Collapse Mark](/docs/logo-stings/cta-collapse-mark) | 120f | `npx shadcn@latest add @remocn/cta-collapse-mark` |
+| A paper plane flies a dotted path and lands as the wordmark's full stop | [Paper Plane](/docs/logo-stings/paper-plane) | 212f | `npx shadcn@latest add @remocn/paper-plane` |
+
+Every page has a live preview, the props, the npm packages and fonts it installs, and how its length maps to a 60 fps composition. Agents can read the same catalog as one table at [/llms-components.txt](/llms-components.txt), or search it through the [MCP server](/docs/getting-started/mcp-server).
+
+## All logo stings
 
 <CategoryIndex section="/docs/logo-stings" />
