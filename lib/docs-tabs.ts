@@ -23,7 +23,37 @@ export type DocsTab = {
 };
 
 export const DOCS_TABS: DocsTab[] = [
-  { id: "components", label: "Components", href: "/docs/typography" },
+  {
+    id: "components",
+    label: "Components",
+    href: "/docs/getting-started/introduction",
+  },
+  { id: "primitives", label: "Primitives", href: "/docs/ui" },
+  {
+    id: "shaders",
+    label: "Shaders",
+    href: "/docs/shaders/getting-started/introduction",
+  },
+  {
+    id: "filters",
+    label: "Filters",
+    href: "/docs/filters/getting-started/introduction",
+  },
+  {
+    id: "captions",
+    label: "Captions",
+    href: "/docs/captions/getting-started/introduction",
+  },
+  {
+    id: "templates",
+    label: "Templates",
+    href: "/docs/templates",
+  },
+  {
+    id: "icons",
+    label: "Icons",
+    href: "/docs/icons/gallery",
+  },
 ];
 
 /** URL prefix that backs the Primitives tab (the remocn-ui section). */

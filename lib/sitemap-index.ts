@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const SITE_URL = "https://remocn.dev";
 
 export function docsSectionId(slugs: string[]): string {
   return slugs.length > 1 ? `docs-${slugs[0]}` : "docs";
