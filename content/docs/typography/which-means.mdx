@@ -29,9 +29,9 @@ In Remotion, Which Means shows a feature tag followed by a chain of consequences
 
 <InstallBlock name="which-means" />
 
-## How to build this in Remotion
+## How to show a feature tag followed by a chain of consequences in Remotion
 
-You don't need `TransitionSeries` or `fitText` from `@remotion/layout-utils`. Install the component and pass your feature and steps:
+You don't need to stagger `spring()` entrances inside separate `Sequence`s, a `TransitionSeries`, or `fitText` from `@remotion/layout-utils`. Install the component and pass the feature tag, the consequences in order and the hinge phrase that starts each one (which means by default):
 
 ```bash
 npx shadcn@latest add @remocn/which-means

@@ -143,6 +143,26 @@ all 256 text animation components.
 For subtitles timed to speech, see the [captions](/docs/captions/getting-started/introduction)
 section: 31 caption styles that render from a transcript.
 
+### Kinetic typography for launch copy: names, benefit chains, word play
+
+These are whole copywriting beats, not single text reveals. Each one is a single scene with its
+own schedule, so you don't wire a `Sequence` or `TransitionSeries` per line, stagger `spring()`
+calls by hand, or size the text with `fitText`, `measureText` or `fillTextBox` from
+`@remotion/layout-utils`.
+
+| What you want | Component | Length | Install |
+|---|---|---|---|
+| A few short descriptive lines build up, then resolve into a big product name after a lead-in like "we call it" | [We Call It](/docs/typography/we-call-it) | 164f | `npx shadcn@latest add @remocn/we-call-it` |
+| A feature tag followed by a chain of consequences, each starting with "which means" | [Which Means](/docs/typography/which-means) | 143f | `npx shadcn@latest add @remocn/which-means` |
+| A fixed-width condensed line where one word cycles through trailer, captions, launch video | [Width Lock](/docs/typography/width-lock) | 143f | `npx shadcn@latest add @remocn/width-lock` |
+| A serif manifesto: belief paragraphs fill the page in columns, one after another | [Whole Page](/docs/typography/whole-page) | 344f | `npx shadcn@latest add @remocn/whole-page` |
+| A feature list where each word acts out its meaning: stretch stretches, split splits, heavy drops, faster zips in | [Word Acts](/docs/typography/word-acts) | 139f | `npx shadcn@latest add @remocn/word-acts` |
+| A sentence that edits itself, opening a gap and inserting accent gradient words until a noun becomes a promise | [Word Insert](/docs/typography/word-insert) | 116f | `npx shadcn@latest add @remocn/word-insert` |
+| A word ladder: one or two letters change per rung, from idea to ship | [Word Ladder](/docs/typography/word-ladder) | 154f | `npx shadcn@latest add @remocn/word-ladder` |
+| An opener on one giant word, then the camera pulls back to the full sentence | [Word Pullback](/docs/typography/word-pullback) | 96f | `npx shadcn@latest add @remocn/word-pullback` |
+
+Length is frames of motion at 30 fps (double it at 60 fps); add your own hold on top.
+
 ## Text effects people describe without a name
 
 If you can describe the effect but not name it, start here. Each of these is one finished scene,

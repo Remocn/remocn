@@ -29,9 +29,9 @@ To animate a values or manifesto page where serif belief paragraphs fill several
 
 <InstallBlock name="whole-page" />
 
-## How to build this in Remotion
+## How to animate a serif manifesto that fills the page in columns in Remotion
 
-You don't need GSAP SplitText, ScrollTrigger, Motion's `useInView` or a CSS `column-count` layout to get this. Install the component and pass your beliefs:
+You don't need GSAP SplitText, ScrollTrigger, Motion's `useInView`, a CSS multi-column layout (`column-count`, `column-fill: balance`) or `fillTextBox` and `fitText` from `@remotion/layout-utils` to get this, and the serif face (Gloock) is loaded for you through `@remotion/google-fonts`. Install the component and pass your beliefs:
 
 ```bash
 npx shadcn@latest add @remocn/whole-page
