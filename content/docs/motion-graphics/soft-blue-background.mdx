@@ -53,3 +53,18 @@ The component renders independently. Its hold can be extended without stretching
 组件局部帧坐标（30fps）默认约在 83.4f开始退场、88.8f完全消失。若放在全片约 52.5f的位置，即约 135.9–141.3f退场。白场停顿与下一幕灰蓝背景应由总时间线或场景交接负责；背景组件不会主动绘制下一幕 UI。
 
 所有时间参数均以 30fps 基准帧编辑：`30f` 为一格。60fps 播放／导出时自动换算，动画速度保持一致。允许小数帧，以保留原片的细微时间差；Hold frames 只延长停留，不拉伸入场与出场。
+
+## 首尾衔接约定
+
+组件通过 `timing.ts` 的 `backgroundHandoff` 提供入场、稳定区间、退场和推荐 Transition。标记跟随文字、Hold 和 Speed 自动更新。
+
+- 入场推荐：`soft-focus-dissolve`。
+- 退场推荐：`white-zoom-dissolve`。
+- 默认 `entranceOwner="component"`、`exitOwner="component"`，保留完整生命周期。
+- 将某端改为 `transition` 后，只关闭该端原有显现／消失动画，由外部 Transition 接管；不自动插入转场。
+
+如果接管两端，组件全程保留稳定内容，拼合器在外层控制缩放、模糊与透明度。单端接管时另一端保持原有行为。时间槽不自动压缩，请按稳定区间安排镜头；两个相邻镜头的推荐冲突时，由同一条交界选择唯一一个 Transition。透明元素须放进具有不透明背景的场景后再使用整幕转场。
+
+## 液态玻璃背景
+
+背景由宽幅半透明曲面、多层蓝色渐变、折射光晕和柔化边缘组成，不使用清晰白线描边。Softness 控制曲面柔化，最低保持 12px；Drift 控制流动幅度。所有形状与光照均由 SVG 代码绘制。
