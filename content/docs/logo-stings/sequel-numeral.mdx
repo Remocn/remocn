@@ -19,11 +19,31 @@ askedAs:
   - "part two or second edition launch with a giant numeral and tagline"
   - "season 2 style title for a new release"
   - "sequel title card with huge digit"
+  - "v2 announcement where a giant number drops in beside the wordmark"
+  - "part two release with a huge version number and tagline"
 ---
+
+To animate a v2 announcement where a giant number drops in beside the wordmark and grows, with a "part two" style tagline, use Sequel Numeral. It is a Remotion logo sting: the name fades up with the numeral as a small superscript, the numeral drops onto the baseline and swells huge while the name shrinks aside, then the tagline rises underneath.
 
 <ComponentPreview name="sequel-numeral" />
 
 <InstallBlock name="sequel-numeral" />
+
+## How to build this in Remotion
+
+You don't need to load a Google Font yourself, tune `spring()` configs or add `@remotion/motion-blur`. Install the component and pass the name, numeral and tagline:
+
+```bash
+npx shadcn@latest add @remocn/sequel-numeral
+```
+
+## Good to know
+
+- Length: 98 frames of motion at 30 fps (196 at 60 fps). The Usage example hands Remotion 280 at 60 fps, which adds a hold. See [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` and `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`.
+- Font: Rubik is loaded by the component through `@remotion/google-fonts/Rubik` and the frame waits for it, so the default needs no setup. If you pass another `fontFamily`, load that font in your project first.
+- `numeral` takes any short string, so "2", "v2" or "II" all work.
+- Phase timing: besides `speed` and `hold`, the `timing` prop moves or stretches each phase by the ids `name`, `superscript`, `drop`, `grow` and `tagline`, in 30 fps frames.
 
 ## Usage
 
@@ -53,6 +73,20 @@ export const RemotionRoot = () => (
 ```
 
 The name appears with a small superscript numeral, which drops and swells into a giant numeral beside it before the tagline fades in. Pass `name`, `numeral` and `tagline`; `accent` colours the numeral and is red by default. Ships light and dark.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` and the default `hold={32}`:
+
+| Frames | Motion |
+| --- | --- |
+| 0–18 | The name fades up |
+| 10–22 | The numeral fades in as a superscript and holds |
+| 42–52 | The numeral drops onto the baseline |
+| 50–76 | The numeral grows huge beside the shrinking name and settles |
+| 82–98 | The tagline rises under the lockup |
+
+A longer `hold` pushes the drop, grow and tagline later by the same amount.
 
 <PropsTable title="Props"
   rows={[
@@ -130,6 +164,11 @@ The name appears with a small superscript numeral, which drops and swells into a
       type: "\"dark\" | \"light\"",
       default: "\"dark\"",
       description: "Dark or light palette and ground.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"name\" | \"superscript\" | \"drop\" | \"grow\" | \"tagline\">",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />

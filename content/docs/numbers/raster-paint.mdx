@@ -19,11 +19,34 @@ askedAs:
   - "big multiplier that looks like it is rendering on screen"
   - "render speed claim where the number visibly draws itself in pixels"
   - "warm to blue colors filling a pixelated 10x"
+  - "number rendered in pixel tiles"
+  - "scanline paints a pixel figure"
 ---
+
+In Remotion, Raster Paint is a pixel tile painted number: a big figure such as 10x is painted tile by tile in pixelated blocks with a warm to blue gradient trailing a scan line, so it looks like it is being rendered.
 
 <ComponentPreview name="raster-paint" />
 
 <InstallBlock name="raster-paint" />
+
+## How to paint a pixelated number tile by tile with a scan line in Remotion
+
+A big figure painted in pixelated tiles with warm to blue colors as a scan line sweeps across it is one component. You don't need a canvas pixelate pass, `@remotion/effects`, seeded `random()` or `fitText` from `@remotion/layout-utils`. Install it and pass the figure:
+
+```bash
+npx shadcn@latest add @remocn/raster-paint
+```
+
+- `title` is the figure, for example `"10x"`; `label` fades in under it once the scan is done. Pass an empty `label` to show the figure alone.
+- `scanLength` sets how long the scan line takes; `trail` sets the length of the colored trail behind it. `accent` sets the color the tiles settle on; the warm colors of the trail have no props of their own.
+
+For a crisp stat from the first frame use [Compact Stat](/docs/numbers/compact-stat).
+
+## Good to know
+
+- Length: 90 frames of motion at 30 fps (180 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (240) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Geist Mono itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -96,7 +119,7 @@ A scan line sweeps down the frame, painting the pixelated figure tile by tile, w
       name: "fontFamily",
       type: "string",
       default: "\"Geist Mono\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "scale",

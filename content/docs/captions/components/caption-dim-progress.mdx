@@ -18,6 +18,8 @@ askedAs:
   - "captions for tutorials that are read not watched"
   - "accessibility friendly subtitles with zero movement"
   - "viewer reads the sentence in dim text while words light up with the voice"
+  - "remotion still subtitles with the current word brighter"
+  - "tutorial video in react with subtitles that never move"
 ---
 
 <ComponentPreview name="caption-dim-progress" />
@@ -116,3 +118,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- Words never move: the only change per word is opacity, from `dimOpacity` to full. A new page fades in with a small rise.
+- Needs a start and end time on every word. An `.srt` file parsed with `parseSrt()` times whole lines, so the effect moves one line at a time.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

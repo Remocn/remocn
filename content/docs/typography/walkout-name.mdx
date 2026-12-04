@@ -20,7 +20,7 @@ askedAs:
   - "presenting a founder or speaker with a hype sports-announcer entrance"
   - "team member intro with big impact, stats line and a nickname"
   - "wrestler walkout intro for a founder with a nickname and a headline stat"
-  - "boxing walkout name card with record and nickname"
+  - "fighter intro where a light streak sweeps through the stacked name"
 ---
 
 In Remotion, Walkout Name is a boxing-style fighter intro: a name slams in line by line, a light streak sweeps through, then a record and a nickname arrive. Use it for a launch-day beat that announces a founder or product by name.
@@ -45,6 +45,8 @@ Line one whip-pans into an extreme close-up, a hard cut brings line two, and lin
 - Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
 - Font: loads Instrument Serif, Manrope and Oswald itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face, and load that font in your project.
 - `record` is a plain string, so write a win-loss record such as 40–2 by hand.
+- The light streak is the spotlight band drawn by the component (a gradient band that swings in and parks across the name), not a light-leak overlay; `bandWidth` sets its width. It needs no `@remotion/light-leaks`.
+- `billing` has no off switch either: `billing=""` leaves the small accent tick at the top left, so delete that block in the copied file for a clean corner.
 - `finishes` has no off switch: pass an empty string to leave the second stat blank (the thin rule above it still draws), or delete its block in the copied file.
 
 ## Usage
@@ -186,6 +188,10 @@ The name whips in as an extreme close-up of line one, hard-cuts to line two, the
 ### How do I make a wrestler walkout style intro for a founder with a nickname and a stat?
 
 Install Walkout Name with `npx shadcn@latest add @remocn/walkout-name` and pass `name` (three short lines), `nickname`, `record` and `finishes`. All four are props with placeholder defaults, so set them to your own.
+
+### Do I need `@remotion/light-leaks` for the light streak?
+
+No. The streak that sweeps through the name is the component's own spotlight band, drawn in the same file, so nothing else is installed. Make it wider or narrower with `bandWidth` (a share of the frame width, 0.19 by default).
 
 ### Can I turn off the camera shake?
 

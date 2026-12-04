@@ -20,11 +20,33 @@ askedAs:
   - "drink or fintech brand reveal where the mark fills to the top"
   - "a beat about topping up or loading that ends solid on the brand"
   - "drop falls then liquid rises inside the mark"
+  - "drop falls into a logo outline and liquid rises with waves until solid"
+  - "animate liquid filling an outlined logo shape"
 ---
+
+To animate a drop falling into an outlined logo shape and liquid rising inside it with sloshing waves and bubbles until it's solid, use Liquid Fill. It is a Remotion logo sting: the outline fades in, a drop lands, liquid fills the mark with a wavy surface and a few bubbles, the outline turns the liquid color so the mark reads as solid, and then your wordmark wipes in beside it.
 
 <ComponentPreview name="liquid-fill" />
 
 <InstallBlock name="liquid-fill" />
+
+## How to build this in Remotion
+
+You don't need `noise2D()` from `@remotion/noise`, `evolvePath()` from `@remotion/paths` or a hand-written SVG `clipPath` wave. Install the component and pass your wordmark:
+
+```bash
+npx shadcn@latest add @remocn/liquid-fill
+```
+
+The liquid is an SVG path whose surface is two sine waves, clipped to the `shape` path. The splash dip and the slosh decay as the level climbs. The six bubbles get their positions from Remotion's seeded `random()`, so every render of a frame is the same, and there is no noise library involved.
+
+## Good to know
+
+- Length: 49 frames of motion at 30 fps (98 at 60 fps), the mark turning solid around frame 34. That is the minimum for its `Sequence`; add your own hold on top. Props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` from npm, plus the remocn helpers `frame-rate` and `timeline`. The shadcn CLI copies the source into your project.
+- Wordmark slide: it only happens when you pass `children`. Leave `children` out and the mark fills and stays centered, with no slide.
+- Drop, bubbles and slosh: there are no props for the drop size, bubble count or slosh strength. They are constants in the copied file (for example `BUBBLES = 6`), so edit them there.
+- Phase timing: besides `speed`, the `timing` prop moves or stretches each phase by the ids `drop`, `fill` and `slide`, in 30 fps frames. `timing={{ fill: { stretch: 1.5 } }}` fills the mark more slowly, and the wordmark slide follows it.
 
 ## Usage
 
@@ -97,5 +119,6 @@ The docs preview runs 156 frames at 60 fps. `speed` scales the timeline.
     { name: "bubbleColor", type: "string", default: '"#FFFFFF"', description: "Bubble outline color" },
     { name: "backgroundColor", type: "string", default: '"#111111"', description: "Full-frame background" },
     { name: "speed", type: "number", default: "1", description: "Playback multiplier" },
+    { name: "timing", type: 'Timing<"drop" | "fill" | "slide">', description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames." },
   ]}
 />

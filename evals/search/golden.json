@@ -32,6 +32,26 @@
     "expect": ["tategaki-turn"]
   },
   {
+    "query": "how-it-works scene with three big numbers lighting up along a line as a dot travels",
+    "expect": ["three-steps"]
+  },
+  {
+    "query": "short statements about a person rise one by one, then the leading They flips to an accent You",
+    "expect": ["they-are-you"]
+  },
+  {
+    "query": "short uppercase acronym where each letter descends from above in a staircase like stamps landing",
+    "expect": ["top-down-letters"]
+  },
+  {
+    "query": "one sentence flipping into its mirror image word by word, ending on an accent-colored phrase",
+    "expect": ["turnabout"]
+  },
+  {
+    "query": "intro where a torn paper sheet rips away to reveal a bold headline",
+    "expect": ["torn-edge"]
+  },
+  {
     "query": "i need show my contribution",
     "expect": ["contribution-heatmap"]
   },

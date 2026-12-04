@@ -18,6 +18,8 @@ askedAs:
   - "calm elegant captions for a product film"
   - "narration that should feel considered not loud"
   - "words fade into focus quietly as the narrator speaks"
+  - "remotion subtitles that come into focus word by word"
+  - "quiet react video subtitles with no jumpy motion"
 ---
 
 <ComponentPreview name="caption-blur-in" />
@@ -117,3 +119,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- Each word takes 220 ms to come into focus, on an ease-out curve. Only the starting radius is a prop (`blur`); the duration is a constant in the copied file.
+- Needs a start and end time on every word. An `.srt` file parsed with `parseSrt()` times whole lines, so the effect moves one line at a time.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

@@ -19,11 +19,35 @@ askedAs:
   - "speed-up claim resolving from visual static into a crisp figure"
   - "a brand mark or stat that appears out of a hypnotic stripe pattern"
   - "moment where chaos of lines settles and the headline locks sharp"
+  - "moire pattern text reveal"
+  - "10x figure out of interference lines"
 ---
+
+In Remotion, Moire Reveal resolves a large figure such as 10x out of a rotating moire line pattern: a field of fine lines turns until it locks into the sharp figure, then a small pill caption fades in.
 
 <ComponentPreview name="moire-reveal" />
 
 <InstallBlock name="moire-reveal" />
+
+## How to reveal a number out of a moire line pattern in Remotion
+
+A large figure resolving out of rotating moire lines and locking sharp, with a pill caption, is one component. You don't need to stack `repeating-linear-gradient` layers, rotate them with `interpolate()` and mask them to text with `mix-blend-mode`. Install it and pass the figure:
+
+```bash
+npx shadcn@latest add @remocn/moire-reveal
+```
+
+- `value` is the text that resolves, for example `"10×"`; `caption` is the pill under it. Set `shape` to `mark` to reveal the Remocn mark instead of text.
+- Timing at 30 fps with default props: the line grid turns for frames 0–86, the figure locks in over frames 100–114, and the caption rises over frames 110–130. The `timing` prop moves these three elements (`turn`, `lock`, `caption`) one by one.
+- `lineSpacing` and `angle` tune the pattern.
+
+If the number should count up instead, use [Tall Count](/docs/numbers/tall-count).
+
+## Good to know
+
+- Length: 130 frames of motion at 30 fps (260 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (300) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Geist itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -90,7 +114,7 @@ A field of fine lines turns and drifts until it locks into the figure, then a sm
       name: "fontFamily",
       type: "string",
       default: "\"Geist\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "lineSpacing",

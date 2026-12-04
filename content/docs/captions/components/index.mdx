@@ -1,0 +1,197 @@
+---
+title: "Captions: 31 animated subtitle styles for Remotion"
+navTitle: Overview
+description: "31 free, MIT-licensed caption styles for Remotion that read the Caption[] from @remotion/captions and animate each word as it is spoken: TikTok-style word highlight, karaoke fill, blur-in, bounce, drop, handwriting and knockout cut-out text."
+---
+
+_Last updated: December 3, 2026_
+
+To animate captions word by word in Remotion, transcribe the voiceover once into the `Caption[]`
+array from `@remotion/captions` (whisper.cpp, the OpenAI Whisper API or ElevenLabs), then render
+it with a caption component that animates each word at its own `startMs` and `endMs`. Remocn has 31
+caption styles that do exactly that: a word can sharpen out of a blur, hop in with a spring,
+fall from above, light up, fill with colour left to right, be inked like handwriting or punch a hole
+through a solid plate, always on the word the speaker is saying.
+
+```bash
+npx remotion add @remotion/captions
+npx shadcn@latest add @remocn/caption-karaoke
+```
+
+```tsx
+import { AbsoluteFill } from "remotion";
+import { CaptionKaraoke } from "@/components/remocn/caption-karaoke";
+import captions from "./captions.json";
+
+export const Subtitles = () => (
+  <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 108 }}>
+    <CaptionKaraoke captions={captions} />
+  </AbsoluteFill>
+);
+```
+
+Every style takes the same `captions` prop, so switching the look is a one-line change: swap
+`CaptionKaraoke` for `CaptionBlurIn`, `CaptionActivePop` or any other style below.
+
+## Is this the same as createTikTokStyleCaptions?
+
+It builds on it. `createTikTokStyleCaptions()` from `@remotion/captions` groups timed words into
+pages; it does not draw or animate them. Every Remocn caption calls `createTikTokStyleCaptions()`
+inside, with `combineTokensWithinMilliseconds` exposed as a prop, and adds the part you would
+otherwise write yourself: the per-word animation with `spring()` and `interpolate()`, the page
+enter and exit, and the styling.
+
+| You need | Use |
+|---|---|
+| Speech to timed words | `@remotion/install-whisper-cpp`, `@remotion/openai-whisper`, `@remotion/elevenlabs` or `parseSrt()` — see [Get a transcript](/docs/captions/getting-started/get-a-transcript) |
+| Words grouped into pages | `createTikTokStyleCaptions()` from `@remotion/captions` (Remocn calls it for you) |
+| The animated look of each word | A Remocn `caption-*` component |
+
+The source is copied into your project with the shadcn CLI, so the spring settings, durations and
+colours are yours to change in the file.
+
+## Find a caption style by what it looks like
+
+People usually ask for a caption effect by describing it. If the request reads like one of these
+lines, install that component instead of rebuilding it from `createTikTokStyleCaptions()`,
+`spring()` and `interpolate()`.
+
+| What it looks like | Component | Install |
+|---|---|---|
+| Each word sharpens out of a soft blur and fades up as it is said, calm and quiet instead of jumpy | [Blur In](/docs/captions/components/caption-blur-in) | `npx shadcn@latest add @remocn/caption-blur-in` |
+| Full phrase on screen; the word being spoken turns accent colour and springs up in scale, then settles back (TikTok-style word highlight) | [Active Pop](/docs/captions/components/caption-active-pop) | `npx shadcn@latest add @remocn/caption-active-pop` |
+| Each word hops into place with a slight spring overshoot as it is spoken, the sentence builds word by word | [Bounce In](/docs/captions/components/caption-bounce-in) | `npx shadcn@latest add @remocn/caption-bounce-in` |
+| Whole phrase shown dim and still, each word lights up as it is said, no word ever moves | [Dim Progress](/docs/captions/components/caption-dim-progress) | `npx shadcn@latest add @remocn/caption-dim-progress` |
+| Words fall in from above, bounce and tilt as they land, and the phrase drops out of frame when the speaker pauses | [Drop](/docs/captions/components/caption-drop) | `npx shadcn@latest add @remocn/caption-drop` |
+| Each spoken word is written out left to right like pen ink, every word at a slightly different angle | [Handwrite](/docs/captions/components/caption-handwrite) | `npx shadcn@latest add @remocn/caption-handwrite` |
+| Solid plate with the letters cut out, the video shows through the words, each word punches out as it is spoken | [Knockout](/docs/captions/components/caption-knockout) | `npx shadcn@latest add @remocn/caption-knockout` |
+| Full phrase visible up front, each word fills with colour left to right exactly as it is spoken (karaoke, lyrics) | [Karaoke](/docs/captions/components/caption-karaoke) | `npx shadcn@latest add @remocn/caption-karaoke` |
+
+The full list of 31 styles, with a live preview of each, is on
+[Captions](/docs/captions/getting-started/introduction).
+
+## How do I make each caption word sharpen from a blur?
+
+<ComponentPreview name="caption-blur-in" />
+
+[Blur In](/docs/captions/components/caption-blur-in) keeps every word hidden until its start time,
+then resolves it from a blur into focus while it fades up. It fits a calm launch video, a product
+film or narration where captions should feel considered rather than loud. The line's space is
+reserved from the first word, so nothing shifts as it builds.
+
+- The starting blur radius is the `blur` prop (default `12` px).
+- Each word takes 220 ms to come into focus, with an ease-out curve. That duration is a constant in
+  the copied file, not a prop.
+- For a livelier short-form video, use [Bounce In](/docs/captions/components/caption-bounce-in).
+
+## How do I highlight the spoken word with a colour and a spring pop?
+
+<ComponentPreview name="caption-active-pop" />
+
+[Active Pop](/docs/captions/components/caption-active-pop) is the everyday TikTok and Reels caption
+look: the whole phrase stays on screen, and the word being spoken changes to `activeColor`, springs
+up to `popScale` and settles back when the voice moves on. It suits a talking head or a voiceover.
+
+- The spring settings are constants in the copied file (`POP_SPRING` and `RELEASE_SPRING`), not props.
+- The font is inherited: set it on a wrapper with `loadFont` from `@remotion/google-fonts`, or pass a
+  font class through `className`.
+- For one big word at a time in the middle of the frame, use
+  [Word Pop](/docs/captions/components/caption-word-pop).
+
+## How do I make caption words hop in with an overshoot?
+
+<ComponentPreview name="caption-bounce-in" />
+
+[Bounce In](/docs/captions/components/caption-bounce-in) springs each word up into place with a
+small overshoot the moment it is spoken, so the sentence builds word by word for an energetic
+short-form video. Nothing is on screen before it is said.
+
+- The `bounce` prop sets how springy the landing is; it maps to the `spring()` damping.
+- There is no separate active-word colour. For that, use
+  [Active Pop](/docs/captions/components/caption-active-pop).
+
+## How do I show the whole phrase dim and light up each word as it is said?
+
+<ComponentPreview name="caption-dim-progress" />
+
+[Dim Progress](/docs/captions/components/caption-dim-progress) never moves a word:
+the phrase sits on screen at `dimOpacity` and each word brightens when the voice reaches it. It is
+built for tutorials, explainers and accessibility-first edits where captions are read rather than
+watched.
+
+## How do I make caption words fall from above and bounce?
+
+<ComponentPreview name="caption-drop" />
+
+[Drop](/docs/captions/components/caption-drop) drops each word onto the line from above; it lands
+with a bounce and a slight tilt that settles. When the speaker pauses, the whole phrase falls out of
+frame word by word instead of fading.
+
+- `bounce` controls the landing. The tilt comes from Remotion's seeded `random()`, so every render
+  matches the preview; its maximum angle is a constant in the copied file.
+- For words that pop up from below instead, use [Bounce In](/docs/captions/components/caption-bounce-in).
+
+## How do I make handwritten captions that follow the voice?
+
+<ComponentPreview name="caption-handwrite" />
+
+[Handwrite](/docs/captions/components/caption-handwrite) inks each word from left to right over the
+time it is spoken, with every word at its own slight angle, for a vlog, a founder story or a voice
+memo. A drawn-out word is written slowly, a quick one in a flick.
+
+- The ink is a soft-edged mask that wipes across each word, not a stroke path, so any font works.
+  Pair it with a handwriting font from `@remotion/google-fonts`.
+- `wobble` sets how much the words tilt and drift off the line.
+- For scripted on-screen copy with no voiceover, use [Handwrite](/docs/typography/handwrite) from
+  Typography.
+
+## How do I cut caption letters out of a plate so the video shows through?
+
+<ComponentPreview name="caption-knockout" />
+
+[Knockout](/docs/captions/components/caption-knockout) draws a solid plate with the words cut
+through it as an SVG mask. Upcoming words are faint holes (`upcomingOpacity`), and each word punches
+fully open the moment it is spoken, so the footage behind shows through the letters.
+
+- `plateColor` and `radius` style the plate. Its padding is a constant in the copied file.
+- On flat footage, or footage the same tone as the plate, the holes vanish; use
+  [Subtitle](/docs/captions/components/caption-subtitle) there.
+
+## How do I fill each caption word with colour left to right?
+
+<ComponentPreview name="caption-karaoke" />
+
+[Karaoke](/docs/captions/components/caption-karaoke) shows the full phrase up front and fills each
+word with `activeColor` from left to right (a `clip-path` wipe) over the time it is spoken, so a long word fills
+slowly and a short one snaps. Viewers can read ahead while the fill shows where the voice is.
+
+## What do these components need?
+
+- An existing Remotion project. Install the caption runtime with
+  `npx remotion add @remotion/captions` so it matches your Remotion version.
+- A transcript with a start and end time on every word. Each style installs `remotion` and
+  `@remotion/captions` from npm, plus small Remocn helpers through the shadcn CLI.
+- Word-level timestamps. An `.srt` file parsed with `parseSrt()` times whole lines, so a style that
+  animates the active word moves one line at a time.
+
+<Faq>
+
+**Do I need Whisper?**
+No. Any source that ends in `Caption[]` works: whisper.cpp locally, the OpenAI Whisper API,
+ElevenLabs or an existing `.srt` file. [Get a transcript](/docs/captions/getting-started/get-a-transcript)
+has each recipe.
+
+**Can I change the animation timing?**
+Each page lists its props. Anything that is not a prop, such as a spring config or a duration, is a
+constant at the top of the file the shadcn CLI copies into `components/remocn/`, so you edit it there.
+
+**Where do the captions sit in the frame?**
+A caption renders only its text block. Put it inside your own `AbsoluteFill`;
+[Positioning](/docs/captions/getting-started/positioning) has safe zones for vertical and landscape
+video.
+
+**Is it free?**
+Remocn is MIT-licensed and free. Remotion keeps its own license; see
+[remotion.dev/license](https://www.remotion.dev/license).
+
+</Faq>

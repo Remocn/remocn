@@ -29,9 +29,9 @@ In Remotion, Shed Weight repeats one line at increasing sizes, each row redrawn 
 
 <InstallBlock name="shed-weight" />
 
-## How to animate one line at increasing sizes with optical weight and size labels
+## How to show a typeface works at every size in Remotion
 
-One line repeated at increasingly larger sizes, each row redrawn with its own optical weight and tagged with a point-size label, is one component:
+One line repeated at growing sizes, each row with its own optical weight and a size label, is one component. You do not need to wire `loadFont` from `@remotion/google-fonts` or `@remotion/fonts`, `font-optical-sizing` and `font-variation-settings` by hand:
 
 ```bash
 npx shadcn@latest add @remocn/shed-weight

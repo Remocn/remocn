@@ -17,6 +17,8 @@ askedAs:
   - "viewer should read ahead while the colour sweeps over words"
   - "voiceover where the full line shows before the voice arrives"
   - "sing-along style highlight sweeping across the text"
+  - "remotion word timestamps subtitles with a colour sweep"
+  - "react subtitles where each word paints in as the voice says it"
 ---
 
 <ComponentPreview name="caption-karaoke" />
@@ -112,3 +114,8 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- Each word fills over exactly the time it is spoken, from `startMs` to `endMs`. Needs a start and end time on every word. An `.srt` file parsed with `parseSrt()` times whole lines, so the effect moves one line at a time.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

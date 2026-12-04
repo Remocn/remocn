@@ -19,11 +19,35 @@ askedAs:
   - "pixel game scoreboard where our name jumps to the top"
   - "a playful beat saying we just topped the old record"
   - "retro video game moment where the player climbs to first place"
+  - "8-bit high score table animation"
+  - "pixel leaderboard with new top entry flash"
 ---
+
+In Remotion, High Score is a retro arcade leaderboard: a pixel-font high score table where a new top entry races up past four lower scores, the initials type in and a 'NEW HIGH SCORE' flash slams in.
 
 <ComponentPreview name="high-score" />
 
 <InstallBlock name="high-score" />
+
+## How to make a retro arcade leaderboard with a new high score in Remotion
+
+A retro pixel arcade leaderboard that inserts a new top entry above four lower scores, with a 'NEW HIGH SCORE' flash, is one component. You don't need to load Press Start 2P or Silkscreen from `@remotion/google-fonts`, build the row shuffle with `spring()` or step a flash with `interpolateColors()` by hand. Install it and pass the scores:
+
+```bash
+npx shadcn@latest add @remocn/high-score
+```
+
+- `rows` is the table before the new run, best first: an array of `{ name, score }`, where `name` is three-letter initials and `score` a number, for example `rows={[{ name: "ACE", score: 870450 }, { name: "JFK", score: 812300 }]}`. Up to five rows are shown.
+- `playerScore` is the new score and should beat the current #1; it races up the table and shoves each row down as it overtakes it. `player` is typed in as initials once it lands.
+- `flash` replaces the table `title` once the initials are in, so pass your own line, for example `flash="NEW RECORD"`.
+
+For a real-world ranking or product leaderboard without the arcade look use [Rank Climb](/docs/numbers/rank-climb).
+
+## Good to know
+
+- Length: 128 frames of motion at 30 fps (256 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (330) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads the Silkscreen pixel font itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -111,7 +135,7 @@ A pixel-font leaderboard slides in, then a new score races up the table, shoving
       name: "fontFamily",
       type: "string",
       default: "\"Silkscreen\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "logo",

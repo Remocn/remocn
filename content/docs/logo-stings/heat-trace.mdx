@@ -1,6 +1,6 @@
 ---
 title: Heat Trace
-description: "A heat line traces the wordmark in warm-to-cool gradient colours, with a tagline beneath."
+description: "Logo sting for Remotion: a glowing heat streak sweeps through the letters of your name in thermal colours, white-hot through orange and pink to deep blue, then cools into drifting hot spots while a tagline rises beneath. A sign-off for dev tool and hardware launches."
 component: heat-trace
 vibe: premium
 length: 90
@@ -14,16 +14,41 @@ avoidWhen:
   - "You want the mark forged out of noise — use `noise-forge-sting`."
 askedAs:
   - "thermal glow wordmark"
-  - "heat line tracing logo"
-  - "I want a warm-to-cool heat line tracing the wordmark"
-  - "developer tool or hardware launch with thermal look"
-  - "logo reveal with a gradient glow outline and tagline"
-  - "viewer sees the name drawn in heat colours"
+  - "glowing line through logo letters"
+  - "I want a glowing line tracing the outline of my wordmark"
+  - "I want warm to cool thermal colours sweeping across our name"
+  - "infrared camera look for a brand name reveal"
+  - "logo reveal for a hardware or dev tool launch with a slogan under it"
+  - "viewer sees the brand name light up like a thermal scan"
+  - "hot glowing streak sweeps across company name"
 ---
+
+For a glowing line that travels through a wordmark in warm-to-cool thermal colours with a tagline under it, use Heat Trace. A soft heat streak sweeps left to right through the letters of your name, coloured like a thermal camera (on the default dark theme: white-hot core, orange, pink, your accent, deep blue at the cool edge), then settles into three slowly drifting hot spots inside the letters while the tagline rises in word by word. Use it as the closing logo sting of a launch video.
 
 <ComponentPreview name="heat-trace" />
 
 <InstallBlock name="heat-trace" />
+
+## How to build this in Remotion
+
+You don't need opentype.js and `@remotion/paths` (`evolvePath`) to pull letter outlines out of a font, `@remotion/noise`, or three.js. Install the component and pass your name and tagline:
+
+```bash
+npx shadcn@latest add @remocn/heat-trace
+```
+
+It is a single SVG. The name is set as SVG text (Manrope) inside a `<mask>`, so the heat only shows inside the letter shapes: it fills the letters as it passes rather than stroking their outline. Behind the mask, the heat is drawn in white: a thick trail (`polyline`) along the path of a moving head that rides a sine wave across the name, plus nine soft radial-gradient blobs that follow the head. An SVG filter blurs that white shape (`feGaussianBlur`) and maps its brightness to colour through a gradient map (`feComponentTransfer` tables), so on the default dark theme the hottest spots are near-white and the edges fall off through orange and pink to blue. The head crosses the name over `pass` frames (56); from frame 46 three hot spots warm up inside the letters and drift slowly while the trail dims. On the dark theme a second, wider blurred copy of the heat glows behind the name. Tagline words rise in from frame 58, `stagger` frames apart (2), each fading up from a blur over 18 frames.
+
+## Good to know
+
+- Length: 90 frames of motion at 30 fps (180 at 60 fps) with the default props: the heat settle ends at frame 90 and so does the last of the eight default tagline words. A longer tagline ends later, at frame 76 + (words − 1) × `stagger`. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` is 240 (120 frames at 30 fps). The component's own props counted in frames (`pass`, `stagger`, `delay`) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `frame-rate`, `timeline`, `glide`. The shadcn CLI copies the source into your project.
+- Font: loads Manrope (500, 600) for the name and Geist (400, 500) for the tagline and eyebrow through `@remotion/google-fonts`. `fontFamily` changes only the tagline and eyebrow; the traced name stays in Manrope, and its width is estimated from a Manrope width table in the file, not measured.
+- What gets traced: the text of `name`. With the default `name="remocn"` and no `logo`, the real Remocn wordmark (the R mark as an SVG path plus "emocn") is traced. A custom `logo` is not traced or heat-coloured: it sits in a square box left of the name and fades in from a blur as the heat head reaches it. To trace your own mark, add its SVG path to the `<mask>` in the copied file, the way the default R path is.
+- `logo` takes any React node, so a real asset works: `logo={<Img src={staticFile("logo.svg")} style={{ width: "100%", height: "100%", objectFit: "contain" }} />}`.
+- Colour stops: the heat gradient runs from cool to hot through six stops, with `accent` as the third. Dark theme: `#16171D`, `#1a1f63`, accent, `#e2457a`, `#ffb36b`, `#fff4ec`. Light theme: `#E5E2DA`, `#A8B4F2`, accent, `#d93d73`, `#f06a24`, `#b8400f`. Only `accent` is a prop; the other stops are constants in `THEMES` at the top of the copied file.
+- `background`: leave it unset for the theme stage. Passing any `background`, including `"transparent"`, also drops the glow behind the name and the film grain.
+
 
 ## Usage
 
@@ -52,7 +77,7 @@ export const RemotionRoot = () => (
 );
 ```
 
-A heat line is traced along the name in warm-to-cool gradient colours, then the glow cools and the tagline rises word by word, with an optional `eyebrow` above. Pass `name` or your own `logo`, plus `tagline` and `accent`. Ships light and dark.
+A heat streak sweeps through the letters of the name in warm-to-cool gradient colours, then the glow settles into the letters and the tagline rises word by word, with an optional `eyebrow` above. Pass `name`, optionally a `logo` set before it, plus `tagline` and `accent`. Ships light and dark.
 
 <PropsTable title="Props"
   rows={[
@@ -60,12 +85,12 @@ A heat line is traced along the name in warm-to-cool gradient colours, then the 
       name: "name",
       type: "string",
       default: "\"remocn\"",
-      description: "Name that the heat line traces; Remocn renders the real logo.",
+      description: "Name that the heat traces, set in Manrope; \"remocn\" with no logo renders the real wordmark.",
     },
     {
       name: "logo",
       type: "React.ReactNode",
-      description: "Mark set before the name, replacing the default.",
+      description: "Mark set before the name; it fades in as the heat passes but is not heat-coloured.",
     },
     {
       name: "tagline",
@@ -88,12 +113,12 @@ A heat line is traced along the name in warm-to-cool gradient colours, then the 
     {
       name: "ink",
       type: "string",
-      description: "Text color; overrides the theme ink.",
+      description: "Colour of the tagline and eyebrow; overrides the theme tones.",
     },
     {
       name: "background",
       type: "string",
-      description: "Stage fill colour; overrides the theme background.",
+      description: "Stage fill colour; overrides the theme background and drops the glow and grain.",
     },
     {
       name: "fontFamily",
@@ -145,3 +170,28 @@ A heat line is traced along the name in warm-to-cool gradient colours, then the 
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a glowing line tracing a wordmark with warm-to-cool thermal colours and a tagline under it?
+
+Install Heat Trace with `npx shadcn@latest add @remocn/heat-trace` and render `<HeatTrace name="yourname" tagline="Your tagline." />`. Budget at least 90 frames at 30 fps (180 at 60 fps).
+
+### Does it trace my own logo or only the text?
+
+Only the text of `name` (and the built-in Remocn R mark when you keep the default). A `logo` you pass fades in beside the name without the heat; to heat your own mark, add its SVG path to the mask in the copied file.
+
+### Can I change the thermal colours?
+
+`accent` sets the middle stop of the gradient. The other five stops per theme are constants in `THEMES` at the top of the copied file.
+
+### Can the heat pass more slowly?
+
+Raise `pass` (frames for the heat to cross the name, 56 by default). The settle and the tagline keep their own start frames (46 and 58), so to slow everything together lower `speed` instead.
+
+## Related effects
+
+- [First Light](/docs/logo-stings/first-light): a band of light climbs along a baseline and lights the wordmark.
+- [Light Trail Write](/docs/logo-stings/light-trail-write): a point of light writes a script wordmark with a cooling trail.
+- [Noise Forge Sting](/docs/logo-stings/noise-forge-sting): a seam of light forges the wordmark out of hot noise.
+- [Light Signature](/docs/logo-stings/light-signature): a red light streak chases across the wordmark.

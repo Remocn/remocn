@@ -161,7 +161,17 @@ No. It is a straight, rounded bar in `lineColor`. For a hand-drawn underline use
 
 ### Can the new text appear below the struck line instead of replacing it?
 
-Not with the props. The new text takes the old text's place. To keep both visible, show the old line as a [Diff Swap](/docs/typography/diff-swap).
+Not with the props: the new text takes the old text's place. For an editorial correction where the struck line stays on screen and the new text fades in below it, edit the copied file in three places:
+
+1. Remove `opacity: fromOpacity` from the old text's span, so the struck line stays visible.
+2. Remove `position: "absolute"` from that span and add `flexDirection: "column"` to the `inline-flex` wrapper around both spans, so the new text sits under the old one.
+3. Change `background: "white"` on the outer `div` to `"transparent"` (or your color) to drop the white field.
+
+For both lines marked as a change, with the edit highlighted, use [Diff Swap](/docs/typography/diff-swap).
+
+### Can I change the font or make the background transparent?
+
+`fontSize`, `fontWeight`, `color` and `lineColor` are props. The font family (Geist Sans) and the white background are set inline, so change them in the copied file.
 
 ## Related effects
 

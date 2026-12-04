@@ -18,6 +18,8 @@ askedAs:
   - "playful captions with weight that all fall away on pauses"
   - "short-form video where text lands with a thud"
   - "phrase drops out of frame when the speaker stops"
+  - "remotion subtitles where words fall and land with a tilt"
+  - "react subtitles that tumble away when the speaker pauses"
 ---
 
 <ComponentPreview name="caption-drop" />
@@ -122,3 +124,9 @@ room above the block if something sits directly over it.
     },
   ]}
 />
+
+## Good to know
+
+- `bounce` sets how springy the landing is. The tilt comes from Remotion's seeded `random()`, so every render matches the preview; its maximum angle and the fall distance are constants in the copied file.
+- The exit fall starts when the page ends, which `holdMs` controls.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

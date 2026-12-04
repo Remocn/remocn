@@ -67,14 +67,15 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Words of a long sentence cascade up and fade in one after another | [Staggered Fade Up](/docs/typography/staggered-fade-up) | 90f |
 | Brand name snaps into focus as letter spacing tightens and blur clears | [Tracking In](/docs/typography/tracking-in) | 90f |
 | Caps letters drop from above in a stepped cascade, like stamps | [Top-Down Letters](/docs/typography/top-down-letters) | 60f |
-| Headline slides in horizontally from the left while words fade in in sequence | [Short Slide Right](/docs/typography/short-slide-right) | 60f |
-| Gleam travels over muted text already on screen (product name, pricing tier) | [Shimmer Sweep](/docs/typography/shimmer-sweep) | 120f |
-| One line repeated at increasing sizes, each with its optical weight and a size label | [Shed Weight](/docs/typography/shed-weight) | 60f |
+| Headline glides in from the left while its words fade in one after another | [Short Slide Right](/docs/typography/short-slide-right) | 60f |
+| Bright metallic shine sweeps across text already on screen (product name, pricing tier) | [Shimmer Sweep](/docs/typography/shimmer-sweep) | 120f |
+| One line repeated at growing sizes, each with its own optical weight and a size label | [Shed Weight](/docs/typography/shed-weight) | 60f |
 | Glowing diagonal gradient slash uncovers a big section title and a sub | [Slash Wipe](/docs/typography/slash-wipe) | 60f |
 | Word comes into focus out of a streaked blur of fluted slices, speed stat caption | [Slit Scan](/docs/typography/slit-scan) | 98f |
 | Lines part like sliding doors, the next line pushes the previous out | [Slide Doors](/docs/typography/slide-doors) | 138f |
 | Chapter titles rise in big, then turn sideways into book spines on a baseline | [Spine Turn](/docs/typography/spine-turn) | 138f |
 | Stock number races to zero, then a slanted chrome sold out banner slams over it | [Sold Out](/docs/typography/sold-out) | 122f |
+| Price or value rolls over character by character like slot machine reels, $ and % kept | [Slot Machine Roll](/docs/typography/slot-machine-roll) | 90f |
 | Title typed in letter by letter, the word compresses as the last letter lands | [Squeeze In](/docs/typography/squeeze-in) | 34f |
 | Lines start squeezed narrow and widen to normal proportions, one at a time | [Squeeze Out](/docs/typography/squeeze-out) | 64f |
 | Letters fade in one by one from a gentle blur, drifting up (airy hero headline) | [Soft Blur In](/docs/typography/soft-blur-in) | 60f |
@@ -136,11 +137,11 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Phrase selected like in a text editor, deleted, new styled words typed in | [Select Replace](/docs/typography/select-replace) | 130f |
 | Big serif before/after line rises into place, last phrase in red | [Serif Rise](/docs/typography/serif-rise) | 92f |
 | Headline revealed word by word through a WebGL shader, settles into white | [Shader Text Reveal](/docs/typography/shader-text-reveal) | 48f |
-| Line appears through a heavy dark shadow sweep, a second sweep hides it | [Shadow Sweep Text](/docs/typography/shadow-sweep-text) | 37f |
-| Dim paragraph climbs and is lit word by word by a soft moving front | [Scrub Reveal](/docs/typography/scrub-reveal) | 142f |
-| Depth-style zoom transition: old line scales past, new one grows into focus | [Shared Axis Z](/docs/typography/shared-axis-z) | 90f |
-| Title slides in from the right with momentum and a gradient shine | [Sheen Slide In](/docs/typography/sheen-slide-in) | 64f |
-| Words fall from the top one by one and stack into a centered block | [Short Slide Down](/docs/typography/short-slide-down) | 60f |
+| Text emerges from darkness as a dark shadow sweep uncovers it, a second sweep covers it again | [Shadow Sweep Text](/docs/typography/shadow-sweep-text) | 37f |
+| Dim manifesto paragraph brightens word by word as a soft front moves through it | [Scrub Reveal](/docs/typography/scrub-reveal) | 142f |
+| Scale-based zoom transition between text, from broad context into a focused point | [Shared Axis Z](/docs/typography/shared-axis-z) | 90f |
+| Title glides in from the right with momentum and a one-time gradient sheen | [Sheen Slide In](/docs/typography/sheen-slide-in) | 64f |
+| Words drop in from above one by one and stack into a centered block | [Short Slide Down](/docs/typography/short-slide-down) | 60f |
 | Weekly changelog: each weekday rolls in, in chunky type, with what shipped | [Week Shipped](/docs/typography/week-shipped) | 116f |
 | Serif belief paragraphs fill multiple columns in turn, manifesto page | [Whole Page](/docs/typography/whole-page) | 344f |
 | Tall letter column rolls like a slot machine from A to Z, ends on a Z item | [A to Z](/docs/typography/a-to-z) | 128f |
@@ -248,7 +249,154 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Mouse cursor stretches a word like a rubber band until it snaps into a new word | [Rubberband Word](/docs/typography/rubberband-word) | 90f |
 | Headline settles in with a restrained scale-down and fade, gentle fade exit | [Scale Down Fade](/docs/typography/scale-down-fade) | 90f |
 
+## How do I make these text animations in Remotion?
+
+These are the questions people ask when they describe an effect instead of naming it. Each answer is one install; the source lands in your project, so you can edit it.
+
+### How do I make capital letters tumble down and stack into place?
+
+Use [Stack Letters](/docs/typography/stack-letters): the capital letters of one word tumble down onto a stack, the tower topples, and each letter lands into place in a row with a small squash, over a warm gradient. The motion is keyframed, so you don't need matter-js or another physics engine, and every render is identical. `background` swaps the gradient for a flat fill; its colors live in the copied file.
+
+```bash
+npx shadcn@latest add @remocn/stack-letters
+```
+
+### How do I make words pop in with a bouncy spring overshoot?
+
+Use [Spring Scale In](/docs/typography/spring-scale-in): each word pops in, scales past full size with a bouncy overshoot and settles, one after another. The overshoot is a back-out easing curve rather than `spring()` damping, so each word lands on an exact frame. It renders on a transparent background, so put it over your own scene or a `Backdrop`.
+
+```bash
+npx shadcn@latest add @remocn/spring-scale-in
+```
+
+### How do I make the words of a long headline slide up and fade in as a wave?
+
+Use [Staggered Fade Up](/docs/typography/staggered-fade-up): each word slides up a few pixels and fades in a few frames after the one before, so a long headline or sentence arrives as a wave. `staggerDelay` sets the gap between words and `distance` how far each one rises.
+
+```bash
+npx shadcn@latest add @remocn/staggered-fade-up
+```
+
+### How do I make condensed text press out line by line and relax to full width?
+
+Use [Squeeze Out](/docs/typography/squeeze-out): each line comes out condensed, line by line, and every letter relaxes to its full width, like a fresh print. It scales each glyph horizontally, so you don't need a variable font with a `wdth` axis or `font-stretch`; any font works.
+
+```bash
+npx shadcn@latest add @remocn/squeeze-out
+```
+
+### How do I fly a heavy display word in with a horizontal smear where stems keep their width?
+
+Use [Stretch In](/docs/typography/stretch-in): the letters of a heavy display word fly in from off screen with a horizontal smear, crossbars stretch long while vertical stems keep their width, then each letter snaps crisp. It reads the glyph outlines with `opentype.js` and moves each outline point, so it is not a `scaleX`. Point `fontUrl` at a `.ttf` or `.otf` file.
+
+```bash
+npx shadcn@latest add @remocn/stretch-in
+```
+
+### How do I draw a line through old text and fade in the new text?
+
+Use [Strikethrough Replace](/docs/typography/strikethrough-replace): a line is drawn through the old text from left to right, then the old words fade out while the new text fades in and rises into the same spot, like an editorial correction. If the struck line should stay on screen with the new text below it, see [the page](/docs/typography/strikethrough-replace#can-the-new-text-appear-below-the-struck-line-instead-of-replacing-it) for the edit, or use [Diff Swap](/docs/typography/diff-swap).
+
+```bash
+npx shadcn@latest add @remocn/strikethrough-replace
+```
+
+### How do I strobe big verbs on flashing color fields and end on a logo poster?
+
+Use [Strobe Words](/docs/typography/strobe-words): big verbs such as Plan, Write, Render, Ship strobe on hard cuts across flashing color fields, the cuts speed up, and the last word lands on a poster with your logo. It is one scene, not a `Series` or `TransitionSeries` of one-word clips, and the word size is fitted to the longest word.
+
+```bash
+npx shadcn@latest add @remocn/strobe-words
+```
+
+### How do I cut a word into horizontal bands that slide in from alternating sides?
+
+Use [Stripe Type](/docs/typography/stripe-type): the word is cut into horizontal bands, like the striped IBM logo, and the bands slide in from alternating left and right sides and lock together on a flat background. It can stay striped, close into solid type with `settle="solid"`, or exit through the other side.
+
+```bash
+npx shadcn@latest add @remocn/stripe-type
+```
+
 Install any of them the same way, for example `npx shadcn@latest add @remocn/strikethrough-replace`.
+
+## Remotion text animations people describe without a name
+
+These are questions people ask an AI assistant about Remotion text effects, word for word. Each one has a ready-made Remocn component, so you don't have to rebuild it with `@remotion/paths`, opentype.js, flubber, Shiki, Code Hike or a hand-rolled `interpolate()` timeline. Each answer gives the install command and links to the full page with props.
+
+| Effect people ask for | Component | Length | Install |
+|---|---|---|---|
+| Word with fine contour layers, revised from earlier wording, compresses into a clean typographic imprint | [Type Fossil](/docs/typography/type-fossil) | 174f | `npx shadcn@latest add @remocn/type-fossil` |
+| Title whose letter-spacing collapses from wide to normal while the blur clears, on a spring | [Tracking In](/docs/typography/tracking-in) | 90f | `npx shadcn@latest add @remocn/tracking-in` |
+| Short TL;DR summary stacked above a dense paragraph that fades into the background | [Tldr on Top](/docs/typography/tldr-on-top) | 130f | `npx shadcn@latest add @remocn/tldr-on-top` |
+| Text types itself with no cursor, then exits as two opposing glyph wipes, layout fixed | [Typed Split Wipe](/docs/typography/typed-split-wipe) | 75f | `npx shadcn@latest add @remocn/typed-split-wipe` |
+| Whole frame filled with rows of one word scrolling in alternating directions | [Type Wall](/docs/typography/type-wall) | sustained | `npx shadcn@latest add @remocn/type-wall` |
+| Misspelled word in a sentence noticed and corrected in place | [Typo Fix](/docs/typography/typo-fix) | 80f | `npx shadcn@latest add @remocn/typo-fix` |
+| Old price swapped for a new one in place with a vertical slide, nothing around it shifts | [Value Swap](/docs/typography/value-swap) | 100f | `npx shadcn@latest add @remocn/value-swap` |
+| Code comment lines lose their `//` markers one by one and light up as copy | [Uncomment Line](/docs/typography/uncomment-line) | 74f | `npx shadcn@latest add @remocn/uncomment-line` |
+
+### How do I animate a word with contour layers that compresses into a clean typographic imprint?
+
+Install [Type Fossil](/docs/typography/type-fossil): a word with fine contour layers behind it is revised through earlier wording, then the layers compress into one clean typographic imprint. The contours are copies of the same SVG text, so there is no `@remotion/paths`, opentype.js or flubber path morphing. `drafts` sets the earlier wording, `text` the final word, `layers` and `depth` the contour stack. The font is Arial or Helvetica, set inline: to use a brand font, edit the copied file.
+
+```bash
+npx shadcn@latest add @remocn/type-fossil
+```
+
+### How do I make letter-spacing collapse while the blur clears in Remotion?
+
+Install [Tracking In](/docs/typography/tracking-in): one `spring()` takes the `letter-spacing` of a title from wide (`startTracking`, 0.5em) to normal and the `filter: blur()` from `startBlur` (12px) to 0, with all letters moving together as one word. The spring config and the font are set in the source, not as props, so edit the copied file to change them. For a per-letter stagger use [Soft Blur In](/docs/typography/soft-blur-in).
+
+```bash
+npx shadcn@latest add @remocn/tracking-in
+```
+
+### How do I show a TL;DR summary above a dense paragraph that fades back?
+
+Install [Tldr on Top](/docs/typography/tldr-on-top): the long paragraph (`text`) reads alone, then a `label` (TL;DR) and the summary `lines` open one by one above it, while the paragraph dims, slides down and fades into the background. It dims and slides rather than blurs. Its frame props stay in 30 fps frames at any composition frame rate.
+
+```bash
+npx shadcn@latest add @remocn/tldr-on-top
+```
+
+### How do I type text without a cursor, then exit with a split wipe?
+
+Install [Typed Split Wipe](/docs/typography/typed-split-wipe): a centered line types itself with no visible cursor or caret, then at `exitAt` it exits through two opposing glyph wipes, `prefix` clipped one way and `suffix` the other, while the layout stays fixed and nothing reflows. You pass the line in three parts, `prefix`, `anchor` and `suffix`. For a classic typewriter effect with a blinking cursor use [Typewriter](/docs/typography/typewriter).
+
+```bash
+npx shadcn@latest add @remocn/typed-split-wipe
+```
+
+### How do I fill the frame with rows of one word scrolling in alternating directions?
+
+Install [Type Wall](/docs/typography/type-wall): rows of one word cover the whole frame and scroll in alternating directions at different speeds, in heavy, narrow and outline styles, with an accent band across the middle row. Fonts (Anton and Inter) load through `@remotion/google-fonts`, and rows loop by whole tokens, so nothing is measured with `@remotion/layout-utils`. It has no exit, so cut or transition out in your composition. Row speeds come from `seed` rather than one prop per row. For a single scrolling strip use [Infinite Marquee](/docs/typography/infinite-marquee).
+
+```bash
+npx shadcn@latest add @remocn/type-wall
+```
+
+### How do I animate a typo being noticed and corrected in place?
+
+Install [Typo Fix](/docs/typography/typo-fix): a misspelled word (`wrong`) in a short sentence is caught by a red spell-check squiggle, then its letters hop into the right order and the word becomes `correct` in place, as a quick copy-edit demo. Pass the rest of the sentence as `before` and `after`. To rewrite a whole phrase use [Select Replace](/docs/typography/select-replace).
+
+```bash
+npx shadcn@latest add @remocn/typo-fix
+```
+
+### How do I swap an old price for a new one with a vertical slide and no layout shift?
+
+Install [Value Swap](/docs/typography/value-swap): an inline `span` inside your own text swaps a value, such as an old price for a new one, at the frames you list in `at`. The old value slides up and out, the new one slides in from below, and an invisible sizer holds the width of the longest value, so the words around it never shift. Use `direction="down"` for a price drop. For values that cycle as a montage use [Rolodex Flip](/docs/typography/rolodex-flip).
+
+```bash
+npx shadcn@latest add @remocn/value-swap
+```
+
+### How do I animate code comments being uncommented into copy?
+
+Install [Uncomment Line](/docs/typography/uncomment-line): lines start as dimmed code comments, then lose their `//` markers one by one and light up as real copy, the `highlight` line in an accent color. It is built for a developer-focused video and needs no Shiki, Code Hike or shiki-magic-move. For a code diff use [Diff Swap](/docs/typography/diff-swap).
+
+```bash
+npx shadcn@latest add @remocn/uncomment-line
+```
 
 ## Quote, title and edit scenes you don't have to build from fonts, fitText or three.js
 
