@@ -1,6 +1,6 @@
 ---
 title: Warp Dissolve
-description: Melt the outgoing scene into a folding domain-warp field that straightens back out into the next scene
+description: Folding warped melt transition for Remotion - the outgoing scene melts into a liquid, folding distortion field that straightens back out into the next scene
 component: warp-dissolve
 vibe: premium
 length: 76
@@ -18,11 +18,33 @@ askedAs:
   - "mood change that suggests time passing"
   - "organic creative brand chapter change with warping"
   - "picture folds and flows like liquid then settles into a new one"
+  - "scene melts into a folding liquid distortion"
+  - "warped melt transition for time passing"
 ---
+
+In Remotion, Warp Dissolve is a folding warped melt transition: the outgoing scene melts into a liquid distortion field that folds and swirls, then straightens back out into the next scene. Use it to suggest time passing or a mood shift. It is a `TransitionSeries` presentation.
 
 <ComponentPreview name="warp-dissolve" />
 
 <InstallBlock name="warp-dissolve" />
+
+## How to melt one scene into the next with a warp distortion in Remotion
+
+You don't need to write a WebGL2 fragment shader, port a gl-transitions effect or chain SVG `feDisplacementMap` and `feTurbulence` filters. Install the presentation and pass it to `TransitionSeries.Transition`:
+
+```bash
+npx shadcn@latest add @remocn/warp-dissolve
+```
+
+- The outgoing scene blurs and swells into a domain-warp color field, distortion peaks mid-transition, and the incoming scene sharpens out of the warp.
+- `colors` sets the field's palette, `distortion` the peak warp, `swirl` how much the pattern folds, `softness` the blend between colors.
+- Your own scenes stay ordinary React layers in the `TransitionSeries.Sequence`s.
+
+## Good to know
+
+- Length: 76 frames at 30 fps, the value for `linearTiming`. In a 60 fps composition pass 152, which is what the example below does. Under ~50 frames at 30 fps the melt looks like a smeared crossfade. see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` and `@remotion/transitions` from npm, plus the remocn shader component `shader-warp` (which brings in `@paper-design/shaders-react` and the `frame-rate` helper) and `glide`. The shadcn CLI adds them for you.
+- Rendering: the field is a WebGL shader (`Warp` from `@paper-design/shaders-react`) driven by the Remotion frame, not wall-clock time, so `npx remotion render` gives the same frames as the preview. The render machine needs WebGL; these docs don't list specific renderer flags, see Remotion's docs on the `--gl` option if your machine has no GPU.
 
 ## Usage
 
@@ -41,6 +63,7 @@ export const MyVideo = () => (
     <TransitionSeries.Sequence durationInFrames={192}>
       <SceneA />
     </TransitionSeries.Sequence>
+    {/* 60 fps composition: 76 frames at 30 fps = 152 here */}
     <TransitionSeries.Transition
       timing={linearTiming({ durationInFrames: 152 })}
       presentation={warpDissolve()}
