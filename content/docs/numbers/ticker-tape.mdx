@@ -1,6 +1,6 @@
 ---
 title: Ticker Tape
-description: "Bands of stock quotes scroll, brake to a stop on a hero symbol, which scales into a price poster."
+description: "Scrolling stock-quote bands brake to a stop on your ticker symbol, which scales up into a big price poster."
 component: ticker-tape
 vibe: data
 length: 130
@@ -147,3 +147,31 @@ Seven bands of quotes run at speed in alternating directions, then brake until t
     },
   ]}
 />
+
+## Common questions
+
+### How do I make scrolling stock-quote bands that stop on our symbol for a funding announcement?
+
+Install Ticker Tape with `npx shadcn@latest add @remocn/ticker-tape` and pass `symbol`, `price`, `change` and `name`. Seven bands of quotes run in alternating directions, brake until the middle band stops on your symbol, and that quote scales up into a big price poster. It is built with `interpolate()` and plain HTML; you don't need `@remotion/motion-blur`, since the bands have their own smear (`blur`).
+
+### Can it show a valuation or market cap?
+
+There is no market-cap field. The poster shows `symbol`, `price` (a string shown as typed, so `"2.1B"` works) and `change` as a percent with an up or down arrow. Under the poster, `label` (default "MARKET CLOSE") sits next to your name, so a short line such as "SERIES A" fits there.
+
+### Does `logo` replace the name?
+
+Yes. When you pass `logo`, it takes the name's place under the poster.
+
+### How long is it?
+
+The bands brake from frame 40 to 86 and the poster rises by frame 110 at 30 fps; the caption lands by frame 124. The side bands keep crawling slowly after the stop. The timing is the same at any frame rate: give a 60 fps composition at least 260 frames. The usage example's 300 frames at 60 fps includes a hold.
+
+### Does it work in portrait?
+
+It scales to the frame but is laid out for 16:9.
+
+## Related effects
+
+- [IPO Open](/docs/numbers/ipo-open): an IPO price print.
+- [Candle Rally](/docs/numbers/candle-rally): a price rally on a chart.
+- [Live Ticker](/docs/numbers/live-ticker): a rolling live counter.
