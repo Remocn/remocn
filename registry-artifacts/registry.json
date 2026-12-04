@@ -6328,7 +6328,7 @@
     {
       "name": "glyph-block-decode",
       "title": "Glyph Block Decode",
-      "description": "Blocky glyphs decode into \"Remocn Studio\" with its URL underlined beneath.",
+      "description": "Blocky glyphs decode into \"Remocn\" with its URL underlined beneath.",
       "dependencies": ["remotion", "@remotion/google-fonts"],
       "registryDependencies": [
         "@remocn/gsh",
@@ -8439,7 +8439,7 @@
     {
       "name": "looks-like-this",
       "title": "Looks Like This",
-      "description": "\"Your next launch looks like this.\" above a Remocn Studio screenshot tile.",
+      "description": "\"Your next launch looks like this.\" above a product screenshot tile.",
       "dependencies": ["remotion", "@remotion/google-fonts"],
       "registryDependencies": [
         "@remocn/gsh",

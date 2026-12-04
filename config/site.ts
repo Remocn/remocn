@@ -16,8 +16,6 @@ export const X_URL = "https://x.com/_remocn";
 
 export const THREADS_URL = "https://www.threads.com/@_remocn";
 
-export const STUDIO_URL = "https://remocn.studio";
-
 export const SUPPORT_EMAIL = "kapish@remocn.dev";
 
 export const INSTALL_ALL_NAMES: string[] = [
@@ -69,7 +67,7 @@ export type NavLink = {
   /** Hidden on mobile (matches the existing `hidden sm:inline` pattern). */
   smOnly?: boolean;
   external?: boolean;
-  /** Small pink tag after the label (e.g. "New" on Studio). */
+  /** Small pink tag after the label (e.g. "New"). */
   badge?: string;
   /**
    * Path prefix that marks this link as the current page. Defaults to `href`;
@@ -101,7 +99,6 @@ export const NAV_LINKS: NavLink[] = [
   { href: "/docs/templates", label: "Templates", current: null },
   { href: "/showcases", label: "Showcases" },
   { href: "/sponsors", label: "Sponsors" },
-  { href: STUDIO_URL, label: "Studio", external: true, badge: "New" },
 ];
 
 /**
@@ -116,7 +113,6 @@ export const FOOTER_LINKS: NavLink[] = [
   { href: "/docs/getting-started/introduction", label: "Docs" },
   { href: "/changelog", label: "Changelog" },
   { href: "/blog", label: "Blog" },
-  { href: STUDIO_URL, label: "Studio", external: true },
   { href: "/sponsors", label: "Sponsors" },
   { href: "/inspired-by", label: "Inspired by" },
   { href: "/legal", label: "Legal" },

@@ -30,7 +30,7 @@ export interface DeviceGrowsAroundTimingProps {
 }
 
 export const DEFAULT_NAME = "Launch Film";
-export const DEFAULT_SUBTITLE = "Remocn Studio export";
+export const DEFAULT_SUBTITLE = "Remocn launch export";
 
 const B = {
   avatar: 2,

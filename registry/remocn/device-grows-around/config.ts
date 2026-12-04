@@ -32,7 +32,7 @@ export const deviceGrowsAroundConfig: ComponentConfig = {
     },
     subtitle: {
       type: "text-content",
-      default: "Remocn Studio export",
+      default: "Remocn launch export",
       description: "Subtitle",
     },
     delta: {

@@ -37,7 +37,7 @@ Checked on November 19, 2026. Prices change; follow the links before you commit.
 | Agent skill | `npx skills add Remocn/remocn`, free | `npx skills add snapcndev/snapcn`: a catalog skill plus 6 workflow skills, free |
 | Plugin | Claude Code and Codex: `/plugin install remocn --marketplace Remocn/remocn`, then `/remocn:video <brief>`. Free | Claude Code plugin with the skills, free. The MCP plugin needs Pro |
 | Templates | 5 full-video templates, free: Product Showcase, Brand Guidelines, Order Flow, Release Teaser, Workflow Console | 10+ video templates, in Pro |
-| App | [Remocn Studio](https://remocn.studio): free, open-source macOS app where your own coding agent builds the video, with live preview and export | Browser video editor: compose snapcn clips, export MP4. 720p with a small mark free, 1080p without it in Pro |
+| App | None: preview in Remotion Studio, export with `npx remotion render` | Browser video editor: compose snapcn clips, export MP4. 720p with a small mark free, 1080p without it in Pro |
 | Add to Remotion Studio | Yes, for primitives, shaders, effects, filters and icons; compositions install with the CLI | Yes, every free component |
 | Built for | Range: text effects, transitions, backgrounds, shaders, camera and physics shots, app-screen and AI chat simulations, captions, filters, icons | Product demo shots: AI prompts, terminals, screen recordings, devices, cursors, captions, logo stings |
 | GitHub stars | About 1.8k ([Remocn/remocn](https://github.com/Remocn/remocn)) | About 660 ([shadcn-labs/snapcn](https://github.com/shadcn-labs/snapcn)) |
@@ -59,7 +59,7 @@ free + 50 Pro. Both catalogs have grown since; the table above has today's numbe
 - **You want the agent to look at rendered frames.** snapcn's MCP preview renders still frames with your
   Remotion CLI during the session. Remocn's MCP server is read-only and renders nothing.
 - **You want to try it with no Remotion project.** snapcn's browser editor exports an MP4 with no
-  install. Remocn plays live previews in the browser, but exporting needs Remotion or the macOS app.
+  install. Remocn plays live previews in the browser, but exporting needs a Remotion project.
 - **Your scenes should follow your shadcn theme.** snapcn says its components take shadcn theme tokens
   (`theme`, `mode`), so a scene matches your app's inputs and buttons without restyling.
 
@@ -98,7 +98,7 @@ Checked on November 19, 2026.
 
 | Library | What it is for | Size | Price and licence | Install | Agent tooling |
 |---|---|---|---|---|---|
-| [Remocn](/docs/getting-started/introduction) | Range: motion, transitions, shaders, UI and AI-screen simulations, captions, icons, full templates | 935 items | Free, MIT | `npx shadcn@latest add @remocn/<name>`, or Add to Studio | Free hosted MCP (no key), agent skill, Claude Code and Codex plugin, llms.txt, Remocn Studio |
+| [Remocn](/docs/getting-started/introduction) | Range: motion, transitions, shaders, UI and AI-screen simulations, captions, icons, full templates | 935 items | Free, MIT | `npx shadcn@latest add @remocn/<name>`, or Add to Studio | Free hosted MCP (no key), agent skill, Claude Code and Codex plugin, llms.txt |
 | [snapcn](https://snapcn.dev) | Product demo shots: prompts, terminals, screen recordings, devices, cursors | 62 free + 81 Pro | Free tier MIT; Pro from $179/year | `npx shadcn@latest add @snapcn/<name>`, or Add to Studio | Free agent skills and plugin; MCP server needs Pro; browser editor |
 | [Remotion Elements](https://www.remotion.dev/elements) | Remotion's official drop-in building blocks: audio, backgrounds, captions, charts, maps, overlays, text effects, YouTube | 45 elements | Part of Remotion; Remotion's licence applies | Browse Elements panel in Remotion Studio, or `npx remotion elements use <url>` | Studio installs into the open composition |
 | [RemotionUI](https://remotionui.com) | Scenes, compositions, text effects, transitions, captions, maps, audio visualization | About 250 components | Free, MIT | Its own CLI: `npx remotion-ui@latest add <name>` | Free local MCP (`npx remotion-ui-mcp`), project skill, llms.txt |
@@ -177,7 +177,7 @@ It depends on the video. Remocn is the largest free one, with 935 MIT-licensed c
 Both are shadcn registries of Remotion components that copy source into your project. Remocn is broader (935 items: motion components, UI primitives and icons) and entirely free, including its MCP server, skill, plugin and templates. snapcn is narrower, focused on product-demo shots such as screen recordings, device frames and AI prompts, with 62 free MIT components and 81 Pro components.
 
 **Is Remocn free?**
-Yes. Every Remocn component, template and icon is MIT licensed, and the MCP server, agent skill, plugin and Remocn Studio are free. There is no paid tier and no account.
+Yes. Every Remocn component, template and icon is MIT licensed, and the MCP server, agent skill and plugin are free. There is no paid tier and no account.
 
 **Is Remocn official?**
 No. Remocn is an independent open-source project, not affiliated with Remotion or with shadcn, and it is not the official shadcn registry for Remotion. Remotion lists it on its resources page and its Element Libraries page. Remotion's own catalog is Remotion Elements.

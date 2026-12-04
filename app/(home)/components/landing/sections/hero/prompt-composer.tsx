@@ -1,6 +1,4 @@
-import { COMPONENT_COUNT, STUDIO_URL } from "@/config/site";
-import { MetalRing } from "../../ui/metal-ring";
-import { StudioAppIcon } from "../../ui/remocn-mark";
+import { COMPONENT_COUNT } from "@/config/site";
 import {
   AgentLine,
   ComposerLoop,
@@ -11,8 +9,8 @@ import {
 /**
  * Illustration of agents using the remocn skill: prompts type themselves,
  * get selected and replaced, the agent swaps and its picked blocks ripple in.
- * Not a real input: the send button is decorative; "Run in Remocn Studio" and
- * the picked chips are live links.
+ * Not a real input: the send button is decorative; the picked chips are live
+ * links.
  */
 export function PromptComposer() {
   return (
@@ -37,22 +35,7 @@ export function PromptComposer() {
               </span>
             </p>
 
-            <div className="flex items-center gap-2">
-              <a
-                href={STUDIO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative flex h-[46px] flex-1 items-center gap-2 rounded-[14px] border-2 border-metal pr-3.5 pl-1.5 text-[15px] leading-[18px] text-foreground shadow-[0_1px_2px_#0E10121F,0_4px_16px_#A800B724] outline-none transition-shadow duration-150 hover:shadow-[0_1px_2px_#0E10121F,0_6px_20px_#A800B740] focus-visible:ring-3 focus-visible:ring-ring md:h-11 md:flex-none md:text-[14px]"
-              >
-                <StudioAppIcon size={30} radius={8} className="md:hidden" />
-                <StudioAppIcon
-                  size={28}
-                  radius={8}
-                  className="hidden md:flex"
-                />
-                Run in Remocn Studio
-                <MetalRing width={2} />
-              </a>
+            <div className="flex items-center justify-end">
               <span
                 aria-hidden="true"
                 className="flex size-[46px] shrink-0 items-center justify-center rounded-control-sm bg-foreground text-background md:size-10"

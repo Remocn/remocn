@@ -277,8 +277,8 @@ function ScaleLayer({
 
 export function GlyphBlockDecode(props: GlyphBlockDecodeProps) {
   const {
-    name = "Remocn Studio",
-    url = "remocn.dev/studio",
+    name = "Remocn",
+    url = "remocn.dev",
     images = DEFAULT_IMAGES,
     blockColors,
     accent,

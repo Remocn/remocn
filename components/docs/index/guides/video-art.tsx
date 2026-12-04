@@ -24,7 +24,7 @@ export const VIDEO_ART: Record<string, ReactNode> = {
           <rect x="2" y="6" width="14" height="12" rx="2" />
           <path d="m16 10 6-3v10l-6-3" />
         </svg>
-        Remocn Studio
+        Product demo
       </span>
     </span>
   ),

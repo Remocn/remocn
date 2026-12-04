@@ -40,7 +40,6 @@ export const ABOUT = {
       title: "Built for people and agents",
       body: [
         "Every component page lists its props, its natural length and when to use it, and agents can read any page as Markdown. Agents can also call the remote MCP server at `remocn.dev/mcp`, or work through the Remocn plugin for Claude Code and Codex.",
-        "Remocn Studio is a free, open-source macOS app where your agent builds the video from Remocn components while you watch the preview and export the result.",
       ],
     },
     {

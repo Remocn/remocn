@@ -31,7 +31,6 @@ service. Pick by the job:
 | Screen recordings, clipping, FFmpeg, Manim | Tools listed in [Claude-Code-Video-Toolkit](https://github.com/wilwaldon/Claude-Code-Video-Toolkit) | A curated list of skills and MCP servers; install varies per tool | Varies per tool |
 | Planning in claude.ai or on your phone | [Remocn MCP server](/docs/getting-started/mcp-server) (`https://remocn.dev/mcp`) as a connector | Component search, a beat-by-beat plan, inline previews. No rendering | Free, no key |
 | A rendered video with no project or terminal | A hosted renderer with an MCP server, such as Orshot | Renders in the provider's cloud from any Claude app | Account and credits |
-| Preview and tune by hand in an app | [Remocn Studio](https://remocn.studio) | Your own coding agent builds the video; you see a live preview and export | Free, open source |
 | Edit footage you already shot | A video editor or a footage-editing skill | Cuts, captions, reframes | Varies |
 
 Remocn's routes don't edit footage, don't render in the cloud and don't generate voice-over. For those
@@ -95,8 +94,6 @@ agent needs network access. [Setup](/docs/guides/setup) has the whole one-time s
 npx remotion studio               # preview in the browser
 npx remotion render <slug>        # write the MP4
 ```
-
-Or open the project folder in [Remocn Studio](https://remocn.studio) to preview, tune and export.
 
 ### Add one component by hand
 
@@ -176,7 +173,6 @@ We'll add a run with a product-screen brief here when we have one.
 | Remotion (the framework every route here renders with) | Remotion's own licence, source-available | Free for individuals and companies of up to 3 people; larger for-profit companies need a [company licence](https://www.remotion.dev/docs/license) |
 | Remotion's Claude Code plugin and Agent Skills | Published by Remotion | Free |
 | Remocn components, plugin, agent skill and MCP server | MIT | Free, no account, no usage limits |
-| Remocn Studio | Open source | Free |
 | Claude Code | Anthropic's terms | Needs a Claude subscription or API key |
 | Hosted renderers and voice services | Their own terms | Usually credits or a plan |
 

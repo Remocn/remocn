@@ -4,7 +4,7 @@ navTitle: Launch video
 description: "SaaS launch video template for Remotion: a ~35-second, eight-scene 1080p product launch video you make with Claude Code from one prompt, built from MIT-licensed Remocn components"
 ---
 
-To make a product launch video with Claude Code, install the Remocn plugin, run one prompt with your product name, your words and (optionally) your logo and screenshots, preview the result in [Remocn Studio](https://remocn.studio), and export an MP4. This template runs about 35 seconds: eight scenes at 1920×1080, 60 fps. Every scene is built from Remocn components, MIT-licensed source files that live in your repo.
+To make a product launch video with Claude Code, install the Remocn plugin, run one prompt with your product name, your words and (optionally) your logo and screenshots, preview the result in Remotion Studio, and export an MP4. This template runs about 35 seconds: eight scenes at 1920×1080, 60 fps. Every scene is built from Remocn components, MIT-licensed source files that live in your repo.
 
 <GuideVideo
   src="https://cdn.remocn.dev/videos/intoducing-remocn.mp4"
@@ -25,7 +25,7 @@ To make a product launch video with Claude Code, install the Remocn plugin, run 
 
 This is the video we launched Remocn with. Below is everything you need to make the same video for your SaaS product: the storyboard, the components, the words to fill in and the prompt to paste.
 
-**Works with:** Claude Code and Codex (through the [plugin](/docs/getting-started/plugin)), other coding agents that load Agent Skills (through the [agent skill](/docs/getting-started/agent-skill)), and [Remocn Studio](https://remocn.studio) on macOS.
+**Works with:** Claude Code and Codex (through the [plugin](/docs/getting-started/plugin)) and other coding agents that load Agent Skills (through the [agent skill](/docs/getting-started/agent-skill)).
 
 **Last updated:** November 9, 2026 · Remotion 4.0.530 · components from the live Remocn registry
 
@@ -105,9 +105,9 @@ npx shadcn@latest add @remocn/scale-down-fade @remocn/shader-swirl @remocn/short
 
 2. **Fill in your words.** Nine blanks: product name, two pain lines, tagline, positioning, six feature labels, three claims, install command or call to action, closing line and an optional accent color. The form is below.
 3. **Paste the prompt** from [The prompt](#the-prompt) with your words in place of the blanks. With the plugin, start the message with `/remocn:video`: it shows you the storyboard and waits for your go-ahead before writing code.
-4. **Preview it.** Open the project in [Remocn Studio](https://remocn.studio) (the plugin offers this when the video is built), or run `npx remotion studio`.
+4. **Preview it.** Run `npx remotion studio`.
 5. **Direct the result** in plain sentences, one change at a time. See [Directing the result](#directing-the-result).
-6. **Export an MP4.** Ask the agent to "Render the video.", or run `npx remotion render <composition-id>`. Remocn Studio also exports MP4.
+6. **Export an MP4.** Ask the agent to "Render the video.", or run `npx remotion render <composition-id>`.
 
 ## Your words<GuideCount n={9} />
 

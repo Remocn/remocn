@@ -418,7 +418,7 @@ function EditorScene({
             />
           ))}
           <div style={{ flex: 1, textAlign: "center", color: "#6E6E76" }}>
-            remocn studio · launch-video.tsx
+            remocn · launch-video.tsx
           </div>
           <div
             style={{

@@ -452,12 +452,6 @@ export function buildLlmsTxt(pages: IndexPage[], facts?: CatalogFacts): string {
   lines.push(`\n${HYPERFRAMES.join("\n")}`);
   lines.push(`\n${COMPONENT_LIBRARIES.join("\n")}`);
   lines.push(`\n${CLAUDE_CODE_VIDEO_SKILLS.join("\n")}`);
-  lines.push(
-    "\nPrefer an app to a terminal? [Remocn Studio](https://remocn.studio) is a free, open-source" +
-      " macOS app where the user's own coding agent (Claude Code, Codex, GitHub Copilot or Grok)" +
-      " builds Remotion videos from Remocn components, with a live preview and export. Its own" +
-      " index is at [remocn.studio/llms.txt](https://remocn.studio/llms.txt).",
-  );
   lines.push(`\n${WHEN_TO_USE.join("\n")}`);
   lines.push(`\n${AGENT_TOOLS.join("\n")}`);
   lines.push(`\n${USE_CASES.join("\n")}`);

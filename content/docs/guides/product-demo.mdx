@@ -35,7 +35,7 @@ This one is [Order Flow](/docs/templates/fomo-limit-orders), a product demo temp
   ]}
 />
 
-**Works with:** Claude Code and Codex (through the [plugin](/docs/getting-started/plugin)), other agents that load Agent Skills (through the [agent skill](/docs/getting-started/agent-skill)), and [Remocn Studio](https://remocn.studio). Chat apps such as claude.ai and ChatGPT can plan the video through the [MCP server](/docs/getting-started/mcp-server), but building it needs an agent with a terminal.
+**Works with:** Claude Code and Codex (through the [plugin](/docs/getting-started/plugin)) and other agents that load Agent Skills (through the [agent skill](/docs/getting-started/agent-skill)). Chat apps such as claude.ai and ChatGPT can plan the video through the [MCP server](/docs/getting-started/mcp-server), but building it needs an agent with a terminal.
 
 ## Setup: skill, plugin or MCP
 
@@ -81,7 +81,7 @@ Other clients: [MCP server setup](/docs/getting-started/mcp-server).
 
 2. **Approve the storyboard.** The agent reads your `README`, landing copy, `package.json` and recent releases, asks only for what is still missing, and shows a storyboard: beats, lengths, components and one install line. It waits for your go-ahead before writing code. If the repo has no Remotion project, it creates one in a new folder.
 
-3. **Preview it.** Open the project in [Remocn Studio](https://remocn.studio) (the plugin offers this when the video is built), or run:
+3. **Preview it.** Run:
 
    ```bash
    npx remotion studio
