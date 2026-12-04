@@ -31,6 +31,7 @@ import { BLOCK_SPACING } from "./blocks/spacing";
 import { useCustomizer } from "./blocks/use-customizer";
 import { usePreviewProps } from "./blocks/use-preview-props";
 import { ComponentCustomizer } from "./component-customizer";
+import { MotionHandoff } from "./motion-handoff";
 import { StudioActions } from "./studio-actions";
 
 type Layout = "caption-picker" | null;
@@ -178,6 +179,7 @@ function Preview({
           history={history}
         />
       ) : null}
+      <MotionHandoff name={name} values={values} />
     </DocsPlayer>
   );
 }
