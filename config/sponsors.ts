@@ -22,6 +22,13 @@ export type Sponsor = {
   /** Optional visible label rendered under the logo. Skipped when absent. */
   displayName?: string;
   logoUrl: string;
+  /**
+   * Logo for the landing strip in dark mode. Without it the strip inverts
+   * `logoUrl`, which is right for black wordmarks but turns brand colors into
+   * their opposites. The docs card, the sponsors page and the README pick up
+   * a `-dark` file next to the logo on their own.
+   */
+  darkLogoUrl?: string;
   website: string;
   tier: SponsorTier;
   /** Default 1. Manually tweak to fix logos that look too small or too big. */
@@ -45,6 +52,16 @@ export const sponsors: Sponsor[] = (
         "https://neon.com/?utm_source=remocn&utm_medium=sponsor&utm_campaign=remocn_sponsors_page",
       tier: "legendary",
       customStyles: "opacity-90 max-w-full",
+      isPaste: false,
+    },
+    {
+      id: "remotion",
+      name: "Remotion",
+      logoUrl: "/sponsors/remotion.png",
+      darkLogoUrl: "/sponsors/remotion-dark.png",
+      website:
+        "https://www.remotion.dev/?utm_source=remocn&utm_medium=sponsor&utm_campaign=remocn_sponsors_page",
+      tier: "featured",
       isPaste: false,
     },
     {
