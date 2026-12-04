@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
+import { formatFrame } from "@/lib/frame-time";
 import { textHandoff } from "@/registry/remocn/character-blur-cycle/timing";
 import { logoHandoff } from "@/registry/remocn/logo-focus-cycle/timing";
 import { backgroundHandoff } from "@/registry/remocn/soft-blue-background/timing";
-import { formatFrame } from "@/lib/frame-time";
 export function MotionHandoff({
   name,
   values,

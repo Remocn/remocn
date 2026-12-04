@@ -26,7 +26,7 @@ export function transitionState(
     x = 0,
     y = 0,
     defocus = 0;
-  let opacity = entering ? q : 1;
+  const opacity = entering ? q : 1;
   scale = entering ? zoom - (zoom - 1) * q : 1 + (zoom - 1) * q;
   defocus = remaining * blur;
   return {

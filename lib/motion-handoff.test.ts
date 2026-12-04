@@ -1,8 +1,9 @@
-import { describe, it, expect } from "bun:test";
+import { describe, expect, it } from "bun:test";
+import { PUBLISHED_COMPONENTS } from "@/config/personal-library";
 import { textHandoff } from "@/registry/remocn/character-blur-cycle/timing";
 import { logoHandoff } from "@/registry/remocn/logo-focus-cycle/timing";
 import { backgroundHandoff } from "@/registry/remocn/soft-blue-background/timing";
-import { PUBLISHED_COMPONENTS } from "@/config/personal-library";
+
 describe("component boundary contracts", () => {
   for (const handoff of [textHandoff, logoHandoff, backgroundHandoff]) {
     it(`${handoff.name}: recommendations exist and boundaries follow hold/speed`, () => {

@@ -1,7 +1,8 @@
-import { describe, it, expect } from "bun:test";
-import { transitionState as push } from "./paired-focus-push";
+import { describe, expect, it } from "bun:test";
 import { transitionState as pull } from "./paired-focus-pull";
+import { transitionState as push } from "./paired-focus-push";
 import { transitionState as rotate } from "./paired-rotate-zoom";
+
 describe("paired focus handoffs", () => {
   it("push pairs outgoing enlargement with incoming shrink", () => {
     expect(push(0, false).scale).toBe(1);
