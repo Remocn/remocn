@@ -19,11 +19,35 @@ askedAs:
   - "show millions of frames rendered with rows added per thousands group"
   - "scale moment where the grouping of digits is part of the story"
   - "viewer sees a ledger-like count climbing into the millions"
+  - "counter into the millions with rows"
+  - "number grows a row per thousand"
 ---
+
+In Remotion, Row Count rolls a number across ruled rows: a huge figure such as millions of frames counts up beside stacked ruled rows, and a new row springs in for each thousands group.
 
 <ComponentPreview name="row-count" />
 
 <InstallBlock name="row-count" />
+
+## How to roll a huge number up across stacked rows in Remotion
+
+A count into the millions that adds a ruled row for each thousands group is one component. You don't need to split digit groups and stack them with `spring()` and `interpolate()` yourself. Install it and pass the number:
+
+```bash
+npx shadcn@latest add @remocn/row-count
+```
+
+- `value` is where the count lands and `from` where it starts; it climbs on a log curve. `prefix` adds a sign and `label` the small label to the side.
+- Each thousands group gets its own row: a new row springs in as the count crosses 1,000, 1,000,000 and beyond, and the newest row is tinted in the `accent` color.
+- `countLength` sets how long the climb takes.
+
+For a small number that needs no stacked rows use [Compact Stat](/docs/numbers/compact-stat).
+
+## Good to know
+
+- Length: 84 frames of motion at 30 fps (168 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (260) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads IBM Plex Sans itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -99,7 +123,7 @@ The number counts up on a log curve beside a stack of ruled rows; each thousands
       name: "fontFamily",
       type: "string",
       default: "\"IBM Plex Sans\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "scale",

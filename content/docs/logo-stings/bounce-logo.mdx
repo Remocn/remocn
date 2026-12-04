@@ -1,6 +1,6 @@
 ---
 title: Bounce Logo
-description: "The wordmark bounces around the frame like an old DVD logo until it hits the corner and resolves."
+description: "Logo sting for Remotion: your wordmark bounces around the frame like the old DVD screensaver, switching color on every edge hit, until it hits the corner dead on, light blooms out of it and the logo settles in the center with a tagline. A playful ending for casual product or community videos."
 component: bounce-logo
 vibe: playful
 length: 150
@@ -14,16 +14,40 @@ avoidWhen:
   - "You want a short click instead of a long bounce — use `snap-click`."
 askedAs:
   - "dvd screensaver logo"
-  - "bouncing wordmark corner"
+  - "bouncing wordmark corner hit"
+  - "logo bouncing off the screen edges"
   - "I want the logo bouncing around until it hits the corner"
-  - "meme-aware playful sting"
+  - "I want my wordmark to bounce like the DVD screensaver and end as the final logo"
   - "tongue-in-cheek brand moment for a community video"
   - "viewer waits for the corner hit like the old DVD screen"
+  - "playful ending that pays off a long logo bounce"
 ---
+
+To make a wordmark bounce around the frame like the old DVD screensaver in Remotion, then hit a corner and settle as the final logo, use Bounce Logo. The wordmark glides at a constant speed and bounces off the frame edges, switching between ink and accent color on every hit, until it hits the bottom-right corner dead on. Light blooms out of that corner, the wordmark glides to the center and grows into the lockup, and a one-line tagline rises under it. Use it as a tongue-in-cheek ending for a casual product or community video.
 
 <ComponentPreview name="bounce-logo" />
 
 <InstallBlock name="bounce-logo" />
+
+## How to build this in Remotion
+
+You don't need to hand-write bounce physics, reflect a velocity on every edge or trace a path with `@remotion/paths`, and you don't need to guess a start point that happens to hit the corner. Install the component and pass your brand:
+
+```bash
+npx shadcn@latest add @remocn/bounce-logo
+```
+
+The path is solved backwards. Each axis is a triangle wave that ends at 1, the bottom-right corner, at frame `cornerAt` (112 by default): the wordmark crosses the frame's width every 48.6 frames and its height every 47.13 frames, so the two axes drift apart slowly and only meet in a corner at the end. With the default `cornerAt` there are two near misses on the way, around frames 15 and 64. The number of edge hits so far decides the color when `flip` is on. At the hit, a beam of light blooms out of the corner and stays as the background; 4 frames later the wordmark glides to the center over 22 frames and grows into the lockup, and the `line` rises in over 16 frames, 22 frames after the hit. The schedule lives in `timeline.ts`, so moving `cornerAt` moves everything after it.
+
+## Good to know
+
+- Length: 150 frames of motion at 30 fps (300 at 60 fps) with the default props: the corner hit at frame 112, the lockup from 116 to 138, the line from 134 to 150. That is the minimum for its `Sequence`; the lockup holds after it. In general it is `cornerAt` plus 38 frames. The Usage example below is a 60 fps composition with `durationInFrames={336}`: that is 168 frames at 30 fps, the 150 frames of motion plus an 18-frame hold on the final lockup, doubled. Numbers handed to Remotion (`durationInFrames`, `Sequence` lengths) are doubled at 60 fps, while `cornerAt` and `delay` stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Frame size: the path is not tied to 1280×720. The wordmark travels across the composition's own width and height minus its size, so it stays inside the frame and lands in the corner at any size, vertical and square included. The bounce timing is in frames, not pixels: the hits happen on the same frames at any size, so on a wider frame the wordmark moves faster. The wordmark's height while bouncing is 6.8% of the frame height. On the lockup it scales up to 2.3 times, capped so it is no wider than 52% of the frame; in a narrow vertical frame that cap can make the lockup smaller than the bouncing wordmark.
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Manrope (500, 600) for the wordmark and Instrument Serif italic for the line itself through `@remotion/google-fonts`. `fontFamily` changes only the line; load that font in your project. The wordmark stays in Manrope because the bounce box is measured from Manrope's letter widths.
+- Logo: `brand="remocn"` draws the real remocn logo, any other `brand` is set as a Manrope wordmark. Pass `logo` to bounce your own mark instead of the text: it is centered in a wide box the size of the remocn logo (about 5 to 1) and takes the flipping color through `currentColor`, so an inline SVG with `fill="currentColor"` flips with it and an image keeps its own colors: `logo={<Img src={staticFile("logo.svg")} style={{ height: "100%" }} />}`.
+- Rebranding: `accent` is the color the wordmark flips to, `ink` and `background` override the theme colors, `fontFamily` sets the line. The corner bloom gradients (a blue beam on dark, blue, pink and violet on light) and the theme colors (`THEMES`) are constants in the copied file; edit them there.
+- `speed` above 1 shortens everything; `cornerAt` sets how long the bounce runs (40 to 140 frames in the customizer).
 
 ## Usage
 
@@ -139,3 +163,28 @@ The wordmark bounces off the frame edges on a path solved backwards so the final
     },
   ]}
 />
+
+## Common questions
+
+### Can I make a wordmark bounce around the frame like the old DVD screensaver, then hit a corner and settle as the final logo?
+
+Yes: install Bounce Logo with `npx shadcn@latest add @remocn/bounce-logo` and render `<BounceLogo brand="Acme" line="Hit the corner." />`. The wordmark always hits the bottom-right corner at frame `cornerAt`, then glides to the center as the lockup; give its `Sequence` at least 150 frames at 30 fps (300 at 60 fps).
+
+### Will the logo really land in the corner every time?
+
+Yes. The path is computed backwards from the corner hit, so whatever `cornerAt`, frame size or brand length you pass, the last hit lands dead on the bottom-right corner.
+
+### Does it work in a vertical 1080×1920 video?
+
+Yes. The bounce uses the composition's own width and height and the wordmark is sized from the frame height, so it bounces off the real edges and lands in the corner at any aspect ratio. The lockup is capped at 52% of the frame width, so in a tall frame it ends smaller.
+
+### Can the logo stay in the corner instead of moving to the center?
+
+Not with a prop: after the hit it always glides to the center for the lockup. To keep it in the corner, edit the lockup target (`endX`, `endY`) in the copied file.
+
+## Related effects
+
+- [Snap Click](/docs/logo-stings/snap-click): the two halves of the logo slam together with a click, a short sting.
+- [Inflate](/docs/logo-stings/inflate): a flat sliver puffs up like a balloon toy into a glossy mark.
+- [Play of the Game](/docs/logo-stings/play-of-the-game): a banner slices in, the logo slams in, then a stat plate flashes.
+- [First Light](/docs/logo-stings/first-light): a band of light lights the wordmark for a calm, premium reveal.

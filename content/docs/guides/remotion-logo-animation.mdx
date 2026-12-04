@@ -2,10 +2,10 @@
 title: "Remotion logo animation: how to build a logo sting in React, plus 45 ready-made ones"
 navTitle: Logo animation
 description: "How to animate a logo in Remotion: what makes a logo sting land (length, one hit, an end on a hold), a mark-plus-wordmark reveal in code, sound on the hit, and a picker of Remocn's free logo stings by mood and length."
-lastModified: "2026-11-24"
+lastModified: "2026-12-03"
 ---
 
-_Last updated: November 24, 2026._
+_Last updated: December 3, 2026._
 
 To animate a logo in Remotion, build a short composition where the mark arrives, the wordmark
 reveals beside it, one frame lands as the hit, and the finished logo holds still until the cut.
@@ -171,19 +171,25 @@ all 45.
 | Energetic, with a clear hit | [Orbit Lock](/docs/logo-stings/orbit-lock) | Moons collapse into a core that bursts, and the logo springs in | 50f | `children` | `npx shadcn@latest add @remocn/orbit-lock` |
 | Theatrical | [Spotlight](/docs/logo-stings/spotlight) | A stage spotlight searches the dark, overshoots and lands on the logo | 50f | `children` | `npx shadcn@latest add @remocn/spotlight` |
 | Partnership | [Collab Lockup](/docs/logo-stings/collab-lockup) | Two logos glide together and join with a × under a glowing arc | 78f | `left` / `right` or `leftLogo` / `rightLogo` | `npx shadcn@latest add @remocn/collab-lockup` |
+| Data, infrastructure | [Ripple Mark](/docs/logo-stings/ripple-mark) | A dot field ripples outward and lights up the mark, then the name appears | 82f | `logo` path, `name` | `npx shadcn@latest add @remocn/ripple-mark` |
 | Launch, premium | [Introducing](/docs/logo-stings/introducing) | An eyebrow lifts as the name lands with a sweep of light and a tagline | 86f | `name` or `logo`, `tagline` | `npx shadcn@latest add @remocn/introducing` |
 | Calm, premium | [First Light](/docs/logo-stings/first-light) | A band of light climbs a baseline and lights the wordmark | 86f | `name`, `logo`, `tagline` | `npx shadcn@latest add @remocn/first-light` |
 | Trailer | [Bass Drop](/docs/logo-stings/bass-drop) | A build breathes in, goes silent, then drops into the big gradient logo | 96f | `title`, `logo`, `line` | `npx shadcn@latest add @remocn/bass-drop` |
+| Tech, pixels | [Quadtree Mark](/docs/logo-stings/quadtree-mark) | Pixel squares subdivide until they sharpen into the mark, then the name slides in | 98f | `logo` path, `name` | `npx shadcn@latest add @remocn/quadtree-mark` |
+| Version launch | [Sequel Numeral](/docs/logo-stings/sequel-numeral) | A giant numeral drops in beside the wordmark and grows, with a part-two tagline | 98f | `name`, `numeral`, `tagline`, `logo` | `npx shadcn@latest add @remocn/sequel-numeral` |
 | Spelled out | [Spell Out](/docs/logo-stings/spell-out) | Letters drop in one at a time, then close up into the word | 103f | `name`, `line` | `npx shadcn@latest add @remocn/spell-out` |
+| Community, social proof | [Photo Halo](/docs/logo-stings/photo-halo) | A headline pops over scattered photos that gather into round thumbnails beside the logo | 114f | `words`, `images`, `logo` | `npx shadcn@latest add @remocn/photo-halo` |
 | Kinetic type into logo | [Blink Cut](/docs/logo-stings/blink-cut) | Words blink in a fixed rhythm across layouts, then cut to the logo | 108f | `brand`, `line` | `npx shadcn@latest add @remocn/blink-cut` |
 | Tech | [Gravity Grid](/docs/logo-stings/gravity-grid) | A grid bends into a gravity well and the logo lands at the bottom | 112f | `logo`, `name` | `npx shadcn@latest add @remocn/gravity-grid` |
 | Editorial | [Title Converge](/docs/logo-stings/title-converge) | Letters drift in on their own paths and converge between two rules | 147f | `word` | `npx shadcn@latest add @remocn/title-converge` |
 | Nostalgic, funny | [Bounce Logo](/docs/logo-stings/bounce-logo) | The wordmark bounces around like an old DVD logo until it hits the corner | 150f | `brand`, `line` | `npx shadcn@latest add @remocn/bounce-logo` |
 | Handmade, paper | [Ink Bloom](/docs/logo-stings/ink-bloom) | A drop of ink blooms across the page and settles into the logo | 150f | `name` or `logo` | `npx shadcn@latest add @remocn/ink-bloom` |
+| AI product | [Neural Pulse](/docs/logo-stings/neural-pulse) | A prompt fires through a neural network and resolves into the logo | 206f | `input`, `output`, `logo` | `npx shadcn@latest add @remocn/neural-pulse` |
+| Friendly, paper | [Paper Plane](/docs/logo-stings/paper-plane) | A paper plane flies a dotted path past three stops and lands as the full stop | 212f | `steps`, `logo`, `url` | `npx shadcn@latest add @remocn/paper-plane` |
 | Brand film | [Logo Construct](/docs/logo-stings/logo-construct) | A blueprint grid draws construction lines, then the logo inks in | 232f | `logo`, `name` | `npx shadcn@latest add @remocn/logo-construct` |
 
-Some stings in the full list, such as Quadtree Mark and Ripple Mark, are built around the Remocn R
-mark. Check a sting's props table before you pick it for your own brand.
+Quadtree Mark and Ripple Mark default to the Remocn R mark; pass your own mark as an SVG `logo`
+path and your product as `name`. Check a sting's props table before you pick it for your own brand.
 
 ## Where a logo sting goes: the open or the close
 

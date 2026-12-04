@@ -1,6 +1,6 @@
 ---
 title: Disc Pop
-description: "A grid of colored glyph discs pops across the frame and swaps a prompt screen for a video player"
+description: "A grid of colored glyph discs pops across the screen and swaps an AI prompt screen for a video player: a TransitionSeries presentation you can also use between your own scenes"
 component: disc-pop
 vibe: tech
 length: 30
@@ -19,11 +19,63 @@ askedAs:
   - "AI tool request turning into the generated result with playful circles"
   - "playful graphic cut using bubble like glyph discs"
   - "viewer types a prompt and a burst of discs reveals the video player"
+  - "glyph discs popping across the screen as a scene change"
+  - "bubbles with icons pop in then out to switch scenes"
 ---
+
+In Remotion, Disc Pop is a transition where a grid of colored discs, each carrying a glyph (play, spark, arrow, note…), pops across the screen, covers the frame and pops away onto the next scene. It ships as `DiscPopDemo`, a ready AI prompt screen that turns into a video player, and as `discPop()`, a `TransitionSeries` presentation you can put between any two of your own scenes.
 
 <ComponentPreview name="disc-pop" />
 
 <InstallBlock name="disc-pop" />
+
+## How to make glyph discs pop across the screen between two scenes in Remotion
+
+You don't need to write a custom `TransitionPresentation` or draw the discs with `@remotion/shapes`. Install the component:
+
+```bash
+npx shadcn@latest add @remocn/disc-pop
+```
+
+To use it between your own scenes (not the built-in prompt and player), pass `discPop()` to a `TransitionSeries.Transition`:
+
+```tsx
+import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import { discPop } from "@/components/remocn/disc-pop";
+
+// 60 fps composition: 30 frames of motion at 30 fps = 60 here.
+export const PromptToVideo = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={168}>
+      <MyPromptScene />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 60 })}
+      presentation={discPop({ colors: ["#FF5A1F", "#2F6BFF"], glyphs: ["play", "spark"] })}
+    />
+    <TransitionSeries.Sequence durationInFrames={168}>
+      <MyPlayerScene />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+`discPop(props)` takes the `DiscPopProps` object, the same one the demo's `discs` prop accepts. Every field is optional:
+
+| Field | Default | What it does |
+|---|---|---|
+| `colors` | `["#FF5A1F", "#B7A6FF", "#2F6BFF", "#F2EDE4"]` | Disc fill colors |
+| `glyphColors` | `["#9E2A06", "#5A44C4", "#0B2D8F", "#1A1814"]` | Glyph colors, paired with `colors` |
+| `glyphs` | all eight | Any of `"play"`, `"spark"`, `"plus"`, `"arrow"`, `"note"`, `"cursor"`, `"check"`, `"wave"` |
+| `cell` | `0.46` | Grid cell size as a share of the frame's shorter side; smaller means more discs |
+| `seed` | `"disc"` | Seed for the disc jitter, tilt and pop order |
+| `swap` | `0.46` | Point in the transition (0–1) where the outgoing scene is swapped for the incoming one under the discs |
+
+## Good to know
+
+- Length: 30 frames of motion at 30 fps (60 at 60 fps), the value for `linearTiming`. The `DiscPopDemo` example below is a 60 fps composition of both demo scenes, so its `durationInFrames` (276) covers 84 + 84 − 30 frames at 30 fps, doubled. Props counted in frames stay 30 fps frames, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/transitions`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate`. `gsh` is the gradients.sh shader ground used only by the demo scenes; `discPop()` itself draws the discs with plain CSS and SVG glyphs. The shadcn CLI copies the source into your project.
+- Fonts: the demo loads Figtree, Geist Mono and Instrument Serif through `@remotion/google-fonts`. Pass `fontFamily` to use your own face.
 
 ## Usage
 

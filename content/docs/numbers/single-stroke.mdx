@@ -1,6 +1,6 @@
 ---
 title: Single Stroke
-description: "A giant 27 drawn in single strokes sits beside a coral 'Mar' panel and a demo-day line"
+description: "A giant number such as the date 27 is drawn in one continuous pen stroke on a teal field beside a coral month panel and a demo-day line"
 component: single-stroke
 vibe: playful
 length: 94
@@ -133,3 +133,31 @@ A coloured panel slides in and the number is drawn as one continuous stroke with
     },
   ]}
 />
+
+## Common questions
+
+### How do I draw a giant number in a single pen stroke in Remotion?
+
+Install Single Stroke with `npx shadcn@latest add @remocn/single-stroke` and pass the digits as `value`, for example `"27"`. It ships its own single-stroke paths for the digits 0 to 9, joins them into one continuous line and draws it with a bright pen tip, measured with `getLength()` and `getPointAtLength()` from `@remotion/paths`. You don't need to trace a font with Potrace, AutoTrace, Figma or Inkscape.
+
+### Which theme gives the teal field with the coral panel?
+
+`theme="dark"`, the default: a teal field `#0E4D4A`, a coral panel `#FF6B4A` and a yellow stroke `#FFC93C`. `theme="light"` swaps to a cream field `#F4E9D8`, a teal panel and a coral stroke. `accent` recolors the panel in dark and the stroke in light.
+
+### Can the number contain letters or punctuation?
+
+No. Only the digits 0 to 9 are drawn; any other character in `value` is skipped. Put the month or other text in `unit` (shown on the panel) and `label` (the one-line caption).
+
+### Does it work in portrait?
+
+Yes. When the frame is taller than it is wide, the field takes the top of the frame and the panel sits below it. Square frames use the landscape layout.
+
+### How long is it?
+
+The stroke draws from frame 16 to frame 62 at 30 fps (`drawDuration`, default 46), and with the default seven-word label the last word lands at frame 94. The timing is the same at any frame rate, so a 60 fps composition needs at least 188 frames; the rest holds.
+
+## Related effects
+
+- [Launch Date](/docs/numbers/launch-date): a full calendar drawn with the launch day highlighted.
+- [Compact Stat](/docs/numbers/compact-stat): the number counts up instead of being drawn.
+- [High Score](/docs/numbers/high-score): an arcade or broadcast feel for the figure.

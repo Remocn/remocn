@@ -18,6 +18,8 @@ askedAs:
   - "captions that frame the footage instead of covering it"
   - "stylish cutout lettering over a worthwhile scene"
   - "letters reveal the background clip as each word is said"
+  - "remotion subtitles with see-through letters over video"
+  - "react text mask so the clip plays inside the words"
 ---
 
 <ComponentPreview name="caption-knockout" />
@@ -123,3 +125,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- The plate is an SVG mask with the words cut through it. Upcoming words show as faint holes (`upcomingOpacity`); a spoken word opens fully in 120 ms. There is no scale or pop on the word.
+- `plateColor` and `radius` style the plate; its padding is a constant in the copied file.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

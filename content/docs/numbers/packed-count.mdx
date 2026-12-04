@@ -19,11 +19,35 @@ askedAs:
   - "big audience number with a blue color fill sweeping across"
   - "show total replays or downloads reaching a huge round figure"
   - "bragging beat about audience size with a clean caption under"
+  - "number counter adding digits"
+  - "download count animation with color sweep"
 ---
+
+In Remotion, Packed Count is a digit-by-digit packed counter: a views or downloads number climbs and gains one digit at a time with the digits packing tight, then a blue fill sweeps across it.
 
 <ComponentPreview name="packed-count" />
 
 <InstallBlock name="packed-count" />
+
+## How to make a views or downloads counter that gains one digit at a time in Remotion
+
+A counter for views, replays or downloads whose digits pack tight as each new place joins, followed by a color sweep, is one component. You don't need `fitText` or `measureText` from `@remotion/layout-utils`, `tabular-nums` tricks or a `loadFont` call. Install it and pass the number:
+
+```bash
+npx shadcn@latest add @remocn/packed-count
+```
+
+- `value` is where the count lands and `from` where it starts; `prefix` and `suffix` add signs. `countLength` sets the length of the climb.
+- Digits rise out of a mask, and the figure widens each time a new place joins. Once the count lands, the `accent` fill (blue by default) sweeps across the figure digit by digit.
+- The `label` caption slides in above the number; there is no prop to put it below. To move it, edit the copied source in your project.
+
+For a counter that leans forward in italics use [Lean Count](/docs/numbers/lean-count).
+
+## Good to know
+
+- Length: 110 frames of motion at 30 fps (220 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (260) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Figtree itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -105,7 +129,7 @@ Digits rise out of a mask as the counter climbs from a small start, packing tigh
       name: "fontFamily",
       type: "string",
       default: "\"Figtree\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "scale",

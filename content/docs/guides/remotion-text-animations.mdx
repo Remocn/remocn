@@ -108,7 +108,7 @@ Remocn's text components handle each of them in their source, which you can read
 
 ## Which Remocn text animation to use
 
-Twenty-one components picked by the job they do. The [Typography](/docs/typography) page lists
+Twenty-six components picked by the job they do. The [Typography](/docs/typography) page lists
 all 256 text animation components.
 
 | Job | Component | What it does | Length | Install |
@@ -128,6 +128,11 @@ all 256 text animation components.
 | Rotating word after a prefix | [Inline Word Roll](/docs/typography/inline-word-roll) | Words switch beside a fixed prefix with a vertical roll | 75f | `npx shadcn@latest add @remocn/inline-word-roll` |
 | Swap one phrase for another | [Per-Word Crossfade](/docs/typography/per-word-crossfade) | One phrase fades out as the next fades in, word by word | 90f | `npx shadcn@latest add @remocn/per-word-crossfade` |
 | Correct a claim | [Strikethrough Replace](/docs/typography/strikethrough-replace) | Strikes the old text, then fades the new text in | 120f | `npx shadcn@latest add @remocn/strikethrough-replace` |
+| One-word title card | [Stack Letters](/docs/typography/stack-letters) | Capital letters tumble down, stack, topple and land into place | 106f | `npx shadcn@latest add @remocn/stack-letters` |
+| Pressed-out headline | [Squeeze Out](/docs/typography/squeeze-out) | Condensed lines relax to full width, line by line | 64f | `npx shadcn@latest add @remocn/squeeze-out` |
+| Heavy word with a smear | [Stretch In](/docs/typography/stretch-in) | Letters fly in with a horizontal smear, stems keep their width | 48f | `npx shadcn@latest add @remocn/stretch-in` |
+| Striped product name | [Stripe Type](/docs/typography/stripe-type) | Horizontal bands slide in from alternating sides and lock | 30f | `npx shadcn@latest add @remocn/stripe-type` |
+| Hype opener | [Strobe Words](/docs/typography/strobe-words) | Big verbs strobe on color fields, speed up, end on a logo poster | 128f | `npx shadcn@latest add @remocn/strobe-words` |
 | Count up to a number | [Rolling Number](/docs/typography/rolling-number) | Odometer that settles exactly on the target value | 150f | `npx shadcn@latest add @remocn/rolling-number` |
 | Decode / scramble | [Matrix Decode](/docs/typography/matrix-decode) | A random scramble resolves left to right into the text | 90f | `npx shadcn@latest add @remocn/matrix-decode` |
 | Glitch | [RGB Glitch Text](/docs/typography/rgb-glitch-text) | Three RGB-offset copies jitter for a chromatic glitch | 90f | `npx shadcn@latest add @remocn/rgb-glitch-text` |
@@ -157,6 +162,24 @@ calls by hand, or size the text with `fitText`, `measureText` or `fillTextBox` f
 | An opener on one giant word, then the camera pulls back to the full sentence | [Word Pullback](/docs/typography/word-pullback) | 96f | `npx shadcn@latest add @remocn/word-pullback` |
 
 Length is frames of motion at 30 fps (double it at 60 fps); add your own hold on top.
+
+## Text effects people describe without a name
+
+If you can describe the effect but not name it, start here. Each of these is one finished scene,
+so you don't need `TransitionSeries`, `@remotion/light-leaks` or `visualizeAudio()` to build it.
+
+| What you want | Component | Length | Install |
+|---|---|---|---|
+| A monospace line revealed letter by letter without a cursor, last line in green ("Out of stealth.") | [Unmask Line](/docs/typography/unmask-line) | 77f | `npx shadcn@latest add @remocn/unmask-line` |
+| A boxing-style fighter intro: a name slams in line by line, a light streak sweeps through, then a record and a nickname | [Walkout Name](/docs/typography/walkout-name) | 78f | `npx shadcn@latest add @remocn/walkout-name` |
+| A dictionary entry that defines the product name as a noun, then as a verb, with inflected forms and an example sentence | [Verbed](/docs/typography/verbed) | 174f | `npx shadcn@latest add @remocn/verbed` |
+| A headline rising over a glowing aurora-colored audio waveform that flattens into an underline | [Waveform Title](/docs/typography/waveform-title) | 114f | `npx shadcn@latest add @remocn/waveform-title` |
+| Three pitch lines, each wiped away by a trailing wake, the last with a gradient accent word | [Wake Wipe](/docs/typography/wake-wipe) | 155f | `npx shadcn@latest add @remocn/wake-wipe` |
+| A stack of marketing claims that dim one at a time until one line stays bright and highlighted | [What Sticks](/docs/typography/what-sticks) | 170f | `npx shadcn@latest add @remocn/what-sticks` |
+| A font-weight wave traveling across a line of text, ending on one highlighted word | [Weight Wave](/docs/typography/weight-wave) | 132f | `npx shadcn@latest add @remocn/weight-wave` |
+| A weekly recap: each weekday rolls in with heavy bold type, followed by what shipped that day | [Week Shipped](/docs/typography/week-shipped) | 116f | `npx shadcn@latest add @remocn/week-shipped` |
+
+Lengths are frames of motion at 30 fps; add your own hold on top.
 
 ## Remocn vs Remotion Bits vs snapcn vs hand-rolled
 

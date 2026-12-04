@@ -1,6 +1,6 @@
 ---
 title: Collab Lockup
-description: "Two logos glide together and join with a multiplication sign under a glowing arc, with a caption."
+description: "Logo sting for Remotion: two company logos glide in from the sides and lock up with a multiplication sign (×) between them under a glowing arc, with a caption below. An end card for a partnership or integration announcement."
 component: collab-lockup
 vibe: clean
 length: 78
@@ -13,17 +13,40 @@ avoidWhen:
   - "The end card is a call to action with a URL — use `cta-collapse-mark`."
   - "Photos of people should sit beside the logo — use `photo-halo`."
 askedAs:
-  - "two logos partnership"
+  - "two company logos with an x between them"
   - "logo x logo announcement"
-  - "I want two brand logos joining with a multiplication sign"
-  - "partnership or integration announcement end card"
-  - "co-marketing lockup with a one-line caption"
+  - "I want two logos to slide toward each other and lock up under a glow"
+  - "I want our logo and a partner logo side by side with a tagline"
+  - "integration announcement end card"
+  - "partnership reveal for two brands"
   - "viewer sees two companies teaming up"
 ---
+
+For two company logos that glide toward each other and lock up with an × between them beneath a glowing arc, plus a caption, use Collab Lockup. Both names (or logos) slide in from the sides with a motion trail, the × drops between them and the names recoil on impact, a hairline rule draws under the lockup and the caption rises in while a lit horizon arc brightens below. Use it as the end card of an integration or partnership announcement.
 
 <ComponentPreview name="collab-lockup" />
 
 <InstallBlock name="collab-lockup" />
+
+## How to build this in Remotion
+
+You don't need to hand-build it from `spring()`, `interpolate()`, `@remotion/paths` or a `TransitionSeries`. Install the component and pass the two names and the caption:
+
+```bash
+npx shadcn@latest add @remocn/collab-lockup
+```
+
+It is one scene with its schedule in `timeline.ts` (30 fps frames). The left name slides in from 36% of the frame width over frames 0–26 and the right one over 2–28, each fading in over its first 9 frames. The joiner drops from above on a spring at frame 16 (the × spins in from −45°) and fades in over 6 frames; at frame 25 the names recoil a few pixels from the impact. The rule draws across the lockup over 34–62 and the caption rises 12 px and fades in over 54–78. Underneath, the arc (two radial gradients) brightens and rises over 8–70, and a slow camera push scales the lockup up by 3% over 150 frames. The name size is fitted so the whole lockup takes at most 80% of the frame width.
+
+## Good to know
+
+- Length: 78 frames of motion at 30 fps (156 at 60 fps): the caption finishes at frame 78. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames={240}` is the 120-frame demo at 30 fps doubled, not the length of the motion. The camera push keeps going through the hold. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Manrope (400, 500, 600) and Instrument Serif italic (for the `&` joiner) itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face for the names and caption, and load that font in your project. The name size is fitted with Manrope letter widths, so with another face the fit is approximate.
+- Grain is an inline SVG noise filter, no extra package; `grain={false}` turns it off.
+- Arc color: fixed per `theme`, not tied to `accent`. Dark is a white, periwinkle and violet arc; light is violet, pink and blue. The colors live in the `THEMES` constant at the top of the copied file, so edit them there for your brand. `accent` colors only the × or & joiner.
+- Logos: `leftLogo` and `rightLogo` take any React node, shown before the name: `rightLogo={<Img src={staticFile("partner.svg")} style={{ height: 64 }} />}`. Size it yourself; pass an empty string as `right` to show the logo alone. The name `remocn` without `leftLogo` renders the Remocn wordmark, and the default right name `Kitebase` is a placeholder partner with its own mark.
+- Props vs constants: names, logos, joiner, caption, `accent`, `ink` (the names), `background`, `fontFamily`, `fontWeight`, `trail`, `theme`, `scale`, `delay`, `speed` are props. The arc, rule and caption colors, the slide distance and the spring settings are constants in the copied file.
 
 ## Usage
 
@@ -60,24 +83,24 @@ Two names or logos glide in from the sides, a joiner drops between them with an 
     {
       name: "left",
       type: "string",
-      default: "DEFAULT_LEFT",
-      description: "Left name; Remocn renders the real logo.",
+      default: "\"remocn\"",
+      description: "Left name; the name remocn renders the Remocn wordmark.",
     },
     {
       name: "right",
       type: "string",
-      default: "DEFAULT_RIGHT",
+      default: "\"Kitebase\"",
       description: "Right name; the default is a placeholder partner.",
     },
     {
       name: "leftLogo",
       type: "React.ReactNode",
-      description: "Node shown in place of the left name.",
+      description: "Logo node shown before the left name.",
     },
     {
       name: "rightLogo",
       type: "React.ReactNode",
-      description: "Node shown in place of the right name.",
+      description: "Logo node shown before the right name.",
     },
     {
       name: "joiner",
@@ -95,17 +118,17 @@ Two names or logos glide in from the sides, a joiner drops between them with an 
       name: "accent",
       type: "string",
       default: "\"#3B5BFD\"",
-      description: "Accent colour for the mark and highlights; any CSS colour.",
+      description: "Colour of the × or & joiner; any CSS colour. The arc keeps its theme colours.",
     },
     {
       name: "ink",
       type: "string",
-      description: "Text color; overrides the theme ink.",
+      description: "Color of the two names; overrides the theme ink.",
     },
     {
       name: "background",
       type: "string",
-      description: "Background fill; pass \"transparent\" to drop it.",
+      description: "Background fill under the arc; pass \"transparent\" to drop it.",
     },
     {
       name: "fontFamily",
@@ -157,3 +180,28 @@ Two names or logos glide in from the sides, a joiner drops between them with an 
     },
   ]}
 />
+
+## Common questions
+
+### How do I make two company logos glide toward each other and lock up with an × between them beneath a glowing arc, plus a caption?
+
+Install Collab Lockup with `npx shadcn@latest add @remocn/collab-lockup` and render `<CollabLockup left="Acme" right="Globex" caption="Now integrated." />`, adding `leftLogo` and `rightLogo` for the marks. Budget at least 78 frames at 30 fps (156 at 60 fps).
+
+### Can the arc follow our brand color?
+
+Not through a prop: `accent` colors only the joiner, and the arc colors come from `theme`. Edit the `arc` colors in the `THEMES` constant of the copied file.
+
+### Can I use & instead of ×?
+
+Yes, `joiner="&"` drops an Instrument Serif italic ampersand in the accent color instead of the ×.
+
+### How do I put it on my own background?
+
+Pass `background="transparent"` to drop the fill under the arc, or any CSS color to replace it; `grain={false}` removes the noise.
+
+## Related effects
+
+- [Ecosystem Constellation](/docs/compositions/ecosystem-constellation): a product logo orbited by integration satellites.
+- [Venn Merge](/docs/motion-graphics/venn-merge): two circles overlap and the lens fills with the logo.
+- [Photo Halo](/docs/logo-stings/photo-halo): photos of people beside the logo.
+- [First Light](/docs/logo-stings/first-light): a single wordmark lit by a band of light, with a tagline.

@@ -147,3 +147,31 @@ Blocks fall one after another and pack into a twelve by eight grid, leaving a sl
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate colored tiles dropping in and packing into a poster grid in Remotion?
+
+Install Shape Pack with `npx shadcn@latest add @remocn/shape-pack`. Blocks fall one after another into a poster-style grid, the last block fills the gap, and it locks in a stat with a label. You don't need `@remotion/shapes`: the tiles are plain HTML and CSS driven by `interpolate()` from Remotion.
+
+### Can I change the grid size?
+
+Not with a prop. The grid is twelve columns by eight rows and the block layout is fixed in the component. Since the file is copied into your project, you can edit the `COLS`, `ROWS` and block constants yourself.
+
+### Does it work in portrait or square videos?
+
+It is laid out for 16:9. The poster is about 1.6 times wider than it is tall and sized from the frame height, so in a portrait frame it overflows the sides.
+
+### How long is it, and what happens at 60 fps?
+
+The stat finishes counting at frame 103 at 30 fps; a slow push-in on the poster runs to frame 143, then the frame holds. The component counts time on a 30 fps scale at any frame rate, so in a 60 fps composition give it at least 206 frames (286 to include the push). The usage example's 300 frames at 60 fps is 5 seconds, which includes a hold.
+
+### Where does the count start?
+
+At 30% of `value`, rising to the full number with `decimals` places. The default reads `3.2×` with the label "faster renders".
+
+## Related effects
+
+- [Compact Stat](/docs/numbers/compact-stat): a clean headline number with a K, M or B suffix.
+- [Grid Snap Poster](/docs/numbers/grid-snap-poster): a gradient number snapped onto a grid with a headline.
+- [Number Split](/docs/numbers/number-split): a total broken into categories.

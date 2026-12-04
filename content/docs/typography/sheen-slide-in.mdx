@@ -9,7 +9,7 @@ useWhen:
   - "You want a colored gradient highlight to sweep once through the glyphs while the title is settling, then cool down to the base color."
   - "The brand moment needs more physicality than a plain fade but no per-character or per-word choreography."
 avoidWhen:
-  - "You want a repeating metallic shimmer loop rather than a single arrival — use `shimmer-sweep`."
+  - "The text is already on screen and only needs a metallic shine passing over it, not an arrival — use `shimmer-sweep`."
   - "The title should build word by word — use `word-push` or `word-stream`."
   - "The entrance should be soft and blurred rather than kinetic — use `soft-blur-in` or `focus-blur-resolve`."
 askedAs:
@@ -20,6 +20,7 @@ askedAs:
   - "title sliding in from the right with a gradient shine across the letters"
   - "intro title with momentum, long ease out and a tiny drift to center"
   - "gradient gleam through letters"
+  - "intro title glides in fast from the right with one gradient sheen"
 ---
 
 In Remotion, Sheen Slide In brings an intro title in from the right with momentum, settles it with a long ease-out and a barely visible final drift to center, and sweeps a gradient shine once through the letters. Use it for an Introducing… title or brand moment.
@@ -28,9 +29,9 @@ In Remotion, Sheen Slide In brings an intro title in from the right with momentu
 
 <InstallBlock name="sheen-slide-in" />
 
-## How to slide a title in with a gradient shine in Remotion
+## How to make a title glide in from the right with a gradient sheen in Remotion
 
-A title that arrives from the right with momentum while a gradient shine passes through the glyphs is one component. You do not need `@remotion/motion-blur` or a tuned `spring()`:
+An intro title that glides in fast from the right, settles with a long exponential ease-out and a faint creep into center, while a gradient sheen passes through the letters once, is one component. You do not need `@remotion/motion-blur`, a tuned `spring()` or `Easing.out(Easing.exp)` on `interpolate()`:
 
 ```bash
 npx shadcn@latest add @remocn/sheen-slide-in
@@ -38,10 +39,10 @@ npx shadcn@latest add @remocn/sheen-slide-in
 
 - The slide is two exponential settles summed (a fast one and a slow creep), so it overshoots nothing and drifts into exact center. Travel distance scales with `fontSize`.
 - The shine is a `background-clip: text` gradient in `sheenColor` over `baseColor`, sweeping left to right over 48 frames and cooling down by frame 58.
-- At `exitAt` (frame 60) the title shrinks to 0.9 and hard-cuts away. `speed` scales all timing, and `timing` moves or stretches the slide, the sheen and the exit separately.
-- The font is set inline in the copied file; the background is transparent.
+- At `exitAt` (frame 60) the title shrinks to 0.9 and hard-cuts away. There is no switch to turn the exit off; to keep the title on screen, set `exitAt` past the end of its `Sequence`. `speed` scales all timing, and `timing` moves or stretches the slide, the sheen and the exit separately.
+- The font is set inline in the copied file (there is no `fontFamily` prop); the background is transparent.
 
-For a repeating metallic shimmer use [Shimmer Sweep](/docs/typography/shimmer-sweep).
+For a shine over text that is already on screen use [Shimmer Sweep](/docs/typography/shimmer-sweep).
 
 ## Good to know
 

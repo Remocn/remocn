@@ -146,3 +146,23 @@ A gradient slash sweeps across the frame and reveals the first title, then anoth
     },
   ]}
 />
+
+## Common questions
+
+### How do I build a section title card where a gradient slash wipes across and reveals a title in Remotion?
+
+Install Slash Wipe with `npx shadcn@latest add @remocn/slash-wipe` and pass `sections`, for example `[{ title: "captions", sub: "Styles that follow every word." }, { title: "transitions", sub: "Cuts that land on the beat." }]`. The bright gradient slash wipes across between sections and reveals each big title with its one-line subtitle. Write `transitions`, not `/transitions`: the leading slash is drawn for you.
+
+### Why doesn't the slash wipe play with one section?
+
+The full-frame wipe is the hand-off from one section to the next, so the first section has nothing to wipe away: it rises in while the small slash glyph before its title draws in, done at frame 24. For a visible wipe onto a single title, put a short section before it, for example the name of the previous chapter, and start your `Sequence` at that one.
+
+### How is the slash drawn?
+
+As an SVG shape, not a text character. The glyph before each title is a slanted parallelogram filled with a gradient in the `accent` color, sized to the title. During a wipe, the same slash stretches to the full frame height and sweeps across, and the region behind it shows the next section.
+
+## Related effects
+
+- [Scan Reveal](/docs/typography/scan-reveal): a single section heading revealed by a horizontal scan line.
+- [Index List](/docs/typography/index-list): section titles as a list that highlights row by row.
+- [Split Word](/docs/typography/split-word): a giant word splits open to reveal a second word.

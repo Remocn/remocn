@@ -154,3 +154,28 @@ The `before` sentence enters word by word, then turns into the `after` sentence 
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a sentence flipping into its mirror image word by word in Remotion?
+
+Install Turnabout with `npx shadcn@latest add @remocn/turnabout` and render `<Turnabout before="You work for the video." after="The video works for you." highlight="you." />`. The shared words travel to their new places and the highlight lights up in the accent color. Budget at least 106 frames at 30 fps (212 at 60 fps), plus a hold.
+
+### Is it a 3D `rotateY` flip or a `TransitionSeries`?
+
+Neither. It is one scene: the words lift, slide to their new positions and drop back, all with `transform`. Use `@remotion/transitions` when you cut between two different scenes.
+
+### What should the two sentences look like?
+
+Both lines should reuse most of the same words, like effort for the tool and effort from the tool. If they share no words, use [Layout Swap](/docs/typography/layout-swap); if only one word changes, use [Pinned Word](/docs/typography/pinned-word).
+
+### How do I set my brand color and font?
+
+Pass `accent` for the highlight phrase and `fontFamily` for the copy, and load that font in your project.
+
+## Related effects
+
+- [Layout Swap](/docs/typography/layout-swap): two unrelated lines replace each other.
+- [Pinned Word](/docs/typography/pinned-word): one word changes inside a fixed sentence.
+- [Word Insert](/docs/typography/word-insert): an edit-style change with inserted words.
+- [They Are You](/docs/typography/they-are-you): third-person lines flip They to You.

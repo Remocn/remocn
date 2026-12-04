@@ -20,11 +20,33 @@ askedAs:
   - "infrastructure product opener or closer with orbits converging to a burst"
   - "space-like logo landing with a ring flash"
   - "orbit animation ending in brand logo"
+  - "little moons orbiting inward collapse into a core that flashes a ring"
+  - "moons spiral into a glowing core and the logo springs out"
 ---
+
+To animate little moons orbiting inward and collapsing into a core that flashes a ring, with the logo springing out of it, use Orbit Lock. It is a Remotion logo sting for AI, infrastructure and tech products: moons spiral in on tilted, shrinking orbits, hit the core at frame 30, the core bursts into an expanding ring flash, and your logo springs in from 55% scale.
 
 <ComponentPreview name="orbit-lock" />
 
 <InstallBlock name="orbit-lock" />
+
+## How to build this in Remotion
+
+You don't need `@remotion/three`, react-three-fiber, `@remotion/motion-blur` or `@remotion/noise` for this. Install the component and pass your logo as `children`:
+
+```bash
+npx shadcn@latest add @remocn/orbit-lock
+```
+
+The orbits are 2D projections of tilted circles, and the trails are tapered ribbons drawn from the moons' past positions, so the sting renders as plain SVG with no WebGL.
+
+## Good to know
+
+- Length: 50 frames of motion at 30 fps (100 at 60 fps), with the impact at frame 30, a good frame to sync a sound hit to. Add about a second of hold on top.
+- Frame rate: it works in any composition frame rate, not only 30 fps. The component counts in 30 fps frames internally, so at 60 fps the sting lasts the same time and gets smoother in-between frames; `speed` is only for playing it faster or slower. See [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`.
+- Impact frame: the `timing` prop moves it, by the ids `orbit`, `impact` and `lockup`, in 30 fps frames. `timing={{ orbit: { length: 45 } }}` lets the moons spiral for 45 frames, and the impact and logo follow.
+- Logo spring: there is no prop for its overshoot. The spring config (`damping: 11, stiffness: 170, mass: 0.7`) is in the copied file; raise `damping` for less bounce.
 
 ## Usage
 
@@ -87,5 +109,6 @@ into near edge-on lines. For a light theme, set `backgroundColor` light and
     { name: "flashColor", type: "string", default: '"#FFFFFF"', description: "Core color at impact and the expanding ring" },
     { name: "backgroundColor", type: "string", default: '"#111111"', description: "Full-frame background" },
     { name: "speed", type: "number", default: "1", description: "Playback multiplier; 0 freezes on the first frame" },
+    { name: "timing", type: 'Timing<"orbit" | "impact" | "lockup">', description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames." },
   ]}
 />

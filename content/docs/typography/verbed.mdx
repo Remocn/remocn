@@ -188,6 +188,10 @@ A headword with pronunciation appears with its noun sense, then turns into its v
 
 Install Verbed with `npx shadcn@latest add @remocn/verbed` and pass `headword`, `pronunciation`, `nounSense`, `verbSense`, `inflections` (the conjugations, for example `["remocns", "remocned", "remocning"]`) and `example`. The forms of the word in the example sentence take the accent color.
 
+### Do I need `TransitionSeries` to switch from the noun to the verb?
+
+No. The noun and verb senses are one scene: at `turnAt` the label changes to "noun, verb" and the verb sense writes in below, so there is no cut to sequence.
+
 ### Does it work in vertical 9:16 or square videos?
 
 Yes. The layout is computed from the composition's width and height, with a separate portrait layout for frames taller than they are wide, and the type shrinks until the entry fits.

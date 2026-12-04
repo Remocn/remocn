@@ -1,6 +1,6 @@
 ---
 title: Spec Sheet
-description: "A spec table with hairline rows reveals values in turn, then one row expands to feature its value."
+description: "A clean spec table with hairline rows reveals values one by one, then one row expands to feature its value."
 component: spec-sheet
 vibe: clean
 length: 84
@@ -147,3 +147,31 @@ Hairline rules draw across and the labels and values reveal row by row, the valu
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a spec table where rows reveal one by one in Remotion?
+
+Install Spec Sheet with `npx shadcn@latest add @remocn/spec-sheet` and pass `rows` as `{ label, value }` items, for example resolution, frame rate and license. Hairline rules draw across, values type in row by row, then the `highlight` row expands. It is plain HTML and CSS; you don't need `@remotion/layout-utils`.
+
+### Which row does `highlight` pick?
+
+It counts from zero: `highlight={3}` is the fourth row.
+
+### What happens with long values?
+
+Each value types in over the same 22 frames however long it is, so longer values type faster. A leading number counts up and the rest fades in letter by letter. Values are not truncated: the highlighted value shrinks to fit the table, other rows keep their size and can overflow, so keep them short.
+
+### How do I change or hide the Remocn lockup?
+
+The lockup at the bottom shows `logo` and `name`. Pass your own logo node and product name, or `logo={false}` with `name=""` to hide it. `logo={null}` falls back to the Remocn logo.
+
+### How long is it?
+
+The highlighted row finishes expanding at frame 84 at 30 fps (`expandAt`, default 62, plus 22), then the frame holds. The timing is the same at any frame rate: give a 60 fps composition at least 168 frames. The usage example's 280 frames at 60 fps includes a hold.
+
+## Related effects
+
+- [Versus Split](/docs/numbers/versus-split): two options side by side.
+- [Compact Stat](/docs/numbers/compact-stat): when only one number matters.
+- [Stat Sequence](/docs/numbers/stat-sequence): numbers that count up one after another.

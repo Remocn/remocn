@@ -20,6 +20,7 @@ askedAs:
   - "words falling from the top into a stacked centered layout"
   - "headline words drop in one after another and stack into lines"
   - "top down word build block"
+  - "headline words drop in from above and stack in the center"
 ---
 
 In Remotion, Short Slide Down drops the words of a short headline in from the top one after another, each on its own line, pushing the earlier words down so the growing stack stays centered. Use it for a three-word heading that should build its layout visibly.
@@ -28,9 +29,9 @@ In Remotion, Short Slide Down drops the words of a short headline in from the to
 
 <InstallBlock name="short-slide-down" />
 
-## How to make words fall from the top into a stacked layout
+## How to make headline words drop in from above and stack in Remotion
 
-A headline whose words fall in from the top and stack into a centered multi-line block is one component:
+A multi-word headline where each word drops in from above and stacks into a centered multi-line block is one component. You do not need staggered `spring()` delays or `@remotion/layout-utils` to measure the lines:
 
 ```bash
 npx shadcn@latest add @remocn/short-slide-down
