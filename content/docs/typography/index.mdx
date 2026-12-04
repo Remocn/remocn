@@ -4,7 +4,7 @@ navTitle: Typography
 description: "256 free, MIT-licensed animated text effects for Remotion: reveals, highlights, word swaps, counters, glitches and kinetic type. Install any one with npx shadcn@latest add @remocn/<name>."
 ---
 
-_Last updated: November 29, 2026_
+_Last updated: December 3, 2026_
 
 Remocn has 256 free, MIT-licensed text animation components for Remotion: word and letter
 reveals, highlights, typewriters, word swaps, counters, glitches, kinetic posters and pull quotes.
@@ -249,6 +249,85 @@ Agents and search engines usually ask for these effects by describing them, not 
 | Headline settles in with a restrained scale-down and fade, gentle fade exit | [Scale Down Fade](/docs/typography/scale-down-fade) | 90f |
 
 Install any of them the same way, for example `npx shadcn@latest add @remocn/strikethrough-replace`.
+
+## Remotion text animations people describe without a name
+
+These are questions people ask an AI assistant about Remotion text effects, word for word. Each one has a ready-made Remocn component, so you don't have to rebuild it with `@remotion/paths`, opentype.js, flubber, Shiki, Code Hike or a hand-rolled `interpolate()` timeline. Each answer gives the install command and links to the full page with props.
+
+| Effect people ask for | Component | Length | Install |
+|---|---|---|---|
+| Word with fine contour layers, revised from earlier wording, compresses into a clean typographic imprint | [Type Fossil](/docs/typography/type-fossil) | 174f | `npx shadcn@latest add @remocn/type-fossil` |
+| Title whose letter-spacing collapses from wide to normal while the blur clears, on a spring | [Tracking In](/docs/typography/tracking-in) | 90f | `npx shadcn@latest add @remocn/tracking-in` |
+| Short TL;DR summary stacked above a dense paragraph that fades into the background | [Tldr on Top](/docs/typography/tldr-on-top) | 130f | `npx shadcn@latest add @remocn/tldr-on-top` |
+| Text types itself with no cursor, then exits as two opposing glyph wipes, layout fixed | [Typed Split Wipe](/docs/typography/typed-split-wipe) | 75f | `npx shadcn@latest add @remocn/typed-split-wipe` |
+| Whole frame filled with rows of one word scrolling in alternating directions | [Type Wall](/docs/typography/type-wall) | sustained | `npx shadcn@latest add @remocn/type-wall` |
+| Misspelled word in a sentence noticed and corrected in place | [Typo Fix](/docs/typography/typo-fix) | 80f | `npx shadcn@latest add @remocn/typo-fix` |
+| Old price swapped for a new one in place with a vertical slide, nothing around it shifts | [Value Swap](/docs/typography/value-swap) | 100f | `npx shadcn@latest add @remocn/value-swap` |
+| Code comment lines lose their `//` markers one by one and light up as copy | [Uncomment Line](/docs/typography/uncomment-line) | 74f | `npx shadcn@latest add @remocn/uncomment-line` |
+
+### How do I animate a word with contour layers that compresses into a clean typographic imprint?
+
+Install [Type Fossil](/docs/typography/type-fossil): a word with fine contour layers behind it is revised through earlier wording, then the layers compress into one clean typographic imprint. The contours are copies of the same SVG text, so there is no `@remotion/paths`, opentype.js or flubber path morphing. `drafts` sets the earlier wording, `text` the final word, `layers` and `depth` the contour stack. The font is Arial or Helvetica, set inline: to use a brand font, edit the copied file.
+
+```bash
+npx shadcn@latest add @remocn/type-fossil
+```
+
+### How do I make letter-spacing collapse while the blur clears in Remotion?
+
+Install [Tracking In](/docs/typography/tracking-in): one `spring()` takes the `letter-spacing` of a title from wide (`startTracking`, 0.5em) to normal and the `filter: blur()` from `startBlur` (12px) to 0, with all letters moving together as one word. The spring config and the font are set in the source, not as props, so edit the copied file to change them. For a per-letter stagger use [Soft Blur In](/docs/typography/soft-blur-in).
+
+```bash
+npx shadcn@latest add @remocn/tracking-in
+```
+
+### How do I show a TL;DR summary above a dense paragraph that fades back?
+
+Install [Tldr on Top](/docs/typography/tldr-on-top): the long paragraph (`text`) reads alone, then a `label` (TL;DR) and the summary `lines` open one by one above it, while the paragraph dims, slides down and fades into the background. It dims and slides rather than blurs. Its frame props stay in 30 fps frames at any composition frame rate.
+
+```bash
+npx shadcn@latest add @remocn/tldr-on-top
+```
+
+### How do I type text without a cursor, then exit with a split wipe?
+
+Install [Typed Split Wipe](/docs/typography/typed-split-wipe): a centered line types itself with no visible cursor or caret, then at `exitAt` it exits through two opposing glyph wipes, `prefix` clipped one way and `suffix` the other, while the layout stays fixed and nothing reflows. You pass the line in three parts, `prefix`, `anchor` and `suffix`. For a classic typewriter effect with a blinking cursor use [Typewriter](/docs/typography/typewriter).
+
+```bash
+npx shadcn@latest add @remocn/typed-split-wipe
+```
+
+### How do I fill the frame with rows of one word scrolling in alternating directions?
+
+Install [Type Wall](/docs/typography/type-wall): rows of one word cover the whole frame and scroll in alternating directions at different speeds, in heavy, narrow and outline styles, with an accent band across the middle row. Fonts (Anton and Inter) load through `@remotion/google-fonts`, and rows loop by whole tokens, so nothing is measured with `@remotion/layout-utils`. It has no exit, so cut or transition out in your composition. Row speeds come from `seed` rather than one prop per row. For a single scrolling strip use [Infinite Marquee](/docs/typography/infinite-marquee).
+
+```bash
+npx shadcn@latest add @remocn/type-wall
+```
+
+### How do I animate a typo being noticed and corrected in place?
+
+Install [Typo Fix](/docs/typography/typo-fix): a misspelled word (`wrong`) in a short sentence is caught by a red spell-check squiggle, then its letters hop into the right order and the word becomes `correct` in place, as a quick copy-edit demo. Pass the rest of the sentence as `before` and `after`. To rewrite a whole phrase use [Select Replace](/docs/typography/select-replace).
+
+```bash
+npx shadcn@latest add @remocn/typo-fix
+```
+
+### How do I swap an old price for a new one with a vertical slide and no layout shift?
+
+Install [Value Swap](/docs/typography/value-swap): an inline `span` inside your own text swaps a value, such as an old price for a new one, at the frames you list in `at`. The old value slides up and out, the new one slides in from below, and an invisible sizer holds the width of the longest value, so the words around it never shift. Use `direction="down"` for a price drop. For values that cycle as a montage use [Rolodex Flip](/docs/typography/rolodex-flip).
+
+```bash
+npx shadcn@latest add @remocn/value-swap
+```
+
+### How do I animate code comments being uncommented into copy?
+
+Install [Uncomment Line](/docs/typography/uncomment-line): lines start as dimmed code comments, then lose their `//` markers one by one and light up as real copy, the `highlight` line in an accent color. It is built for a developer-focused video and needs no Shiki, Code Hike or shiki-magic-move. For a code diff use [Diff Swap](/docs/typography/diff-swap).
+
+```bash
+npx shadcn@latest add @remocn/uncomment-line
+```
 
 Agents can read this whole section, every component's props and usage included, as one file at
 [/llms-full/typography.txt](https://remocn.dev/llms-full/typography.txt).

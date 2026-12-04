@@ -423,7 +423,7 @@ export function buildLlmsTxt(pages: IndexPage[], facts?: CatalogFacts): string {
       `\nLooking for text animations? Remocn has ${textEffects} animated text effects for Remotion${captionNote}.` +
         ` [Remotion text animations](${SITE_URL}${TEXT_GUIDE_PATH}.md) answers how to animate text in Remotion and has a picker table;` +
         ` [Kinetic typography in Remotion](${SITE_URL}${KINETIC_GUIDE_PATH}.md) covers cuts over tweens, rhythm on a frame clock and the components built on beats;` +
-        ` [Typography](${SITE_URL}/docs/typography.md) has a "find a text effect by what it looks like" table (alphabet gag, slot-machine list, acronym expand, cinematic title slit, typewriter caret, kill feed, gooey morph, bokeh title and more), so search by the look rather than the name;` +
+        ` [Typography](${SITE_URL}/docs/typography.md) has a "find a text effect by what it looks like" table (alphabet gag, slot-machine list, acronym expand, cinematic title slit, typewriter caret, kill feed, gooey morph, bokeh title and more) and answers effects people describe without a name: letter-spacing collapsing while blur clears, a TL;DR summary above a fading paragraph, cursorless typing that exits through split wipes, a misspelled word corrected in place, a price swapped with a vertical slide, code comments losing their // markers, a frame-filling wall of one word, contour layers compressing into a typographic imprint; so search by the look rather than the name;` +
         ` [/llms-full/typography.txt](${sectionCorpusUrl("typography")}) has every text component's props and usage in one file.`,
     );
   }
