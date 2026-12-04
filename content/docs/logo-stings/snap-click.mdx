@@ -1,6 +1,6 @@
 ---
 title: Snap Click
-description: "The two halves of the logo slam together at a seam with a click, then a label types beneath."
+description: "The two halves of the logo slam together at a seam with a click, then a label types out beneath, typewriter style."
 component: snap-click
 vibe: clean
 length: 45
@@ -19,6 +19,7 @@ askedAs:
   - "punchy short brand beat that types a one-line descriptor below"
   - "tactile moment where the logo locks together then a label types out"
   - "magnet snap logo reveal"
+  - "logo sting with a typewriter tagline underneath"
 ---
 
 <ComponentPreview name="snap-click" />
@@ -53,6 +54,15 @@ export const RemotionRoot = () => (
 ```
 
 The two halves of the lockup slam together at a seam with a flash and a small shake, then `label` types in beneath it with a caret. Pass `text`, `label` and, to move the split, `seam`. Ships light and dark.
+
+## Good to know
+
+- **What it looks like:** a short, punchy logo sting where the logo halves slam together with a click, then a typewriter label types out underneath.
+- **Length:** the 45 frames at 30 fps include the typing of the default label: the click lands on frame 13, typing starts 11 frames later and runs at about 1.1 characters per frame, so a longer `label` runs longer. The example's 210 frames is the docs preview length (105 at 30 fps) doubled for a 60 fps composition, with a hold at the end.
+- **Your own logo:** the lockup is the R mark plus `text`, set from glyph outlines built into the file. There is no prop for a custom SVG or children; to use your mark, edit the copied source, or pick a sting that takes your logo, such as [Orbit Lock](/docs/logo-stings/orbit-lock).
+- **Click sound:** the component plays no audio. Add your own sound effect with Remotion's `<Audio>` in a `Sequence` that starts on the click frame (`click`, doubled at 60 fps).
+- **Typing speed and caret:** there is no separate prop; `speed` retimes the whole sting, and the `timing` prop can stretch the `type` element.
+- **Dependencies:** `remotion` and `@remotion/google-fonts`, plus the `@remocn/frame-rate` and `@remocn/timeline` helpers, all installed by `npx shadcn@latest add @remocn/snap-click`.
 
 <PropsTable title="Props"
   rows={[

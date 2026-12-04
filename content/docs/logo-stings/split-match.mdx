@@ -19,6 +19,7 @@ askedAs:
   - "tagline like build, ship, launch that lands on the brand"
   - "feature list beat where each word clicks into place then merges into a big mark"
   - "flip clock text reveal"
+  - "solari board flipping through tagline words"
 ---
 
 <ComponentPreview name="split-match" />
@@ -52,6 +53,13 @@ export const RemotionRoot = () => (
 ```
 
 Two reels slam in and lock on the first word, then step to each next word in turn until the last one, where the seam closes and the gradient floods into the large logo. Pass `words`; length grows by 25 frames per extra word, and the file exports `splitMatchDuration(wordCount)` for the composition length. Ships light and dark.
+
+## Good to know
+
+- **What it looks like:** split-flap reels, like an airport departure board or flip clock, locking onto each word of a tagline before the last word becomes the logo.
+- **Three words and a logo:** the last entry of `words` is the logo, so for "build, ship, launch" plus your brand pass four words. To end on "launch", make it the last word.
+- **The logo is text:** the last word is set in large type; only `"remocn"` is drawn as the R mark lockup. A logo image or SVG means editing the copied source.
+- **Dependencies:** `remotion` and `@remotion/google-fonts`, plus the `@remocn/glide`, `@remocn/frame-rate` and `@remocn/timeline` helpers, all installed by `npx shadcn@latest add @remocn/split-match`. No split-flap npm package.
 
 <PropsTable title="Props"
   rows={[

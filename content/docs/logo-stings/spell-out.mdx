@@ -1,6 +1,6 @@
 ---
 title: Spell Out
-description: "Letters drop in one at a time with hyphens between them, then close into the word with a line beneath."
+description: "Letters drop in one at a time with hyphens between them, then close into the word with a slogan beneath."
 component: spell-out
 vibe: clean
 length: 103
@@ -19,6 +19,7 @@ askedAs:
   - "intro for a name people mispronounce, then a slogan underneath"
   - "spelling bee style brand introduction"
   - "dropping letters with dashes"
+  - "brand name falls in character by character with dashes"
 ---
 
 <ComponentPreview name="spell-out" />
@@ -53,6 +54,12 @@ export const RemotionRoot = () => (
 ```
 
 Each letter of `name` drops in with a small impact and a hyphen between, holds spelled out, then closes up into the finished word while `line` rises beneath. Pass `name` and `line`; `speed` retimes it. Ships light and dark.
+
+## Good to know
+
+- **What it looks like:** the brand name spelled letter by letter, like r-e-m-o-c-n: letters drop in with hyphens between them, then close up into the word.
+- **What `line` is:** a line of slogan text, not a drawn rule or underline. Pass `line=""` to end on the word alone; nothing is drawn beneath it. For an animated underline, use [Ink Underline](/docs/typography/ink-underline).
+- **Length:** 103 frames at 30 fps for the six letters of "remocn"; each extra letter adds `stagger` (8) frames. The example's 300 frames is the 150-frame docs preview doubled for 60 fps.
 
 <PropsTable title="Props"
   rows={[

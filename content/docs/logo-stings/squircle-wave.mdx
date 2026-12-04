@@ -19,6 +19,7 @@ askedAs:
   - "design-system opener with no words, just the symbol"
   - "app icon style cells sweeping to form the logo"
   - "squircle grid logo intro"
+  - "rounded tiles ripple across a dotted backdrop and leave only the symbol"
 ---
 
 <ComponentPreview name="squircle-wave" />
@@ -53,6 +54,13 @@ export const RemotionRoot = () => (
 ```
 
 A dot grid fades up, then a diagonal wave of squircle cells sweeps across it and the cells inside the R mark lock in solid as the crest passes, leaving only the mark. There is no text prop and the mark is the baked-in Remocn R. Pass `accent` for the wake colour. Ships light and dark.
+
+## Good to know
+
+- **What it looks like:** a text-free logo reveal: a squircle wave crosses a dot grid and leaves the mark.
+- **Your own logo:** there is no logo prop. The cells that stay solid are the ones inside the R outline in the copied file; replacing that outline with your own path is a source edit.
+- **Dependencies:** only `remotion`, plus the `@remocn/frame-rate` and `@remocn/timeline` helpers that `npx shadcn@latest add @remocn/squircle-wave` installs. The squircles are drawn by the component, no `figma-squircle`.
+- **Length:** 72 frames at 30 fps is the wave's own motion. The example's 240 frames is the 120-frame docs preview doubled for a 60 fps composition, which adds a hold on the finished mark.
 
 <PropsTable title="Props"
   rows={[

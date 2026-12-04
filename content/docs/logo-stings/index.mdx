@@ -65,9 +65,7 @@ People usually ask for these by describing the effect, not by name. If the reque
 
 Every page has a live preview, the props, the npm packages and fonts it installs, and how its length maps to a 60 fps composition. Agents can read the same catalog as one table at [/llms-components.txt](/llms-components.txt), or search it through the [MCP server](/docs/getting-started/mcp-server).
 
-## All logo stings
-
-## Find a logo sting by what it looks like
+## More logo stings, described in other words
 
 Asked for an effect without its name? Each row below is a ready-made Remotion logo sting you install with the shadcn CLI, instead of building it from `@remotion/paths`, `@remotion/noise` or an SVG `clipPath`. The source is copied into your project, so you can edit it.
 
@@ -83,6 +81,58 @@ Asked for an effect without its name? Each row below is a ready-made Remotion lo
 | A v2 announcement: a giant numeral drops in beside the wordmark and grows, with a "part two" tagline | [Sequel Numeral](/docs/logo-stings/sequel-numeral) | `npx shadcn@latest add @remocn/sequel-numeral` |
 
 Quadtree Mark and Ripple Mark take your mark as SVG path data (`logo`) and your product name (`name`). Each page lists the length in frames, the timing of every phase and what the component installs.
+
+## Questions about logo stings in Remotion
+
+Remocn is a free, MIT-licensed shadcn-style registry for Remotion. It needs an existing Remotion project; there is no hosted service and no runtime package. The npm packages each component pulls in are listed on its page, and the shadcn CLI installs them for you.
+
+### How do I make geometric pieces snap together into a logo in Remotion?
+
+Use [Puzzle Snap](/docs/logo-stings/puzzle-snap). A quarter circle, a dot, a wedge and a small square spin in from scattered, seeded positions, snap into a 2×2 mark one after another with a ring of sparks at each contact, then the mark slides left while your wordmark wipes in. It suits a brand that has a wordmark but no animated mark. It needs only `remotion`, no `@remotion/shapes` or motion-blur package. The mark is a fixed set of shapes: to animate your own logo, wrap it with [Orbit Lock](/docs/logo-stings/orbit-lock) or [Spotlight](/docs/logo-stings/spotlight).
+
+### How do I make a punchy logo sting where the halves slam together with a click?
+
+Use [Snap Click](/docs/logo-stings/snap-click). The two halves of the lockup slam together at a seam with a flash and a small shake, then a one-line label types out underneath with a caret, typewriter style. The whole beat is about 45 frames at 30 fps. The lockup is the R mark plus the text you pass, set from built-in glyph outlines, so a custom logo means editing the source. The component plays no audio: add your click sound with Remotion's `<Audio>` on the click frame (the `click` prop, 13 by default).
+
+### How do I morph a shape into a letter of my logo in Remotion?
+
+Use [Shape Morph O](/docs/logo-stings/shape-morph-o). One shape morphs through circle, cookie, clover, burst, pill and square, then flies into the first "o" of your word while the other letters reveal. Every outline uses the same point count, so the morph is smooth without flubber; the component uses `@remotion/paths`. Pass `word`, and `logo` to replace the R mark.
+
+### How do I spell out a brand name letter by letter with hyphens?
+
+Use [Spell Out](/docs/logo-stings/spell-out). Each letter drops in with a small impact and a hyphen between, like r-e-m-o-c-n, holds, then closes up into the finished word while an optional slogan rises beneath. Good for a name people mispronounce.
+
+### How do I build a split-flap board that flips through words and ends on the logo?
+
+Use [Split Match](/docs/logo-stings/split-match). Split-flap reels lock onto each word in turn, for example build, ship, launch, and the last word merges into a large logo. No `react-split-flap-display` or other flap package is needed. Put your brand name last in `words`: the last word is the logo, set as text.
+
+### How do I make a logo reveal with no text, just the mark?
+
+Use [Squircle Wave](/docs/logo-stings/squircle-wave). A dot grid fades up, a diagonal wave of squircle (rounded-square) cells sweeps across it, and the cells inside the mark lock in solid, leaving only the mark. The squircles are drawn by the component, so no `figma-squircle` package is needed. The mark is the built-in Remocn R; there is no prop for your own artwork.
+
+### How do I make a headline burst word by word into flying screenshots and photos?
+
+Use [Word Burst Cards](/docs/logo-stings/word-burst-cards). The headline sits centred, then its words burst outward while UI cards and your photos spread through 3D space; the logo and a caption land last. Pass your own image URLs in `images` and your mark in `logo`. Good for an "everything we built" beat or a feature recap.
+
+### How long is each sting?
+
+Lengths are counted in 30 fps frames of the component's own motion; add hold time on top for the `Sequence`. At 60 fps, give Remotion twice the number. See the Frame rate section in [Installation](/docs/getting-started/installation).
+
+| Component | Motion, 30 fps frames | Docs preview length, 30 fps frames |
+| --- | --- | --- |
+| Puzzle Snap | 38 | 66 |
+| Snap Click | 45 | 105 |
+| Shape Morph O | 123 | 160 |
+| Spell Out | 103 (grows with the name's length) | 150 |
+| Split Match | 109 (grows by 25 per extra word) | 145 |
+| Squircle Wave | 72 | 120 |
+| Word Burst Cards | 80 | 126 |
+
+The usage examples on each page use a 60 fps composition, so their `durationInFrames` is double the preview length (for example 210 for Snap Click).
+
+### Can an AI agent pick these for me?
+
+Yes. Install the agent skill (`npx skills add Remocn/remocn`) or the Claude Code plugin, or connect the MCP server at `https://remocn.dev/mcp`, whose `search_components` tool takes a plain description of the effect rather than a component name. The catalog for agents is [llms-components.txt](https://remocn.dev/llms-components.txt), and every docs page is also served as Markdown with `.md` appended.
 
 ## All logo stings
 
