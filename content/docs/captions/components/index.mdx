@@ -66,6 +66,11 @@ lines, install that component instead of rebuilding it from `createTikTokStyleCa
 | Each spoken word is written out left to right like pen ink, every word at a slightly different angle | [Handwrite](/docs/captions/components/caption-handwrite) | `npx shadcn@latest add @remocn/caption-handwrite` |
 | Solid plate with the letters cut out, the video shows through the words, each word punches out as it is spoken | [Knockout](/docs/captions/components/caption-knockout) | `npx shadcn@latest add @remocn/caption-knockout` |
 | Full phrase visible up front, each word fills with colour left to right exactly as it is spoken (karaoke, lyrics) | [Karaoke](/docs/captions/components/caption-karaoke) | `npx shadcn@latest add @remocn/caption-karaoke` |
+| A solid coloured box sits behind the current word and slides to the next word as the speaker goes on (TikTok, Reels, Shorts) | [Highlight Box](/docs/captions/components/caption-highlight-box) | `npx shadcn@latest add @remocn/caption-highlight-box` |
+| An emoji pops up above a chosen word the moment it is spoken and stays until the phrase leaves | [Emoji](/docs/captions/components/caption-emoji) | `npx shadcn@latest add @remocn/caption-emoji` |
+| Each phrase is embossed letter by letter onto a strip of label-maker tape that feeds out as it is spoken | [Label Maker](/docs/captions/components/caption-label-maker) | `npx shadcn@latest add @remocn/caption-label-maker` |
+| Editorial captions: each word slides up out of a mask at its baseline when spoken, no bounce, no scale | [Rise](/docs/captions/components/caption-rise) | `npx shadcn@latest add @remocn/caption-rise` |
+| Each word starts as random glyphs and decodes left to right into the real letters, like a terminal | [Scramble](/docs/captions/components/caption-scramble) | `npx shadcn@latest add @remocn/caption-scramble` |
 
 The full list of 31 styles, with a live preview of each, is on
 [Captions](/docs/captions/getting-started/introduction).
@@ -165,6 +170,56 @@ fully open the moment it is spoken, so the footage behind shows through the lett
 word with `activeColor` from left to right (a `clip-path` wipe) over the time it is spoken, so a long word fills
 slowly and a short one snaps. Viewers can read ahead while the fill shows where the voice is.
 
+## How do I make TikTok-style captions with a box behind the current word?
+
+<ComponentPreview name="caption-highlight-box" />
+
+[Highlight Box](/docs/captions/components/caption-highlight-box) shows the whole page and moves one
+rounded box behind the word being spoken; when the voice reaches the next word, the box slides and
+resizes onto it (120 ms) instead of popping. Set `boxColor`, `activeColor`, `boxRadius` and
+`boxPadding`. The box follows each word's measured position, so it works on a page that wraps to two
+lines.
+
+## How do I add emojis to Remotion captions?
+
+<ComponentPreview name="caption-emoji" />
+
+Install [Emoji](/docs/captions/components/caption-emoji) and pass a map from spoken words to emoji:
+`<CaptionEmoji captions={captions} emoji={{ sound: "🔇", three: "⏱️" }} />`. Keys match whole
+words, ignoring case and punctuation. The emoji pops above its word on a spring the moment the word
+is spoken and stays until the phrase leaves. It renders plain Unicode emoji, so you don't need
+`@remotion/animated-emoji` or Lottie. Keep pages to one line: the emoji sits above the line without
+moving it.
+
+## Can captions look like embossed label-maker tape?
+
+<ComponentPreview name="caption-label-maker" />
+
+Yes: [Label Maker](/docs/captions/components/caption-label-maker) punches each phrase letter by
+letter into a tilted strip of embossing tape, spread across the time each word is spoken, so slow
+words punch slowly and quick ones rattle out. The tape grows with the letters. A label is one line
+and never wraps, so keep phrases short with `combineTokensWithinMilliseconds`.
+
+## How do I make editorial captions where words rise out of a mask?
+
+<ComponentPreview name="caption-rise" />
+
+Use [Rise](/docs/captions/components/caption-rise). Each word sits in its own mask and slides up
+from below its baseline when spoken: 260 ms on a strong ease-out, no bounce, no scale, no fade.
+The line's space is reserved from the first word, so it never reflows. For a softer arrival, use
+[Blur In](/docs/captions/components/caption-blur-in); for a playful one,
+[Bounce In](/docs/captions/components/caption-bounce-in).
+
+## How do I make captions that decode from random glyphs, like a terminal?
+
+<ComponentPreview name="caption-scramble" />
+
+Use [Scramble](/docs/captions/components/caption-scramble). Each spoken word appears as random
+glyphs (A–Z, 0–9 and a few symbols) that resolve left to right into the real letters, over the
+word's spoken duration, capped at 300 ms. Glyphs are seeded from the frame, so every render is
+identical. Pass a monospaced font through `className` so the glyphs keep the word's width, and set
+`glyphColor` for the unresolved characters.
+
 ## What do these components need?
 
 - An existing Remotion project. Install the caption runtime with
@@ -173,6 +228,13 @@ slowly and a short one snaps. Viewers can read ahead while the fill shows where 
   `@remotion/captions` from npm, plus small Remocn helpers through the shadcn CLI.
 - Word-level timestamps. An `.srt` file parsed with `parseSrt()` times whole lines, so a style that
   animates the active word moves one line at a time.
+
+## Let an agent pick the style
+
+Agents can search this catalog by description through the Remocn MCP server at
+`https://remocn.dev/mcp` (`search_components`), the agent skill (`npx skills add Remocn/remocn`) or
+[llms-components.txt](https://remocn.dev/llms-components.txt), which lists every caption style with
+when to use it and when to pick another.
 
 <Faq>
 

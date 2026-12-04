@@ -18,6 +18,8 @@ askedAs:
   - "captions that read at a glance with a bold block"
   - "short-form video with a chip jumping from word to word"
   - "viewer tracks the voice by a coloured block hopping along the line"
+  - "TikTok captions with a box behind the current word"
+  - "coloured box slides to the next word"
 ---
 
 <ComponentPreview name="caption-highlight-box" />
@@ -54,6 +56,25 @@ export const MyScene = () => (
   </AbsoluteFill>
 );
 ```
+
+## How it animates
+
+The page enters with a short fade and a small rise (160 ms). The box fades in behind the first spoken
+word, then for every following word it slides and resizes from the previous word to the new one over
+120 ms on an ease-in-out curve. The word on the box switches to `activeColor` as the box arrives,
+and the word it left returns to `color`. The page fades out over 220 ms when the speaker pauses.
+
+The box follows each word's measured position in the text block, re-measured on every frame, so on
+a page that wraps to two lines it travels from the end of the first line to the start of the
+second. The font is inherited, so the box always matches the font you load around it.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-highlight-box` copies the component into `components/remocn/` together with
+the shared helpers it imports (`caption-core`, `glide`). The npm dependencies are `remotion` and
+`@remotion/captions`; install the second with `npx remotion add @remotion/captions` so it matches
+your Remotion version. No font is bundled: the caption inherits the font of its parent, so load one
+with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[

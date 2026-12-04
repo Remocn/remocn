@@ -18,6 +18,8 @@ askedAs:
   - "handmade DIY video with a physical caption object"
   - "analog retro captions with tape feeding out"
   - "viewer sees a label printer typing the sentence letter by letter"
+  - "captions embossed onto label tape letter by letter"
+  - "label printer subtitles feeding out"
 ---
 
 <ComponentPreview name="caption-label-maker" />
@@ -57,6 +59,27 @@ export const MyScene = () => (
 A label never wraps, so the default page window is shorter than other styles.
 Embossing tape reads best with a heavy, slightly condensed font and
 `className="uppercase"`.
+
+## How it animates
+
+Each page is one strip of tape, tilted −1.5°. The letters of each word are spread evenly across the
+time that word is spoken: a letter appears with a small press (scaled from 92% to full size in
+50 ms), and the tape grows to the right with it. The embossed look comes from a 1 px dark text
+shadow under each letter and an inset highlight and shadow on the tape, plus a soft drop shadow
+under the strip. The page fades in over 160 ms and out over 220 ms when the speaker pauses.
+
+`tapeColor` and `color` set the tape and letters. The tilt, the press and the emboss depth are
+constants at the top of the file, with no prop, and the tape ends are rounded; edit the copied
+source to change them. A label never wraps: a long phrase runs off the frame, so keep
+`combineTokensWithinMilliseconds` low (the default is 1000) or make the font smaller.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-label-maker` copies the component into `components/remocn/` together with
+the shared helpers it imports (`caption-core`). The npm dependencies are `remotion` and
+`@remotion/captions`; install the second with `npx remotion add @remotion/captions` so it matches
+your Remotion version. No font is bundled: the caption inherits the font of its parent, so load one
+with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[

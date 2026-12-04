@@ -18,6 +18,8 @@ askedAs:
   - "brand film or interview with typeset-feeling captions"
   - "clean refined captions that never overshoot"
   - "words glide up into place like a title sequence"
+  - "mask reveal subtitles word by word"
+  - "editorial captions without bounce"
 ---
 
 <ComponentPreview name="caption-rise" />
@@ -52,6 +54,24 @@ export const MyScene = () => (
   </AbsoluteFill>
 );
 ```
+
+## How it animates
+
+Each word starts 1.6 em below its baseline inside its own clip mask and rises into place over 260 ms
+on `Easing.bezier(0.16, 1, 0.3, 1)`, a strong ease-out with no overshoot. Nothing scales, blurs or
+bounces. Each word starts at its own `startMs` from the transcript. When the speaker pauses, the
+whole page fades out over 220 ms.
+
+The duration and the curve are constants (`RISE_MS`, `riseEasing`) at the top of the file, with no
+prop; change them in the copied source if you want a slower or softer rise.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-rise` copies the component into `components/remocn/` together with
+the shared helpers it imports (`caption-core`, `glide`). The npm dependencies are `remotion` and
+`@remotion/captions`; install the second with `npx remotion add @remotion/captions` so it matches
+your Remotion version. No font is bundled: the caption inherits the font of its parent, so load one
+with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[
