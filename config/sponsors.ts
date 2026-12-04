@@ -337,7 +337,6 @@ export const tiers: Tier[] = [
       "Everything in Partner",
       "Your logo on the Remocn landing page",
       "Your logo in the docs sidebar",
-      "Your logo on the Remocn Studio landing page",
     ],
     highlighted: true,
     badge: "Front page",

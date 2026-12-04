@@ -14,10 +14,9 @@ import {
   useState,
 } from "react";
 import { DOCS_MENU_HREF } from "@/config/docs-directory";
-import { type NavLink, STUDIO_URL } from "@/config/site";
+import type { NavLink } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { NavBadge } from "../../header-nav";
-import { StudioAppIcon } from "../ui/remocn-mark";
 
 const OPEN_DELAY = 60;
 const CLOSE_DELAY = 140;
@@ -144,81 +143,6 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-const POP_SPRING = {
-  type: "spring",
-  stiffness: 420,
-  damping: 20,
-  mass: 0.8,
-  restDelta: 0.5,
-  restSpeed: 4,
-} as const;
-
-const STUDIO_GROW = 28;
-
-const TUCK = { duration: 0.2, ease: [0.25, 1, 0.5, 1] } as const;
-
-function StudioPop({ shown }: { shown: boolean }) {
-  const reduced = useReducedMotion() ?? false;
-  const transition = reduced ? { duration: 0 } : shown ? POP_SPRING : TUCK;
-  return (
-    <motion.span
-      aria-hidden="true"
-      initial={false}
-      data-pill-pop
-      animate={{ width: shown ? STUDIO_GROW : 0 }}
-      transition={transition}
-      className="relative z-0 -mr-1.5 flex h-[22px] shrink-0 items-center"
-    >
-      <motion.span
-        initial={false}
-        // Transform strings (not x/scale/rotate) so the browser can run the
-        // spring off the main thread.
-        animate={
-          shown
-            ? {
-                transform: "translateX(0px) scale(1) rotate(0deg)",
-                opacity: 1,
-              }
-            : {
-                transform: "translateX(18px) scale(0.4) rotate(-18deg)",
-                opacity: 0,
-              }
-        }
-        transition={transition}
-        className="flex"
-      >
-        <StudioAppIcon size={22} radius={6} markSize={9} />
-      </motion.span>
-    </motion.span>
-  );
-}
-
-function YieldingBadge({
-  hidden,
-  children,
-}: {
-  hidden: boolean;
-  children: string;
-}) {
-  const reduced = useReducedMotion() ?? false;
-  const transition = reduced ? { duration: 0 } : hidden ? TUCK : POP_SPRING;
-  return (
-    <motion.span
-      data-pill-yield
-      initial={false}
-      animate={
-        hidden
-          ? { width: 0, marginLeft: -6, opacity: 0, scale: 0.8 }
-          : { width: "auto", marginLeft: 0, opacity: 1, scale: 1 }
-      }
-      transition={transition}
-      className="flex shrink-0 justify-end overflow-hidden"
-    >
-      <NavBadge className="shrink-0">{children}</NavBadge>
-    </motion.span>
-  );
-}
-
 const ITEM =
   "relative flex h-(--hdr-item-h) items-center gap-1.5 rounded-(--hdr-item-r) px-(--hdr-pad) text-ui outline-none transition-[color,background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-primary";
 const RAISED =
@@ -233,25 +157,6 @@ export function LandingNav({
 }) {
   const menu = useMenu();
   const pathname = usePathname();
-  const [studioHot, setStudioHot] = useState(false);
-  const studioRef = useRef<HTMLAnchorElement>(null);
-  const [studioWidth, setStudioWidth] = useState<number>();
-
-  useEffect(() => {
-    const item = studioRef.current;
-    if (!item) return;
-    const measure = () => {
-      if (item.querySelector("[data-pill-pop]")?.getBoundingClientRect().width)
-        return;
-      const badge = item.querySelector("[data-pill-yield]");
-      const freed = badge ? badge.getBoundingClientRect().width + 6 : 0;
-      setStudioWidth(item.getBoundingClientRect().width + STUDIO_GROW - freed);
-    };
-    measure();
-    document.fonts?.ready.then(measure);
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
 
   return (
     <nav
@@ -270,30 +175,17 @@ export function LandingNav({
           pathname !== "/" &&
           pathname.startsWith(prefix);
         const faded = menu.open !== null && !isOpen;
-        const isStudio = link.href === STUDIO_URL;
         const isSponsors = link.href === "/sponsors";
         return (
           <Link
             key={link.href}
             href={link.href}
             data-pill="nav"
-            ref={isStudio ? studioRef : undefined}
-            data-pill-width={isStudio ? studioWidth : undefined}
-            data-pill-sweep={isStudio ? "" : undefined}
             data-pill-metal={isSponsors ? "" : undefined}
             onMouseEnter={() => {
-              if (isStudio) setStudioHot(true);
               if (hasMenu) menu.scheduleOpen(link.href);
               else menu.scheduleClose(100);
             }}
-            onMouseLeave={isStudio ? () => setStudioHot(false) : undefined}
-            onFocus={
-              isStudio
-                ? (event) =>
-                    setStudioHot(event.currentTarget.matches(":focus-visible"))
-                : undefined
-            }
-            onBlur={isStudio ? () => setStudioHot(false) : undefined}
             onKeyDown={(event) => {
               if (!hasMenu) return;
               if (event.key === "ArrowDown" || event.key === " ") {
@@ -327,15 +219,9 @@ export function LandingNav({
               hasMenu && "pr-3",
             )}
           >
-            {isStudio && <StudioPop shown={studioHot} />}
             <span className="relative z-10">{link.label}</span>
             {hasMenu && <Chevron open={isOpen} />}
-            {link.badge &&
-              (isStudio ? (
-                <YieldingBadge hidden={studioHot}>{link.badge}</YieldingBadge>
-              ) : (
-                <NavBadge>{link.badge}</NavBadge>
-              ))}
+            {link.badge && <NavBadge>{link.badge}</NavBadge>}
           </Link>
         );
       })}

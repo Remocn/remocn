@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "looks-like-this",
   "title": "Looks Like This",
-  "description": "\"Your next launch looks like this.\" above a Remocn Studio screenshot tile.",
+  "description": "\"Your next launch looks like this.\" above a product screenshot tile.",
   "dependencies": ["remotion", "@remotion/google-fonts"],
   "registryDependencies": [
     "@remocn/gsh",

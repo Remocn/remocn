@@ -44,7 +44,7 @@
   --color-primary-soft: var(--primary-soft);
   --color-primary-tint: var(--primary-tint);
   --color-primary-wash: var(--primary-wash);
-  /* Always-dark blocks (terminal, studio pipeline, install strip) keep the
+  /* Always-dark blocks (terminal, install strip) keep the
      same palette in both themes. */
   --color-dark-surface: #0e1012;
   --color-dark-raised: #1a1c1e;

@@ -22,12 +22,12 @@ export const glyphBlockDecodeConfig: ComponentConfig = {
     },
     name: {
       type: "text-content",
-      default: "Remocn Studio",
+      default: "Remocn",
       description: "Name",
     },
     url: {
       type: "text-content",
-      default: "remocn.dev/studio",
+      default: "remocn.dev",
       description: "Url",
     },
     seed: {

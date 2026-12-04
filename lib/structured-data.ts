@@ -1,10 +1,4 @@
-import {
-  GITHUB_URL,
-  STUDIO_URL,
-  SUPPORT_EMAIL,
-  THREADS_URL,
-  X_URL,
-} from "@/config/site";
+import { GITHUB_URL, SUPPORT_EMAIL, THREADS_URL, X_URL } from "@/config/site";
 
 const SITE_URL = "https://remocn.dev";
 
@@ -97,7 +91,7 @@ export function homeJsonLd(description: string) {
           url: `${SITE_URL}/docs/getting-started/introduction`,
         },
         installUrl: `${SITE_URL}/docs/getting-started/installation`,
-        sameAs: [GITHUB_URL, STUDIO_URL],
+        sameAs: [GITHUB_URL],
         publisher: { "@id": ORG_ID },
         author: { "@id": ORG_ID },
       },

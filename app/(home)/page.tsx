@@ -6,7 +6,6 @@ import { FinalCta } from "./components/landing/sections/final-cta";
 import { Hero } from "./components/landing/sections/hero";
 import { HowItWorks } from "./components/landing/sections/how-it-works";
 import { SponsorsStrip } from "./components/landing/sections/sponsors-strip";
-import { StudioPipeline } from "./components/landing/sections/studio-pipeline";
 import { TestimonialsWall } from "./components/landing/sections/testimonials-wall";
 import { WhatsInside } from "./components/landing/sections/whats-inside";
 import { WhyRemocn } from "./components/landing/sections/why-remocn";
@@ -26,7 +25,6 @@ export default function Page() {
       <SponsorsStrip />
       <HowItWorks />
       <WhatsInside />
-      <StudioPipeline />
       <WhyRemocn />
       <TestimonialsWall />
       <FinalCta />
