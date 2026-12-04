@@ -4,7 +4,7 @@ import type { KeyboardEvent, PointerEvent, Ref } from "react";
 import { type FrameMark, formatFrame, frameRulerMarks } from "@/lib/frame-time";
 import { cn } from "@/lib/utils";
 
-/** Labels sit 6px inside the frame's travel so "0s" clears the frame edge. */
+/** Labels sit 6px inside the frame's travel so "0f" clears the frame edge. */
 const MARKS_BOX = "absolute inset-y-0 inset-x-1.5";
 const CLIP_START = "inset(0 100% 0 0)";
 
@@ -26,7 +26,7 @@ function Marks({
         <span
           key={`l-${mark.at}`}
           className={cn(
-            "absolute top-1/2 text-mono tabular-nums max-md:text-caption",
+            "absolute top-1/3 text-mono tabular-nums max-md:text-caption",
             bright ? "text-[#fafafa]" : "text-dark-subtle",
           )}
           style={{ left: `${pct}%`, transform: `translate(-${pct}%, -50%)` }}
@@ -39,7 +39,7 @@ function Marks({
       <span
         key={`t-${mark.at}`}
         className={cn(
-          "absolute top-1/2 h-2.5 w-px -translate-x-1/2 -translate-y-1/2",
+          "absolute top-1/3 h-2.5 w-px -translate-x-1/2 -translate-y-1/2",
           bright ? "bg-white/30" : "bg-white/14",
           mark.desktop && "max-md:hidden",
           mark.phone && "md:hidden",
@@ -121,7 +121,7 @@ export function PlayerRuler({
           </div>
         </div>
         <div ref={headRef} className="absolute inset-0 will-change-transform">
-          <span className="absolute top-1.5 left-0 h-7 w-[3px] -translate-x-1/2 rounded-[2px] bg-white max-md:top-2" />
+          <span className="absolute bottom-1 left-0 h-3 w-[3px] -translate-x-1/2 rounded-[2px] bg-white" />
         </div>
       </div>
     </div>
