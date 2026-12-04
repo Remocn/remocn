@@ -168,3 +168,27 @@ A line draws across the frame and ghost numerals appear, then a dot travels alon
     },
   ]}
 />
+
+## Common questions
+
+### How do I build a how-it-works scene with three numbers lighting up along a line in Remotion?
+
+Install Three Steps with `npx shadcn@latest add @remocn/three-steps` and pass `steps` as three `{ title, detail }` objects, plus an optional `outcome`. A dot travels along the line and lights 01, 02 and 03 in turn. Budget at least 118 frames at 30 fps (236 at 60 fps), plus a hold.
+
+### Do I need `@remotion/paths` or `evolvePath()` for the line and the travelling dot?
+
+No. The line is straight, so the dot's position and the line's draw are plain `interpolate()` calls on the frame; the component has no dependency besides `remotion` and `@remotion/google-fonts`.
+
+### Can I use two or four steps instead of three?
+
+`steps` takes any number of items and spaces them along the line, but the layout is designed for three. For a longer list use [Index List](/docs/typography/index-list).
+
+### How do I change the pace?
+
+`travel` is the frames the dot takes between steps (18 by default) and `pause` how long it rests on each one (10). `speed` scales the whole scene.
+
+## Related effects
+
+- [Feature Trio](/docs/typography/feature-trio): three one-word features with notes and progress ticks.
+- [Index List](/docs/typography/index-list): a longer feature list in rows with a highlight.
+- [Indent Steps](/docs/typography/indent-steps): steps that read like indented code lines.

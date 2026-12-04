@@ -154,3 +154,27 @@ Each fact rises in with its leading `from` word (They by default) in medium weig
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate statements rising one by one and then flip They to You in Remotion?
+
+Install They Are You with `npx shadcn@latest add @remocn/they-are-you` and pass `facts`, each starting with They. The lines rise in, then each leading They swaps to an accent-colored You. Budget at least 93 frames at 30 fps (186 at 60 fps), plus a hold.
+
+### Can I swap other words than They and You?
+
+Yes. `from` and `to` set the two words, for example `from="Teams"` and `to="You"`. A line flips only if it begins with the `from` word; other lines stay as they are.
+
+### How many lines work best?
+
+Two to four short lines. `stagger` sets the frames between one line's word flipping and the next.
+
+### How do I set the accent color and font?
+
+Pass `accent` for the color of You and `fontFamily` for the copy, and load that font in your project.
+
+## Related effects
+
+- [And You](/docs/typography/and-you): a list of audiences ending in a big and you.
+- [Crew of One](/docs/typography/crew-of-one): credits that all point at one person.
+- [Turnabout](/docs/typography/turnabout): a sentence turns around into its reverse.

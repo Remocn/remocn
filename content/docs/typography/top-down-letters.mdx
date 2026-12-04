@@ -146,3 +146,27 @@ export const RemotionRoot = () => (
     },
   ]}
 />
+
+## Common questions
+
+### How do I make each letter of a word drop from above in a staircase in Remotion?
+
+Install Top-Down Letters with `npx shadcn@latest add @remocn/top-down-letters` and render `<TopDownLetters text="SIGNAL" />`. Each letter falls in from above `staggerDelay` frames after the one before, so the word builds as a stepped cascade. Budget at least 60 frames at 30 fps (120 at 60 fps).
+
+### Does it bounce like `Easing.bounce` or a `spring()`?
+
+No. Letters land on a sharp ease-out with no bounce or overshoot, which is what makes them read as stamps. For a bouncy single-word entrance use [Spring Scale In](/docs/typography/spring-scale-in).
+
+### How do I use my brand font?
+
+There is no `fontFamily` prop: the font is set inline in the copied file. Edit `fontFamily` there, and load the font in your project. Size, weight and color are props (`fontSize`, `fontWeight`, `color`).
+
+### Why are my letters lowercase?
+
+The text is rendered as given. Pass it in caps, for example `text="API"`.
+
+## Related effects
+
+- [Bottom-Up Letters](/docs/typography/bottom-up-letters): the same cadence, letters rising from below.
+- [Staggered Fade Up](/docs/typography/staggered-fade-up): a word-by-word entrance for longer phrases.
+- [Spring Scale In](/docs/typography/spring-scale-in): one punchy word springing in.
