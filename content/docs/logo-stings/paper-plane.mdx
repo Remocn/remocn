@@ -19,11 +19,32 @@ askedAs:
   - "friendly workflow beat: write, render, launch, then the brand"
   - "craft-feeling sendoff that ends the video on the wordmark"
   - "dotted flight path to logo"
+  - "paper plane flies a dotted path through three stops and lands as the full stop"
+  - "animate a paper plane that ends as the period after our name"
 ---
+
+To animate a paper plane that flies along a dotted path through three stops and ends up as the full stop at the end of the wordmark, use Paper Plane. It is a Remotion logo sting: the plane glides past three labelled stops, loops once, skims over the word and folds into the dot after it, then your URL rises underneath.
 
 <ComponentPreview name="paper-plane" />
 
 <InstallBlock name="paper-plane" />
+
+## How to build this in Remotion
+
+You don't need `getPointAtLength()`, `getTangentAtLength()` or `evolvePath()` from `@remotion/paths` to fly the plane. Install the component and pass three step labels:
+
+```bash
+npx shadcn@latest add @remocn/paper-plane
+```
+
+The flight path, its dashed trail and the plane's heading are computed inside the component from the frame.
+
+## Good to know
+
+- Length: 212 frames of motion at 30 fps; the plane touches down at frame 184 (`land`) and the URL finishes rising at 212. The Usage example is a 60 fps composition, so it hands Remotion twice that plus a short hold: 440 frames (220 at 30 fps). Props counted in frames, like `land`, stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion` and `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. Fraunces and Manrope are loaded by the component.
+- Custom `logo`: any React node, an SVG or text. It is set on the lockup baseline in a box about four times the lockup height wide (512 px at 720p), and the full stop is placed at a fixed spot right of that box, not measured from your logo. A logo close to that width sits snug against the dot; check a shorter one in the preview.
+- Phase timing: besides `speed` and `land`, the `timing` prop moves or stretches each phase by the ids `intro`, `flight`, `landing` and `url`, in 30 fps frames.
 
 ## Usage
 
@@ -53,6 +74,19 @@ export const RemotionRoot = () => (
 ```
 
 A paper plane loops along a dotted flight path past three labelled stops, heads for the wordmark and lands as its full stop, then `url` appears beneath. Pass `steps` (three labels), `url` and `logo`. The theme prop defaults to light paper and also ships dark.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` and the default `land={184}`:
+
+| Frames | Motion |
+| --- | --- |
+| 0–14 | The first stop fades in |
+| 0–184 | The plane flies the dotted path past the three stops, easing off over the last 36 frames |
+| 124–190 | The camera settles onto the lockup |
+| 170–188 | The plane folds into the full stop |
+| 184–200 | The dot pops and the lockup settles |
+| 192–212 | The URL rises under the lockup |
 
 <PropsTable title="Props"
   rows={[
@@ -136,6 +170,11 @@ A paper plane loops along a dotted flight path past three labelled stops, heads 
       type: "\"light\" | \"dark\"",
       default: "\"light\"",
       description: "Light paper (default) or dark.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"intro\" | \"flight\" | \"landing\" | \"url\">",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />

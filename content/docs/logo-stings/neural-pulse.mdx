@@ -19,11 +19,31 @@ askedAs:
   - "AI product launch opener where a prompt travels through nodes and becomes the brand"
   - "long deliberate intro showing intelligence processing before the name appears"
   - "glowing nodes and connections logo sting"
+  - "neural network where a prompt fires through the nodes and becomes our logo"
+  - "animate a prompt flowing through a neural net into the brand"
 ---
+
+To animate a neural network where a prompt fires through the nodes and the whole thing resolves into your logo, use Neural Pulse. It is a Remotion logo sting for AI products: the prompt types in as tokens, the tokens fly into the input layer and fire, a pulse hops layer by layer, and the output node traces the mark before the name reveals.
 
 <ComponentPreview name="neural-pulse" />
 
 <InstallBlock name="neural-pulse" />
+
+## How to build this in Remotion
+
+You don't need `evolvePath()` from `@remotion/paths` wired by hand, flubber shape morphing, `@remotion/three` particles or `@remotion/motion-blur`. Install the component and pass the prompt and the output name:
+
+```bash
+npx shadcn@latest add @remocn/neural-pulse
+```
+
+## Good to know
+
+- Length: 206 frames of motion at 30 fps with the default `hop` of 15. At 60 fps that is 412 frames; the Usage example hands Remotion 460 at 60 fps, which is the motion plus a short hold. The same scene at `speed={2}` moves for 103 frames at 30 fps. Props counted in frames, like `hop`, stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` and `@remotion/paths` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. Manrope and Geist Mono are loaded by the component.
+- `logo` vs `output`: `logo` replaces only the mark (the traced R). The name next to it always comes from `output`. With the default `output="remocn"` and no `logo`, the R stands in for the first letter, so only "emocn" follows it.
+- Grain: `grain={false}` turns the film grain off.
+- Phase timing: besides `speed` and `hop`, the `timing` prop moves or stretches each phase by the ids `token:<i>`, `drift`, `network`, `split`, `fly`, `fire`, `layer:<k>`, `resolve`, `trace` and `name`, in 30 fps frames.
 
 ## Usage
 
@@ -53,6 +73,22 @@ export const RemotionRoot = () => (
 ```
 
 The prompt splits into tokens that fly into a network, nodes fire layer by layer, and the pulse resolves into a single output that traces the R mark and reveals the name. Pass `input` (up to five words) and `output`, and `logo` to replace the R. Ships light and dark.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` and `hop={15}`, with a four-word prompt:
+
+| Frames | Motion |
+| --- | --- |
+| 0–18 | The prompt types in token by token |
+| 2–22 | The network fades in node by node |
+| 16–28 | The tokens split apart |
+| 30–61 | The tokens fly to the input nodes |
+| 54–62 | The tokens fire into the network |
+| 62–122 | The pulse hops layer by layer, `hop` frames per layer |
+| 122–154 | The camera resolves onto the output node |
+| 154–188 | The output node traces the mark and it fills |
+| 174–206 | The name reveals |
 
 <PropsTable title="Props"
   rows={[
@@ -130,6 +166,11 @@ The prompt splits into tokens that fly into a network, nodes fire layer by layer
       type: "\"dark\" | \"light\"",
       default: "\"dark\"",
       description: "Dark or light palette and ground.",
+    },
+    {
+      name: "timing",
+      type: "Timing<`token:${number}` | \"drift\" | \"network\" | \"split\" | \"fly\" | \"fire\" | `layer:${number}` | \"resolve\" | \"trace\" | \"name\">",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />
