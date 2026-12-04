@@ -1,6 +1,6 @@
 ---
 title: Sankey Flow
-description: "Flows from several sources merge into one target block that reads 12.4k"
+description: "Sankey-style flows from several sources merge into one target block that counts up to the total, such as 12.4k"
 component: sankey-flow
 vibe: data
 length: 98
@@ -154,3 +154,31 @@ Source nodes appear on the left, then flows of different widths draw one by one 
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate flows from several sources merging into one target in Remotion?
+
+Install Sankey Flow with `npx shadcn@latest add @remocn/sankey-flow` and pass `sources` as `{ label, value }` items. Flows of different widths draw one by one into a single target block, which lands with the combined total counting up. It is plain SVG driven by `spring()` and `interpolate()`; you don't need `@remotion/paths` or `@remotion/shapes`.
+
+### Is the 12.4k format automatic?
+
+Yes. The target shows the sum of the source values, or `total` if you set it, and any number of 1000 or more is written in thousands with one decimal and a `k`. Sources adding up to 12400 read `12.4k`. There is no `M` suffix: 1,500,000 would read `1500.0k`, so for millions edit the `fmt` function in the copied file.
+
+### How many sources can I pass?
+
+Up to six; extra items are ignored.
+
+### How long is it?
+
+With the default five sources the total lands and the caption settles by frame 98 at 30 fps. Each extra source adds `stagger` frames (default 6). The timing is the same at any frame rate: in a 60 fps composition give it at least 196 frames. The usage example's 280 frames at 60 fps adds a hold, and a slow push-in keeps easing until frame 150 at 30 fps (300 at 60 fps).
+
+### Does it work in portrait?
+
+It scales to the frame but is laid out for 16:9, with sources on the left and the total to the right of the target.
+
+## Related effects
+
+- [Share Donut](/docs/numbers/share-donut): shares of a whole as a percentage.
+- [Treemap Split](/docs/numbers/treemap-split): parts as rectangles sized by value.
+- [Compact Stat](/docs/numbers/compact-stat): one headline metric with no breakdown.

@@ -21,7 +21,7 @@ askedAs:
   - "ragged paper edge tearing across the screen"
 ---
 
-In Remotion, Torn Edge rips a torn paper sheet away to reveal a bold headline printed on a gradient background. Use it for an intro or reveal that should feel physical and tactile instead of a clean wipe.
+In Remotion, Torn Edge rips a torn gradient paper sheet away to reveal a bold headline underneath, like an intro where the cover is torn off. Use it for an intro or reveal that should feel physical and tactile instead of a clean wipe.
 
 <ComponentPreview name="torn-edge" />
 
@@ -145,3 +145,33 @@ A gradient paper sheet tears across the frame, the halves part, and the headline
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a torn paper sheet rip away to reveal a headline in Remotion?
+
+Install Torn Edge with `npx shadcn@latest add @remocn/torn-edge` and render `<TornEdge title="Make it yours." />`. A tear runs across the gradient sheet, the halves pull apart and the headline is underneath. Budget at least 76 frames at 30 fps (152 at 60 fps), plus a hold.
+
+### Can the headline sit on a gradient background?
+
+`background` is a solid color: the stage is drawn as an SVG fill, so a CSS gradient string does not work there. Pass `background="transparent"` and put your gradient behind the component:
+
+```tsx
+<AbsoluteFill style={{ background: "linear-gradient(135deg, #1D2A8F, #FF7A3D)" }}>
+  <TornEdge title="Make it yours." background="transparent" />
+</AbsoluteFill>
+```
+
+### Can I change the colors of the paper sheet?
+
+`accent` sets the middle color of the sheet's gradient. The other stops (`#1D2A8F`, `#FF7A3D`, `#FFE2C4`) are fixed; change them in the copied file.
+
+### Do I need `@remotion/noise` or `@remotion/three`?
+
+No. The torn edge is built inside the component from its own value noise and SVG filters; it installs only `remotion` and `@remotion/google-fonts`.
+
+## Related effects
+
+- [Slash Wipe](/docs/typography/slash-wipe): a clean diagonal wipe with no paper texture.
+- [Fade Through](/docs/typography/fade-through): a soft fade into the headline.
+- [Embargo Lift](/docs/typography/embargo-lift): black redaction bars lift off an announcement.

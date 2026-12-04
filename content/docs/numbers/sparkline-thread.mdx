@@ -1,6 +1,6 @@
 ---
 title: Sparkline Thread
-description: "A glowing sparkline climbs to a point while +212% counts up beside it"
+description: "A small glowing sparkline climbs and ends on a dot while a +212% counter ticks up beside it"
 component: sparkline-thread
 vibe: data
 length: 116
@@ -140,3 +140,31 @@ Data points pop in, a glowing thread draws through them and thickens into an are
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a small glowing sparkline that ends on a dot with a counter in Remotion?
+
+Install Sparkline Thread with `npx shadcn@latest add @remocn/sparkline-thread` and pass `values` (one number per point), `metric` and `label`. A glowing line draws through the points, blooms on the last one, and the metric counts up beside it. The line is plain SVG; you don't need `@remotion/paths`, `@remotion/shapes` or `d3-shape`.
+
+### Does the counter work for formats other than percent?
+
+Yes. The first number in `metric` counts up from zero and everything around it is kept: `"+212%"`, `"$1.2M"` and `"3x"` all work, with the same number of decimals as you typed and thousands separators if the number had a comma. A metric with no number is shown as static text.
+
+### How many data points can I pass?
+
+At least two; there is no upper limit. The line is scaled to the lowest and highest value. Eight to sixteen points read best.
+
+### How long is it at 30 fps and at 60 fps?
+
+The label lands at frame 116 at 30 fps, then the frame holds. Timing is counted on a 30 fps scale at any frame rate, so a 60 fps composition needs at least 232 frames; the usage example's 300 frames includes a hold.
+
+### Does it work in portrait?
+
+It is laid out for 16:9, with the chart on the left and the metric on the right.
+
+## Related effects
+
+- [Growth Line](/docs/numbers/growth-line): a full chart with milestones and a big endpoint.
+- [Spring Bars](/docs/numbers/spring-bars): labeled bars instead of a line.
+- [Chart Morph](/docs/numbers/chart-morph): a chart that reshapes into something else.

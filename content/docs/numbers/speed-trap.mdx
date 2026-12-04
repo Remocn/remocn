@@ -1,6 +1,6 @@
 ---
 title: Speed Trap
-description: "A speed readout locks on 348 km/h over a segmented bar with last year's marker and delta"
+description: "A speedometer-style top-speed readout locks on 348 km/h over a segmented bar with last year's marker and the delta"
 component: speed-trap
 vibe: data
 length: 65
@@ -170,3 +170,31 @@ A three-sector bar track snaps out and the readout floods up to the final value 
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a speedometer-style readout that locks on a number in Remotion?
+
+Install Speed Trap with `npx shadcn@latest add @remocn/speed-trap` and pass `value`, `previous`, `max` and `unit`. The readout floods up to the value over a segmented bar, locks with a kick, then last year's marker drops onto the bar and the difference appears. It is built with `interpolate()` and plain HTML and SVG.
+
+### What are the defaults?
+
+`value` 348, `previous` 300, `max` 360, `unit` "km/h", `banner` "Top speed", `previousLabel` "2025" and `comparison` "vs last year". Set `previous` to your own earlier figure; the defaults are only demo values.
+
+### How is the difference computed?
+
+`value - previous`, rounded, with a sign and the unit: the defaults read `+48 km/h` followed by the `comparison` text. The bar also outlines the slice between the two marks.
+
+### Do I need to load the Sora font?
+
+No. The component loads Sora itself through `@remotion/google-fonts`. Only a custom `fontFamily` needs loading in your project.
+
+### How long is it?
+
+The readout locks at frame 42 at 30 fps (`lockAt`) and the comparison line finishes around frame 68, then the frame holds. The timing is the same at any frame rate: give a 60 fps composition at least 136 frames. The usage example's 230 frames at 60 fps includes a hold.
+
+## Related effects
+
+- [Compact Stat](/docs/numbers/compact-stat): a single quiet figure with no bar or comparison.
+- [Timer Duel](/docs/numbers/timer-duel): two timers racing each other.
+- [Radial Bars](/docs/numbers/radial-bars): a percentage or score on a dial.

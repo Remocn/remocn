@@ -1,6 +1,6 @@
 ---
 title: Giant Mark Backdrop
-description: "A small wordmark balloons into a giant backdrop while a prompt card pops in and types."
+description: "Logo sting for Remotion: a small wordmark balloons into a giant backdrop behind a prompt box that pops up and types out a request, for an AI video-generation or prompt-to-video beat."
 component: giant-mark-backdrop
 vibe: premium
 length: 110
@@ -16,14 +16,37 @@ askedAs:
   - "huge logo behind prompt card"
   - "small logo grows into backdrop"
   - "I want a wordmark ballooning huge while a prompt box types"
+  - "I want a prompt box to pop up and type a request over my giant logo"
+  - "AI video generation feel with a typed request"
   - "prompt-to-video or assistant request over a giant brand"
-  - "typed request landing on a big brand background"
   - "viewer sees a prompt typed over a giant logo"
+  - "show what you type to make a video with the brand huge behind it"
 ---
+
+To show a small wordmark ballooning into a huge backdrop while a prompt box pops up and types out a request, use Giant Mark Backdrop. The logo pops in small on a moving gradient, a flood of colour rises from the bottom as the mark springs up to fill the frame behind, then a prompt card springs up, types your request with a blinking caret and lights its send button. Use it for the "type what you want" beat of an AI video-generation, prompt-to-video or assistant launch film.
 
 <ComponentPreview name="giant-mark-backdrop" />
 
 <InstallBlock name="giant-mark-backdrop" />
+
+## How to build this in Remotion
+
+You don't need to hand-build it with a `spring()` or `interpolate()` scale on the logo, a `clipPath` reveal and a separate typewriter for the prompt. Install the component and pass your prompt:
+
+```bash
+npx shadcn@latest add @remocn/giant-mark-backdrop
+```
+
+It is one scene with a schedule in `timeline.ts` (30 fps frames). The mark pops in with a spring and the rest of the wordmark fades in letter by letter from frame 6, while the camera leans in slightly. From frame 40 a circle `clip-path` grows from below the frame over 16 frames and floods it with a solid colour; from frame 42 the logo, drawn as SVG, springs from small to giant size and moves up behind where the card will sit. The prompt card springs up from frame 54, the prompt types one character at a time from frame 66 to 94 (the placeholder shows until then), the caret blinks, and the send button lights at frame 100. A slow push-in keeps the logo and card drifting to the end. In a tall frame (height more than 1.1 times the width) the giant logo turns 90 degrees and the card widens.
+
+## Good to know
+
+- Length: 110 frames of motion at 30 fps (220 at 60 fps) with the default props, ending when the send button lights at frame 100 and pops. A slow push-in carries on after that, and the demo composition runs 126 frames at 30 fps, which is the 252 in the Usage example: that example is a 60 fps composition with a short hold, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. Give the `Sequence` at least 110 frames at 30 fps (220 at 60 fps) and add your hold on top. The component's own props counted in frames (`delay`) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate`, `timeline`. `gsh` is the animated gradient ground, drawn with WebGL2 on a canvas. The shadcn CLI copies the source into your project.
+- Ground: the gradient shows only until the colour flood covers the frame (frame 56), after which it is unmounted and the backdrop is a flat fill. Pass `background` with a CSS colour to replace the gradient with a solid fill, or `"transparent"` to drop it; `ground` and `groundParams` pick another gradient.
+- Font: loads Manrope (600, for the wordmark) and Instrument Sans (400, for the prompt card) itself through `@remotion/google-fonts`. `fontFamily` changes only the card; load that font in your project.
+- `logo` replaces the whole default wordmark and takes any React node, so a real asset works: `logo={<Img src={staticFile("logo.svg")} style={{ height: "100%" }} />}`. It sits in a wide, short box the size of the default wordmark and is coloured through `currentColor`, so an inline SVG with `fill="currentColor"` follows the theme while an image keeps its own colours.
+- Prop vs constant: `prompt`, `placeholder`, `attachLabel`, `stylesLabel`, `accent`, `ink`, `theme` and `logo` are props. The flood colour, the giant logo colour and the card styling come from the `THEMES` object at the top of the copied file, so edit them there for your brand.
 
 ## Usage
 
@@ -52,7 +75,7 @@ export const RemotionRoot = () => (
 );
 ```
 
-The wordmark appears small on a shader ground, then a flood of colour rises as the mark balloons into a giant backdrop. A prompt card pops in, types the prompt and lights its send button. Pass `prompt` and `placeholder` to match your product and `accent` for your colour; the wordmark is the baked-in Remocn logo. Ships light and dark.
+The wordmark appears small on a shader ground, then a flood of colour rises as the mark balloons into a giant backdrop. A prompt card pops in, types the prompt and lights its send button. Pass `prompt` and `placeholder` to match your product and `accent` for your colour; the wordmark defaults to the Remocn logo, and `logo` replaces it. Ships light and dark.
 
 The ground is a live gradients.sh shader (`GshGround`), installed with the component as `@remocn/gsh`. Pick another look with the `ground` preset prop.
 
@@ -67,7 +90,7 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     {
       name: "accent",
       type: "string",
-      description: "Colour of the wordmark, caret and send button.",
+      description: "Colour of the small mark, caret and send button.",
     },
     {
       name: "prompt",
@@ -96,12 +119,12 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     {
       name: "logo",
       type: "React.ReactNode",
-      description: "Replaces the remocn mark.",
+      description: "Replaces the remocn wordmark that balloons into the backdrop; colored through currentColor.",
     },
     {
       name: "ink",
       type: "string",
-      description: "Text color; overrides the theme ink.",
+      description: "Text color in the prompt card; overrides the theme ink.",
     },
     {
       name: "background",
@@ -136,7 +159,7 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
       name: "grain",
       type: "boolean",
       default: "true",
-      description: "Film grain over the scene.",
+      description: "Film grain over the colour flood.",
     },
     {
       name: "ground",
@@ -150,3 +173,28 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     },
   ]}
 />
+
+## Common questions
+
+### In Remotion, how do I show a small wordmark ballooning into a huge backdrop while a prompt box pops up and types out a request?
+
+Install Giant Mark Backdrop with `npx shadcn@latest add @remocn/giant-mark-backdrop` and render `<GiantMarkBackdrop prompt="Make a launch film for our v2 release" logo={<YourLogo />} />`. Budget at least 110 frames at 30 fps (220 at 60 fps).
+
+### How long is the animation?
+
+The motion ends at 110 frames at 30 fps (220 at 60 fps), when the send button lights. The demo runs 126 frames at 30 fps (252 at 60 fps) to include a short hold while the slow push-in finishes.
+
+### Can I use it without the animated gradient?
+
+Yes. Pass `background="#0b0b10"` (any CSS colour) for a solid fill or `background="transparent"` to drop it; the gradient is gone after the colour flood covers the frame anyway.
+
+### Can the prompt card show my product's buttons?
+
+The card text is set with `prompt`, `placeholder`, `attachLabel` and `stylesLabel`. The icons and layout of the card are in the copied file; edit them there.
+
+## Related effects
+
+- [Prompt Swell](/docs/product-scenes/prompt-swell): a prompt card swells into a builder window that generates a page.
+- [Prompt to App](/docs/product-scenes/prompt-to-app): a prompt types into a chat and a site builds and deploys.
+- [Neural Pulse](/docs/logo-stings/neural-pulse): a prompt fires through a network of nodes and resolves into the logo.
+- [Flood Sting](/docs/logo-stings/flood-sting): a flood of colour fills the frame and the logo lands.

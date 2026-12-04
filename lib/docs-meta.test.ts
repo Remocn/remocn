@@ -565,6 +565,7 @@ describe("stated text effect counts match the docs", () => {
     ).length;
   const STATED = [
     "content/docs/typography/index.mdx",
+    "content/docs/captions/components/index.mdx",
     "content/docs/guides/remotion-text-animations.mdx",
     "content/docs/guides/remotion-kinetic-typography.mdx",
   ];

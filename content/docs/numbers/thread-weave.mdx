@@ -1,6 +1,6 @@
 ---
 title: Thread Weave
-description: "A figure or mark is woven row by row on a loom of cream cells, then a caption settles."
+description: "A number or logo is hand-woven row by row on a loom of cream threads, then a caption settles."
 component: thread-weave
 vibe: paper
 length: 97
@@ -141,3 +141,31 @@ Warp threads set up the loom, then every row of the pattern is woven across in a
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a number or logo look hand-woven row by row in Remotion?
+
+Install Thread Weave with `npx shadcn@latest add @remocn/thread-weave` and pass `value` and `caption`. Warp threads set up the loom, each row is woven across in turn until the figure appears, then the caption settles. It is plain SVG driven by `interpolate()`; you don't need `@remotion/paths` or `@remotion/noise`.
+
+### Which theme gives the cream-colored loom?
+
+`theme="dark"`, the default: cream threads `#ECE9E2` on a near-black background. `theme="light"` weaves dark threads on an off-white `#F5F4F0` background.
+
+### Can I change the figure colors?
+
+Only partly. In dark, the figure runs from deep blue `#1d2a8f` through `accent` (default `#3B5BFD`) to orange `#ff7a3d`. In light the gradient is fixed. There is no palette prop; edit `figureColor` in the copied file for other colors.
+
+### What can I weave?
+
+`value` uses a built-in 5×7 pixel font with the digits 0 to 9, `+`, `%`, `.`, `x`, `k` and a space; other characters are skipped. Set `motif="mark"` to weave the Remocn mark instead.
+
+### How long is it?
+
+For the default "24" the weave ends around frame 121 at 30 fps and the caption settles around frame 139, then the frame holds. The weave is capped at `weave` frames (default 108). The timing is the same at any frame rate: give a 60 fps composition at least 280 frames.
+
+## Related effects
+
+- [Compact Stat](/docs/numbers/compact-stat): a clean digital stat.
+- [Number Mosaic](/docs/numbers/number-mosaic): a figure made of loose pixels.
+- [Tally Marks](/docs/numbers/tally-marks): a hand-drawn counting feel.

@@ -156,6 +156,14 @@ Yes, pass one entry in `lines`. The green then goes to that whole row, since `hi
 
 No. Letters open from dots. For a classic caret, use [Typewriter](/docs/typography/typewriter).
 
+### Can only the last word be green on a single line?
+
+Not through props: `highlight` picks a row. Since the source is copied into your project, change the line `const color = li === hl ? green : fg;` in `unmask-line/index.tsx` so it also checks the character index `ci` (for example, green from the last space onward). Or keep the default two rows, `["Out of", "stealth."]`, which needs no edit.
+
+### Is this the same as a typewriter made with `text.slice(0, frame)`?
+
+It reveals one letter at a time like a sliced string, but nothing is typed: every letter's slot is already on screen as a dot, so the line keeps its width from the first frame and no cursor moves along it.
+
 ## Related effects
 
 - [Typewriter](/docs/typography/typewriter): classic typing with a cursor.

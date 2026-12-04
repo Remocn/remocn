@@ -19,6 +19,7 @@ askedAs:
   - "dim paragraph lit word by word by a soft moving front"
   - "scroll style text where words brighten as you read with a gradient italic phrase"
   - "manifesto highlight as you read"
+  - "manifesto paragraph starts dim and brightens word by word"
 ---
 
 In Remotion, Scrub Reveal shows a dim paragraph that climbs up the frame while a soft front lights it word by word, like scrolling through a page, with one phrase switching to a gradient serif italic. Use it for a manifesto or value statement.
@@ -27,9 +28,9 @@ In Remotion, Scrub Reveal shows a dim paragraph that climbs up the frame while a
 
 <InstallBlock name="scrub-reveal" />
 
-## How to light a dim paragraph word by word with a moving front
+## How to make a manifesto paragraph brighten word by word in Remotion
 
-A dim paragraph that climbs and gets lit word by word by a soft moving front, with one gradient italic phrase, is one component:
+A dim manifesto paragraph that brightens word by word as a soft front moves through it, like scrolling a page, with one phrase in gradient italic, is one component. You do not need per-word opacity math, `fitText` or `measureText` from `@remotion/layout-utils`, or your own `background-clip: text` italic span:
 
 ```bash
 npx shadcn@latest add @remocn/scrub-reveal

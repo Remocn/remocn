@@ -140,3 +140,23 @@ Each title rises in large over a hairline rule, holds, then rotates 90 degrees a
     },
   ]}
 />
+
+## Common questions
+
+### How do I make agenda titles rise large, then rotate 90 degrees into book spines in Remotion?
+
+Install Spine Turn with `npx shadcn@latest add @remocn/spine-turn` and pass `titles`, for example `["Kickoff", "Deep dive", "Wrap-up"]`. Each title rises in large, holds for `hold` frames, then rotates 90 degrees and shrinks into a book spine lined up along the bottom line, while the next title rises in. There is no need to stagger `Sequence`s or measure text with `@remotion/layout-utils` yourself.
+
+### How many titles can it take?
+
+There is no hard limit. Each spine takes width on the left, so the large title gets smaller with every title added; check a long agenda in the preview.
+
+### Can I change how fast a title turns?
+
+Yes. `turn` sets the frames for the 90-degree rotation (26 by default) and `hold` how long each title stays large before it turns. `speed` scales the whole scene.
+
+## Related effects
+
+- [Index List](/docs/typography/index-list): a numbered list that highlights row by row.
+- [Three Steps](/docs/typography/three-steps): one full beat per step, with a number.
+- [Fade Through](/docs/typography/fade-through): titles replace each other with no history.

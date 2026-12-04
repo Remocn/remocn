@@ -19,11 +19,32 @@ askedAs:
   - "reveal for an image, graphics or codec product where resolution refines"
   - "low-res to high-res logo moment before the name appears"
   - "mosaic blocks refining into mark"
+  - "big pixel squares keep subdividing until they sharpen into the logo"
+  - "logo reveal for an image codec where blocks split into finer pixels"
 ---
+
+To do a Remotion logo reveal for an image codec or graphics product where big pixel squares keep subdividing until they sharpen into the mark, then the name fades in, use Quadtree Mark. The mark starts as one cell, splits level by level into a quadtree of its shape, resolves into the lit mark, and the name slides in letter by letter beside it.
 
 <ComponentPreview name="quadtree-mark" />
 
 <InstallBlock name="quadtree-mark" />
+
+## How to build this in Remotion
+
+You don't need a canvas with `getImageData()`, `delayRender()` per frame or `getTextToPath()`. Install the component and pass your mark as SVG path data:
+
+```bash
+npx shadcn@latest add @remocn/quadtree-mark
+```
+
+The component rasterizes the path you pass into a grid of `2^depth` cells and draws the cells as SVG, so it works for any closed path, not only the R.
+
+## Good to know
+
+- Length: 98 frames of motion at 30 fps with the default name and `depth={6}` (196 at 60 fps). The Usage example hands Remotion 260 at 60 fps, which adds a hold. See [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` and `@remotion/paths` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. Manrope is loaded by the component.
+- The default mark is the Remocn R, and the default `name` is "emocn" because that R stands in for the first letter of "remocn". For your brand, pass your mark as `logo` (one SVG path string or several; any coordinate space, the component fits it) and your full product name as `name`.
+- Phase timing: besides `speed`, the `timing` prop moves or stretches each phase by the ids `guides`, `appear`, `split:<d>`, `glow`, `pan`, `letter:<i>` and `merge`, in 30 fps frames.
 
 ## Usage
 
@@ -53,6 +74,19 @@ export const RemotionRoot = () => (
 ```
 
 Coarse pixel squares subdivide step by step around the R mark until the edges are sharp, the camera pans, and the name appears beside the mark. Pass `logo` as an SVG path (or several) to subdivide your own mark and `name` for the text after it. Ships light and dark.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` and `depth={6}`, with a five-letter name:
+
+| Frames | Motion |
+| --- | --- |
+| 0–14 | The mark appears as one cell inside corner guides |
+| 10–56 | The cells split level by level: 14, 9, 7, 6, 5 and 5 frames per level |
+| 24–80 | The mark glows as it sharpens |
+| 64–94 | The camera pans to make room for the name |
+| 74–98 | The name's letters slide in, `stagger` (2.5) frames apart |
+| 82–98 | The cells merge into the finished mark |
 
 <PropsTable title="Props"
   rows={[
@@ -124,6 +158,11 @@ Coarse pixel squares subdivide step by step around the R mark until the edges ar
       type: "number",
       default: "1",
       description: "Playback multiplier for the whole timeline; 1 is normal speed.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"guides\" | \"appear\" | `split:${number}` | \"glow\" | \"pan\" | `letter:${number}` | \"merge\">",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />

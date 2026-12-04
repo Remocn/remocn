@@ -1,6 +1,6 @@
 ---
 title: Blink Cut
-description: "Words blink in a fixed rhythm across changing layouts and grounds, then cut to the logo and a tagline."
+description: "Logo sting for Remotion: a fast montage where single words blink one per beat on a fixed rhythm, jumping between sizes, positions and dark, inverted and gradient backgrounds, then a hard cut to your logo with a tagline. Used as a launch teaser or hype intro."
 component: blink-cut
 vibe: premium
 length: 108
@@ -13,17 +13,67 @@ avoidWhen:
   - "The words should step through indexed brackets — use `bracket-index`."
   - "You want a slow, calm reveal — use `first-light`."
 askedAs:
-  - "fast word montage"
-  - "rhythmic words then logo"
-  - "I want words blinking on the beat then a cut to the logo"
-  - "loud word montage ending on the product name"
+  - "fast word montage then logo"
+  - "words flashing to a beat"
+  - "I want words blinking on a fixed rhythm over changing layouts and backgrounds"
+  - "I want quick word cuts that end on the logo and a tagline"
+  - "rhythmic word montage cutting to the brand name and slogan"
   - "music-driven hype intro with changing layouts"
   - "viewer is hit by quick words before the brand"
 ---
 
+To make a fast Remotion montage where words blink on a fixed rhythm over changing layouts and backgrounds, then cut to the logo and a tagline, use Blink Cut. Each word gets one beat on screen (6 frames by default): it jumps between a giant centered word, a word cropped off the edge, a tiny word in the corner, and switches between the base, an inverted and a gradient background, then the frame cuts hard to your logo with a one-line tagline rising under it. Use it as a launch teaser or a hype intro on the music.
+
 <ComponentPreview name="blink-cut" />
 
 <InstallBlock name="blink-cut" />
+
+## How to build this in Remotion
+
+You don't need a `Series` or `TransitionSeries` of one-word scenes, each with its own layout and `durationInFrames`. Install the component and pass your words:
+
+```bash
+npx shadcn@latest add @remocn/blink-cut
+```
+
+It is one scene. The schedule in `timeline.ts` turns `words` into a chain of hard cuts: each word holds for `framesPerWord` times its `beats` frames, the next one starts where it ends, and the lockup follows the last cut and holds to the end of the composition. Each frame finds the cut on screen and draws its word with its layout and ground; there is no crossfade. While a cut holds, `drift` pushes the word in by 1.5 to 2.5 percent. In the lockup, the `line` fades and rises in from 6 to 18 frames after the cut, while a glow rises under the wordmark over 24 frames.
+
+### The word object
+
+`words` takes plain strings or `BlinkWord` objects, mixed freely:
+
+```ts
+type BlinkWord = {
+  text: string;
+  layout?:
+    | "giant"       // huge, centered
+    | "center"      // medium, centered
+    | "dot"         // tiny, centered
+    | "corner"      // tiny, bottom left
+    | "top-left"    // large, top left
+    | "low-right"   // medium, bottom right
+    | "crop-right"  // oversized, starts at 36% and runs off the right edge
+    | "crop-left"   // oversized, runs off the left edge
+    | "crop-bottom"; // oversized, cut off by the bottom edge
+  ground?: "base" | "invert" | "accent";
+  beats?: number; // whole beats of framesPerWord this word holds, default 1
+};
+```
+
+- `ground`: `"base"` is the theme background with ink text, `"invert"` swaps them (ink fills the frame, the text takes the background color), and `"accent"` is a blue gradient mesh built around `accent` on the dark theme, or text filled with that gradient on the light theme.
+- A field you leave out comes from a fixed cycle by word index: layouts run giant, crop-right, corner, crop-bottom, top-left, center, low-right, crop-left, dot; grounds run base, base, invert, base, accent, base, invert.
+- `beats` is rounded to a whole number, at least 1. `{ text: "Now", beats: 3 }` holds three beats.
+- The types are exported: `import { BlinkCut, type BlinkWord } from "@/components/remocn/blink-cut";`.
+
+## Good to know
+
+- Length: 108 frames of motion at 30 fps (216 at 60 fps) with the default props: 15 words of 6 frames each (90 frames), then the lockup, whose line finishes rising 18 frames later. With your own words it is the sum of every word's `framesPerWord` times `beats`, plus 18. That is the minimum for its `Sequence`; the lockup holds to the end of whatever length you give it. The Usage example below is a 60 fps composition: its 4 words take 24 frames plus 18 for the line, 42 frames at 30 fps, and `durationInFrames={300}` (150 frames at 30 fps, 5 seconds) adds a long hold on the lockup. Numbers handed to Remotion (`durationInFrames`, `Sequence` lengths) are doubled at 60 fps.
+- Frame rate: `framesPerWord` and `beats` stay in 30 fps frames at any composition frame rate. `framesPerWord={6}` is a fifth of a second per word at 30 fps and at 60 fps alike (12 composition frames at 60 fps), so the rhythm keeps its tempo; see [Frame rate](/docs/getting-started/installation#frame-rate). To lock the words to music, set `framesPerWord` to the beat length at 30 fps, such as 15 frames for 120 BPM.
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
+- Font: loads Bricolage Grotesque (400, 500) and Manrope (600, for the remocn wordmark) itself through `@remotion/google-fonts`. Pass `fontFamily` to use your own face for the words, the brand and the line, and load that font in your project.
+- Logo: with `brand="remocn"` and no `logo`, the lockup draws the remocn logo. Pass `logo` with any React node and it sits to the left of the `brand` text: `logo={<Img src={staticFile("logo.svg")} style={{ height: 96 }} />}`. Pass `brand=""` to show the mark alone.
+- Rebranding: `accent` takes the blue slot of the gradient mesh and lockup glow, `ink` and `background` override the theme colors, `fontFamily` and `fontWeight` set the type. The other gradient stops (`BEAM`), the theme colors (`THEMES`) and the size and position of each layout (`layoutSpec`) are constants in the copied file; edit them there.
+- Sizes and positions are fractions of the composition's height and width, so the scene scales with any frame size; the demo is 1280×720.
 
 ## Usage
 
@@ -146,3 +196,28 @@ Words cut in one per beat in changing sizes, positions and backgrounds, then the
     },
   ]}
 />
+
+## Common questions
+
+### How do I make a fast Remotion montage where words blink on a fixed rhythm, then cut to the logo and a tagline?
+
+Install Blink Cut with `npx shadcn@latest add @remocn/blink-cut` and render `<BlinkCut words={["Cut", "Fast", "Loud", "Snap"]} brand="Acme" line="Ship faster." />`. Each word gets `framesPerWord` frames, then the lockup holds to the end of the composition.
+
+### How do I set the layout and background of each word myself?
+
+Pass objects instead of strings: `{ text: "Loud", layout: "crop-bottom", ground: "invert", beats: 2 }`. The layouts and grounds are listed under The word object above; anything you leave out follows the default cycle.
+
+### Does the rhythm change at 60 fps?
+
+No. `framesPerWord` is counted in 30 fps frames, so 6 means a fifth of a second per word at any frame rate. Only the numbers you hand to Remotion, such as `durationInFrames`, double at 60 fps.
+
+### Can the words flash faster and speed up?
+
+Blink Cut keeps a fixed rhythm. For cuts that get shorter and end on a poster with the logo, use [Strobe Words](/docs/typography/strobe-words).
+
+## Related effects
+
+- [Strobe Words](/docs/typography/strobe-words): big verbs flash on changing backgrounds, speed up and land on a poster with the logo.
+- [Full Bleed Type](/docs/typography/full-bleed-type): huge condensed words slam in one at a time.
+- [Split Match](/docs/logo-stings/split-match): split-flap reels lock on each word until the last one becomes the logo.
+- [Bracket Index](/docs/logo-stings/bracket-index): indexed brackets step through words, then close around the product name.

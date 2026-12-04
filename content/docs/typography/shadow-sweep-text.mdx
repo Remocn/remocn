@@ -20,6 +20,7 @@ askedAs:
   - "text appearing through a heavy shadow sweep instead of a fade"
   - "dark shadow wipe reveals a line then another wipe hides it"
   - "dense shadow sweeps headline"
+  - "text emerges from darkness, then sinks back into it"
 ---
 
 In Remotion, Shadow Sweep Text makes a short line appear through a heavy dark shadow rather than a fade: one soft shadow sweep uncovers it while it drifts up, and a matching sweep covers it again. Use it for a moody, dramatic title beat on a dark field.
@@ -28,9 +29,9 @@ In Remotion, Shadow Sweep Text makes a short line appear through a heavy dark sh
 
 <InstallBlock name="shadow-sweep-text" />
 
-## How to make text appear through a heavy shadow sweep in Remotion
+## How to make text emerge from darkness with a shadow sweep in Remotion
 
-A short statement uncovered by one dark shadow sweep and removed by another is one component:
+Text that emerges from darkness as a dense dark shadow sweeps across to uncover it, then sweeps back to cover it again, is one component. You do not need to hand-build a `mask-image: linear-gradient(...)` wipe with `interpolate()`, or a noise field from `@remotion/noise`:
 
 ```bash
 npx shadcn@latest add @remocn/shadow-sweep-text
@@ -43,7 +44,7 @@ npx shadcn@latest add @remocn/shadow-sweep-text
 ## Good to know
 
 - Length: 37 frames of motion at 30 fps (74 at 60 fps) with the default props. The Usage example below is a 60 fps composition, so its `durationInFrames={74}` is the same 37 frames doubled. Add your own hold on top if you need one. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
-- Font: Arial / Helvetica, set inline; change it in the copied file.
+- Font: Arial / Helvetica, set inline; there is no `fontFamily` prop, so change it in the copied file.
 
 ## Usage
 
