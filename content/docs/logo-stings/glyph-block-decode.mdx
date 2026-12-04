@@ -1,6 +1,6 @@
 ---
 title: Glyph Block Decode
-description: "Blocky glyphs flicker and decode into a product name, then its URL decodes and is underlined."
+description: "Logo sting for Remotion: chunky blocks of photos and flat colour fly in over the name, peel away and leave blocky glitch characters that flicker and resolve into your product name, then the website URL decodes too and gets underlined. A studio or product reveal."
 component: glyph-block-decode
 vibe: premium
 length: 102
@@ -16,14 +16,37 @@ askedAs:
   - "blocky characters decode name"
   - "url decoding underline"
   - "I want blocky glyphs flickering into the product name"
+  - "I want chunky glitch letters to resolve into my studio name"
+  - "glitch reveal of brand name and website address"
   - "name reveal with a URL people should remember"
-  - "tech-forward intro with decoded text"
   - "viewer sees the name and web address decode on screen"
+  - "studio reveal ending on an underlined web link"
 ---
+
+To make chunky glyphs flicker and decode into the product name, then have the website URL decode too and get underlined, use Glyph Block Decode. Blocky tiles, some filled with photos, some with flat colour and some with small UI icons, fly in over the letters of the name, then peel away one by one; under each tile the characters flicker through random glitch glyphs in the accent colour and resolve into your name. The URL below does the same, and its last tile stretches into an accent underline. Use it for a studio, agency or product name reveal that ends on a web address.
 
 <ComponentPreview name="glyph-block-decode" />
 
 <InstallBlock name="glyph-block-decode" />
+
+## How to build this in Remotion
+
+You don't need to hand-build a text-scramble or typewriter with `random()` and `interpolate()`, or measure every letter with `@remotion/layout-utils` to place blocks over it. Install the component and pass your name and URL:
+
+```bash
+npx shadcn@latest add @remocn/glyph-block-decode
+```
+
+It measures the name and URL in the loaded font, splits each line into runs of one to three letters (two to four for the URL) and gives each run a tile, sized and placed by `seed`, plus a few small satellite tiles around the name. The schedule in `timeline.ts` (30 fps frames) has the name tiles spring in from just before frame 0 and peel off between frames 18 and 60; the URL tiles fly in from frame 36 and peel off between frames 54 and 78. When a tile leaves, its letters show 3 to 5 frames of random glyphs from a fixed set (letters, digits and `#%&/`) in the accent colour, then settle into the real characters. The last URL tile is a flat accent-coloured block; at frame 84 it stretches over 18 frames into the underline under the whole URL, and the letters under it decode 3 frames later. A slow 4% camera push runs over the whole composition.
+
+## Good to know
+
+- Length: 102 frames of motion at 30 fps (204 at 60 fps) with the default props, ending when the underline finishes at frame 102. The demo composition runs 138 frames at 30 fps to hold on the final card, which is the 276 in the Usage example: that example is a 60 fps composition, so the numbers it hands to Remotion (`durationInFrames`, `Sequence` lengths) are doubled. Give the `Sequence` at least 102 frames at 30 fps (204 at 60 fps) and add your hold on top. The component's own props counted in frames (`delay`) stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate`, `timeline`. `gsh` is the animated gradient ground, drawn with WebGL2 on a canvas behind the text for the whole scene; pass `background` with a CSS colour for a solid fill or `"transparent"` to drop it. The shadcn CLI copies the source into your project.
+- Font: loads Geist (300 and 400) itself through `@remotion/google-fonts`. `fontFamily` sets the face for the name and URL and `fontWeight` the weight of the name; the URL is always weight 300. Load your font in your project; the component waits for it before measuring.
+- `images` is optional in the type, but pass it. Left out, or passed as an empty array, it falls back to the default photos, which are paths into the Remocn repo's `public/` folder that your project does not have. Paths without `http`, `data:` or `/` go through `staticFile()`, so `images={["photo-1.jpg", "photo-2.jpg"]}` reads from your `public/`.
+- Flat colour only: there is no prop for that. Each tile over the letters is picked at random as photo (about 58%), flat colour (about 24%) or UI icon chip (about 18%), and the smaller tiles around them mix the same three kinds, so photos always appear. For colour-only blocks, edit the `kind` pick in the copied file; `blockColors` sets the colours those flat tiles use (by default the accent plus the theme colours).
+- `accent` colours the flickering glyphs, the underline and the first default block colour. `seed` reshuffles the tile layout, `underline={false}` keeps the last URL tile peeling off like the others.
 
 ## Usage
 
@@ -74,7 +97,7 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
       name: "images",
       type: "string[]",
       default: "DEFAULT_IMAGES",
-      description: "Photos shown inside the blocks; URLs or staticFile paths.",
+      description: "Photos shown inside the blocks; URLs or staticFile paths. An empty list falls back to the defaults.",
     },
     {
       name: "blockColors",
@@ -84,7 +107,7 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     {
       name: "accent",
       type: "string",
-      description: "Accent colour for the mark and highlights; any CSS colour.",
+      description: "Colour of the flickering glyphs and the underline, and the first default block colour; any CSS colour.",
     },
     {
       name: "ink",
@@ -156,3 +179,28 @@ The ground is a live gradients.sh shader (`GshGround`), installed with the compo
     },
   ]}
 />
+
+## Common questions
+
+### For a studio reveal, how do I make chunky glyphs flicker and decode into the product name, then the website URL decodes and gets underlined?
+
+Install Glyph Block Decode with `npx shadcn@latest add @remocn/glyph-block-decode` and render `<GlyphBlockDecode name="Acme Studio" url="acme.studio" images={[...]} />`. Budget at least 102 frames at 30 fps (204 at 60 fps).
+
+### Can I use flat colour blocks only, without photos?
+
+Not with props: leaving out `images` falls back to the default photos. Pass your own `images`, or change the tile `kind` pick in the copied file so every tile is flat colour, and set the colours with `blockColors`.
+
+### How long is the animation?
+
+The motion ends at 102 frames at 30 fps (204 at 60 fps) when the underline finishes. The demo runs 138 frames at 30 fps (276 at 60 fps), which includes a hold on the final name and URL.
+
+### Can I turn off the underline?
+
+Yes, `underline={false}`. The last URL tile then peels off like the others.
+
+## Related effects
+
+- [Matrix Decode](/docs/typography/matrix-decode): a random scramble resolves left to right into the text.
+- [RGB Glitch Text](/docs/typography/rgb-glitch-text): three colour-offset copies of the text jitter in a chromatic glitch.
+- [Spell Out](/docs/logo-stings/spell-out): letters drop in one at a time and close into the word with a line beneath.
+- [Glyph Matrix](/docs/logo-stings/glyph-matrix): a dot matrix counts down and forms the mark as the name types in.

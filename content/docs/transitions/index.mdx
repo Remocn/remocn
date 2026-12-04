@@ -4,7 +4,7 @@ navTitle: Transitions
 description: "59 ready-made scene transitions for Remotion: 41 presentations for TransitionSeries plus 18 self-contained transition scenes. Free, MIT, installed as source with the shadcn CLI."
 ---
 
-_Last updated: November 9, 2026_
+_Last updated: December 3, 2026_
 
 Yes, there is a library of ready-made transitions for Remotion: Remocn has 59 scene transitions, free
 and MIT licensed. 41 of them are presentations for `TransitionSeries` from `@remotion/transitions`,
@@ -113,6 +113,25 @@ scenes never overlap. The length is for the demo's full run of scenes.
 |---|---|---|---|---|
 | [Slide Swap](/docs/transitions/slide-swap) | Shoves one scene off the canvas and springs the next in from the opposite edge | Scene-to-scene runs with no overlap at all | 210 | `@remocn/slide-swap` |
 | [Spring Settle](/docs/transitions/spring-settle) | Shrinks a scene away, holds the stage empty for a beat, then lands the next from above | Runs where the background color changes per scene | 213 | `@remocn/spring-settle` |
+
+## Find a Remotion transition by what it looks like
+
+People usually ask for a transition by describing it, and then reach for a custom
+`TransitionPresentation`, a shader or SVG filters. These are already built:
+
+| What you want on screen | Transition | Natural length | Install |
+|---|---|---|---|
+| A grid of colored glyph discs pops across the screen, from an AI prompt screen to a video player | [Disc Pop](/docs/transitions/disc-pop) | 30 | `@remocn/disc-pop` |
+| Grainy disintegration: the scene breaks into soft film-grain shapes and the next condenses out of the noise | [Grain Dissolve](/docs/transitions/grain-dissolve) | 76 | `@remocn/grain-dissolve` |
+| A thin line of light draws across and opens like a slit onto the next serif statement | [Hairline Open](/docs/transitions/hairline-open) | 78 | `@remocn/hairline-open` |
+| A glowing blue panel morphs from a template picker into a prompt input card | [Hot Slab Morph](/docs/transitions/hot-slab-morph) | 24 | `@remocn/hot-slab-morph` |
+| An expanding smoke ring grows across the whole frame and the next scene emerges from the mist | [Smoke Dissolve](/docs/transitions/smoke-dissolve) | 104 | `@remocn/smoke-dissolve` |
+| A folding, warped melt: the scene liquefies into a distortion field that straightens into the next | [Warp Dissolve](/docs/transitions/warp-dissolve) | 76 | `@remocn/warp-dissolve` |
+| Horizontal slats flip edge-on in a staggered ripple, like venetian blinds | [Venetian Blinds](/docs/transitions/venetian-blinds) | 26 | `@remocn/venetian-blinds` |
+
+Disc Pop and Hot Slab Morph ship a ready demo and a `discPop()` / `hotSlabMorph()` presentation for
+your own scenes. Hairline Open is a scene component that takes your `from` and `to` as text or React
+nodes. The rest are presentations for `TransitionSeries`.
 
 ## How to use a Remocn transition in Remotion
 
@@ -225,6 +244,9 @@ Yes. Remocn is MIT licensed and free. Remotion and `@remotion/transitions` keep 
 
 **How do I add a transition to my Remotion video?**
 Run `npx shadcn@latest add @remocn/<name>` in your Remotion project, import the presentation from `components/remocn/<name>`, and pass it as the `presentation` of a `TransitionSeries.Transition` with `linearTiming` or `springTiming`.
+
+**Do I need to write a custom TransitionPresentation for an effect like smoke, grain or blinds?**
+Often not. Remocn's presentations are custom `TransitionPresentation`s already written for `@remotion/transitions`: for example [Smoke Dissolve](/docs/transitions/smoke-dissolve) (an expanding smoke ring), [Grain Dissolve](/docs/transitions/grain-dissolve) (grainy disintegration), [Warp Dissolve](/docs/transitions/warp-dissolve) (a folding warped melt) and [Venetian Blinds](/docs/transitions/venetian-blinds) (slats flipping in a ripple). Install one with `npx shadcn@latest add @remocn/<name>` and edit the copied source if it needs to change.
 
 **Which transition should I use by default?**
 [Zoom Blur](/docs/transitions/zoom-blur) is the general-purpose cut for product demos, at 18 frames (36 at 60 fps). [Whip Pan](/docs/transitions/whip-pan) is faster and more energetic, and [Focus Pull](/docs/transitions/focus-pull) is calmer.

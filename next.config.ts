@@ -56,7 +56,8 @@ const DOCS_FOLDER_REDIRECTS: Record<string, string> = {
       return [
         [`/docs/${tier}`, intro],
         [`/docs/${tier}/getting-started`, intro],
-        [`/docs/${tier}/components`, intro],
+        // Captions has its own overview page at /docs/captions/components.
+        ...(tier === "captions" ? [] : [[`/docs/${tier}/components`, intro]]),
       ];
     }),
   ),

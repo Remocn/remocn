@@ -170,3 +170,23 @@ export const RemotionRoot = () => (
     },
   ]}
 />
+
+## Common questions
+
+### How do I animate a stock counter draining to zero, then a SOLD OUT band slamming across, in Remotion?
+
+Install Sold Out with `npx shadcn@latest add @remocn/sold-out` and render `<SoldOut stock={64} unit="LEFT" stamp="SOLD OUT" />`. The counter races down to ten, ticks down to zero in red with a LOW STOCK flash, then a tilted chrome SOLD OUT band slams across the screen. No `@remotion/motion-blur` or hand-written `interpolate()` curves are needed.
+
+### Can I hide the LOW STOCK tag or recolor the chrome band?
+
+Not with a prop. The tag is the `warning` text and the band uses a fixed chrome gradient; `accent` does not change it. Remove the tag or edit the gradient in the copied file.
+
+### Can I change the angle of the band or the stamp text?
+
+Yes. `angle` sets the tilt in degrees (-11 by default) and `stamp` the text on the band, for example `stamp="GONE"`.
+
+## Related effects
+
+- [Drop Timer](/docs/typography/drop-timer): a countdown to a live time.
+- [Number Wheel](/docs/typography/number-wheel): a number that eases to a target.
+- [Rolling Number](/docs/typography/rolling-number): a number that climbs up as a positive stat.

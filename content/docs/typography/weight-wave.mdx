@@ -182,6 +182,10 @@ A line of text swells in font weight as a wave sweeps across it twice, then each
 
 Install Weight Wave with `npx shadcn@latest add @remocn/weight-wave`, pass `text` and the word to emphasize as `highlight` (by default the last word). `from`, `peak` and `settle` set the weight range, `waves` and `waveLength` the ripple.
 
+### Do I have to load a variable font with `loadFont` myself?
+
+Not for the default: the component loads Geist with `loadVariableFont` from `@remotion/google-fonts/Geist`, so the weight moves through every value instead of jumping between static weights. A custom `fontFamily` must also be a variable font with a weight axis, loaded in your project.
+
 ### Can the peak be bolder than 500?
 
 Not through props: weights are clamped to 100–500. Raise `WGHT_MAX` in the copied file and load a font that has the heavier weights.

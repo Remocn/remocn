@@ -19,11 +19,33 @@ askedAs:
   - "short data or infrastructure brand sting starting from a dot matrix"
   - "logo emerging from a rippling dot pattern with name beside it"
   - "radial dot wave reveal"
+  - "field of dots ripples outward and lights up the logo"
+  - "dots across the screen ripple and the mark glows, name beside it"
 ---
+
+To make a field of dots ripple outward across the screen and light up your mark, with the name showing next to it afterward, use Ripple Mark. It is a Remotion logo sting: a pulse at the center sends a ripple through a full-frame dot grid, the dots inside the mark swell and light up in the accent color, then the mark pans aside and the name's letters slide in.
 
 <ComponentPreview name="ripple-mark" />
 
 <InstallBlock name="ripple-mark" />
+
+## How to build this in Remotion
+
+You don't need `@remotion/noise` for the dot field, `evolvePath()` from `@remotion/paths` or a text mask. Install the component and pass your name, and your mark as SVG path data:
+
+```bash
+npx shadcn@latest add @remocn/ripple-mark
+```
+
+The component tests each dot of the grid against the path you pass, so any closed mark lights up the same way the R does.
+
+## Good to know
+
+- Length: 82 frames of motion at 30 fps with the default name (164 at 60 fps): the ripple runs from frame 7 to 47 and the last letter lands at 82. A slight camera zoom-out keeps easing until frame 116. The Usage example hands Remotion 280 at 60 fps (140 at 30 fps), which includes a hold. See [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` and `@remotion/paths` from npm, plus the remocn helpers `glide`, `frame-rate` and `timeline`. Manrope is loaded by the component.
+- Custom mark: the default is the Remocn R. Pass your own as `logo` (one SVG path string or several); the component fits it. With the default R and `name="remocn"` the R stands in for the first letter, so only "emocn" follows it. With a custom `logo` the full `name` is set beside the mark.
+- Density: `density` sets the rows of dots across the frame height (80 by default); fewer rows read as a coarser grid.
+- Phase timing: besides `speed`, the `timing` prop moves or stretches each phase by the ids `camera`, `ripple`, `pan` and `letter:<i>`, in 30 fps frames.
 
 ## Usage
 
@@ -53,6 +75,18 @@ export const RemotionRoot = () => (
 ```
 
 A field of dots ripples outward from the centre and the dots inside the R mark light up in the accent colour, then the camera pans and the name letters appear beside the mark. Pass `name` (Remocn is set as the real logo) or your own `logo` path. Ships light and dark.
+
+## Timing
+
+In 30 fps frames, at `speed={1}` with the default name:
+
+| Frames | Motion |
+| --- | --- |
+| 0–13 | The center dots pulse |
+| 7–47 | The ripple runs out through the dot field; dots inside the mark swell and light up |
+| 46–76 | The mark pans aside |
+| 56–82 | The name's letters slide in, `stagger` (2.5) frames apart |
+| 0–116 | The camera eases out slightly |
 
 <PropsTable title="Props"
   rows={[
@@ -130,6 +164,11 @@ A field of dots ripples outward from the centre and the dots inside the R mark l
       type: "number",
       default: "1",
       description: "Playback multiplier for the whole timeline; 1 is normal speed.",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"camera\" | \"ripple\" | \"pan\" | `letter:${number}`>",
+      description: "Per-phase overrides: { start, length, stretch } by element id, in 30 fps frames.",
     },
   ]}
 />

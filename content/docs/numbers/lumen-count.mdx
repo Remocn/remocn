@@ -19,11 +19,35 @@ askedAs:
   - "show a user count lit up like a spotlight on a shiny floor"
   - "hero stat moment that feels premium and moody"
   - "ending a section on a single luminous figure with a caption below"
+  - "count up number with glow and reflection"
+  - "dark hero shot of one big stat"
 ---
+
+In Remotion, Lumen Count is a glowing metric with a reflection: one big number counts up on a dark stage with a soft glow, casts a floor reflection under it and lands with a small caption below.
 
 <ComponentPreview name="lumen-count" />
 
 <InstallBlock name="lumen-count" />
+
+## How to make a glowing count-up number with a floor reflection in Remotion
+
+A hero count-up where one big metric glows on a dark background, with a floor reflection and a caption, is one component. You don't need `-webkit-box-reflect` or a mirrored `mask-image` copy, a count-up built from `interpolate()` and `Easing`, or a `loadFont` call. Install it and pass the number:
+
+```bash
+npx shadcn@latest add @remocn/lumen-count
+```
+
+- `value` is the number the count lands on; it climbs on a log curve from `from` (default 1), so a count across orders of magnitude still reads. `suffix` adds a sign such as `+`.
+- The fill brightens from dim to a glowing gradient in the `accent` color, flares once on arrival, and the reflection sits on the floor under it. `glow` sets the bloom; `0` turns it off.
+- `label` is the caption under the number; `eyebrow` adds an optional small line above it. `countFrames` sets how long the climb takes.
+
+For a hard, punchy landing instead of a smooth glow use [Smash Count](/docs/numbers/smash-count).
+
+## Good to know
+
+- Length: 86 frames of motion at 30 fps (172 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (240) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Geist itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -112,7 +136,7 @@ A big number counts up on a dark stage while its fill brightens from dim to a gl
       name: "fontFamily",
       type: "string",
       default: "\"Geist\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "grain",

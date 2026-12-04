@@ -18,6 +18,8 @@ askedAs:
   - "everyday short-form captions with the full phrase shown"
   - "talking head video needing lively highlighted words"
   - "viewer follows the voice as each word springs up in colour"
+  - "remotion createTikTokStyleCaptions word highlight spring"
+  - "react video subtitles where the current word grows and recolours"
 ---
 
 <ComponentPreview name="caption-active-pop" />
@@ -125,3 +127,9 @@ export const MyScene = () => (
     },
   ]}
 />
+
+## Good to know
+
+- The pop and release springs are constants in the copied file (`POP_SPRING`, `RELEASE_SPRING`), not props. `popScale` sets how big the word grows.
+- The font is inherited. Set it on a wrapper with `loadFont` from `@remotion/google-fonts`, or pass a font class through `className`.
+- Installs `remotion` and `@remotion/captions` from npm and small Remocn helpers such as `caption-core` through the shadcn CLI. Pages are grouped with `createTikTokStyleCaptions()` from `@remotion/captions`.

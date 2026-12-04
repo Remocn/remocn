@@ -144,3 +144,23 @@ Each line slides apart like a pair of doors and the next line is revealed in the
     },
   ]}
 />
+
+## Common questions
+
+### How do I build a three-line pitch where panels slide apart like doors in Remotion?
+
+Install Slide Doors with `npx shadcn@latest add @remocn/slide-doors` and pass `lines`, for example `["Scenes that move.", "Code you own.", "Arriving in your repo."]`. Each line splits into two halves that slide apart like doors, the next line pushes through the gap and out the previous one, and no `TransitionSeries` or `Series` is needed.
+
+### Can I color one word in the accent?
+
+Yes, on the last line: set `highlight` to the word (`highlight="repo."`) and `accent` to the color. Highlighting a word on an earlier line is not a prop; edit the copied file for that.
+
+### Can I set a different duration for each line?
+
+No. `hold` is shared by all lines, and the door timings are fixed in the copied `timeline.ts`. `speed` scales the whole sequence, and the `timing` prop moves, trims or stretches the elements of the schedule one by one.
+
+## Related effects
+
+- [Scan Reveal](/docs/typography/scan-reveal): a single line revealed by a scan line.
+- [Rewrite Bars](/docs/typography/rewrite-bars): lines rewritten in place.
+- [Wake Wipe](/docs/typography/wake-wipe): pitch lines wiped by a trailing sweep.

@@ -1,6 +1,6 @@
 ---
 title: Hot Slab Morph
-description: "A glowing blue slab morphs from a template panel into a prompt input card"
+description: "A glowing blue panel morphs from a template picker into a prompt input card: a TransitionSeries presentation that morphs one rectangle into another between your own scenes"
 component: hot-slab-morph
 vibe: tech
 length: 24
@@ -19,11 +19,59 @@ askedAs:
   - "go from choosing a template to describing your own video"
   - "one UI panel transforming into another in a launch demo"
   - "a luminous slab reshapes and becomes the prompt input card"
+  - "glowing panel morph between two UI layouts"
+  - "shared element morph from one card to another"
 ---
+
+In Remotion, Hot Slab Morph is a glowing panel morph: a hot blue slab lights up over a panel in the outgoing scene, reshapes through a haze into the position of a panel in the next scene, and cools into it. It ships as `HotSlabMorphDemo`, a template picker that becomes a prompt input card, and as `hotSlabMorph()`, a `TransitionSeries` presentation you can put between your own two scenes.
 
 <ComponentPreview name="hot-slab-morph" />
 
 <InstallBlock name="hot-slab-morph" />
+
+## How to morph a glowing panel from one scene into the next in Remotion
+
+You don't need a shared-element system, `@remotion/paths` or Framer Motion. Install the component:
+
+```bash
+npx shadcn@latest add @remocn/hot-slab-morph
+```
+
+To morph between panels in your own scenes, pass `hotSlabMorph()` to a `TransitionSeries.Transition` and tell it where the panel is in each scene. `from` and `to` are `[left, top, width, height]` as fractions of the frame:
+
+```tsx
+import { TransitionSeries, linearTiming } from "@remotion/transitions";
+import { hotSlabMorph } from "@/components/remocn/hot-slab-morph";
+
+// 60 fps composition: 24 frames of motion at 30 fps = 48 here.
+export const TemplateToPrompt = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={132}>
+      <MyTemplatePicker />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 48 })}
+      presentation={hotSlabMorph({
+        from: [0.32, 0.4, 0.36, 0.42], // the template panel in scene A
+        to: [0.25, 0.44, 0.5, 0.2], // the prompt card in scene B
+      })}
+    />
+    <TransitionSeries.Sequence durationInFrames={168}>
+      <MyPromptCard />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+- The slab is blue by default: `hot` `#2f62ff`, `core` `#8fb0ff`, `deep` `#1235d6`. Pass your own to recolor it.
+- Other options: `fromRadius` and `toRadius` (corner radius as a share of the frame), `haze` (the haze band rectangle, or `null` to drop it) and `hazeStrength`, `flood` and `floodBlend` (the light wash over the frame), `seed`.
+- In `HotSlabMorphDemo`, `accent` colors the UI of the demo scenes, not the slab. To recolor the slab there, pass `transition={{ hot, core, deep }}`.
+
+## Good to know
+
+- Length: 24 frames of motion at 30 fps (48 at 60 fps), the value for `linearTiming`. The `HotSlabMorphDemo` example below is a 60 fps composition of both demo scenes, so its `durationInFrames` (252) covers 66 + 84 − 24 frames at 30 fps, doubled. see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/transitions`, `@remotion/google-fonts` from npm, plus the remocn helpers `gsh`, `glide`, `frame-rate`. `gsh` is the gradients.sh shader ground of the demo scenes.
+- Font: the demo loads Hanken Grotesk through `@remotion/google-fonts`. Pass `fontFamily` to use your own face.
 
 ## Usage
 
