@@ -9,7 +9,7 @@ const entries=[['typography','character-blur-cycle'],['motion-graphics','soft-bl
 for(const [category,slug] of entries){
  await page.goto(`http://localhost:3000/docs/${category}/${slug}`,{waitUntil:'networkidle',timeout:120000});
  const seek=page.getByRole('slider',{name:`Seek ${slug.replaceAll('-',' ')} preview`});
- await seek.waitFor();await seek.press('Space');await seek.press('Home');await seek.press('ArrowRight',{modifiers:['Shift']});
+ await seek.waitFor();await seek.press('Space');await seek.press('Home');await seek.press('Shift+ArrowRight');
  assert.equal(await page.locator('[data-docs-player] img').count(),0);
  assert.equal(await page.locator('[data-docs-player]').count(),1);
  await page.screenshot({path:`out/personal-library/${slug}-platform.png`,fullPage:true});

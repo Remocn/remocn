@@ -1,0 +1,33 @@
+---
+title: Paired Focus Push
+description: "前后幕内容沿缩小方向交接，默认从 200% 缩小至 100%。"
+component: paired-focus-push
+vibe: premium
+length: 12
+useWhen:
+  - "Two opaque product scenes need a reusable paired handoff."
+avoidWhen:
+  - "Keep the content still without a scene boundary."
+askedAs:
+  - "push scene handoff"
+  - "I want to connect two product screens"
+  - "replace the previous shot with a new shot"
+  - "a reusable pair of entrance and exit motions"
+  - "choose the boundary animation between scenes"
+---
+
+<ComponentPreview name="paired-focus-push" />
+
+## 完整交接过程
+
+前后幕内容沿缩小方向交接，默认从 200% 缩小至 100%。 转场同时接收前后两幕；内容动画保留在各自组件内部。
+
+默认 12f：前后幕缩放均为 200% → 100%；前幕逐渐模糊，后幕由模糊变清晰。开场默认放大 200%，结束恢复 100%。
+
+## 使用建议
+
+时间统一使用 30fps 基准帧。两幕重叠播放同一段转场，不是先出场再额外入场。组合时关闭内容组件自带的相同模糊、缩放和位移动画，避免叠加。当前演示使用冻结在稳定帧的组件内容。两幕应包含自己的不透明背景；主体中心可通过 Anchor X/Y 调整。
+
+适合 UI、文字与品牌场景交接。先从 9–18f 调整，不必为每个内容组件重写一次。
+
+<InstallBlock name="paired-focus-push" />

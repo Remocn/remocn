@@ -16,6 +16,31 @@ export type PersonalComponent = {
 // Only finished, explicitly published work belongs in the public collection.
 export const PERSONAL_COMPONENTS: PersonalComponent[] = [
   {
+    name: "paired-rotate-zoom",
+    title: "Paired Rotate Zoom",
+    description:
+      "旋转缩放：前后两幕沿同一方向旋转交接，可调整角度、缩放与模糊。",
+    category: "Transitions",
+    href: "/docs/transitions/paired-rotate-zoom",
+    published: true,
+  },
+  {
+    name: "paired-focus-pull",
+    title: "Paired Focus Pull",
+    description: "Focus Pull：内容从 100% 放大至 200%，同时柔焦交接。",
+    category: "Transitions",
+    href: "/docs/transitions/paired-focus-pull",
+    published: true,
+  },
+  {
+    name: "paired-focus-push",
+    title: "Paired Focus Push",
+    description: "Focus Push：内容从 200% 缩小至 100%，同时柔焦交接。",
+    category: "Transitions",
+    href: "/docs/transitions/paired-focus-push",
+    published: true,
+  },
+  {
     name: "character-blur-cycle",
     title: "Character Blur Cycle",
     description: "文字逐字显现、完整停留，再按固定随机顺序消失。",

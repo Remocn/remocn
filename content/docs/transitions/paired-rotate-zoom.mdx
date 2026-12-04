@@ -1,0 +1,33 @@
+---
+title: Paired Rotate Zoom
+description: "前后两幕沿同一方向旋转交接，可调整角度、缩放与模糊。"
+component: paired-rotate-zoom
+vibe: premium
+length: 18
+useWhen:
+  - "Two opaque product scenes need a reusable paired handoff."
+avoidWhen:
+  - "Keep the content still without a scene boundary."
+askedAs:
+  - "rotate scene handoff"
+  - "I want to connect two product screens"
+  - "replace the previous shot with a new shot"
+  - "a reusable pair of entrance and exit motions"
+  - "choose the boundary animation between scenes"
+---
+
+<ComponentPreview name="paired-rotate-zoom" />
+
+## 完整交接过程
+
+前后两幕沿同一方向旋转交接，可调整角度、缩放与模糊。 转场同时接收前后两幕；内容动画保留在各自组件内部。
+
+默认 18f、24°：前幕 0 → +24°；后幕 −24° → 0°，同时缩放与柔焦。负角度反转旋转方向。
+
+## 使用建议
+
+时间统一使用 30fps 基准帧。两幕重叠播放同一段转场，不是先出场再额外入场。组合时关闭内容组件自带的相同模糊、缩放和位移动画，避免叠加。当前演示使用冻结在稳定帧的组件内容。两幕应包含自己的不透明背景；主体中心可通过 Anchor X/Y 调整。
+
+适合章节切换和活跃节奏；建议先用 8–24°，整屏 90–180° 旋转需要更充足时间。
+
+<InstallBlock name="paired-rotate-zoom" />

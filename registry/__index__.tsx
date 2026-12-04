@@ -12,6 +12,9 @@ export interface RegistryEntry {
 }
 
 const registry: Record<string, RegistryEntry> = {
+  "paired-rotate-zoom": {load:()=>import("@/registry/remocn/paired-rotate-zoom/preview").then(m=>({default:m.PairedRotateZoomDemo})),loadConfig:()=>import("@/registry/remocn/paired-rotate-zoom/config").then(m=>m.config)},
+  "paired-focus-pull": {load:()=>import("@/registry/remocn/paired-focus-pull/preview").then(m=>({default:m.PairedFocusPullDemo})),loadConfig:()=>import("@/registry/remocn/paired-focus-pull/config").then(m=>m.config)},
+  "paired-focus-push": {load:()=>import("@/registry/remocn/paired-focus-push/preview").then(m=>({default:m.PairedFocusPushDemo})),loadConfig:()=>import("@/registry/remocn/paired-focus-push/config").then(m=>m.config)},
   "white-zoom-dissolve": {load:()=>import("@/registry/remocn/white-zoom-dissolve/preview").then(m=>({default:m.WhiteZoomDissolveDemo})),loadConfig:()=>import("@/registry/remocn/white-zoom-dissolve/config").then(m=>m.config)},
   "soft-focus-dissolve": {load:()=>import("@/registry/remocn/soft-focus-dissolve/preview").then(m=>({default:m.SoftFocusDissolveDemo})),loadConfig:()=>import("@/registry/remocn/soft-focus-dissolve/config").then(m=>m.config)},
   "character-blur-cycle": {load: () => import("@/registry/remocn/character-blur-cycle").then(m => ({default:m.CharacterBlurCycle})),loadConfig: () => import("@/registry/remocn/character-blur-cycle/config").then(m=>m.config)},

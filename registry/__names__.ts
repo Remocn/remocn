@@ -3,6 +3,9 @@
 // `bun run previews:build`) from the keys of registry/__index__.tsx.
 
 export const previewNames = [
+  "paired-rotate-zoom",
+  "paired-focus-pull",
+  "paired-focus-push",
   "white-zoom-dissolve",
   "soft-focus-dissolve",
   "character-blur-cycle",

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "paired-rotate-zoom",
+  "title": "Paired Rotate Zoom",
+  "description": "前后两幕沿同一方向旋转交接，可调整角度、缩放与模糊。",
+  "dependencies": ["remotion", "@remotion/transitions"],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/remocn/paired-rotate-zoom/index.tsx",
+      "content": "\"use client\";\nimport type {\n  TransitionPresentation,\n  TransitionPresentationComponentProps,\n} from \"@remotion/transitions\";\nimport { AbsoluteFill } from \"remotion\";\nexport type Props = {\n  blur?: number;\n  zoom?: number;\n  angle?: number;\n  direction?: \"left\" | \"right\" | \"up\" | \"down\";\n  anchorX?: number;\n  anchorY?: number;\n};\nexport function transitionState(\n  progress: number,\n  entering: boolean,\n  props: Props = {},\n) {\n  const p = Math.max(0, Math.min(1, progress));\n  const q = p * p * (3 - 2 * p);\n  const { blur = 16, zoom = 1.12, angle = 24, direction = \"left\" } = props;\n  const remaining = entering ? 1 - q : q;\n  let scale = 1,\n    rotation = 0,\n    x = 0,\n    y = 0,\n    defocus = 0;\n  let opacity = entering ? q : 1;\n  scale = 1 + (zoom - 1) * remaining;\n  defocus = remaining * blur;\n  rotation = (entering ? -1 : 1) * remaining * angle;\n  return {\n    opacity,\n    scale,\n    rotation: rotation || 0,\n    x: x || 0,\n    y: y || 0,\n    blur: defocus,\n  };\n}\nfunction Presentation({\n  children,\n  presentationProgress,\n  presentationDirection,\n  passedProps,\n}: TransitionPresentationComponentProps<Props>) {\n  const s = transitionState(\n    presentationProgress,\n    presentationDirection === \"entering\",\n    passedProps,\n  );\n  return (\n    <AbsoluteFill style={{ overflow: \"hidden\" }}>\n      <AbsoluteFill\n        style={{\n          opacity: s.opacity,\n          filter: `blur(${s.blur}px)`,\n          transform: `translate(${s.x}%, ${s.y}%) scale(${s.scale}) rotate(${s.rotation}deg)`,\n          transformOrigin: `${passedProps.anchorX ?? 50}% ${passedProps.anchorY ?? 50}%`,\n        }}\n      >\n        {children}\n      </AbsoluteFill>\n    </AbsoluteFill>\n  );\n}\nexport function pairedRotateZoom(\n  props: Props = {},\n): TransitionPresentation<Props> {\n  return { component: Presentation, props };\n}\n",
+      "type": "registry:component",
+      "target": "components/remocn/paired-rotate-zoom/index.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

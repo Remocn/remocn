@@ -68,7 +68,10 @@
     "---Morphs---",
     "hot-slab-morph",
     "soft-focus-dissolve",
-    "white-zoom-dissolve"
+    "white-zoom-dissolve",
+    "paired-focus-push",
+    "paired-focus-pull",
+    "paired-rotate-zoom"
   ],
   "icon": "TransitionRightIcon"
 }

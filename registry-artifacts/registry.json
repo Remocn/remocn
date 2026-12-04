@@ -17682,6 +17682,51 @@
       "type": "registry:component"
     },
     {
+      "name": "paired-focus-push",
+      "title": "Paired Focus Push",
+      "description": "前一幕放大并模糊，后一幕从放大状态缩回清晰。",
+      "dependencies": ["remotion", "@remotion/transitions"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/paired-focus-push/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/paired-focus-push/index.tsx"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "paired-focus-pull",
+      "title": "Paired Focus Pull",
+      "description": "前一幕缩小并模糊，后一幕从较小状态放大清晰。",
+      "dependencies": ["remotion", "@remotion/transitions"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/paired-focus-pull/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/paired-focus-pull/index.tsx"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "paired-rotate-zoom",
+      "title": "Paired Rotate Zoom",
+      "description": "前后两幕沿同一方向旋转交接，可调整角度、缩放与模糊。",
+      "dependencies": ["remotion", "@remotion/transitions"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/remocn/paired-rotate-zoom/index.tsx",
+          "type": "registry:component",
+          "target": "components/remocn/paired-rotate-zoom/index.tsx"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
       "name": "remocn-ui",
       "title": "remocn UI Core",
       "description": "Shared timeline-fold hook, theme context, and color math for remocn UI primitives.",

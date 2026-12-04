@@ -1,7 +1,7 @@
 ---
-title: "Remotion Transitions Library: 61 ready-made scene transitions (free, MIT)"
+title: "Remotion Transitions Library: 64 ready-made scene transitions (free, MIT)"
 navTitle: Transitions
-description: "61 ready-made scene transitions for Remotion: 41 presentations for TransitionSeries plus 18 self-contained transition scenes. Free, MIT, installed as source with the shadcn CLI."
+description: "64 ready-made scene transitions for Remotion: 41 presentations for TransitionSeries plus 18 self-contained transition scenes. Free, MIT, installed as source with the shadcn CLI."
 ---
 
 _Last updated: November 9, 2026_
@@ -166,7 +166,7 @@ presentations run on Remotion's own `TransitionSeries`.
 | **[`@remotion/transitions`](https://www.remotion.dev/docs/transitions)** (official) | `TransitionSeries`, `linearTiming` and `springTiming`, and the built-in presentations. Version 4.0.530 ships `fade`, `slide`, `wipe`, `flip`, `clockWipe`, `iris`, `none` and WebGL ones such as `dissolve`, `crosswarp`, `filmBurn`, `ripple` and `zoomBlur`. Install with `npx remotion add @remotion/transitions` | [Remotion License](https://www.remotion.dev/docs/license) | A clean, standard cut is enough. You need this package for any presentation, Remocn's included |
 | **[`@remotion/light-leaks`](https://www.remotion.dev/docs/light-leaks)** (official) | A WebGL light-leak effect from Remotion, which you place over a cut with `TransitionSeries.Overlay` | Remotion License | You want a light-leak overlay on top of a cut rather than a transition between scenes |
 | **Custom presentations and shaders** | Write your own [custom presentation](https://www.remotion.dev/docs/transitions/presentations/custom) in React and CSS, or a WebGL2 shader through [`makeHtmlInCanvasPresentation()`](https://www.remotion.dev/docs/transitions/make-html-in-canvas-presentation), for example a port of a GLSL transition in the gl-transitions style | Yours | You need one specific effect nobody has built, and you have time to write and tune it |
-| **Remocn** (this page) | 61 ready-made transitions: 41 presentations for `TransitionSeries`, 16 transition scenes and 2 sequencers, installed with `npx shadcn@latest add @remocn/<name>` | MIT | You want a wider choice of styled cuts for a product, launch or social video, as source you can edit |
+| **Remocn** (this page) | 64 ready-made transitions: 41 presentations for `TransitionSeries`, 16 transition scenes and 2 sequencers, installed with `npx shadcn@latest add @remocn/<name>` | MIT | You want a wider choice of styled cuts for a product, launch or social video, as source you can edit |
 
 What Remocn adds on top of `@remotion/transitions`:
 
@@ -215,7 +215,7 @@ Agents can pick and install transitions without reading this page:
 <Faq>
 
 **Is there a library of ready-made transitions for Remotion?**
-Yes. Remocn has 61 ready-made scene transitions for Remotion, free and MIT licensed. 41 are presentations for `TransitionSeries` and 18 are self-contained components. Install one with `npx shadcn@latest add @remocn/<name>`. Remotion's own `@remotion/transitions` package also ships a smaller built-in set, such as `fade`, `slide` and `wipe`.
+Yes. Remocn has 64 ready-made scene transitions for Remotion, free and MIT licensed. 41 are presentations for `TransitionSeries` and 18 are self-contained components. Install one with `npx shadcn@latest add @remocn/<name>`. Remotion's own `@remotion/transitions` package also ships a smaller built-in set, such as `fade`, `slide` and `wipe`.
 
 **Is Remocn the same as @remotion/transitions?**
 No. `@remotion/transitions` is Remotion's official package: it provides `TransitionSeries`, the timings and the built-in presentations. Remocn is an independent registry whose presentations plug into that same `TransitionSeries`, so you use both together.
@@ -421,3 +421,11 @@ Not presentations. Each of these takes the whole list of scenes and runs the tim
 | [Soft Focus Dissolve](/docs/transitions/soft-focus-dissolve) | 9f |
 
 | [White Zoom Dissolve](/docs/transitions/white-zoom-dissolve) | 15f |
+
+## Personal paired handoffs
+
+| Name | Natural length | Install |
+|---|---|---|
+| [Paired Focus Push](/docs/transitions/paired-focus-push) | 12 | `@remocn/paired-focus-push` |
+| [Paired Focus Pull](/docs/transitions/paired-focus-pull) | 12 | `@remocn/paired-focus-pull` |
+| [Paired Rotate Zoom](/docs/transitions/paired-rotate-zoom) | 18 | `@remocn/paired-rotate-zoom` |
