@@ -19,11 +19,35 @@ askedAs:
   - "show we blew past the goal line by a mile"
   - "results moment where the final bar overshoots the target"
   - "viewer feels results are literally off the chart"
+  - "bar chart bar exceeds target line"
+  - "beat the goal bar chart animation"
 ---
+
+In Remotion, Off The Charts animates quarterly bars where the last bar overshoots the target line: the bars climb, then the final one breaks through the top of its axis and lands at a figure such as 260% of plan.
 
 <ComponentPreview name="off-the-charts" />
 
 <InstallBlock name="off-the-charts" />
+
+## How to animate a bar that breaks the axis and overshoots the target in Remotion
+
+Quarterly bars where the last one breaks through its axis and overshoots a target line is one component. You don't need to tune `spring()` overshoot, clamp an `interpolate()` or draw the axis with `@remotion/shapes` and `@remotion/paths`. Install it and pass the quarters:
+
+```bash
+npx shadcn@latest add @remocn/off-the-charts
+```
+
+- `data` is the bars in order, each `{ label, value }`. `target` places the dashed target line (default 100) and `max` is the value at the top of the framed axis (default 150).
+- The accent bar is the last one unless you set `accentIndex`. It presses against the top of the axis and breaks out only when its value is above `max`; at or below `max` it simply grows to its value inside the frame.
+- The hero figure defaults to the accent bar's value plus `unit` (for example `260%`); `value` overrides the text and `caption` sits under it.
+
+When every bar fits comfortably on one axis use [Spring Bars](/docs/numbers/spring-bars).
+
+## Good to know
+
+- Length: 107 frames of motion at 30 fps (214 at 60 fps) with the default props. That is the minimum for its `Sequence`; add your own hold on top. The Usage example below is a 60 fps composition with a hold, so its `durationInFrames` (280) is longer than twice the motion. The component's own props counted in frames stay in 30 fps frames at any frame rate, see [Frame rate](/docs/getting-started/installation#frame-rate).
+- Installs: `remotion`, `@remotion/google-fonts` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project; nothing else is needed at runtime.
+- Font: loads Bricolage Grotesque itself through `@remotion/google-fonts`, so the default needs no setup. Pass `fontFamily` to use your own face, and load that font in your project.
 
 ## Usage
 
@@ -139,7 +163,7 @@ Quarterly bars climb against a dashed target line inside a framed axis; the last
       name: "fontFamily",
       type: "string",
       default: "\"Bricolage Grotesque\"",
-      description: "Typeface for the copy. Load the font in your project first.",
+      description: "Typeface for the copy. The default loads itself; load any other font in your project first.",
     },
     {
       name: "grain",
