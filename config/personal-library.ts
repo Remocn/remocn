@@ -27,7 +27,7 @@ export const PERSONAL_COMPONENTS: PersonalComponent[] = [
   {
     name: "paired-focus-pull",
     title: "Paired Focus Pull",
-    description: "Focus Pull：内容从 100% 放大至 200%，同时柔焦交接。",
+    description: "Focus Pull：前幕缩小模糊，后幕从 100% 放大到 200% 并清晰。",
     category: "Transitions",
     href: "/docs/transitions/paired-focus-pull",
     published: true,
@@ -35,7 +35,7 @@ export const PERSONAL_COMPONENTS: PersonalComponent[] = [
   {
     name: "paired-focus-push",
     title: "Paired Focus Push",
-    description: "Focus Push：内容从 200% 缩小至 100%，同时柔焦交接。",
+    description: "Focus Push：前幕放大模糊，后幕从 200% 缩小到 100% 并清晰。",
     category: "Transitions",
     href: "/docs/transitions/paired-focus-push",
     published: true,

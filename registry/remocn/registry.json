@@ -17685,7 +17685,7 @@
       "name": "paired-focus-push",
       "type": "registry:component",
       "title": "Paired Focus Push",
-      "description": "前一幕放大并模糊，后一幕从放大状态缩回清晰。",
+      "description": "前幕 100% → 200% 并由清晰变模糊；后幕 200% → 100% 并由模糊变清晰。",
       "dependencies": ["remotion", "@remotion/transitions"],
       "files": [
         {
@@ -17700,7 +17700,7 @@
       "name": "paired-focus-pull",
       "type": "registry:component",
       "title": "Paired Focus Pull",
-      "description": "前一幕缩小并模糊，后一幕从较小状态放大清晰。",
+      "description": "前幕 200% → 100% 并由清晰变模糊；后幕 100% → 200% 并由模糊变清晰。",
       "dependencies": ["remotion", "@remotion/transitions"],
       "files": [
         {
