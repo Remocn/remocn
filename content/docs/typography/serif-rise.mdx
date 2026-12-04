@@ -17,6 +17,7 @@ askedAs:
   - "viewer should feel thoughtfulness and craft from classic type"
   - "big serif before and after line rising with the last phrase in red"
   - "elegant serif line rising"
+  - "large serif statement rising into place, ending words in red"
   - "editorial headline where serifs grow onto the letters"
 ---
 
@@ -36,6 +37,7 @@ npx shadcn@latest add @remocn/serif-rise
 
 - `lines` holds the rows (before, after) and `highlight` the phrase colored by `accent`. The default accent is red, `#E5342A`, in both themes, so you do not need to pass it.
 - You do not load a serif font. The component draws the serifs itself: it measures each letter's stems on a canvas, then grows serifs onto them while the variable font's weight narrows. The base face is Bricolage Grotesque, loaded through `@remotion/google-fonts`; another variable face with a weight axis can go in `fontFamily`.
+- The `timing` prop moves or stretches each thin rule (`rule:<n>`), each rising line (`line:<n>`) and the serif sweep (`serifs`) by id.
 - Letters rise `stagger` frames apart with `interpolate()` and `Easing.bezier`; `grain` adds film grain and `theme` switches dark and light.
 
 For a bold sans line that slams in use [Full Bleed Type](/docs/typography/full-bleed-type); for a soft focus pull use [Focus Blur Resolve](/docs/typography/focus-blur-resolve).
@@ -140,6 +142,11 @@ Large serif lines rise into place one after another under thin rules, then a swe
       type: "\"dark\" | \"light\"",
       default: "\"dark\"",
       description: "Colour scheme; ships light and dark.",
+    },
+    {
+      name: "timing",
+      type: "Timing<`rule:${number}` | `line:${number}` | \"serifs\">",
+      description: "Moves, trims or stretches each thin rule, each rising line and the serif sweep by id, in 30 fps frames.",
     },
   ]}
 />

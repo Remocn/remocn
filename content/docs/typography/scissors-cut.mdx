@@ -159,5 +159,10 @@ A line appears, a dashed outline traces the `cut` phrase and a pair of scissors 
       default: "1",
       description: "Playback speed multiplier for the whole timeline.",
     },
+    {
+      name: "timing",
+      type: "Timing<\"enter\" | \"room\" | \"dash\" | \"scissorsIn\" | \"cut\" | \"scissorsOut\" | \"lift\" | \"reflow\" | \"replacement\" | \"close\">",
+      description: "Moves, trims or stretches each step of the cut by id: { start, length, stretch } in 30 fps frames.",
+    },
   ]}
 />

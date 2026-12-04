@@ -37,6 +37,7 @@ npx shadcn@latest add @remocn/shader-text-reveal
 - `text` is split on spaces; use newlines to keep phrases together. `wordDuration` sets frames per word (30 by default, at least 12).
 - The component draws the text to a canvas texture and composites it in its own WebGL2 pass, with the shader clock driven by Remotion frames, so seeking and rendering are deterministic.
 - `intensity` scales the material and refraction (0 gives plain white letters). The colors are part of the GLSL; there is no palette prop, so edit the copied file to change them.
+- One word (or phrase) is on screen at a time. A dark diagonal exit wave clears each one over the last 35% of its slot; only the last word stays. The exit wave has no off switch. To keep a word on screen longer before it clears, raise `wordDuration` or stretch its slot with `timing={{ "word:0": { stretch: 2 } }}`.
 - The background is transparent: put it over black like the preview, or over other layers.
 
 For a quiet entrance use [Soft Blur In](/docs/typography/soft-blur-in); for words that morph into each other use [Kinetic Morph Text](/docs/typography/kinetic-morph-text).
@@ -84,6 +85,7 @@ Space-separated text plays word by word. Use newlines to keep phrases together:
   { name: "fontWeight", type: "number", default: "500", description: "Font weight." },
   { name: "wordDuration", type: "number", default: "30", description: "Frames per word, rounded and clamped to at least 12. The final word remains after its entrance." },
   { name: "intensity", type: "number", default: "1", description: "Original hero material and subtle refraction; clamped to 0–1. At 0, the reveal uses white letters." },
+  { name: "timing", type: "Timing<`word:${number}`>", description: "Moves, trims or stretches each word's slot by id, in 30 fps frames. The exit wave runs over the last 35% of every slot except the last word's." },
 ]} />
 
 The background is transparent. A black backdrop matches the preview; the shader

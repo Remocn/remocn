@@ -39,6 +39,8 @@ npx shadcn@latest add @remocn/selection-snap
 
 - The frame snaps tight with a small overshoot while the weight runs from `fromWeight` to `toWeight` (Thin to Black by default) and the color turns to `accent`.
 - The bracket arms close into a one-pixel box in `selectionColor`, the eight handles pop in corners first, and the `badge` counts up to the box size.
+- The badge reads `W × H`, the snapped box size in reference px at 720p, and counts up from 0 to it. Its text and target are not props; `badge={false}` hides it. Handles are white squares with a `selectionColor` border; their size and fill are not props either, so edit the copied file to restyle them.
+- Snap timing: besides `speed`, the `timing` prop moves or stretches the `snap`, `weight`, `edges`, `tint`, `badge`, `count` and `handle:0` to `handle:7` elements one by one, for example `timing={{ snap: { stretch: 1.5 } }}`.
 - The weight glides because Inter is a variable font and the component drives `font-variation-settings`; with a static font it steps through the weights you load.
 - It paints no background and centers the word in its parent. One short word reads best.
 
@@ -149,6 +151,11 @@ are reference px at a 720px-tall composition and scale with `height / 720`.
       name: "className",
       type: "string",
       description: "Optional className passed to the wrapper",
+    },
+    {
+      name: "timing",
+      type: "Timing<\"intro\" | \"snap\" | \"weight\" | \"edges\" | \"tint\" | \"badge\" | \"count\" | `handle:${number}`>",
+      description: "Moves, trims or stretches the fade in, the snap, the weight change, the box edges, the color, each of the eight handles, the badge and its count-up, in 30 fps frames.",
     },
   ]}
 />
