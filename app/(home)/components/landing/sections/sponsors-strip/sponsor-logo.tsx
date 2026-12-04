@@ -41,17 +41,40 @@ export function SponsorLogo({
     );
   }
 
+  const size = pinned ? "h-[26px] lg:h-[30px]" : "h-[21px] lg:h-6";
+  const style = sponsor.logoScale ? { scale: sponsor.logoScale } : undefined;
+
+  if (sponsor.darkLogoUrl) {
+    return (
+      <>
+        <Image
+          src={sponsor.logoUrl}
+          alt={sponsor.name}
+          width={160}
+          height={pinned ? 30 : 24}
+          className={cn("w-auto max-w-none shrink-0 dark:hidden", size)}
+          style={style}
+        />
+        <Image
+          src={sponsor.darkLogoUrl}
+          alt={sponsor.name}
+          width={160}
+          height={pinned ? 30 : 24}
+          className={cn("hidden w-auto max-w-none shrink-0 dark:block", size)}
+          style={style}
+        />
+      </>
+    );
+  }
+
   return (
     <Image
       src={sponsor.logoUrl}
       alt={sponsor.name}
       width={160}
       height={pinned ? 30 : 24}
-      className={cn(
-        "w-auto max-w-none shrink-0 dark:invert",
-        pinned ? "h-[26px] lg:h-[30px]" : "h-[21px] lg:h-6",
-      )}
-      style={sponsor.logoScale ? { scale: sponsor.logoScale } : undefined}
+      className={cn("w-auto max-w-none shrink-0 dark:invert", size)}
+      style={style}
     />
   );
 }
