@@ -4,6 +4,18 @@ export const config: ComponentConfig = {
   componentName: "SoftBlueBackground",
   importPath: "@/components/remocn/soft-blue-background",
   controls: {
+    entranceOwner: {
+      type: "enum",
+      default: "component",
+      description: "入场控制",
+      variants: { component: {}, transition: {} },
+    },
+    exitOwner: {
+      type: "enum",
+      default: "component",
+      description: "退场控制",
+      variants: { component: {}, transition: {} },
+    },
     baseColor: {
       type: "color",
       default: "#87c8f5",

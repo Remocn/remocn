@@ -11,6 +11,8 @@ export interface CharacterBlurCycleProps extends TextCycleTiming {
   blur?: number;
   seed?: number;
   speed?: number;
+  entranceOwner?: "component" | "transition";
+  exitOwner?: "component" | "transition";
 }
 const progress = (t: number, start: number, duration: number) =>
   interpolate(t, [start, start + Math.max(0.001, duration)], [0, 1], {
@@ -25,6 +27,8 @@ export function CharacterBlurCycle({
   blur = 6,
   seed = 17,
   speed = 1,
+  entranceOwner = "component",
+  exitOwner = "component",
   delayFrames = 4.5,
   staggerFrames = 0.75,
   revealFrames = 3.0,
@@ -74,18 +78,20 @@ export function CharacterBlurCycle({
         }}
       >
         {chars.map((char, i) => {
-          const p = progress(
-            time,
-            delayFrames + i * staggerFrames,
-            revealFrames,
-          );
+          const p =
+            entranceOwner === "transition"
+              ? 1
+              : progress(time, delayFrames + i * staggerFrames, revealFrames);
           const startOut =
             timing.exitStart +
             (ranks[i] / Math.max(1, chars.length)) *
               Math.max(0, exitFrames - 1.35);
-          const out = progress(time, startOut, 1.35);
+          const out =
+            exitOwner === "transition" ? 0 : progress(time, startOut, 1.35);
           // Keep original advances throughout the exitFrames; only the entrance grows the centered line.
-          const visible = time >= delayFrames + i * staggerFrames;
+          const visible =
+            entranceOwner === "transition" ||
+            time >= delayFrames + i * staggerFrames;
           return (
             <span
               key={i}

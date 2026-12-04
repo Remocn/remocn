@@ -34,3 +34,40 @@ export function shuffledRanks(count: number, seed: number): number[] {
   });
   return ranks;
 }
+
+/** Explicit boundary contract, measured in 30fps reference frames. Recommendations do not auto-apply a transition. */
+export function textHandoff(
+  values: TextCycleTiming & {
+    speed?: number;
+    entranceOwner?: "component" | "transition";
+    exitOwner?: "component" | "transition";
+  } = {},
+) {
+  const t = textCycleTiming(values);
+  const speed = Math.max(0.25, values.speed ?? 1);
+  const entranceOwner = values.entranceOwner ?? "component";
+  const exitOwner = values.exitOwner ?? "component";
+  return {
+    referenceFps: 30 as const,
+    anchor: { x: 0.5, y: 0.5 },
+    requiresOpaqueScene: true,
+    entrance: {
+      owner: entranceOwner,
+      effect: "逐字柔焦显现",
+      recommendedTransition: "paired-focus-push",
+      startFrame: 0,
+      endFrame: (entranceOwner === "transition" ? 0 : t.entranceEnd) / speed,
+    },
+    exit: {
+      owner: exitOwner,
+      effect: "按固定顺序逐字消失",
+      recommendedTransition: "soft-focus-dissolve",
+      startFrame: (exitOwner === "transition" ? t.end : t.exitStart) / speed,
+      endFrame: t.end / speed,
+    },
+    stableStartFrame:
+      (entranceOwner === "transition" ? 0 : t.entranceEnd) / speed,
+    stableEndFrame: (exitOwner === "transition" ? t.end : t.exitStart) / speed,
+    endFrame: t.end / speed,
+  };
+}

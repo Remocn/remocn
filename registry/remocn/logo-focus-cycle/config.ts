@@ -4,6 +4,18 @@ export const config: ComponentConfig = {
   componentName: "LogoFocusCycle",
   importPath: "@/components/remocn/logo-focus-cycle",
   controls: {
+    entranceOwner: {
+      type: "enum",
+      default: "component",
+      description: "入场控制",
+      variants: { component: {}, transition: {} },
+    },
+    exitOwner: {
+      type: "enum",
+      default: "component",
+      description: "退场控制",
+      variants: { component: {}, transition: {} },
+    },
     logoMode: {
       type: "enum",
       default: "merchup",

@@ -33,3 +33,40 @@ export function backgroundExitState(
     opacity: mode === "white-wash" ? 1 - smooth((p - 0.72) / 0.28) : 1 - p,
   };
 }
+
+/** Explicit boundary contract, measured in 30fps reference frames. Recommendations do not auto-apply a transition. */
+export function backgroundHandoff(
+  values: BackgroundTiming & {
+    speed?: number;
+    entranceOwner?: "component" | "transition";
+    exitOwner?: "component" | "transition";
+  } = {},
+) {
+  const t = backgroundTiming(values);
+  const speed = Math.max(0.25, values.speed ?? 1);
+  const entranceOwner = values.entranceOwner ?? "component";
+  const exitOwner = values.exitOwner ?? "component";
+  return {
+    referenceFps: 30 as const,
+    anchor: { x: 0.5, y: 0.5 },
+    requiresOpaqueScene: true,
+    entrance: {
+      owner: entranceOwner,
+      effect: "柔焦背景显现",
+      recommendedTransition: "soft-focus-dissolve",
+      startFrame: 0,
+      endFrame: (entranceOwner === "transition" ? 0 : t.entranceEnd) / speed,
+    },
+    exit: {
+      owner: exitOwner,
+      effect: "模糊、洗白并淡出",
+      recommendedTransition: "white-zoom-dissolve",
+      startFrame: (exitOwner === "transition" ? t.end : t.exitStart) / speed,
+      endFrame: t.end / speed,
+    },
+    stableStartFrame:
+      (entranceOwner === "transition" ? 0 : t.entranceEnd) / speed,
+    stableEndFrame: (exitOwner === "transition" ? t.end : t.exitStart) / speed,
+    endFrame: t.end / speed,
+  };
+}

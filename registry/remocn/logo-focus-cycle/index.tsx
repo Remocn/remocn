@@ -13,6 +13,8 @@ export interface LogoFocusCycleProps extends LogoTiming {
   exitBlur?: number;
   exitScale?: number;
   speed?: number;
+  entranceOwner?: "component" | "transition";
+  exitOwner?: "component" | "transition";
 }
 export function LogoFocusCycle({
   label = "MerchUp",
@@ -23,6 +25,8 @@ export function LogoFocusCycle({
   exitBlur = 24,
   exitScale = 3,
   speed = 1,
+  entranceOwner = "component",
+  exitOwner = "component",
   delayFrames = 5.4,
   entranceFrames = 9.0,
   holdFrames = 52.5,
@@ -40,8 +44,14 @@ export function LogoFocusCycle({
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   } as const;
-  const p = interpolate(t, [delayFrames, tl.entranceEnd], [0, 1], clamp);
-  const out = interpolate(t, [tl.exitStart, tl.end], [0, 1], clamp);
+  const p =
+    entranceOwner === "transition"
+      ? 1
+      : interpolate(t, [delayFrames, tl.entranceEnd], [0, 1], clamp);
+  const out =
+    exitOwner === "transition"
+      ? 0
+      : interpolate(t, [tl.exitStart, tl.end], [0, 1], clamp);
   const focus = 1 - (1 - p) ** 3;
   const zoom = out * out;
   const scale = 1 + (exitScale - 1) * zoom;

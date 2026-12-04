@@ -2676,6 +2676,8 @@ export const previewManifest: Record<string, PreviewManifestEntry> = {
       value: "#f8f8f8",
     },
     defaults: {
+      entranceOwner: "component",
+      exitOwner: "component",
       text: "Introducing",
       fontSize: 31,
       color: "#202020",
@@ -9093,6 +9095,8 @@ export const previewManifest: Record<string, PreviewManifestEntry> = {
       value: "#87c8f5",
     },
     defaults: {
+      entranceOwner: "component",
+      exitOwner: "component",
       logoMode: "merchup",
       label: "MerchUp",
       color: "#ffffff",
@@ -14395,6 +14399,8 @@ export const previewManifest: Record<string, PreviewManifestEntry> = {
       value: "#f8f8f8",
     },
     defaults: {
+      entranceOwner: "component",
+      exitOwner: "component",
       baseColor: "#87c8f5",
       highlightColor: "#ffffff",
       delayFrames: 3.6,

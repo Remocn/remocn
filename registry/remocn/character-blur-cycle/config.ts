@@ -4,6 +4,18 @@ export const config: ComponentConfig = {
   componentName: "CharacterBlurCycle",
   importPath: "@/components/remocn/character-blur-cycle",
   controls: {
+    entranceOwner: {
+      type: "enum",
+      default: "component",
+      description: "入场控制",
+      variants: { component: {}, transition: {} },
+    },
+    exitOwner: {
+      type: "enum",
+      default: "component",
+      description: "退场控制",
+      variants: { component: {}, transition: {} },
+    },
     text: {
       type: "text-content",
       default: "Introducing",
