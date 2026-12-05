@@ -18,6 +18,8 @@ askedAs:
   - "lightest possible marker of where the voice is"
   - "text keeps its colour and only a line travels"
   - "clean minimal captions that track the speaker with a line"
+  - "thin bar slides under the currently spoken word"
+  - "bar moves word to word with the voiceover"
 ---
 
 <ComponentPreview name="caption-underline" />
@@ -51,6 +53,33 @@ export const MyScene = () => (
   </AbsoluteFill>
 );
 ```
+
+## How it animates
+
+The page enters with a short fade and a small rise (160 ms). On the first spoken word of a page the
+bar grows in from the word's left edge to its full width while it fades in. For every following
+word, the bar slides from the previous word to the new one and resizes to its width over 120 ms on
+an ease-in-out curve (`cubic-bezier(0.3, 0, 0.2, 1)`). During a short pause it stays under the last
+spoken word, and it leaves with the page, which fades out over 220 ms when the speaker pauses.
+
+The travel time and easing are constants at the top of the copied file (`TRAVEL_MS`,
+`travelEasing`), not props: change them there for a slower glide or a different curve. The bar is
+a rounded rectangle `thickness` em tall, so it scales with `fontSize`.
+
+## Pages that wrap to two lines
+
+The bar follows each word's measured box in the text block, so on a page that wraps to two lines
+it travels from the last word of the first line to the first word of the second. A single word
+never breaks across lines, so the bar always sits under one whole word. Pages are only as long as
+`combineTokensWithinMilliseconds` allows; lower it to keep pages to one line.
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-underline` copies the component into `components/remocn/`
+together with the shared helpers it imports (`caption-core`, `glide`). The npm dependencies are
+`remotion` and `@remotion/captions`; install the second with `npx remotion add @remotion/captions`
+so it matches your Remotion version. No font is bundled: the caption inherits the font of its
+parent, so load one with `@remotion/google-fonts` and set it on a wrapper or through `className`.
 
 <PropsTable title="Props"
   rows={[

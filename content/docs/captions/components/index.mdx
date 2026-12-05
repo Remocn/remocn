@@ -4,7 +4,7 @@ navTitle: Overview
 description: "31 free, MIT-licensed caption styles for Remotion that read the Caption[] from @remotion/captions and animate each word as it is spoken: TikTok-style word highlight, karaoke fill, blur-in, bounce, drop, handwriting and knockout cut-out text."
 ---
 
-_Last updated: December 3, 2026_
+_Last updated: December 5, 2026_
 
 To animate captions word by word in Remotion, transcribe the voiceover once into the `Caption[]`
 array from `@remotion/captions` (whisper.cpp, the OpenAI Whisper API or ElevenLabs), then render
@@ -67,6 +67,8 @@ lines, install that component instead of rebuilding it from `createTikTokStyleCa
 | Solid plate with the letters cut out, the video shows through the words, each word punches out as it is spoken | [Knockout](/docs/captions/components/caption-knockout) | `npx shadcn@latest add @remocn/caption-knockout` |
 | Full phrase visible up front, each word fills with colour left to right exactly as it is spoken (karaoke, lyrics) | [Karaoke](/docs/captions/components/caption-karaoke) | `npx shadcn@latest add @remocn/caption-karaoke` |
 | A solid coloured box sits behind the current word and slides to the next word as the speaker goes on (TikTok, Reels, Shorts) | [Highlight Box](/docs/captions/components/caption-highlight-box) | `npx shadcn@latest add @remocn/caption-highlight-box` |
+| Plain caption line; the key words slam down like a rubber stamp, in a tilted ink frame, the moment they are spoken | [Stamp](/docs/captions/components/caption-stamp) | `npx shadcn@latest add @remocn/caption-stamp` |
+| Text stays unchanged; a thin bar slides under the word being spoken and moves word to word with the voice | [Underline](/docs/captions/components/caption-underline) | `npx shadcn@latest add @remocn/caption-underline` |
 | An emoji pops up above a chosen word the moment it is spoken and stays until the phrase leaves | [Emoji](/docs/captions/components/caption-emoji) | `npx shadcn@latest add @remocn/caption-emoji` |
 | Each phrase is embossed letter by letter onto a strip of label-maker tape that feeds out as it is spoken | [Label Maker](/docs/captions/components/caption-label-maker) | `npx shadcn@latest add @remocn/caption-label-maker` |
 | Editorial captions: each word slides up out of a mask at its baseline when spoken, no bounce, no scale | [Rise](/docs/captions/components/caption-rise) | `npx shadcn@latest add @remocn/caption-rise` |
@@ -179,6 +181,53 @@ rounded box behind the word being spoken; when the voice reaches the next word, 
 resizes onto it (120 ms) instead of popping. Set `boxColor`, `activeColor`, `boxRadius` and
 `boxPadding`. The box follows each word's measured position, so it works on a page that wraps to two
 lines.
+
+## How do I make key words in captions slam down like a rubber stamp?
+
+<ComponentPreview name="caption-stamp" />
+
+Use [Stamp](/docs/captions/components/caption-stamp): the caption reads as plain words, and each key
+word slams down like a rubber stamp at the moment it is spoken, while the other words stay plain.
+The stamped word drops from 1.8× its size in 90 ms, lands at a slight tilt in `stampColor` inside a
+thin ink frame, and gets a rough, speckled print edge (`texture`).
+
+```bash
+npx shadcn@latest add @remocn/caption-stamp
+```
+
+```tsx
+<CaptionStamp captions={captions} keywords={["free", "today"]} stampColor="#ef4444" />
+```
+
+- `keywords` match whole words, ignoring case and punctuation. Omit it, or pass an empty array, and
+  the longest word on each page is stamped.
+- The hit's size, angle and timing are constants in the copied file, not props.
+- For an accent drawn behind the word instead of struck on top, use
+  [Marker](/docs/captions/components/caption-marker); to accent every word as it is spoken, use
+  [Active Pop](/docs/captions/components/caption-active-pop).
+
+## How do I make a thin bar slide under the word being spoken?
+
+<ComponentPreview name="caption-underline" />
+
+Use [Underline](/docs/captions/components/caption-underline): a thin bar slides under whichever word
+is being spoken and moves word to word, while the text itself keeps its colour. When the voice
+reaches the next word, the bar slides across and stretches to that word's width in 120 ms instead
+of jumping.
+
+```bash
+npx shadcn@latest add @remocn/caption-underline
+```
+
+```tsx
+<CaptionUnderline captions={captions} underlineColor="#facc15" thickness={0.08} />
+```
+
+- `thickness` and `underlineOffset` are in em, so the bar scales with `fontSize`.
+- On a page that wraps to two lines, the bar travels from the end of the first line to the start
+  of the second.
+- For a loud solid box behind the word instead of a line, use
+  [Highlight Box](/docs/captions/components/caption-highlight-box).
 
 ## How do I add emojis to Remotion captions?
 
