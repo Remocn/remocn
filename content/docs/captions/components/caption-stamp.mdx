@@ -18,6 +18,8 @@ askedAs:
   - "punchy reaction video with one impactful word per phrase"
   - "plain captions plus a stamp hit on emphasis"
   - "viewer feels a thump as the key word is stamped on screen"
+  - "key words slam down like a rubber stamp when spoken"
+  - "emphasize keywords in subtitles, rest of the words plain"
 ---
 
 <ComponentPreview name="caption-stamp" />
@@ -62,6 +64,37 @@ export const MyScene = () => (
 Keywords match whole words, ignoring case and punctuation. The stamp frame sits
 over the word without taking up extra room, so the line never shifts when it
 lands.
+
+## How it animates
+
+The page enters with a short fade and a small rise (160 ms). Every word is plain text in `color`
+until a keyword's start time. At that moment a copy of the word in `stampColor`, inside a thin
+rounded frame, drops from 1.8× its size to 0.96× in 90 ms on an ease-in curve (the slam), then
+settles to 1× by 170 ms. Its ink fades in over the first 50 ms, and the plain word underneath fades
+out as the stamp lands. Each stamp rests at its own tilt between −8° and −3°, taken from Remotion's
+seeded `random()`, so every render matches the preview. The page fades out over 220 ms when the
+speaker pauses.
+
+These timings, the scale range and the tilt range are constants at the top of the copied file
+(`SLAM_MS`, `SETTLE_MS`, `INK_MS`, `PAD_EM`, `BORDER_EM`), not props: edit them there to change the
+size, angle or speed of the hit.
+
+## Choosing which words get stamped
+
+- `keywords={["launch", "free"]}` stamps every word on the page that matches, ignoring case and
+  punctuation. A page with no matching word shows a plain caption line.
+- Omitting `keywords`, or passing an empty array, stamps the longest word on each page.
+- There is no prop that turns stamping off. To show plain captions with no stamp, pass a keyword
+  that never occurs in the transcript, or use
+  [Subtitle](/docs/captions/components/caption-subtitle).
+
+## Dependencies
+
+`npx shadcn@latest add @remocn/caption-stamp` copies the component into `components/remocn/`
+together with the shared helpers it imports (`caption-core`, `glide`). The npm dependencies are
+`remotion` and `@remotion/captions`; install the second with `npx remotion add @remotion/captions`
+so it matches your Remotion version. The rough ink edge is an inline SVG filter, so no image or
+texture file is needed. No font is bundled: the caption inherits the font of its parent.
 
 <PropsTable title="Props"
   rows={[
