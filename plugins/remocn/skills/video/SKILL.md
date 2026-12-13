@@ -110,6 +110,21 @@ The agent that writes the code never sees the frames, so look at them.
   each beat (`npx remotion still <slug> out/review/<beat>-<frame>.png --frame=<n>`, where `<n>` is a
   frame of the 60 fps composition: the storyboard count doubled), open the images,
   and check them against the `remocn` skill's quality bar (`references/anatomy.md` §3).
+- Then check the audio, not only the frames. Render the video
+  (`npx remotion render <slug> out/<slug>.mp4`) and measure that file:
+  `ffmpeg -i out/<slug>.mp4 -vn -af ebur128=peak=true -f null -`. Accept it only when the
+  integrated loudness (`I:` in the summary) is within -14 LUFS +/- 2 and the true peak is at or
+  below -1 dBTP. A reading of -70 LUFS with a -inf dBFS peak is silence — a failed render, not a
+  quiet one: find why no audio landed (no audio track, a muted source) instead of turning
+  anything up. This is for videos meant to have sound; if the storyboard plans none, say so at
+  handoff instead.
+- Fix a loudness miss with a two-pass `loudnorm`, measured values first, never by guessing a
+  volume bump. Pass one, `ffmpeg -i out/<slug>.mp4 -vn -af loudnorm=print_format=json -f null -`,
+  prints `input_i`, `input_tp`, `input_lra`, `input_thresh` and `target_offset` as JSON. Pass two
+  re-renders the audio from those values in
+  `loudnorm=I=-14:TP=-1:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true`
+  (video copied, audio re-encoded) into a new file; measure that file the same way, and hand it
+  off only when it passes.
 
 ## 6. Hand off
 
