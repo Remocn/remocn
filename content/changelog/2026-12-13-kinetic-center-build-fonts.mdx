@@ -1,0 +1,8 @@
+---
+title: Kinetic Center Build fonts
+date: 2026-12-13
+---
+
+### Fixes
+
+- **Measured in the drawn font.** Kinetic Center Build measured its words in a system sans stack but drew them in Geist, and with `--font-geist-sans` unset the draw fell back to the browser's serif default. It now resolves the variable at runtime (with a sans fallback when unset), waits for the font to load, and measures in the same stack with the same letter-spacing — so the centered line keeps even gaps in either face. [Kinetic Center Build](/docs/typography/kinetic-center-build)
