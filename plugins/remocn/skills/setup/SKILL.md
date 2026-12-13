@@ -37,7 +37,7 @@ before editing them.
     "style": "new-york",
     "rsc": false,
     "tsx": true,
-    "tailwind": { "config": "", "css": "", "baseColor": "neutral", "cssVariables": false },
+    "tailwind": { "config": "", "css": "", "baseColor": "neutral", "cssVariables": true },
     "aliases": {
       "components": "@/components",
       "utils": "@/lib/utils",
@@ -48,6 +48,8 @@ before editing them.
     "registries": { "@remocn": "https://remocn.dev/r/{name}.json" }
   }
   ```
+
+  `cssVariables` stays `true`: with `false`, `shadcn add` rewrites string literals in installed files (`split(" ")` becomes `split("")`), which corrupts remocn components. Remocn components use inline styles, not Tailwind class strings, so nothing is lost.
 
 - **Present, no `registries["@remocn"]`:** add `"@remocn": "https://remocn.dev/r/{name}.json"` to
   `registries`, creating the object if needed. Leave every other field as it is.
