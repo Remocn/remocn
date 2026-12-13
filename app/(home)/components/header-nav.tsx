@@ -203,6 +203,7 @@ export function NavMobile({ links }: { links: NavLink[] }) {
               href={link.href}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noreferrer" : undefined}
+              aria-label={`${link.label}${link.badge ? ` ${link.badge}` : ""}`}
               className="flex items-center gap-2 py-3 text-foreground/90 transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
             />
           }

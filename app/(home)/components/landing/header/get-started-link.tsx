@@ -9,9 +9,17 @@ import { useGetStartedHref } from "./get-started-href";
  * reader is already on the introduction. `data-destination` follows the
  * link for the `cta_clicked` event.
  */
-export function GetStartedLink(
-  props: Omit<ComponentProps<typeof Link>, "href">,
-) {
+export function GetStartedLink({
+  "aria-label": ariaLabel,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "href"> & { "aria-label": string }) {
   const href = useGetStartedHref();
-  return <Link {...props} href={href} data-destination={href} />;
+  return (
+    <Link
+      aria-label={ariaLabel}
+      {...props}
+      href={href}
+      data-destination={href}
+    />
+  );
 }

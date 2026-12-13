@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { PromptComposer } from "@/app/(home)/components/landing/sections/hero/prompt-composer";
 import {
   CONTENT_MODES,
@@ -263,6 +263,7 @@ function Segmented<T extends string>({
 }
 
 export function HeroScenesLab() {
+  const uid = useId();
   const [config, setConfig] = useState<ScenesConfig>(() => ({
     ...DEFAULT_SCENES_CONFIG,
     ...(saved as Partial<ScenesConfig>),
@@ -357,7 +358,10 @@ export function HeroScenesLab() {
               return (
                 <div key={`${knob.group}-${knob.key}`} className="py-0.5">
                   <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                    <Label className="text-xs text-muted-foreground">
+                    <Label
+                      htmlFor={`${uid}-${knob.group}-${knob.key}`}
+                      className="text-xs text-muted-foreground"
+                    >
                       {knob.label}
                     </Label>
                     <span className="font-mono text-xs tabular-nums">
@@ -365,6 +369,7 @@ export function HeroScenesLab() {
                     </span>
                   </div>
                   <Slider
+                    id={`${uid}-${knob.group}-${knob.key}`}
                     value={value}
                     min={knob.min}
                     max={knob.max}

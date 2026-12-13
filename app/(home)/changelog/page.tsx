@@ -84,6 +84,7 @@ export default function ChangelogPage() {
                   <EntryActionLink
                     href={`/changelog/video#${slug}`}
                     className="mt-0.5"
+                    aria-label={`Watch the video for "${entry.title}"`}
                   >
                     Watch
                   </EntryActionLink>

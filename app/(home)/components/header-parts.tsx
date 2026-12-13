@@ -48,6 +48,7 @@ export function HeaderActions({ cta = false }: { cta?: boolean }) {
       <ThemeToggle />
       {cta && (
         <GetStartedLink
+          aria-label="Get started"
           data-track="cta_clicked"
           data-cta="get_started_header"
           className={cn(

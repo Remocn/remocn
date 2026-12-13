@@ -80,7 +80,8 @@ export function MobileMenu() {
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noreferrer" : undefined}
-                    className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border text-[26px] leading-[30px] tracking-[-0.03em] text-foreground outline-none focus-visible:bg-muted"
+                    aria-label={`${link.label}${link.badge ? ` ${link.badge}` : ""}`}
+                    className="flex h-14 shrink-0 items-center gap-2.5 border-b border-border text-[26px] leading-[30px] tracking-[-0.03em] text-foreground outline-none focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                   />
                 }
               >
@@ -114,6 +115,7 @@ export function MobileMenu() {
               nativeButton={false}
               render={
                 <GetStartedLink
+                  aria-label="Get started"
                   className={cn(
                     landingButtonVariants({ variant: "ink" }),
                     "h-14 w-full gap-2 text-[17px] leading-5 font-medium",

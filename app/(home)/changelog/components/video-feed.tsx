@@ -140,7 +140,11 @@ function ChangelogVideoCard({
         </div>
       </div>
 
-      <EntryActionLink href={`/changelog#${entry.slug}`} className="mt-4">
+      <EntryActionLink
+        href={`/changelog#${entry.slug}`}
+        className="mt-4"
+        aria-label={`Read the changelog entry "${entry.title}"`}
+      >
         Read the full entry
       </EntryActionLink>
     </ChangelogEntry>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -143,6 +143,7 @@ function Preview({
 }
 
 export function DocsLayoutLab() {
+  const uid = useId();
   const [layout, setLayout] = useState<DocsLayout>(DOCS_LAYOUT);
   const [url, setUrl] = useState("/docs/typography/soft-blur-in");
   const [draftUrl, setDraftUrl] = useState(url);
@@ -284,8 +285,14 @@ export function DocsLayoutLab() {
             setUrl(draftUrl);
           }}
         >
-          <Label className="text-xs text-muted-foreground">Page</Label>
+          <Label
+            htmlFor={`${uid}-page`}
+            className="text-xs text-muted-foreground"
+          >
+            Page
+          </Label>
           <input
+            id={`${uid}-page`}
             value={draftUrl}
             onChange={(event) => setDraftUrl(event.target.value)}
             className="h-8 rounded-md border border-border bg-background px-2 font-mono text-xs"
@@ -295,7 +302,9 @@ export function DocsLayoutLab() {
         {CONTROLS.map((control) => (
           <div key={control.key} className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <Label className="text-xs">{control.label}</Label>
+              <Label htmlFor={`${uid}-${control.key}`} className="text-xs">
+                {control.label}
+              </Label>
               <span className="font-mono text-xs tabular-nums">
                 {control.key === "articleMax" && layout.articleMax === 0
                   ? "none"
@@ -303,6 +312,7 @@ export function DocsLayoutLab() {
               </span>
             </div>
             <input
+              id={`${uid}-${control.key}`}
               type="range"
               min={control.min}
               max={control.max}

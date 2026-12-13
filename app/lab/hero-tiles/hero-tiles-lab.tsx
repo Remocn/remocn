@@ -228,7 +228,7 @@ export function HeroTilesLab() {
           type="button"
           aria-label="New variation"
           onClick={reseed}
-          className="absolute inset-0 cursor-pointer outline-none"
+          className="absolute inset-0 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         />
         <div className="pointer-events-none relative flex flex-col items-center gap-6">
           <HeroHeadline

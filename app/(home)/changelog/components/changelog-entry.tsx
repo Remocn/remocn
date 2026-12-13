@@ -60,6 +60,15 @@ export function ChangelogEntry({
   );
 }
 
-export function EntryActionLink(props: ComponentProps<typeof Link>) {
-  return <Link {...props} className={cn(entryActionClass, props.className)} />;
+export function EntryActionLink({
+  "aria-label": ariaLabel,
+  ...props
+}: ComponentProps<typeof Link> & { "aria-label": string }) {
+  return (
+    <Link
+      aria-label={ariaLabel}
+      {...props}
+      className={cn(entryActionClass, props.className)}
+    />
+  );
 }

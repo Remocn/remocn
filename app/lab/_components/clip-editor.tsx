@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   CATALOG,
   defaultBackground,
@@ -108,12 +108,14 @@ export function PropsEditor({
 }) {
   const [text, setText] = useState(() => JSON.stringify(value, null, 2));
   const [error, setError] = useState(false);
+  const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <Label className="text-xs text-muted-foreground">
+      <Label htmlFor={id} className="text-xs text-muted-foreground">
         Props over the docs defaults (JSON)
       </Label>
       <textarea
+        id={id}
         value={text}
         spellCheck={false}
         onChange={(event) => setText(event.target.value)}
@@ -127,7 +129,7 @@ export function PropsEditor({
           }
         }}
         className={cn(
-          "min-h-20 rounded-md border bg-background p-2 font-mono text-[11px] leading-relaxed text-foreground outline-none",
+          "min-h-20 rounded-md border bg-background p-2 font-mono text-[11px] leading-relaxed text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
           error ? "border-destructive" : "border-border",
         )}
       />
@@ -315,6 +317,7 @@ export function CatalogPicker({ onAdd }: { onAdd: (name: string) => void }) {
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        aria-label={`Search ${CATALOG.length} catalog items`}
         placeholder={`Search ${CATALOG.length} catalog items`}
         className="h-8 rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:border-foreground/30"
       />

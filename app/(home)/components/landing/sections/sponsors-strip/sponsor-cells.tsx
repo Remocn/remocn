@@ -19,6 +19,7 @@ export function PinnedSponsorCell({ sponsor }: { sponsor: Sponsor }) {
       href={sponsor.website}
       target="_blank"
       rel="noreferrer"
+      aria-label={sponsor.name}
       className={cn(
         CELL,
         "relative h-[78px] w-40 overflow-clip border-r border-secondary bg-[radial-gradient(ellipse_70%_90%_at_50%_100%_in_oklab,#00E5993D_0%,#00E59914_45%,#FAFAFA00_100%)] lg:h-24 lg:w-[200px] lg:border-l",
