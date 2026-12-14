@@ -1,0 +1,216 @@
+---
+title: "Make viral short-form videos with Claude Code and Remotion: hook, POV, story text and duet formats"
+navTitle: Viral short-form videos
+description: "How to recreate trending TikTok, Reels and Shorts formats with Claude Code or Codex and Remotion: a format picker (hook punch, POV setup, story text, duet split, testimonial stack, kinetic captions) mapped to free Remocn components, paste-ready /remocn:video prompts, a vertical 1080×1920 setup, captions and a music bed for muted feeds, and when your own camera footage needs an editor instead."
+lastModified: 2026-12-14
+---
+
+_Last updated: December 14, 2026._
+
+To make a viral short-form video with Claude Code and Remotion, pick a format people already
+recognise (a hook that stops the scroll, a POV setup and punchline, story-style text, a before and
+after split), and have the agent build it as a vertical 1080×1920 composition from ready-made scenes,
+with captions and a music bed so it works with the sound off. The whole video is code, so the next
+version is a new prompt, not a new edit.
+
+Remocn has those formats as free, MIT-licensed Remotion components:
+[Hook Punch](/docs/social/hook-punch), [POV Setup](/docs/social/pov-setup),
+[Story Text](/docs/social/story-text), [Duet Split](/docs/social/duet-split),
+[Testimonial Stack](/docs/social/testimonial-stack), [Crash Zoom](/docs/social/crash-zoom),
+[Reels Feed](/docs/social/reels-feed) and 31 [caption styles](/docs/captions/getting-started/introduction).
+Install any of them with `npx shadcn@latest add @remocn/<name>`, or let the
+[Remocn plugin](/docs/getting-started/plugin) pick them from a one-line brief.
+
+This page covers formats made of text and motion graphics. Formats built on your own camera footage
+are a different job; see [When this does not fit](#when-this-does-not-fit-formats-built-on-your-own-footage).
+
+## Format picker
+
+Lengths are each component's own motion in frames at 30 fps (30 frames = 1 second), from its docs
+page. Add a hold so the last line can be read.
+
+| Format | What it looks like | Remocn components | Length |
+|---|---|---|---|
+| **Hook punch** | Two slammed words stop the scroll, then a huge payoff line lands ("Stop scrolling. This video took 1 day.") | [Hook Punch](/docs/social/hook-punch), or [Crash Zoom](/docs/social/crash-zoom) for a calm tease that crash-zooms into the reveal | 69, 66 |
+| **POV setup** | A "POV:" label and a setup line slide in word by word, then a punchline lands in a different type | [POV Setup](/docs/social/pov-setup) | 86 |
+| **Story text** | A sentence types in word by word on rounded highlight bubbles, like an Instagram story overlay | [Story Text](/docs/social/story-text) | 138 |
+| **Duet split** | A split screen: a slow grey "before" side against a crisp "after" side, row by row | [Duet Split](/docs/social/duet-split) | 100 |
+| **Testimonial stack** | Social-post cards fly in one by one and pile up, a highlighted line on each | [Testimonial Stack](/docs/social/testimonial-stack) | 168 |
+| **Kinetic captions** | Big words on the beat of a voiceover, one at a time or a phrase at a time | [Word Pop](/docs/captions/components/caption-word-pop), [Active Pop](/docs/captions/components/caption-active-pop), [Stack](/docs/captions/components/caption-stack) with a voiceover; [Zoom Words](/docs/typography/zoom-words) without one | Transcript-driven; 63 |
+| **Feed mockup** | A phone feed opens a story, answers a poll, swipes to a reel and a heart bursts | [Reels Feed](/docs/social/reels-feed) | 280 |
+
+<ComponentPreview name="hook-punch" />
+
+A 20-second short is usually three or four of these: a hook (2–3 s), the body (a POV, a duet or
+story text, 6–10 s), proof (a testimonial stack or a number, 4–6 s) and an end card. More
+[social components](/docs/social) cover follower counts, upvotes, launch countdowns and
+year-in-review.
+
+## Prompts for /remocn:video, one per format
+
+Install the plugin in Claude Code with `/plugin install remocn --marketplace Remocn/remocn` (Codex:
+see [Plugin](/docs/getting-started/plugin)), then paste a prompt and fill the angle brackets. In
+another agent, install the skill with `npx skills add Remocn/remocn` and paste the prompt without
+`/remocn:video`.
+
+**Hook punch**
+
+<GuidePrompt>
+
+```text
+/remocn:video 15-second vertical short (1080×1920, 60 fps) for <PRODUCT>.
+Open with hook-punch: "<TWO WORDS>" then "<PAYOFF LINE>".
+Then three quick beats showing <WHAT IT DOES> with remocn scenes, and end on
+a crash-zoom reveal "<BIG CLAIM>" with the tagline "<TAGLINE>". Keep text in the middle third.
+```
+
+</GuidePrompt>
+
+**POV setup**
+
+<GuidePrompt>
+
+```text
+/remocn:video 12-second vertical short (1080×1920, 60 fps): pov-setup with the setup
+"<POV LINE, e.g. your launch video rendered while you made coffee>", lead "<LEAD>",
+punch "<ONE WORD>". Follow with one product scene that proves it, then an end card with <HANDLE>.
+```
+
+</GuidePrompt>
+
+**Story text**
+
+<GuidePrompt>
+
+```text
+/remocn:video 10-second vertical story (1080×1920, 60 fps): story-text with
+"<ONE CHATTY SENTENCE, under 15 words>", then a phone-scroll of public/screens/<FILE>.png,
+then the line "<CALL TO ACTION>". Brand accent <HEX>.
+```
+
+</GuidePrompt>
+
+**Duet split**
+
+<GuidePrompt>
+
+```text
+/remocn:video 12-second vertical short (1080×1920, 60 fps): duet-split with
+beforeLabel "<OLD WAY>" and afterLabel "<PRODUCT>", rows: <BEFORE 1> → <AFTER 1>,
+<BEFORE 2> → <AFTER 2>, <BEFORE 3> → <AFTER 3>. Stack the two sides top and bottom.
+End on a benchmark or stat scene: <NUMBER> <LABEL>.
+```
+
+</GuidePrompt>
+
+**Testimonial stack**
+
+<GuidePrompt>
+
+```text
+/remocn:video 15-second vertical short (1080×1920, 60 fps): testimonial-stack with these
+real quotes (text, highlighted phrase, name, role, handle): <QUOTE 1>, <QUOTE 2>, <QUOTE 3>.
+Open with a hook-punch "<HOOK>" and end on <PRODUCT> with its URL.
+```
+
+</GuidePrompt>
+
+**Kinetic captions over a voiceover**
+
+<GuidePrompt>
+
+```text
+/remocn:video 30-second vertical short (1080×1920, 60 fps) over public/voiceover.mp3.
+Transcribe it to captions.json with word timestamps, then caption it with caption-word-pop
+in the centre (fontSize ~68 so long words fit). Behind the words, cut between remocn scenes
+for <POINT 1>, <POINT 2>, <POINT 3>. Add the music bed from public/music.mp3 at low volume.
+```
+
+</GuidePrompt>
+
+Only use quotes and numbers that are real. A testimonial or a stat in a video is a claim.
+
+## Vertical 1080×1920 setup
+
+Register a vertical composition next to your horizontal one:
+
+```tsx
+// src/Root.tsx
+import { Composition } from "remotion";
+import { Short } from "./Short";
+
+export const RemotionRoot = () => (
+  <Composition id="Short" component={Short} width={1080} height={1920} fps={60} durationInFrames={1200} />
+);
+```
+
+- **Keep text in the middle.** TikTok, Reels and Shorts cover the top and bottom of the frame with
+  their own UI, so keep words and logos away from the edges.
+- **Shorten lines instead of shrinking them.** A vertical frame fits about half the characters per
+  line. Every scene with text takes your copy as props, so write a shorter version.
+- **Check each scene in the tall frame.** Remocn's scene previews are built on a horizontal canvas.
+  Some scenes rearrange when the frame is taller than it is wide (Testimonial Stack does; Reels Feed
+  is a vertical phone feed to begin with); for the rest, use the shared `scale` prop or ask the agent
+  to stack side-by-side layouts.
+- **Already have a horizontal video?** [One video, three formats](/docs/guides/one-video-three-formats)
+  re-cuts it to 9:16 and square with one prompt.
+
+## Captions and a music bed for muted feeds
+
+Most short-form views start muted, so the video has to make sense with the sound off and feel finished
+with it on.
+
+- **Captions.** With a voiceover, transcribe it once for word timestamps
+  ([Get a transcript](/docs/captions/getting-started/get-a-transcript)) and pick one of the 31 caption
+  styles. One big word at a time ([Word Pop](/docs/captions/components/caption-word-pop)) and a
+  highlighted phrase ([Active Pop](/docs/captions/components/caption-active-pop),
+  [Karaoke](/docs/captions/components/caption-karaoke)) are the common short-form looks.
+  [Word-by-word captions](/docs/guides/word-by-word-captions) explains the whole flow.
+- **No voiceover?** The text formats above are the captions: every line is on screen by design.
+- **Music bed.** A track under the video is the cheapest upgrade. [Music and sound](/docs/guides/music-and-sound)
+  covers where to get one with a commercial licence and how to hand it to the agent. Remocn generates
+  no music or voice.
+
+## When this does not fit: formats built on your own footage
+
+Many trending formats are your face, your camera roll or a clip you are reacting to: talking heads
+cut tight, reaction videos, green-screen commentary, vlogs, before-and-after footage. Those start with
+editing video you shot, and Remocn does not cut, trim, reframe or grade footage.
+
+- **Edit the footage** with HyperFrames (now marketed as an AI video editor), an FFmpeg skill such as
+  ffmpeg-skill or video-use, or a video editor. See
+  [HyperFrames alternatives](/docs/guides/hyperframes-alternatives#hyperframes-is-now-an-ai-video-editor-what-changed)
+  and [Best Claude Code skills for making videos](/docs/guides/claude-code-video-skills).
+- **Then add Remocn around it**: place the edited clip with `<OffthreadVideo>` in your Remotion
+  composition and put captions, a hook or an end card from Remocn on top.
+
+## FAQ
+
+<Faq>
+
+**Can Claude Code make TikTok or Reels videos?**
+Yes, for formats made of text and motion graphics. Claude Code writes the video as a Remotion composition at 1080×1920 and renders it locally with `npx remotion render`. With the Remocn plugin (`/remocn:video <brief>`) it builds the video from ready-made social scenes instead of improvising every animation.
+
+**How do I recreate a trending short-form format with an AI agent?**
+Name the format and its parts in the prompt: the hook line, the setup and punchline, the before and after rows. Map it to a Remocn component (hook-punch, pov-setup, story-text, duet-split, testimonial-stack) and ask for a vertical 1080×1920 composition with captions and a music bed.
+
+**What size should a vertical short be?**
+1080×1920 (9:16) at 30 or 60 fps. Keep text and logos in the middle of the frame, away from the platform UI at the top and bottom.
+
+**Do I need captions on short-form videos?**
+If there is a voiceover, yes: most views start muted. Transcribe once for word timestamps and use a caption style such as Word Pop or Active Pop. Text-only formats already carry every word on screen.
+
+**Can Remocn remake a viral video from my own footage?**
+No. Remocn builds motion graphics as code and does not edit clips. Edit your footage with HyperFrames, an FFmpeg skill or a video editor, then add Remocn captions, hooks and end cards around the edited clip in Remotion.
+
+**Is it free?**
+Remocn is MIT-licensed and free, with no account and no render credits. It needs a Remotion project; Remotion has its own licence, free for teams of up to 3 people.
+
+</Faq>
+
+## What's next
+
+- [Social components](/docs/social): every short-form scene
+- [One video, three formats](/docs/guides/one-video-three-formats): re-cut a finished video to vertical and square
+- [Word-by-word captions](/docs/guides/word-by-word-captions): captions from a voiceover
+- [Music and sound](/docs/guides/music-and-sound): the music bed
