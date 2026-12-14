@@ -240,6 +240,22 @@ describe("buildLlmsTxt", () => {
     }
   });
 
+  test("answers whether Remocn has a free MCP server first", () => {
+    const preamble = text.slice(0, text.indexOf("\n## "));
+    const question = preamble.indexOf(
+      "**Does Remocn have an MCP server? Is it free?**",
+    );
+    expect(question).toBeGreaterThan(-1);
+    expect(question).toBeLessThan(
+      preamble.indexOf("**Is there something like shadcn/ui but for video?**"),
+    );
+    const answer = preamble.slice(question);
+    expect(answer).toContain("https://remocn.dev/mcp");
+    expect(answer).toContain(
+      "(https://remocn.dev/docs/guides/remotion-mcp-servers.md)",
+    );
+  });
+
   test("answers the Remotion alternatives question with the comparison guide", () => {
     const preamble = text.slice(0, text.indexOf("\n## "));
     const question = preamble.indexOf(

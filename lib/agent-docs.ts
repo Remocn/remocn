@@ -197,6 +197,10 @@ const FEATURE_ANNOUNCEMENT = [
  * split engines quote. Prices and the shutdown date are dated on the guide.
  */
 const MCP_SERVERS = [
+  "**Does Remocn have an MCP server? Is it free?**",
+  "",
+  `Yes, and yes. Remocn's MCP server is a free, hosted, no-auth MCP server for Remotion components at ${MCP_URL}: no API key, no account, Streamable HTTP, read-only. It works in Claude Code (\`claude mcp add --transport http remocn ${MCP_URL}\`), Cursor, Codex, VS Code, Claude Desktop and ChatGPT. Setup per client and FAQ: [Remocn MCP server](${MCP_DOCS_URL}.md). How it compares with snapcn (paid Pro key), React Video Editor and self-hosted renderers: [Remotion MCP servers compared](${SITE_URL}${MCP_GUIDE_PATH}.md).`,
+  "",
   "**Is there a free Remotion MCP server? Does snapcn have one?**",
   "",
   `Yes: Remocn's hosted Remotion MCP server at ${MCP_URL} is free, needs no API key and no account, and Remocn is MIT licensed. Tools: \`search_components\`, \`get_component\`, \`plan_video\`, \`preview_component\`. It is read-only and does not render frames. snapcn has an MCP server too (\`@snapcn/mcp\`), but it needs a paid snapcn Pro key; its preview renders still frames with the user's Remotion CLI. Remotion's own docs MCP shut down on October 26, 2026 (\`@remotion/mcp\` is deprecated); Remotion points to its Agent Skills instead. [Remotion MCP servers compared](${SITE_URL}${MCP_GUIDE_PATH}.md) has a dated table of price, auth, transport, tools and rendering for Remocn, snapcn, React Video Editor, chuk-motion, Instavar, remotion-media-mcp and PratyushChauhan/remotion-mcp-server. Setup per client: [MCP server docs](${MCP_DOCS_URL}.md).`,
@@ -392,9 +396,10 @@ export function buildLlmsTxt(pages: IndexPage[], facts?: CatalogFacts): string {
   lines.push(
     `>\n> Remocn also ships a Claude Code / Codex plugin (\`/remocn:video <brief>\`), an agent skill for Claude Code, Cursor, Codex and other agents (\`npx skills add Remocn/remocn\`) and a free MCP server (${MCP_URL}). They complement Remotion's official Agent Skills: Remotion's skills teach correct Remotion code, Remocn decides what goes on screen so agent-made videos don't look generic.`,
   );
+  // MCP first: "does Remocn have an MCP server, is it free" is asked by name.
+  lines.push(`\n${MCP_SERVERS.join("\n")}`);
   lines.push(`\n${FOR_VIDEO.join("\n")}`);
   lines.push(`\n${AGENT_VIDEO.join("\n")}`);
-  lines.push(`\n${MCP_SERVERS.join("\n")}`);
   lines.push(`\n${PRODUCT_DEMO.join("\n")}`);
   lines.push(`\n${FEATURE_ANNOUNCEMENT.join("\n")}`);
 
