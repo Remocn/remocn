@@ -104,6 +104,22 @@ Remocn is not another framework. It adds to Remotion: a component registry of fi
 
 [After Effects alternatives for developers](/docs/guides/after-effects-alternatives-for-developers) compares all of these tools, with licences, prices, GitHub stars and latest releases, and says when After Effects is still the better pick. Coming from HyperFrames? [HyperFrames alternatives](/docs/guides/hyperframes-alternatives) maps its blocks, skills and CLI to Remotion and Remocn.
 
+## Is Remocn an AI video editor?
+
+No. Remocn has no timeline editor and does not edit footage: it is a component registry that builds motion graphics as Remotion code, which you or your AI agent write in your own project. You preview in Remotion Studio and render with `npx remotion render`, on your machine.
+
+### Can I add my own clips to a Remocn video?
+
+Yes, as a layer in your Remotion composition. Place a recording with `<OffthreadVideo>`, frame it in a device or media scene ([Phone Scroll](/docs/product-scenes/phone-scroll) and [Screenshot Tour](/docs/media/screenshot-tour) take your own screen as `children`, so a video works), put [caption styles](/docs/captions/getting-started/introduction) over it from a transcript, and lay a music bed under it ([Music and sound](/docs/guides/music-and-sound)). The [App Store preview guide](/docs/guides/app-store-preview-video) shows a screen recording inside a phone frame, end to end.
+
+### Can Remocn cut, trim or grade my footage?
+
+No. Remocn does not cut, trim, reframe, remove silences or color-grade video. Edit the footage first, then place the edited file in your composition with Remocn titles, captions and transitions around it.
+
+### What should I use to edit footage with an AI agent?
+
+An FFmpeg skill such as [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) or [video-use](https://github.com/browser-use/video-use), or [HyperFrames](https://hyperframes.heygen.com), which now presents itself as an open-source AI video editor. [Best Claude Code skills for making videos](/docs/guides/claude-code-video-skills) compares them, and [HyperFrames alternatives](/docs/guides/hyperframes-alternatives) says when to edit clips and when to build motion graphics as code.
+
 ## FAQ
 
 <Faq>
