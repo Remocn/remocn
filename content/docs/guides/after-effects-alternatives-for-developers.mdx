@@ -2,10 +2,10 @@
 title: "After Effects Alternatives for Developers: Programmatic Video Tools Compared (2026)"
 navTitle: After Effects alternatives
 description: "Programmatic video alternatives to After Effects for developers, compared: Remotion, Remocn, Motion Canvas, Revideo, HyperFrames, Manim, MoviePy, Editly, FFmpeg, Lottie and hosted video APIs, with licences, prices, GitHub stars, latest releases, Remotion alternatives with a verdict per tool, HyperFrames vs Remotion and an After Effects to code mapping."
-lastModified: 2026-11-19
+lastModified: 2026-12-14
 ---
 
-_Last updated: November 19, 2026. Remocn wrote this page, and Remocn is one of the tools compared. Facts about other tools come from their own sites and repositories; see [Sources](#sources)._
+_Last updated: December 14, 2026. Remocn wrote this page, and Remocn is one of the tools compared. Facts about other tools come from their own sites and repositories; see [Sources](#sources)._
 
 The main programmatic video alternatives to After Effects for developers are
 [Remotion](https://www.remotion.dev) (React), [Motion Canvas](https://motioncanvas.io) and
@@ -152,21 +152,27 @@ Remocn already has the finished piece.
 | Easy Ease and the graph editor | The `easing` option of `interpolate()`, for example `Easing.bezier(0.25, 1, 0.5, 1)` | — |
 | Overshoot or bounce expression | `spring()` | — |
 | `wiggle()` expression | Seeded `random()` from `remotion`, or `noise2D()` from `@remotion/noise` | [Impact Shake](/docs/camera/impact-shake) |
-| Text animators | Split text into spans and offset each start frame | [Typography](/docs/typography) and [Remotion text animations](/docs/guides/remotion-text-animations) |
+| Text animators | Split text into spans and offset each start frame | [Typography](/docs/typography), [Remotion text animations](/docs/guides/remotion-text-animations) and [Kinetic typography](/docs/guides/remotion-kinetic-typography) |
+| Typewriter animator on code, or a terminal | Slice the string by a character count from the frame | [Animate code in a video](/docs/guides/animate-code-video): Code Morph, Glass Code Block, Terminal Simulator |
+| Cursor layer keyframed across a screen, with a click | `interpolate()` x and y over waypoints with an easing, plus a ring on the click frame | [Remotion cursor animation](/docs/guides/remotion-cursor-animation): [Simulated Cursor](/docs/effects/simulated-cursor) |
+| Screen replacement in a device mockup (corner pin) | `<Img>` or `<OffthreadVideo>` inside a clipped, rounded `div` | [Device mockups](/docs/guides/remotion-cursor-animation#how-do-i-put-a-screenshot-or-screen-recording-in-a-phone-mockup) and [App Store preview video](/docs/guides/app-store-preview-video) |
 | Trim Paths on a shape layer | `evolvePath()` from `@remotion/paths` | [Icons](/docs/icons/gallery) that draw themselves in |
 | Masks and track mattes | CSS `clip-path`, `mask-image` or SVG masks | [Transitions](/docs/transitions) built on masks and wipes |
 | Effects (blur, glow, color, distortion) | CSS `filter`, SVG filters or WebGL shaders | [Filters](/docs/filters/getting-started/introduction) and [Shaders](/docs/shaders/getting-started/introduction) |
 | 3D camera and parallax | CSS 3D transforms, or Three.js through `@remotion/three` | [Camera & Physics](/docs/camera): [Parallax Depth](/docs/camera/parallax-depth), [Dolly Zoom](/docs/camera/dolly-zoom) |
 | Transitions between scenes | `<TransitionSeries>` from `@remotion/transitions` | [Transitions](/docs/transitions), for example [Zoom Blur](/docs/transitions/zoom-blur) |
-| Logo animation | Hand-written per brand | [Logo Stings](/docs/logo-stings) |
-| Subtitles | `@remotion/captions` plus your own styling | [Captions](/docs/captions/getting-started/introduction): styles driven by a transcript |
+| Logo animation | Hand-written per brand | [Logo Stings](/docs/logo-stings) and [Remotion logo animation](/docs/guides/remotion-logo-animation) |
+| Animated charts and counters | SVG or `div`s sized by `interpolate()` | [Numbers](/docs/numbers) and [Remotion data video](/docs/guides/remotion-data-video) |
+| Chat and AI interface mockups | Hand-built UI driven by the frame | [AI product and API demo video](/docs/guides/ai-product-demo-video): [Agent Run](/docs/ai/agent-run), [Claude Chat](/docs/ai/claude-chat) |
+| Subtitles | `@remotion/captions` plus your own styling | [Captions](/docs/captions/getting-started/introduction): 31 styles driven by a transcript; see [Word-by-word captions](/docs/guides/word-by-word-captions) |
 | Time remapping, freeze frame, loop | `<Freeze>`, `<Loop>`, or remap the frame number yourself | — |
-| Footage and audio layers | `<OffthreadVideo>` and `<Audio>` | — |
+| Footage and audio layers | `<OffthreadVideo>` and `<Audio>` | [Music and sound](/docs/guides/music-and-sound) for the audio bed |
 | Essential Graphics panel and .mogrt templates | Component props, with a Zod `schema` on `<Composition>` so the props are editable in Remotion Studio | Components take props for text, colors and timing |
 | Lottie export | `@remotion/lottie` plays a Bodymovin JSON file inside a composition | — |
-| Render Queue and Media Encoder | `npx remotion render`, or `@remotion/lambda` for cloud rendering | — |
+| Render Queue and Media Encoder | `npx remotion render`, or `@remotion/lambda` for cloud rendering | [Exporting your video](/docs/guides/exporting-your-video) |
+| One comp re-cut for vertical and square | One composition per size, sharing scenes | [One video, three formats](/docs/guides/one-video-three-formats) |
 
-A dash means Remocn has no dedicated component; use the Remotion API directly.
+A dash means Remocn has no dedicated component or guide; use the Remotion API directly.
 
 ## What a code-first workflow looks like
 
