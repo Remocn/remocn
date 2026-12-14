@@ -73,6 +73,8 @@ lines, install that component instead of rebuilding it from `createTikTokStyleCa
 | Each phrase is embossed letter by letter onto a strip of label-maker tape that feeds out as it is spoken | [Label Maker](/docs/captions/components/caption-label-maker) | `npx shadcn@latest add @remocn/caption-label-maker` |
 | Editorial captions: each word slides up out of a mask at its baseline when spoken, no bounce, no scale | [Rise](/docs/captions/components/caption-rise) | `npx shadcn@latest add @remocn/caption-rise` |
 | Each word starts as random glyphs and decodes left to right into the real letters, like a terminal | [Scramble](/docs/captions/components/caption-scramble) | `npx shadcn@latest add @remocn/caption-scramble` |
+| One huge word at a time in the centre of the frame, each popping in on a spring the moment it is spoken, every word the same size (TikTok, Reels, Shorts talking heads) | [Word Pop](/docs/captions/components/caption-word-pop) | `npx shadcn@latest add @remocn/caption-word-pop` |
+| Whole phrase on screen in mixed sizes: each word is scaled by how long it is spoken, slow stretched words large and quick asides small, so the rhythm shows with the sound off | [Prosody](/docs/captions/components/caption-prosody) | `npx shadcn@latest add @remocn/caption-prosody` |
 
 The full list of 31 styles, with a live preview of each, is on
 [Captions](/docs/captions/getting-started/introduction).
@@ -268,6 +270,27 @@ glyphs (A–Z, 0–9 and a few symbols) that resolve left to right into the real
 word's spoken duration, capped at 300 ms. Glyphs are seeded from the frame, so every render is
 identical. Pass a monospaced font through `className` so the glyphs keep the word's width, and set
 `glyphColor` for the unresolved characters.
+
+## How do I show captions one huge word at a time?
+
+<ComponentPreview name="caption-word-pop" />
+
+Use [Word Pop](/docs/captions/components/caption-word-pop). It puts one word in the middle of the
+frame, pops it in from `popScale` on a spring with a small overshoot when it is spoken, and replaces
+it with the next word on the beat. Every word is the same size. It fits punchy short-form talking
+heads where a full phrase would flicker past too fast to read. On a 1080×1920 frame, lower
+`fontSize` from 96 so long words fit, since a word never breaks across lines.
+
+## How do I make caption words bigger when they are said slowly?
+
+<ComponentPreview name="caption-prosody" />
+
+Use [Prosody](/docs/captions/components/caption-prosody). It sizes each word by how long the
+speaker spent on it compared with the rest of the phrase: a word held twice as long as the typical
+pace grows to `maxScale`, one said twice as fast shrinks to `minScale`. The whole phrase stays on
+screen and never reflows. Word Pop is the opposite choice: one word at a time, all the same size.
+To pick the emphasised words yourself instead of taking them from the timing, use
+[Stack](/docs/captions/components/caption-stack).
 
 ## What do these components need?
 

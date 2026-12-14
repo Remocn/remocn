@@ -5,10 +5,11 @@ component: caption-word-pop
 vibe: playful
 length: transcript-driven
 useWhen:
-  - "Punchy short-form talking heads where every word should hit — one word fills the centre of the frame and the next replaces it on the beat."
+  - "Punchy short-form talking heads (TikTok, Reels, Shorts) where every word should hit — one huge word at a time fills the centre of the frame and the next replaces it on the beat."
   - "Fast speech where a full phrase would flicker past too quickly to read anyway."
 avoidWhen:
   - "The viewer needs to read ahead of the voice — use `caption-karaoke`, which keeps the whole phrase on screen."
+  - "Word size should follow the delivery, with slow stretched words large and quick asides small — use `caption-prosody`; Word Pop sets every word at the same size."
   - "Long or reading-heavy content such as explainers and interviews — use `caption-subtitle`."
   - "Punchy scripted words with no recording behind them — use `zoom-words`."
 askedAs:
@@ -18,6 +19,7 @@ askedAs:
   - "punchy short-form talking head where every word hits"
   - "frame filled by the current word on a spring"
   - "fast pacing subtitles with one word on screen at once"
+  - "TikTok style giant single word in the middle of the screen"
 ---
 
 <ComponentPreview name="caption-word-pop" />
@@ -47,6 +49,30 @@ export const MyScene = () => (
   </AbsoluteFill>
 );
 ```
+
+## Long words, vertical frames and outlines
+
+- **Width.** A word never breaks across lines. At the default `fontSize` of 96, a long word such as
+  "infrastructure" is wider than a 1080×1920 frame with side margins, so lower `fontSize` for
+  vertical video (64–72 is a common range) or set a width with `className`. When
+  `combineTokensWithinMilliseconds` groups several words, they wrap between words and stay centred.
+- **Outline.** There is no stroke prop. `shadow` adds a tight legibility shadow; for an outline over
+  busy footage, add `WebkitTextStroke` next to `textShadow` in the copied
+  `components/remocn/caption-word-pop/index.tsx`.
+- **No transcript yet?** Word Pop needs word-level timestamps in the `Caption[]` shape.
+  [Get a transcript](/docs/captions/getting-started/get-a-transcript) shows how to produce
+  `captions.json` with whisper.cpp, the OpenAI API, ElevenLabs or an `.srt` file.
+
+## Similar components
+
+- **[Prosody](/docs/captions/components/caption-prosody)** keeps the phrase on screen and sizes each
+  word by how long it was spoken: drawn-out words large, quick asides small. Pick Prosody when the
+  speaker's rhythm is the point; pick Word Pop when every word should hit at the same size, one at
+  a time.
+- **[Karaoke](/docs/captions/components/caption-karaoke)** shows the whole phrase and fills each word
+  as it is said, so viewers can read ahead of the voice.
+- **[Active Pop](/docs/captions/components/caption-active-pop)** keeps the phrase on screen and pops
+  only the spoken word in colour and scale.
 
 <PropsTable title="Props"
   rows={[
