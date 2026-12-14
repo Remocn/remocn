@@ -43,7 +43,7 @@ Word widths are measured once on a canvas with `measureText()`, the centered pos
 
 - Length: 60 frames of motion at 30 fps (120 at 60 fps) with the default props. The first word lands over 10 frames and each later word starts 13 frames after the one before, so a four-word line finishes around frame 49. The Usage example below is a 60 fps composition, so the numbers it hands to Remotion are doubled, see [Frame rate](/docs/getting-started/installation#frame-rate).
 - Installs: `remotion` from npm, plus the remocn helpers `glide`, `frame-rate`, `timeline`. The shadcn CLI copies the source into your project.
-- Font: Geist Sans through the `--font-geist-sans` CSS variable, set inline; change it in the copied file. Widths are measured with a system sans stack, so a very different face may sit slightly off center.
+- Font: Geist Sans through the `--font-geist-sans` CSS variable, set inline; change it in the copied file. Without the variable, a system sans stack is used instead of the browser's serif default. Word widths are measured in the same stack the words are drawn in — the variable resolved at runtime, after fonts load — so the gaps stay even in either face.
 - Stagger: there is no stagger prop, but the component takes a `timing` prop (from the remocn `timeline` helper) that moves or stretches each word.
 - Keep it to six words or fewer: on longer lines the re-centering on every word becomes distracting.
 - The background is transparent; put your own scene behind it.
