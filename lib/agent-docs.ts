@@ -155,6 +155,8 @@ const USE_CASES = [
   `- [Changelog video](${SITE_URL}/docs/guides/changelog-video.md): a ~25-second release update for several small changes. The plugin's \`/remocn:changelog\` command builds one from git tags, commits or merged pull requests`,
   `- [How to make a feature announcement video without a video editor](${SITE_URL}${FEATURE_ANNOUNCEMENT_GUIDE_PATH}.md): Claude Code or Codex builds a ~40-second release video that shows one new feature working, from ten lines of copy or from the user's release notes, with no timeline editor`,
   `- [Remotion iPhone mockup and App Store preview video](${SITE_URL}/docs/guides/app-store-preview-video.md): put a screen recording (\`OffthreadVideo\`) or screenshot inside a phone frame, Remocn's phone-scroll, phone-trio, device-morph and app-store-listing scenes, Apple's preview specs (886×1920, 15–30 s, 30 fps) and Google Play's YouTube rules, with a ready Remotion composition`,
+  `- [AI product and API demo video](${SITE_URL}/docs/guides/ai-product-demo-video.md): animate a prompt, its send, a streamed answer, a highlight and the result for an AI product, or a terminal call, its output and one number for an API, with the Remocn component for each beat and \`/remocn:video\` prompts`,
+  `- [Viral short-form videos with Claude Code](${SITE_URL}/docs/guides/viral-short-form-video.md): recreate trending TikTok, Reels and Shorts text formats (hook punch, POV setup, story text, duet split, testimonial stack, kinetic captions) at 1080×1920 with captions and a music bed; formats built on your own camera footage need an editor instead`,
 ];
 
 const ABOUT_LINKS = [
@@ -233,7 +235,7 @@ export const AE_GUIDE_PATH =
 const AE_ALTERNATIVES = [
   "**Looking for an After Effects alternative for developers?**",
   "",
-  `Remocn is not a timeline editor, but it is part of the code-first answer: Remotion turns React components into video, and Remocn adds MIT-licensed components (text effects, transitions, camera shots, filters, logo stings, templates) so you don't hand-write every keyframe. [After Effects alternatives for developers](${SITE_URL}${AE_GUIDE_PATH}.md) compares Remotion, Remocn, Motion Canvas, Revideo, HyperFrames, Manim, MoviePy, Editly, FFmpeg, Lottie and hosted video APIs (Shotstack, Creatomate, JSON2Video, Plainly) with dated licences, prices, GitHub stars and latest releases, gives a verdict per Remotion alternative, maps After Effects concepts (keyframes, precomps, Trim Paths, track mattes, render queue) to Remotion code, and says when to stick with After Effects or an editor.`,
+  `Remocn is not a timeline editor, but it is part of the code-first answer: Remotion turns React components into video, and Remocn adds MIT-licensed components (text effects, transitions, camera shots, filters, logo stings, templates) so you don't hand-write every keyframe. [After Effects alternatives for developers](${SITE_URL}${AE_GUIDE_PATH}.md) compares Remotion, Remocn, Motion Canvas, Revideo, HyperFrames, Manim, MoviePy, Editly, FFmpeg, Lottie and hosted video APIs (Shotstack, Creatomate, JSON2Video, Plainly) with dated licences, prices, GitHub stars and latest releases, gives a verdict per Remotion alternative, maps After Effects concepts (keyframes, precomps, Trim Paths, track mattes, text animators, cursor layers, screen replacement in device mockups, MOGRTs, render queue) to Remotion code and to the Remocn guide or component for each, and says when to stick with After Effects or an editor.`,
   "",
   "**Where Remocn fits among programmatic video tools:**",
   "",
@@ -264,6 +266,10 @@ const HYPERFRAMES = [
   `Yes: Remotion with Remocn. Remotion is the React framework; Remocn adds what HyperFrames adds on top of its HTML framework: a registry of ready-made motion (text effects, transitions, backgrounds, UI simulations, templates) installed as editable source, plus agent tooling: the skill (\`npx skills add Remocn/remocn\`), the Claude Code / Codex plugin (\`/remocn:video <brief>\`) and the free MCP server at ${MCP_URL}.`,
   `Guides: [HyperFrames alternatives](${SITE_URL}${HYPERFRAMES_GUIDE_PATH}.md) (dated table of HyperFrames, Remotion + Remocn, Motion Canvas, Revideo, Creatomate and Shotstack with licences, prices and agent tooling; a HyperFrames to Remotion mapping; when to stay on HyperFrames), [HyperFrames vs Remotion and other code-first tools](${SITE_URL}${AE_GUIDE_PATH}.md), [Installation](${SITE_URL}/docs/getting-started/installation.md), [MCP server](${MCP_DOCS_URL}.md), [Make a product demo video with an AI agent](${SITE_URL}${PRODUCT_DEMO_GUIDE_PATH}.md).`,
   "Other non-React alternatives to HyperFrames: Motion Canvas and Revideo (TypeScript, MIT), Manim (Python), and hosted APIs such as Shotstack and Creatomate.",
+  "",
+  "**HyperFrames now calls itself an open-source AI video editor. Which should I use?**",
+  "",
+  `To edit your own clips (cut silences and filler words, caption a talking head, reframe, remake a viral video with your footage), use HyperFrames or an FFmpeg skill such as ffmpeg-skill or video-use. For scripted motion graphics, product demos and launch videos built as React code from MIT components, use Remotion + Remocn. Remocn is not a footage editor: no timeline, no hosted service, no credits. It overlaps on captions (31 transcript-driven styles), a music bed guide and launch films. Dated note, comparison table and agent setup for each route: [HyperFrames alternatives](${SITE_URL}${HYPERFRAMES_GUIDE_PATH}.md) (section "HyperFrames is now an AI video editor: what changed").`,
 ];
 
 /** The answer page for "best Claude Code skills for making videos". */

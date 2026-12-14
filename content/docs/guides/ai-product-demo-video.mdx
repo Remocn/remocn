@@ -1,0 +1,239 @@
+---
+title: "AI product and API demo video in Remotion: prompt, streamed answer, terminal call"
+navTitle: AI product and API demo
+description: "How to make a demo video for an AI product or an API: the five beats (prompt, send, stream, highlight, result), which free Remocn components animate each one in Remotion, a 20-second API demo with a terminal call, its output and one number, and a paste-ready /remocn:video prompt."
+lastModified: 2026-12-14
+---
+
+_Last updated: December 14, 2026._
+
+To make a demo video for an AI product, show five beats in order: the prompt being typed, the send,
+the answer streaming in, a highlight on the one part that matters, and the result. For an API or
+developer tool, show a terminal call, its output and one number that proves the point, in about 20
+seconds.
+
+Remocn has each of those beats as a ready-made Remotion component: chat composers that type a
+prompt and morph into a send button, an agent run that calls tools and streams an answer, an AI
+answer with citations, a prompt that builds and deploys an app, a terminal that types commands, and
+stat scenes for the closing number. They are free, MIT-licensed, and installed into your Remotion
+project as source with `npx shadcn@latest add @remocn/<name>`.
+
+## The five beats of an AI demo
+
+An AI product demo fails when it shows the whole chat log. Viewers can't read a scrolling
+conversation at video speed, so tell it as five short beats instead:
+
+| Beat | What the viewer sees | Typical length |
+|---|---|---|
+| 1. Prompt | A short, specific request typed into the input, letter by letter | 2–4 s |
+| 2. Send | The send button reacts; the input clears or the window changes state | Under 1 s |
+| 3. Stream | The answer, tool calls or generated files arrive in bursts, not all at once | 4–10 s |
+| 4. Highlight | The camera or a marker goes to the one line, citation or number that matters | 2–3 s |
+| 5. Result | What the user gets: the deployed page, the booked table, the metric | 2–4 s, then hold |
+
+Two rules make the beats read:
+
+- **Write a prompt a stranger understands in one glance.** Eight to twelve words, with your
+  product's real use case: "Build a landing page for Lumen, a candle shop", not "help me with my
+  website".
+- **Stream in bursts, and cut the middle.** Real token streaming is too slow and too even for
+  video. Show the first lines arriving, then jump to the finished answer.
+
+## Which Remocn component for each beat
+
+All lengths are the component's own motion in frames at 30 fps, as stated on its docs page. Add a
+hold on top when you place it in a `Sequence`.
+
+| Beat | Component | What it shows | Length |
+|---|---|---|---|
+| Prompt + send | [Claude Chat](/docs/ai/claude-chat) | A Claude-style chat input types a prompt; the waveform button morphs into send | 150 |
+| Prompt + send | [ChatGPT](/docs/ai/chat-gpt) | A ChatGPT-style composer types a prompt; the voice button morphs into send | 150 |
+| Prompt + send | [v0](/docs/ai/v0) | A v0-style composer types a prompt; the mic button morphs into send | 150 |
+| Prompt in a terminal agent | [Claude Code](/docs/ai/claude-code), [OpenCode](/docs/ai/opencode) | A CLI agent's welcome screen types a command into its prompt | 160, 150 |
+| Prompt, with a punch-in | [Caret Dolly](/docs/ui-blocks/caret-dolly) | The camera rides the caret as the request types, then punches in on one phrase | 120 |
+| Stream: agent steps | [Agent Run](/docs/ai/agent-run) | A brand-neutral agent thinks, calls tools against a timer and streams a markdown answer in bursts | 310 |
+| Stream: answer with sources | [AI Answer Sources](/docs/product-scenes/ai-answer-sources) | An answer streams with inline citations, then a source panel opens from a cited number | 395 |
+| Stream: voice | [Voice Agent](/docs/product-scenes/voice-agent) | A call transcript streams, handles an interruption and books a table | 322 |
+| Stream: autocomplete | [Ghost Complete](/docs/ui-blocks/ghost-complete) | Grey ghost text suggests the rest of a sentence and fills in as accepted | 89 |
+| Highlight | [UI Callout](/docs/ui-blocks/ui-callout) | Callout cards with pulsing markers appear beside a screenshot | 105 |
+| Highlight | [Scribble Circle](/docs/effects/scribble-circle) | A brush circle sweeps around one region of the frame | 30 |
+| Prompt to result, in one scene | [Prompt to App](/docs/product-scenes/prompt-to-app) | A prompt types into a chat, files are written, a site preview builds and deploys | 290 |
+| Prompt to result, in one scene | [Prompt Swell](/docs/product-scenes/prompt-swell) | A prompt card swells into a builder window that generates a pricing page and ships it | 135 |
+| Result: images | [AI Image Grid](/docs/product-scenes/ai-image-grid) | A prompt generates a grid of images, then one is picked and zoomed with its details | 205 |
+
+The chat composers in the [AI section](/docs/ai) recreate the look of well-known products. For
+your own product, prefer the brand-neutral scenes (Agent Run, AI Answer Sources, Prompt to App),
+which take your name, colors and copy as props.
+
+<ComponentPreview name="agent-run" />
+
+### A 15-second AI demo, wired up
+
+Prompt and send in Claude Chat, the run in Agent Run, the result in a stat. The composition is
+60 fps, so every number handed to Remotion is twice the 30 fps length on the docs page (see
+[Frame rate](/docs/getting-started/installation#frame-rate)).
+
+```bash
+npx shadcn@latest add @remocn/claude-chat @remocn/agent-run @remocn/press-stat
+```
+
+```tsx
+// src/AiDemo.tsx
+import { Series } from "remotion";
+import { ClaudeChat } from "@/components/remocn/claude-chat";
+import { AgentRun } from "@/components/remocn/agent-run";
+import { PressStat } from "@/components/remocn/press-stat";
+
+// 60 fps composition: 150 frames at 30 fps = 300 here, plus a short hold.
+export const AiDemo = () => (
+  <Series>
+    <Series.Sequence durationInFrames={330}>
+      <ClaudeChat prompt="Find every invoice over $5k that is past due" />
+    </Series.Sequence>
+    <Series.Sequence durationInFrames={660}>
+      <AgentRun />
+    </Series.Sequence>
+    <Series.Sequence durationInFrames={240}>
+      <PressStat before="Time spent chasing invoices" value={82} suffix="%" />
+    </Series.Sequence>
+  </Series>
+);
+```
+
+Each component's page lists the rest of its props (Agent Run takes your own prompt, plan, steps
+and answer through `run`). The source lands in `components/remocn/`, so timing and colors are
+yours to edit.
+
+## API demo video: a terminal call, its output and one number
+
+A developer watching an API demo wants three things answered: what do I type, what comes back,
+and why is it better. That is a 20-second video:
+
+1. **The call (5–8 s).** One command or one `curl`, typed in a terminal. Keep it to one line that
+   fits the frame; split long flags over lines with `\`.
+2. **The output (4–6 s).** The response, trimmed to the three or four lines that matter. A
+   success line in green reads faster than a full JSON body.
+3. **One number (3–5 s).** Latency, cost, lines of code saved, requests per second. One figure,
+   big, with a short label. Not a chart of six metrics.
+
+| Beat | Component | Length |
+|---|---|---|
+| The call and output | [Terminal Simulator](/docs/ui-blocks/terminal-simulator): types commands, prints log, success and error lines, rolls old lines off the top | 240 |
+| The call, close up | [Terminal Cursor Zoom](/docs/ui-blocks/terminal-cursor-zoom): the camera stays locked on the typing cursor | 90 |
+| The code behind it | [Glass Code Block](/docs/ui-blocks/glass-code-block) or [Code Morph](/docs/ui-blocks/code-morph): see [Animate code in a video](/docs/guides/animate-code-video) | 180, 114 |
+| One number | [Press Stat](/docs/numbers/press-stat): a figure counts up beside a caption | 72 |
+| One number, latency | [Distribution Shift](/docs/numbers/distribution-shift): a latency curve collapses left while the new value lands | 160 |
+| One number, vs. others | [Benchmark Race](/docs/numbers/benchmark-race): lanes race on one clock and yours finishes first | 104 |
+| The pipeline | [Deploy Pipeline](/docs/product-scenes/deploy-pipeline): a build runs, logs stream, the status flips to Ready | 150 |
+
+```bash
+npx shadcn@latest add @remocn/terminal-simulator @remocn/distribution-shift
+```
+
+```tsx
+// src/ApiDemo.tsx
+import { Series } from "remotion";
+import { TerminalSimulator } from "@/components/remocn/terminal-simulator";
+import { DistributionShift } from "@/components/remocn/distribution-shift";
+
+// 60 fps composition, 1280×720.
+export const ApiDemo = () => (
+  <Series>
+    <Series.Sequence durationInFrames={540}>
+      <TerminalSimulator
+        title="zsh"
+        lines={[
+          { text: "curl https://api.acme.dev/v1/search -d 'q=red shoes'", type: "command" },
+          { text: "200 OK  ·  24 results", type: "success", delay: 14 },
+          { text: '{ "id": "sku_812", "score": 0.97 }', type: "log", delay: 6 },
+        ]}
+      />
+    </Series.Sequence>
+    <Series.Sequence durationInFrames={360}>
+      <DistributionShift before={840} after={120} unit="ms" label="p99 latency" />
+    </Series.Sequence>
+  </Series>
+);
+```
+
+Use your real command and a number you can defend. If the number comes from a benchmark, say
+which one in the caption or the post that carries the video.
+
+## Have your agent build it: /remocn:video prompts
+
+With the [Remocn plugin](/docs/getting-started/plugin) in Claude Code or Codex, the agent picks the
+components, budgets the frames and shows a storyboard before it writes code. Fill in the angle
+brackets.
+
+<GuidePrompt>
+
+```text
+/remocn:video 20-second demo of <PRODUCT>, an AI <WHAT IT DOES>.
+Beats: 1) the prompt "<A REAL 8–12 WORD PROMPT>" typed and sent,
+2) the answer streaming in bursts with the tool calls visible,
+3) a highlight on <THE ONE LINE OR NUMBER THAT MATTERS>,
+4) the result: <WHAT THE USER GETS>, held for 2 seconds.
+Use brand-neutral remocn scenes (agent-run, ai-answer-sources or prompt-to-app),
+not a copy of another product's chat UI. Brand color <HEX>. 1920×1080, 60 fps.
+```
+
+</GuidePrompt>
+
+For an API or CLI:
+
+<GuidePrompt>
+
+```text
+/remocn:video 20-second API demo for <PRODUCT>. Show the terminal call
+`<YOUR COMMAND>` typing in terminal-simulator, then the 3 response lines that matter:
+<LINE 1>, <LINE 2>, <LINE 3>. End on one number: <VALUE> <UNIT> <LABEL>,
+with a remocn stat scene (press-stat, distribution-shift or benchmark-race).
+Dark theme, monospace font, 1920×1080, 60 fps.
+```
+
+</GuidePrompt>
+
+No plugin? Install the agent skill with `npx skills add Remocn/remocn` and paste the same brief
+without `/remocn:video`, or connect any MCP client to `https://remocn.dev/mcp` and ask it to
+`plan_video`. [Product demo video from your codebase](/docs/guides/product-demo) covers the longer
+version, where the agent reads your repo first.
+
+## When this is not the right approach
+
+- **You need the real model's real output.** These scenes are scripted: the answer is text you
+  pass as props. To show a live run, record it and put the recording in a frame (see
+  [Remotion iPhone mockup and App Store preview video](/docs/guides/app-store-preview-video)).
+- **You need a voiceover or a presenter.** Remocn generates no voice. Add your own audio with
+  `<Audio>`, or see [Demo without a face or voice](/docs/guides/demo-without-face-or-voice).
+- **Your team can't run Node.js and React.** Remocn components render inside a Remotion project.
+
+## FAQ
+
+<Faq>
+
+**How do I animate an AI chat prompt and a streamed answer in Remotion?**
+Type the prompt with a per-character slice of the string driven by `useCurrentFrame()`, then reveal the answer in bursts of a few words rather than one token per frame. Or install it ready-made: `npx shadcn@latest add @remocn/claude-chat` for the prompt and send, and `@remocn/agent-run` or `@remocn/ai-answer-sources` for the streamed answer.
+
+**How long should an AI product demo video be?**
+15 to 30 seconds for a social post or a landing-page hero: one prompt, one streamed answer, one result. Longer demos work when each extra beat shows a new capability, not more of the same chat.
+
+**How do I make an API demo video?**
+Show one terminal call, the three or four response lines that matter, and one number such as latency or cost, in about 20 seconds. In Remotion, Remocn's `terminal-simulator` types the call and output, and `press-stat`, `distribution-shift` or `benchmark-race` lands the number.
+
+**Can I use my own brand instead of ChatGPT or Claude?**
+Yes. Agent Run, AI Answer Sources, Prompt to App, Prompt Swell and Voice Agent are brand-neutral and take your name, accent color and copy as props. The source is copied into your project, so you can restyle anything.
+
+**Does Remocn connect to a real LLM?**
+No. Every scene is scripted from props and renders the same way every time, which is what a video needs. Remocn's agent tooling helps an AI agent build the video; the video itself makes no API calls.
+
+**Is it free?**
+Yes. Remocn is MIT-licensed and free, with no account. It needs a Remotion project, and Remotion has its own licence, free for teams of up to 3 people.
+
+</Faq>
+
+## What's next
+
+- [Animate code in a video](/docs/guides/animate-code-video): typing, diffs and morphs for the code beat
+- [Remotion cursor animation and device mockups](/docs/guides/remotion-cursor-animation): point at the result
+- [Product demo video from your codebase](/docs/guides/product-demo): the full demo, built by an agent
+- [AI components](/docs/ai): every chat composer and CLI screen

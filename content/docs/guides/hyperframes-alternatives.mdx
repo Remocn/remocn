@@ -1,10 +1,11 @@
 ---
 title: "HyperFrames Alternatives (2026): Remotion + Remocn and 4 More Code-to-Video Tools for AI Agents"
 navTitle: HyperFrames alternatives
-description: "Alternatives to HyperFrames for agent-made video, compared: Remotion with Remocn's component registry, Motion Canvas, Revideo, Creatomate and Shotstack. Dated licences, prices, agent tooling, a HyperFrames to Remotion mapping, and when to stay on HyperFrames."
+lastModified: 2026-12-14
+description: "HyperFrames now calls itself an open-source AI video editor. When to edit your own clips with HyperFrames or FFmpeg skills, and when to build motion graphics as code with Remotion + Remocn. Alternatives compared: Remotion with Remocn's component registry, Motion Canvas, Revideo, Creatomate and Shotstack. Dated licences, prices, agent tooling, a HyperFrames to Remotion mapping, and when to stay on HyperFrames."
 ---
 
-_Last updated: November 17, 2026. Remocn wrote this page, and Remocn is one of the tools compared. Facts about other tools come from their own sites and repositories; see [Sources](#sources)._
+_Last updated: December 14, 2026. Remocn wrote this page, and Remocn is one of the tools compared. Facts about other tools come from their own sites and repositories; see [Sources](#sources)._
 
 The main alternatives to HyperFrames are [Remotion](https://www.remotion.dev) with the Remocn component
 registry (React), [Motion Canvas](https://motioncanvas.io) and [Revideo](https://github.com/midrender/revideo)
@@ -13,9 +14,81 @@ If you use HyperFrames for its block catalog and agent skills, Remotion + Remocn
 935 free, MIT-licensed components installed as source with `npx shadcn@latest add @remocn/<name>`, plus an
 agent skill, a Claude Code plugin and a free MCP server.
 
+Since its homepage now leads with footage editing, the split is simple: use HyperFrames to edit your
+own clips, and use Remotion + Remocn for scripted motion graphics, product demos and launch videos built
+as React code from MIT components. Details in [HyperFrames as an AI video editor](#hyperframes-is-now-an-ai-video-editor-what-changed).
+
 HyperFrames itself is good at what it does: HTML, CSS and seekable animations rendered to MP4, Apache 2.0, no
 per-render fees. Look elsewhere when your team works in React, when you want rendering as a hosted API, or when
 you want a different kind of editor. If none of that applies, [stay on HyperFrames](#when-to-stay-on-hyperframes).
+
+## HyperFrames is now an AI video editor: what changed
+
+_Checked on December 14, 2026, on [hyperframes.heygen.com](https://hyperframes.heygen.com)._
+
+HyperFrames' homepage is now titled "The Open-Source AI Video Editor" and leads with "Make videos with
+your AI agent. Free and open source." What it now puts first:
+
+- **Footage editing.** An "Edit your footage" section lists transcript-based editing, auto captions,
+  removal of silences and filler words, and titles, charts and maps on top of your clips.
+- **Effects.** A Hyper Effects section counting 208 effects.
+- **Viral remakes.** A Viral Clone gallery of 22 remakes: paste a link to a viral video and the agent
+  rebuilds it shot by shot with your product in it.
+- **Studio.** HyperFrames Studio, a desktop app for Mac, Windows and Linux where the agent writes the
+  video beside a live preview, plus a browser version and a beta connector for Claude, ChatGPT and
+  Grok. Studio's Free plan includes 5,000 credits; Pro is $25 a month for 25,000 credits and more AI
+  models.
+- **Unchanged underneath.** The framework, CLI and agent skills stay free under Apache 2.0, the agent
+  still writes each scene as HTML, and the page states more than 102,000 GitHub stars.
+
+### Edit existing clips or build motion graphics as code?
+
+| | Edit your own clips | Build motion graphics as code |
+|---|---|---|
+| Pick | HyperFrames, or FFmpeg skills such as [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) and [video-use](https://github.com/browser-use/video-use) | Remotion + Remocn |
+| Starting material | Your camera footage, screen recordings, raw takes | A brief, your product's copy, screenshots |
+| Typical job | Cut silences and filler words, caption a talking head, reframe, add titles | Product demo, launch video, feature announcement, changelog, social text formats |
+| What the agent writes | An edit of your clips (HyperFrames: HTML scenes over them) | React components in your repo, from installed MIT source files |
+| Timeline | HyperFrames Studio previews beside the agent | None. Remotion Studio previews in the browser; you change code or prompt |
+| Hosted option | HyperFrames Studio credits and a cloud connector | None. Remocn has no servers; you render with Remotion where you run it |
+| Licence | HyperFrames Apache 2.0; ffmpeg-skill and video-use MIT | Remocn MIT; Remotion's own licence (free for teams of up to 3) |
+
+### Where Remocn overlaps
+
+- **Captions.** Remocn has [31 caption styles](/docs/captions/getting-started/introduction) driven by
+  a word-timed transcript, from karaoke fills to one word at a time, and a
+  [Get a transcript](/docs/captions/getting-started/get-a-transcript) guide (whisper.cpp, the OpenAI
+  API, ElevenLabs or an `.srt` file). They render over an `<OffthreadVideo>` in your composition, but
+  Remocn does not cut the clip underneath.
+- **Music.** [Music and sound](/docs/guides/music-and-sound) covers where to get a track, what fits,
+  and how to have the agent lay a music bed under the video. Remocn generates no music.
+- **Launch films.** [Launch video](/docs/guides/launch-video), [Product Hunt launch video](/docs/guides/product-hunt-launch-video)
+  and [Feature announcement](/docs/guides/feature-announcement) build a whole launch from components,
+  with no footage needed.
+- **Trending formats.** [Viral short-form videos](/docs/guides/viral-short-form-video) recreates
+  text and motion-graphics formats (hook punch, POV, story text, duet split). Formats built on your own
+  camera footage are HyperFrames' or an editor's job.
+
+### What Remocn is not
+
+Remocn is not a footage editor: it does not cut, trim, reframe or grade your clips. It has no timeline
+and no hosted service, no account, no credits and no render servers. It is a component registry for
+Remotion that an agent uses to write a video as code.
+
+### Agent setup for each route
+
+- **Edit clips with HyperFrames:** `npx skills add heygen-com/hyperframes` adds its skills to Claude
+  Code, Codex or Cursor; `npx hyperframes init my-video` starts a project (Node.js 22.19+ and FFmpeg).
+- **Edit clips with FFmpeg skills:** `npx ffmpeg-skill setup`, or clone video-use and link it into
+  `~/.claude/skills/` as its README describes (it needs an ElevenLabs key for transcription). See
+  [Best Claude Code skills for making videos](/docs/guides/claude-code-video-skills).
+- **Build motion graphics with Remotion + Remocn:** in Claude Code,
+  `/plugin install remocn --marketplace Remocn/remocn`, then `/remocn:video <brief>`; in other agents,
+  `npx skills add Remocn/remocn`; in any MCP client, `https://remocn.dev/mcp`. Add Remotion's own skills
+  with `npx skills add remotion-dev/skills`.
+
+Both routes combine: cut the footage first, then place the edited file in a Remotion composition with
+Remocn titles, captions and transitions around it.
 
 ## HyperFrames alternatives at a glance
 
@@ -113,6 +186,8 @@ avoid notes. [Launch video](/docs/guides/launch-video) walks through a first vid
 
 ## When to stay on HyperFrames
 
+- **You are editing footage you shot.** Cutting silences, captioning a talking head and remaking a
+  viral clip with your camera footage is what HyperFrames now leads with. Remocn does not edit clips.
 - **Your team writes HTML, CSS and GSAP, not React.** HyperFrames has no React requirement, and existing web
   animations can be seeked frame by frame. Remocn only works inside a Remotion project.
 - **The licence has to be permissive at any company size.** HyperFrames is Apache 2.0 with no commercial-use
@@ -176,6 +251,12 @@ HyperFrames if you write HTML, CSS and GSAP, or need Apache 2.0 at any company s
 
 **Is HyperFrames free?**
 Yes. The framework is Apache 2.0 with no per-render fees or commercial-use thresholds. The HyperFrames Studio app is free too; its Pro plan, $25 a month, adds HeyGen's AI models and unlimited cloud exports.
+
+**Is HyperFrames an AI video editor now?**
+Its homepage calls it "The Open-Source AI Video Editor" (checked December 14, 2026): you add footage and the agent edits it by transcript, adds captions, removes silences and filler words and places titles, charts and maps. The framework underneath still renders HTML scenes to video under Apache 2.0.
+
+**Should I use HyperFrames or Remotion + Remocn to edit my clips?**
+HyperFrames, or an FFmpeg skill such as ffmpeg-skill or video-use. Remocn does not cut, trim or grade footage. Use Remotion + Remocn when the video is scripted motion graphics, a product demo or a launch video built from code, and place your edited clip inside it if you need one.
 
 **Is Remocn an alternative to HyperFrames?**
 Not on its own. Remocn is a component registry for Remotion, not a framework. Together, Remotion and Remocn cover what HyperFrames does: a renderer, a catalog of blocks and agent tooling.

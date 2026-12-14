@@ -1,0 +1,188 @@
+---
+title: "Animate code in a video with Remotion: typing, diffs, morphs and terminal runs"
+navTitle: Animate code in a video
+description: "How to animate code in a Remotion video for a devtool launch, a tutorial snippet or a CLI demo: a picker of Remocn's free code components (code-morph, glass-code-block, glass-code-walk, diff-swap, terminal-simulator, live-code-compilation) with the natural length of each, syntax highlighting, readable font sizes and a paste-ready agent prompt."
+lastModified: 2026-12-14
+---
+
+_Last updated: December 14, 2026._
+
+To animate code in a video with Remotion, reveal it in the way a viewer can follow: type a short
+snippet line by line, morph one version of a file into the next so the changed tokens move, or run
+a command in a terminal and print its output. Keep it to about a dozen lines at a font size that
+reads on a phone, and give every code beat enough frames to be read twice.
+
+Remocn ships each of those as a ready-made Remotion component: [Code Morph](/docs/ui-blocks/code-morph),
+[Glass Code Block](/docs/ui-blocks/glass-code-block), [Glass Code Walk](/docs/ui-blocks/glass-code-walk),
+[Diff Swap](/docs/typography/diff-swap), [Terminal Simulator](/docs/ui-blocks/terminal-simulator)
+and [Live Code Compilation](/docs/compositions/live-code-compilation). They are free, MIT-licensed,
+and installed into your project as source with `npx shadcn@latest add @remocn/<name>`.
+
+## Three jobs for code on screen
+
+| Use case | What the viewer needs | Reach for |
+|---|---|---|
+| **Devtool launch** | "Look how little code it takes." One before and after, or one short snippet, then the product working | Code Morph for the before and after, Live Code Compilation for code next to the UI it produces |
+| **Tutorial snippet** | To read and remember each line | Glass Code Block (line-by-line reveal) or Glass Code Walk (the camera follows the typing) |
+| **CLI demo** | What to type and what comes back | Terminal Simulator, or Terminal Cursor Zoom for a close-up of the command |
+
+A video is not a code listing. Viewers can't scroll back or copy, so show the smallest piece that
+makes the point and put the full code in the post or the docs the video links to.
+
+## Remocn code components, with their natural length
+
+Length is the component's own motion in frames at 30 fps, as stated on its docs page. It is the
+minimum for the `Sequence`; add a hold on top so the last state can be read. In a 60 fps
+composition, double every number you hand to Remotion.
+
+| Component | What it does | Best for | Length (30 fps) | Install |
+|---|---|---|---|---|
+| [Code Morph](/docs/ui-blocks/code-morph) | One version of a file morphs into the next: surviving tokens glide to their new line and column, removed code dissolves, new code fades in, changed lines get an accent band | An API getting simpler, a refactor, "before and after our SDK" | 114 | `npx shadcn@latest add @remocn/code-morph` |
+| [Glass Code Block](/docs/ui-blocks/glass-code-block) | A frosted-glass editor window reveals the code line by line, with colored keywords, strings, numbers and comments | A tutorial snippet, a config file, an install step | 180 | `npx shadcn@latest add @remocn/glass-code-block` |
+| [Glass Code Walk](/docs/ui-blocks/glass-code-walk) | The camera scans a glass code block top to bottom as it types, then pulls back to a centered hold | A longer snippet where the eye needs guiding | 150 | `npx shadcn@latest add @remocn/glass-code-walk` |
+| [Diff Swap](/docs/typography/diff-swap) | An old line is marked as a deletion and rewritten into the new one, the changed part highlighted | A one-line diff, a headline written as a code change | 102 | `npx shadcn@latest add @remocn/diff-swap` |
+| [Terminal Simulator](/docs/ui-blocks/terminal-simulator) | A console types commands and prints log, success and error lines, rolling old lines off the top | CLI demos, install commands, build output | 240 | `npx shadcn@latest add @remocn/terminal-simulator` |
+| [Terminal Cursor Zoom](/docs/ui-blocks/terminal-cursor-zoom) | The camera stays locked to the typing cursor as a command types at high zoom | The one command that matters, as a hook | 90 | `npx shadcn@latest add @remocn/terminal-cursor-zoom` |
+| [Live Code Compilation](/docs/compositions/live-code-compilation) | Code types on the left and the UI on the right snaps to match in a single frame | "Write this, get that" for UI libraries and frameworks | 260 | `npx shadcn@latest add @remocn/live-code-compilation` |
+| [Ghost Complete](/docs/ui-blocks/ghost-complete) | Grey ghost text suggests the rest of a line and fills in as accepted | AI autocomplete and coding assistants | 89 | `npx shadcn@latest add @remocn/ghost-complete` |
+| [Typewriter](/docs/typography/typewriter) | Character-by-character reveal with a blinking cursor | A single line of code or a command, without a window | 120 | `npx shadcn@latest add @remocn/typewriter` |
+| [Claude Code](/docs/ai/claude-code), [OpenCode](/docs/ai/opencode) | A CLI coding agent's welcome screen types a request | Demos of agent workflows | 160, 150 | `npx shadcn@latest add @remocn/claude-code` |
+
+<ComponentPreview name="code-morph" />
+
+### A before and after in Code Morph
+
+Each step is a version of the file and the 30 fps frame where the morph into it starts:
+
+```tsx
+import { CodeMorph } from "@/components/remocn/code-morph";
+
+const before = `const res = await fetch("/api/invoices", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ amount: 4200 }),
+});
+const invoice = await res.json();`;
+
+const after = `const invoice = await acme.invoices.create({ amount: 4200 });`;
+
+export const SdkScene = () => (
+  <CodeMorph
+    filename="checkout.ts"
+    steps={[
+      { at: 0, code: before },
+      { at: 60, code: after },
+    ]}
+  />
+);
+```
+
+### A CLI run in Terminal Simulator
+
+```tsx
+import { TerminalSimulator } from "@/components/remocn/terminal-simulator";
+
+export const InstallScene = () => (
+  <TerminalSimulator
+    title="zsh"
+    fontSize={28}
+    lines={[
+      { text: "npx acme init", type: "command" },
+      { text: "Created acme.config.ts", type: "log", delay: 10 },
+      { text: "Ready in 1.2s", type: "success", delay: 8 },
+    ]}
+  />
+);
+```
+
+`delay` is the frame gap before a line starts, and `charsPerFrame` sets the typing speed.
+
+## Syntax highlighting
+
+- **What the components do.** Glass Code Block and Code Morph color code with a small built-in
+  tokenizer: keywords, strings, numbers, comments and punctuation, tuned for JavaScript and
+  TypeScript. It is deliberately not a full highlighter: in a video the colors are anchors for the
+  eye, not an IDE.
+- **Other languages.** The tokenizer lives in the copied file (`components/remocn/glass-code-block/index.tsx`
+  has a `KEYWORDS` set), so add your language's keywords there. For exact highlighting, run a
+  highlighter such as Shiki at build time and render its tokens in your own component.
+- **Use fewer colors than an editor.** Two or three hues plus a dim grey for punctuation read
+  better at video speed than a full theme. Code Morph uses one `accentColor` for strings, numbers
+  and the changed-line band, with a `dark` or `light` `theme`.
+- **Highlight the change, not the code.** The line that changed, the one new argument, the result
+  of the command: give it the accent, and leave the rest neutral.
+
+## Readable font sizes
+
+Code is the smallest text in most videos, and most viewers watch on a phone.
+
+- **At 1920×1080, set code at 28 px or more; at 1280×720, 20 px or more.** That is about 2.6% of
+  the frame height. Terminal Simulator and Glass Code Walk default to 18 px and Glass Code Block to
+  16 px for a 1280×720 canvas, so raise `fontSize` for anything a viewer must read. Code Morph's
+  `fontSize` is in reference pixels at 720p (default 20) and shrinks the whole panel if the code
+  would not fit.
+- **About 12 lines and 50 characters per line at most.** Past that, cut the snippet, or use Glass
+  Code Walk so the camera does the scrolling.
+- **Hold each finished state for at least 2 seconds**, longer for more than five lines. A rough
+  guide: one second per line the viewer is meant to read.
+- **Use a real monospace font** and load it before rendering, for example with
+  `@remotion/google-fonts`. Text measured in a fallback font changes width when the real one
+  arrives.
+- **For vertical cuts**, 1080×1920 leaves about 30 characters per line at a readable size. Wrap or
+  shorten the code rather than shrinking it. See [One video, three formats](/docs/guides/one-video-three-formats).
+
+## Paste-ready agent prompt
+
+With the [Remocn plugin](/docs/getting-started/plugin) in Claude Code or Codex
+(`/plugin install remocn --marketplace Remocn/remocn`), or the skill (`npx skills add Remocn/remocn`)
+in any agent that loads skills:
+
+<GuidePrompt>
+
+```text
+/remocn:video 30-second launch video for <PRODUCT>, a <WHAT IT IS> for developers.
+1) Hook: terminal-cursor-zoom typing `<THE INSTALL OR RUN COMMAND>`.
+2) Before and after with code-morph: the code people write today
+   (<PASTE 4–8 LINES>) morphing into the same thing with <PRODUCT> (<PASTE 1–3 LINES>).
+   Hold the after state for 2 seconds.
+3) terminal-simulator running it, ending on the success line "<OUTPUT LINE>".
+4) One number with a remocn stat scene: <VALUE> <LABEL>.
+Code at 28 px or larger, dark theme, accent <HEX>, monospace font <FONT>. 1920×1080, 60 fps.
+```
+
+</GuidePrompt>
+
+For a tutorial snippet, replace beats 2 and 3 with "glass-code-block revealing this code line by
+line: (paste), then hold for 3 seconds". For an AI product, see
+[AI product and API demo video](/docs/guides/ai-product-demo-video).
+
+## FAQ
+
+<Faq>
+
+**How do I animate code typing in Remotion?**
+Slice the code string by a character count computed from `useCurrentFrame()` and render it in a monospace block, so the same frame always shows the same text. Or install a component: `npx shadcn@latest add @remocn/glass-code-block` for a line-by-line reveal, `@remocn/glass-code-walk` for typing with a camera that follows, or `@remocn/typewriter` for one line.
+
+**How do I animate a code diff in a video?**
+For a whole file, use Code Morph: the tokens that survive the edit glide to their new places while removed code dissolves and new code fades in. For a single line, Diff Swap marks the old line as deleted and rewrites it into the new one.
+
+**How do I show a terminal command and its output in Remotion?**
+Terminal Simulator types each command and prints log, success and error lines with a per-line `delay`. Terminal Cursor Zoom keeps the camera on the cursor while one command types.
+
+**What font size should code be in a video?**
+At least 28 px at 1920×1080 (20 px at 1280×720), no more than about 12 lines, and each finished state held for 2 seconds or more.
+
+**Does Remocn support syntax highlighting for every language?**
+The built-in tokenizer is tuned for JavaScript and TypeScript and colors keywords, strings, numbers and comments. The source is in your project, so you can add keywords for another language or render tokens from a highlighter such as Shiki.
+
+**Is it free?**
+Yes. Remocn's components are MIT-licensed and free, with no account. They need a Remotion project, and Remotion has its own licence, free for teams of up to 3 people.
+
+</Faq>
+
+## What's next
+
+- [AI product and API demo video](/docs/guides/ai-product-demo-video): prompt, stream and the closing number
+- [Remotion cursor animation and device mockups](/docs/guides/remotion-cursor-animation): point at the result
+- [Launch video](/docs/guides/launch-video): a full launch video from one prompt
+- [UI blocks](/docs/ui-blocks): every code, terminal and interface block

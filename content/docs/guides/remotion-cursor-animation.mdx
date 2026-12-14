@@ -1,0 +1,214 @@
+---
+title: "Remotion cursor animation and device mockups: a mouse pointer that moves and clicks, and screens in a phone frame"
+navTitle: Cursor and device mockups
+description: "How to animate a mouse cursor in Remotion: interpolate x and y over waypoints with an eased path and a click ring in about 20 lines, or install Remocn's simulated-cursor, macro-click and cursor scenes. Plus device mockups: a screenshot or screen recording inside a phone frame with phone-scroll, phone-trio, device-morph and screenshot-tour."
+lastModified: 2026-12-14
+---
+
+_Last updated: December 14, 2026._
+
+To animate a cursor in Remotion, list the waypoints the pointer should visit, `interpolate()` its
+x and y between them from `useCurrentFrame()` with an easing curve, and draw an expanding ring at
+the frame of each click. To show a screenshot or screen recording in a device mockup, put an
+`<Img>` or `<OffthreadVideo>` inside a rounded, clipped frame and animate the frame, not the
+screen.
+
+Both come ready-made in Remocn: [Simulated Cursor](/docs/effects/simulated-cursor) travels between
+waypoints and fires a click ripple, [Macro Click](/docs/product-scenes/macro-click) does a close-up
+click that publishes a page, and [Phone Scroll](/docs/product-scenes/phone-scroll),
+[Phone Trio](/docs/product-scenes/phone-trio), [Device Morph](/docs/media/device-morph) and
+[Screenshot Tour](/docs/media/screenshot-tour) frame your screens. They are free, MIT-licensed, and
+installed as source with `npx shadcn@latest add @remocn/<name>`.
+
+## How do I animate a mouse cursor in Remotion?
+
+A cursor that looks hand-driven needs three things: it moves between points rather than at a
+constant speed, it eases in and out of each move, and it rests for a beat before and after a
+click. This component does all three in about 20 lines:
+
+```tsx
+// src/Cursor.tsx
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+
+type Point = { x: number; y: number; at: number; click?: boolean };
+
+export const Cursor = ({ points }: { points: Point[] }) => {
+  const frame = useCurrentFrame();
+  const at = points.map((p) => p.at);
+  const ease = { easing: Easing.bezier(0.65, 0, 0.35, 1), extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  // One interpolate per axis; each segment eases in and out on its own.
+  const x = interpolate(frame, at, points.map((p) => p.x), ease);
+  const y = interpolate(frame, at, points.map((p) => p.y), ease);
+  const click = points.find((p) => p.click && frame >= p.at && frame < p.at + 18);
+  const t = click ? (frame - click.at) / 18 : 0;
+
+  return (
+    <>
+      {click && (
+        <div style={{ position: "absolute", left: click.x - 30, top: click.y - 30, width: 60, height: 60, borderRadius: 30, border: "3px solid #2563eb", transform: `scale(${0.3 + t})`, opacity: 1 - t }} />
+      )}
+      <svg width={28} height={28} viewBox="0 0 24 24" style={{ position: "absolute", left: 0, top: 0, transform: `translate(${x}px, ${y}px) scale(${click && t < 0.3 ? 0.85 : 1})`, transformOrigin: "0 0" }}>
+        <path d="M3 2l7 19 2.5-8L21 10z" fill="#111" stroke="#fff" strokeWidth={1.5} />
+      </svg>
+    </>
+  );
+};
+```
+
+Use it over a screenshot, with each waypoint's frame in your composition's frames:
+
+```tsx
+<AbsoluteFill>
+  <Img src={staticFile("dashboard.png")} />
+  <Cursor
+    points={[
+      { x: 200, y: 160, at: 0 },
+      { x: 200, y: 160, at: 20 },             // rest before moving
+      { x: 820, y: 380, at: 64, click: true }, // arrive and click
+      { x: 820, y: 380, at: 100 },            // hold after the click
+    ]}
+  />
+</AbsoluteFill>
+```
+
+What matters in it:
+
+- **Repeat a point to make the cursor rest.** Two waypoints at the same x and y with different
+  frames hold the pointer still. A cursor that never stops reads as a recording of someone lost.
+- **Ease every segment.** Passing several points to `interpolate()` applies the easing per
+  segment, so each move starts slow, speeds up and settles. Linear moves look robotic.
+- **Move with `transform`, not `left` and `top`.** Layout positions round to whole pixels in
+  Chrome; a `translate` moves smoothly.
+- **Keep the click short.** An 18-frame ring at 30 fps (36 at 60 fps) and a small press on the
+  arrow are enough. Pair the click with a visible change in the UI on the same frame.
+- **For a curved path**, offset y by a small arc between two points, for example
+  `y - Math.sin(progress * Math.PI) * 40`, where `progress` runs 0 to 1 over the segment.
+
+## Ready-made cursor components
+
+| You want | Component | Length (30 fps) | Install |
+|---|---|---|---|
+| A pointer that walks waypoints over your screenshot and fires a click ripple | [Simulated Cursor](/docs/effects/simulated-cursor) | 150 | `npx shadcn@latest add @remocn/simulated-cursor` |
+| A macro close-up: a click publishes, the status flips to Live, the view pulls back | [Macro Click](/docs/product-scenes/macro-click) | 122 | `npx shadcn@latest add @remocn/macro-click` |
+| A cursor tugs a button in from the edge of the screen, with elastic resistance | [Cursor Gravity](/docs/effects/cursor-gravity) | 151 | `npx shadcn@latest add @remocn/cursor-gravity` |
+| Collaborators' cursors drop stickies, select cards and comment on a shared board | [Multiplayer Cursors](/docs/product-scenes/multiplayer-cursors) | 260 | `npx shadcn@latest add @remocn/multiplayer-cursors` |
+| A pull request's checks pass and a cursor merges it | [PR Merge](/docs/product-scenes/pr-merge) | 178 | `npx shadcn@latest add @remocn/pr-merge` |
+| Keyboard shortcuts as physical keycaps instead of a pointer | [Keystroke](/docs/effects/keystroke) | 166 | `npx shadcn@latest add @remocn/keystroke` |
+
+<ComponentPreview name="simulated-cursor" />
+
+Simulated Cursor takes `points` in canvas pixels; each leg travels for 24 frames, then rests for
+that point's `hold`, and a point with `click: true` fires the ripple:
+
+```tsx
+import { AbsoluteFill, Img, staticFile } from "remotion";
+import { SimulatedCursor } from "@/components/remocn/simulated-cursor";
+
+export const ClickScene = () => (
+  <AbsoluteFill>
+    <Img src={staticFile("dashboard.png")} style={{ width: "100%", height: "100%" }} />
+    <SimulatedCursor
+      points={[
+        { x: 200, y: 150, hold: 20 },
+        { x: 800, y: 360, hold: 25, click: true },
+      ]}
+    />
+  </AbsoluteFill>
+);
+```
+
+The waypoints are absolute pixels, so they only land on the right button if the screenshot fills
+the canvas at the size you measured it. Change the canvas, re-measure.
+
+## How do I put a screenshot or screen recording in a phone mockup?
+
+Two nested boxes: an outer one for the bezel and shadow, an inner one with `overflow: hidden` and
+a smaller radius that clips the screen. Put `<Img>` (screenshot) or `<OffthreadVideo>` (recording)
+inside with `objectFit: "cover"`, and put every spring, tilt and scale on the outer box. The full
+component, Apple's 886×1920 preview size and a store-ready composition are in
+[Remotion iPhone mockup and App Store preview video](/docs/guides/app-store-preview-video).
+
+The ready-made device scenes:
+
+| You want | Component | Your screen goes in | Length (30 fps) |
+|---|---|---|---|
+| One phone that flicks a tall screen to each scroll stop, with a headline beside it | [Phone Scroll](/docs/product-scenes/phone-scroll) | `src` (tall screenshot) or `children` (a 393pt-wide screen; a video works) | 86 |
+| Three phones rising side by side: profile, feed, a "we're live" banner | [Phone Trio](/docs/product-scenes/phone-trio) | `images` | 104 |
+| A device frame morphing from desktop to tablet to phone while the layout reflows | [Device Morph](/docs/media/device-morph) | `children` (responsive UI) or `src` | 170 |
+| A camera that pushes in on regions of a desktop screenshot, dimming the rest | [Screenshot Tour](/docs/media/screenshot-tour) | `src` or `children`, plus `stops` in screenshot pixels | 177 |
+| A store listing that taps Get and downloads | [App Store Listing](/docs/product-scenes/app-store-listing) | `screenshots` | 172 |
+| A before and after of one framed image, split by a sweeping divider | [Before After](/docs/media/before-after) | `before` and `after` | 112 |
+
+```bash
+npx shadcn@latest add @remocn/phone-scroll @remocn/screenshot-tour
+```
+
+```tsx
+import { PhoneScroll } from "@/components/remocn/phone-scroll";
+
+export const PhoneScene = () => (
+  <PhoneScroll
+    src="/screens/feed-tall.png"
+    stops={[930]}
+    label="Find your next stay in two taps."
+    labelAccent="two taps."
+  />
+);
+```
+
+### Cursor plus mockup
+
+A cursor on a desktop screenshot reads as a walkthrough; on a phone, use a touch dot instead (Phone
+Scroll already draws one). For a desktop demo, put Simulated Cursor above Screenshot Tour's
+screenshot only while the camera is still: a cursor drawn on top of a camera move drifts off its
+target.
+
+## Let your agent do it
+
+<GuidePrompt>
+
+```text
+/remocn:video 25-second walkthrough of <PRODUCT> from the screenshots in public/screens/.
+Desktop screenshots: screenshot-tour with stops on <REGION 1>, <REGION 2>, <REGION 3>,
+then simulated-cursor clicking <THE BUTTON> on the last one.
+Mobile screenshots: phone-scroll with the headline "<SHORT LINE>".
+End on <RESULT>. 1920×1080, 60 fps.
+```
+
+</GuidePrompt>
+
+The plugin is installed with `/plugin install remocn --marketplace Remocn/remocn`; any agent that
+loads skills can use `npx skills add Remocn/remocn` instead. For the reasoning behind this kind of
+video, read [How to turn app screenshots into a video](/docs/guides/screenshots-to-video) and
+[How to make a screen recording not look like a screen recording](/docs/guides/screen-recording-looks-amateur).
+
+## FAQ
+
+<Faq>
+
+**How do I animate a mouse cursor in Remotion?**
+Define waypoints with a frame each, compute x and y with `interpolate(frame, frames, values, { easing })` from `useCurrentFrame()`, move an SVG arrow with `transform: translate()`, and draw a fading ring when a click waypoint is reached. Or install it: `npx shadcn@latest add @remocn/simulated-cursor`.
+
+**How do I make the cursor click something?**
+Mark a waypoint as a click, scale an expanding ring from 0.3 to 1.3 while its opacity falls to 0 over about 18 frames, and change the UI underneath on the same frame. Simulated Cursor does this with `click: true` on a point.
+
+**Should I use a real screen recording with a real cursor instead?**
+Only when the real app's behavior is the point. Recorded cursors hunt and overshoot, and you can't change the path without recording again. A scripted cursor goes exactly where you want, and you edit it in code.
+
+**How do I put a video inside an iPhone mockup in Remotion?**
+Put an `<OffthreadVideo>` inside a rounded `div` with `overflow: hidden`, wrap it in a second rounded `div` for the bezel, and animate the outer one. Remocn's Phone Scroll takes a recording as `children`. The [App Store preview guide](/docs/guides/app-store-preview-video) has the complete code.
+
+**Is there a MacBook or laptop mockup?**
+Device Morph shows a desktop frame that morphs to tablet and phone, and Screenshot Tour frames a desktop screenshot with a camera tour. There is no dedicated MacBook component; the two-box technique above works for any device shape.
+
+**Are these components free?**
+Yes. They are MIT-licensed and copied into your project, with no account. Remotion itself has its own licence, free for teams of up to 3 people.
+
+</Faq>
+
+## What's next
+
+- [Remotion iPhone mockup and App Store preview video](/docs/guides/app-store-preview-video): the full phone frame and store specs
+- [AI product and API demo video](/docs/guides/ai-product-demo-video): prompt, stream and result beats
+- [Product demo video from your codebase](/docs/guides/product-demo): a whole demo, built by an agent
+- [Effects](/docs/effects): every cursor and overlay effect
