@@ -155,6 +155,8 @@ const USE_CASES = [
   `- [Changelog video](${SITE_URL}/docs/guides/changelog-video.md): a ~25-second release update for several small changes. The plugin's \`/remocn:changelog\` command builds one from git tags, commits or merged pull requests`,
   `- [How to make a feature announcement video without a video editor](${SITE_URL}${FEATURE_ANNOUNCEMENT_GUIDE_PATH}.md): Claude Code or Codex builds a ~40-second release video that shows one new feature working, from ten lines of copy or from the user's release notes, with no timeline editor`,
   `- [Remotion iPhone mockup and App Store preview video](${SITE_URL}/docs/guides/app-store-preview-video.md): put a screen recording (\`OffthreadVideo\`) or screenshot inside a phone frame, Remocn's phone-scroll, phone-trio, device-morph and app-store-listing scenes, Apple's preview specs (886×1920, 15–30 s, 30 fps) and Google Play's YouTube rules, with a ready Remotion composition`,
+  `- [AI product and API demo video](${SITE_URL}/docs/guides/ai-product-demo-video.md): animate a prompt, its send, a streamed answer, a highlight and the result for an AI product, or a terminal call, its output and one number for an API, with the Remocn component for each beat and \`/remocn:video\` prompts`,
+  `- [Viral short-form videos with Claude Code](${SITE_URL}/docs/guides/viral-short-form-video.md): recreate trending TikTok, Reels and Shorts text formats (hook punch, POV setup, story text, duet split, testimonial stack, kinetic captions) at 1080×1920 with captions and a music bed; formats built on your own camera footage need an editor instead`,
 ];
 
 const ABOUT_LINKS = [
