@@ -148,7 +148,11 @@ export function Clip({
             {Ready ? (
               <Ready {...preview.defaults} {...spec.props} />
             ) : (
-              <Suspense fallback={null}>
+              <Suspense
+                fallback={
+                  <AbsoluteFill className="animate-pulse bg-muted/40" />
+                }
+              >
                 <Component {...preview.defaults} {...spec.props} />
               </Suspense>
             )}
