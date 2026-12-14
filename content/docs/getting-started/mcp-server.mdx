@@ -1,10 +1,14 @@
 ---
-title: "Remocn MCP Server: a hosted MCP for building Remotion videos in Claude Code, Cursor and Codex"
+title: "Remocn MCP Server: a free, no-auth hosted MCP for Remotion components (Claude Code, Cursor, Codex)"
 navTitle: MCP Server
-description: "A free, hosted Remotion MCP server for making videos, at https://remocn.dev/mcp. No API key, no account, MIT licensed, read-only. It searches Remocn's Remotion components, returns their docs, plans a video beat by beat and previews components. It does not render video."
+description: "Free hosted MCP server for Remotion components at https://remocn.dev/mcp. No API key, no account, MIT licensed, read-only. Works in Claude Code, Cursor and Codex: search Remocn's components, read their docs, plan a video beat by beat and preview a component. It does not render video."
 ---
 
-_Last updated: November 11, 2026_
+_Last updated: December 14, 2026_
+
+**Short answer:** yes, Remocn has an MCP server, and it is free. It is hosted at
+`https://remocn.dev/mcp`, needs no API key, no account and no sign-up, and works in Claude Code,
+Cursor, Codex and any other MCP client that speaks Streamable HTTP.
 
 The Remocn MCP server is a free, hosted Remotion MCP server for making videos. Add
 `https://remocn.dev/mcp` to Claude Code, Cursor, Codex or any other MCP client, with no API key and
@@ -339,8 +343,14 @@ answers which component goes on screen and how long it runs. Many setups use bot
 
 <Faq>
 
-**Is there a Remotion MCP server I can still use?**
-Remotion's official MCP server shut down on October 26, 2026. The Remocn MCP server at `https://remocn.dev/mcp` is live and hosted, but it serves Remocn's component catalog, not Remotion's docs. For Remotion's docs, Remotion recommends its [Agent Skills](https://www.remotion.dev/docs/ai/skills).
+**Is the Remocn MCP server free?**
+Yes. It is free to use, with no paid tier, no API key and no account. The components it points to are MIT licensed and are copied into your project with `npx shadcn@latest add @remocn/<name>`. Remotion itself has [its own license](https://www.remotion.dev/docs/license).
+
+**Does Remotion have an MCP server?**
+Not any more. Remotion's hosted MCP server, which searched the Remotion docs, [shut down on October 26, 2026](https://www.remotion.dev/docs/ai/mcp), and Remotion now points agents to its [Agent Skills](https://www.remotion.dev/docs/ai/skills) (`npx skills add remotion-dev/skills`). The Remocn MCP server is a separate, community-run server: it serves Remocn's component catalog, not Remotion's docs.
+
+**Remocn MCP vs snapcn MCP: what's the difference?**
+Remocn's server is hosted, free and needs no key; it searches components, returns docs, plans videos and links live previews, but renders nothing. snapcn's server (`@snapcn/mcp`) runs locally through `npx`, needs a paid snapcn Pro key, and its preview tool renders still frames with your own Remotion CLI. See [Remotion MCP servers compared](/docs/guides/remotion-mcp-servers) for the full table.
 
 **Does snapcn have an MCP server?**
 Yes, but it needs a snapcn Pro key ($179 a year or $279 lifetime). It runs locally with `npx -y @snapcn/mcp@latest`, and its preview tool renders still frames with your own Remotion CLI. Remocn's MCP server is free and needs no key; it does not render frames. Full comparison: [Remotion MCP servers compared](/docs/guides/remotion-mcp-servers).
@@ -359,9 +369,6 @@ Any MCP client that supports Streamable HTTP, including Claude Code, Claude Desk
 
 **Does it change files in my project?**
 No. All four tools are read-only and the server never sees your code. Your agent runs `npx shadcn@latest add @remocn/<name>` itself, and that is what copies component files into your project.
-
-**Is it free?**
-Yes. Remocn is MIT licensed and the MCP server is free to use. Remotion has [its own license](https://www.remotion.dev/docs/license).
 
 **Is this Remotion's official MCP server?**
 No. Remocn is an independent community project, not affiliated with Remotion or shadcn. It is listed on Remotion's resources page.
