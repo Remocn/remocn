@@ -163,6 +163,40 @@
   }
 }
 
+/* The shader stills in public/landing: AVIF, or the PNG it was made from where
+   the browser can't show it. The PNGs are tagged with a gamma of 2.2, which
+   browsers honour; converted as plain sRGB, their darks come out paler:
+   ffmpeg -i x.png -vf "zscale=min=gbr:pin=709:tin=bt470m:rin=full:m=709:p=709:t=iec61966-2-1:r=full,format=yuv444p10"
+   -c:v libaom-av1 -still-picture 1 -cpu-used 1 -crf 18 x.avif
+   (shader-cta has fine grain to keep: -crf 10). */
+:root {
+  --shader-cta: url(/landing/shader-cta.png);
+  --shader-magenta: url(/landing/shader-magenta.png);
+  --shader-violet: url(/landing/shader-violet.png);
+  --shader-why: url(/landing/shader-why.png);
+}
+
+@supports (background-image: image-set(url("/a.avif") type("image/avif"))) {
+  :root {
+    --shader-cta: image-set(
+      url(/landing/shader-cta.avif) type("image/avif"),
+      url(/landing/shader-cta.png) type("image/png")
+    );
+    --shader-magenta: image-set(
+      url(/landing/shader-magenta.avif) type("image/avif"),
+      url(/landing/shader-magenta.png) type("image/png")
+    );
+    --shader-violet: image-set(
+      url(/landing/shader-violet.avif) type("image/avif"),
+      url(/landing/shader-violet.png) type("image/png")
+    );
+    --shader-why: image-set(
+      url(/landing/shader-why.avif) type("image/avif"),
+      url(/landing/shader-why.png) type("image/png")
+    );
+  }
+}
+
 :root {
   --background: #fafafa;
   --foreground: #0e1012;
@@ -931,6 +965,74 @@ figure[data-paused] [data-tile] * {
   75% {
     translate: calc(var(--float-amp) * -0.7) calc(var(--float-amp) * 0.8);
     rotate: calc(var(--float-tilt) * -1);
+  }
+}
+
+/* `Swap`: the old content leaves through the top, the new comes from below. */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--swap-from, 60%));
+    filter: blur(2px);
+  }
+}
+
+@keyframes swap-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--swap-to, -50%));
+    filter: blur(var(--swap-blur, 3px));
+  }
+}
+
+@keyframes swap-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes swap-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A render bar that sprints to --stall-at and barely moves from there. */
+@keyframes tile-stall {
+  from {
+    transform: translateX(-100%);
+    animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
+  }
+  28% {
+    transform: translateX(var(--stall-at));
+  }
+  to {
+    transform: translateX(var(--stall-end));
+  }
+}
+
+/* Shuffles a patch of noise; whole pixels, or the browser would blur it. */
+@keyframes paper-grain {
+  12.5% {
+    transform: translate(31px, -17px);
+  }
+  25% {
+    transform: translate(-23px, 37px);
+  }
+  37.5% {
+    transform: translate(43px, 11px);
+  }
+  50% {
+    transform: translate(-41px, -29px);
+  }
+  62.5% {
+    transform: translate(13px, 47px);
+  }
+  75% {
+    transform: translate(-7px, -43px);
+  }
+  87.5% {
+    transform: translate(29px, 23px);
   }
 }
 

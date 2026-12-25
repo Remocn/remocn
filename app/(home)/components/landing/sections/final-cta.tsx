@@ -19,7 +19,7 @@ export function FinalCta() {
       >
         <span
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[url(/landing/shader-cta.png)] bg-cover bg-center"
+          className="absolute inset-0 -z-10 bg-(image:--shader-cta) bg-cover bg-center"
         />
         <LiveSilk
           color="#8A2A94"

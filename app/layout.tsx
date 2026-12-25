@@ -17,9 +17,11 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 // lacks glyphs like "→" that the design uses throughout.
 const geistSans = GeistSans;
 
+// Preloaded only where previews play: `./fonts/geist-mono`.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 // Paper Mono (SIL OFL 1.1, see ./fonts/PaperMono-OFL.txt) is the only mono
