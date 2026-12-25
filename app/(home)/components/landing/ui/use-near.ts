@@ -34,6 +34,10 @@ function useProximity(
 export const useNear = (ref: RefObject<Element | null>) =>
   useProximity(ref, "1000px", true);
 
+/** Whether any of the element is in the viewport. */
+export const useInView = (ref: RefObject<Element | null>) =>
+  useProximity(ref, "0px", false);
+
 /** Whether the element is in the viewport, or just about to be. */
 export const useOnScreen = (ref: RefObject<Element | null>) =>
   useProximity(ref, "200px", false);

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, useContext, useRef } from "react";
+import { createContext, memo, type ReactNode, useContext, useRef } from "react";
 import { cn } from "@/lib/utils";
 import {
   ClaudeCodeIcon,
@@ -9,6 +9,7 @@ import {
   OpenAIIcon,
 } from "../../../ui/brand-icons";
 import { Swap } from "../../../ui/swap";
+import { useInView } from "../../../ui/use-near";
 import { PickedContent, PickedPill } from "./picked-chip";
 import { AGENT_LABEL, type AgentId, SCENARIOS } from "./scenarios";
 import {
@@ -31,7 +32,7 @@ function useLoop() {
   return value;
 }
 
-/** The composer `<figure>`: owns the loop and pauses it off screen. */
+/** The composer `<figure>`: owns the loop, which runs only on screen. */
 export function ComposerLoop({
   className,
   label,
@@ -42,15 +43,10 @@ export function ComposerLoop({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const { playing, ...loop } = useComposerLoop(ref);
+  const loop = useComposerLoop(ref);
   return (
     <ComposerLoopContext.Provider value={loop}>
-      <figure
-        ref={ref}
-        aria-label={label}
-        data-paused={playing ? undefined : ""}
-        className={className}
-      >
+      <figure ref={ref} aria-label={label} className={className}>
         {children}
       </figure>
     </ComposerLoopContext.Provider>
@@ -66,21 +62,25 @@ const AGENT_ICON: Record<AgentId, (className: string) => ReactNode> = {
 
 /** "Claude Code · ~/acme-launch", swapping agents between prompts. */
 export function AgentLine() {
-  const { state } = useLoop();
+  return <AgentSwap index={useLoop().state.agentIndex} />;
+}
 
+// The loop's state changes with every letter typed. What shows only the agent
+// or the picks is memoized, so that a letter doesn't render it again.
+const AgentSwap = memo(function AgentSwap({ index }: { index: number }) {
   return (
     <div className="relative flex h-5 items-center md:h-[22px]">
       <Swap
-        value={state.agentIndex}
+        value={index}
         duration={0.35}
         className="flex items-center gap-2 md:gap-2.5"
         leavingClassName="absolute inset-y-0 left-0"
       >
-        {(index) => <Agent {...SCENARIOS[index]} />}
+        {(shown) => <Agent {...SCENARIOS[shown]} />}
       </Swap>
     </div>
   );
-}
+});
 
 function Agent({ agent, folder }: { agent: AgentId; folder: string }) {
   return (
@@ -164,9 +164,17 @@ export function TypedPrompt({ className }: { className?: string }) {
 /** The four blocks the agent picked, swapping as a wave per prompt. */
 export function PickedRow() {
   const { state } = useLoop();
+  const ref = useRef<HTMLUListElement>(null);
+  // The row can be below the fold while the prompt above it is typing. Its
+  // icons loop, some of them with a blur, which keeps the main thread at work.
+  const inView = useInView(ref);
 
   return (
-    <ul className="flex items-center gap-2">
+    <ul
+      ref={ref}
+      data-paused={inView ? undefined : ""}
+      className="flex items-center gap-2"
+    >
       {[0, 1, 2, 3].map((slot) => (
         <PickedSlot key={slot} slot={slot} activeIndex={state.pickedIndex} />
       ))}
@@ -180,7 +188,7 @@ export function PickedRow() {
  * wide as the longest of them, and only the content rolls vertically inside
  * it (clipped), like a slot-machine reel.
  */
-function PickedSlot({
+const PickedSlot = memo(function PickedSlot({
   slot,
   activeIndex,
 }: {
@@ -211,4 +219,4 @@ function PickedSlot({
       </PickedPill>
     </li>
   );
-}
+});

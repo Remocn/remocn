@@ -153,5 +153,5 @@ export function useComposerLoop(rootRef: RefObject<HTMLElement | null>) {
     publishScenario(state.pickedIndex);
   }, [state.pickedIndex]);
 
-  return { state, reducedMotion, playing };
+  return { state, reducedMotion };
 }

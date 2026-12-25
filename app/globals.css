@@ -896,8 +896,8 @@
   }
 }
 
-figure[data-paused] [data-tile],
-figure[data-paused] [data-tile] * {
+[data-paused] [data-tile],
+[data-paused] [data-tile] * {
   animation-play-state: paused;
 }
 
