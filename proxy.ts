@@ -107,8 +107,8 @@ function tagRequest(
 
 export const config = {
   matcher: [
-    // Everything but build assets, the preview bundle, the JSON API, MCP,
-    // registry and images.
-    "/((?!_next/|_previews/|api/|mcp|r/|og/|embed/|favicon\\.ico).*)",
+    // Everything but build assets, the preview bundle, the landing's clips and
+    // backgrounds, the JSON API, MCP, registry and images.
+    "/((?!_next/|_previews/|landing/|api/|mcp|r/|og/|embed/|favicon\\.ico).*)",
   ],
 };

@@ -1,7 +1,9 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { cn } from "@/lib/utils";
+import { bentoClip } from "../../baked/resolve";
 import { BentoClip } from "./bento-clip";
+import type { BentoSlot } from "./bento-clips";
 
 /**
  * One component family in the bento: a small visual on top, the family name
@@ -23,7 +25,7 @@ export function FamilyTile({
   className?: string;
 }) {
   return (
-    <Link
+    <IntentLink
       href={href}
       className={cn(
         "flex min-w-0 flex-col gap-7 rounded-panel p-[22px] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring md:justify-between md:px-7 md:py-[26px] xl:rounded-shell",
@@ -50,28 +52,17 @@ export function FamilyTile({
           {description}
         </p>
       </div>
-    </Link>
+    </IntentLink>
   );
 }
 
-const FRAME = "h-[132px] w-full shrink-0 rounded-[14px]";
-
-export function TransitionsVisual() {
-  return <BentoClip slot="transitions" className={FRAME} />;
-}
-
-export function CaptionsVisual() {
-  return <BentoClip slot="captions" className={FRAME} />;
-}
-
-export function NumbersVisual() {
-  return <BentoClip slot="numbers" className={FRAME} />;
-}
-
-export function ProductScenesVisual() {
-  return <BentoClip slot="productScenes" className={FRAME} />;
-}
-
-export function LogoStingsVisual() {
-  return <BentoClip slot="logoStings" className={FRAME} />;
+/** The family's clip at the top of its tile. */
+export function FamilyVisual({ slot }: { slot: BentoSlot }) {
+  return (
+    <BentoClip
+      slot={slot}
+      clip={bentoClip(slot)}
+      className="h-[132px] w-full shrink-0 rounded-[14px]"
+    />
+  );
 }

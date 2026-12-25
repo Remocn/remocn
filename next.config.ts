@@ -31,11 +31,12 @@ function previewsVersion(): string {
 }
 
 /**
- * Every script and font of the preview bundle is named by the hash of its
- * content, so none of them changes under its URL. The manifest, the preload
- * map and the source maps are not, and keep the default headers.
+ * Every script and font of the preview bundle and every clip of the landing
+ * page is named by the hash of its content, so none of them changes under its
+ * URL. The bundle's manifest, its preload map and its source maps are not, and
+ * keep the default headers.
  */
-function previewsHeaders() {
+function hashedFilesHeaders() {
   const headers = [
     { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
   ];
@@ -43,6 +44,7 @@ function previewsHeaders() {
     "/_previews/:mode(dev|prod)/chunks/:file([^/]+\\.js)",
     "/_previews/:mode(dev|prod)/assets/:file*",
     "/_previews/:mode(dev|prod)/:entry(entries-[0-9a-f]+\\.js)",
+    "/landing/clips/:file",
   ].map((source) => ({ source, headers }));
 }
 
@@ -101,7 +103,7 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    return [...agentHeaders(), ...previewsHeaders()];
+    return [...agentHeaders(), ...hashedFilesHeaders()];
   },
   async redirects() {
     // Collapse the www host into the canonical apex so Google indexes a single
