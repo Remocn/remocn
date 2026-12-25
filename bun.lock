@@ -78,6 +78,7 @@
         "drizzle-kit": "^0.31.11",
         "jsdom": "31.0.1",
         "playwright-core": "1.61.1",
+        "postcss": "8.5.8",
         "shadcn": "^4.11.0",
         "tailwindcss": "^4",
         "typescript": "^5",

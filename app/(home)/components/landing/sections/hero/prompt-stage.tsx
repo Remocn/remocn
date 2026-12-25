@@ -1,6 +1,11 @@
+import { heroClips } from "../../baked/resolve";
 import { FloatingScene, ROW_SCENES } from "./floating-scene";
 import { PromptComposer } from "./prompt-composer";
+import type { ScenesConfig } from "./scenes/config";
 import { HeroSceneField } from "./scenes/hero-scene-field";
+import saved from "./scenes/hero-scenes.json";
+
+const { frame, swap, play } = saved as ScenesConfig;
 
 /**
  * The composer with the scenes it produced. From xl up the scenes float
@@ -9,7 +14,7 @@ import { HeroSceneField } from "./scenes/hero-scene-field";
 export function PromptStage() {
   return (
     <div className="hero-in hero-rise relative mx-auto flex [--reveal-i:5] w-full max-w-[1440px] flex-col gap-5 overflow-x-clip pt-10 md:pb-20 xl:gap-0 xl:pt-[130px] xl:pb-[320px]">
-      <HeroSceneField />
+      <HeroSceneField config={{ frame, swap, play }} clips={heroClips} />
 
       <PromptComposer />
 

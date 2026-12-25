@@ -6,7 +6,7 @@ import { TierButton } from "./tier-button";
 /** Dark Featured card: ink fading into the magenta shader at the bottom. */
 const FEATURED_BACKGROUND: CSSProperties = {
   backgroundImage:
-    "linear-gradient(in oklab 180deg, #0E1012 0%, #0E1012 70%, #0E1012B3 86%, #0E101240 100%), url(/landing/shader-magenta.png)",
+    "linear-gradient(in oklab 180deg, #0E1012 0%, #0E1012 70%, #0E1012B3 86%, #0E101240 100%), var(--shader-magenta)",
   backgroundPosition: "50%, 50% 100%",
   backgroundSize: "cover",
 };

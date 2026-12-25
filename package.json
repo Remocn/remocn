@@ -30,6 +30,7 @@
     "studio": "remotion studio",
     "render:demos": "bun scripts/render-demos.mts",
     "render:not-found": "bun scripts/render-not-found.mts",
+    "landing:clips": "bun scripts/landing-clips.mts",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
@@ -106,6 +107,7 @@
     "drizzle-kit": "^0.31.11",
     "jsdom": "31.0.1",
     "playwright-core": "1.61.1",
+    "postcss": "8.5.8",
     "shadcn": "^4.11.0",
     "tailwindcss": "^4",
     "typescript": "^5",

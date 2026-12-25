@@ -1,4 +1,5 @@
 import type { ClipSpec } from "../hero/tiles/config";
+import saved from "./bento.json";
 
 export const BENTO_SLOTS = [
   "transitions",
@@ -59,4 +60,10 @@ export const DEFAULT_BENTO: BentoClips = {
   productScenes: spec("multiplayer-cursors", "#efebe4", "hold"),
   logoStings: spec("logo-construct", "#F5F4F0", "hold", { theme: "light" }),
   backgrounds: spec("shader-mesh-gradient-dusk", "#1a1446", "run"),
+};
+
+/** What the page plays: the defaults with the lab's saved picks on top. */
+export const SAVED_BENTO: BentoClips = {
+  ...DEFAULT_BENTO,
+  ...(saved as Partial<BentoClips>),
 };

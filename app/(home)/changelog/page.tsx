@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ComponentProps } from "react";
 import { changelog } from "@/.source/server";
+import { previewMono } from "@/app/fonts/geist-mono";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_PAGES, sitePageOgImage } from "@/config/site-pages";
 import {
@@ -9,6 +10,7 @@ import {
   sortByDateDesc,
 } from "@/lib/changelog";
 import { collectionPageJsonLd } from "@/lib/structured-data";
+import { cn } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
 import { ChangelogEntry, EntryActionLink } from "./components/changelog-entry";
 import { ChangelogHeader } from "./components/changelog-header";
@@ -67,7 +69,12 @@ export default function ChangelogPage() {
         continuation="Every release, newest first."
       />
 
-      <section className="landing-container pb-16 xl:pb-[120px]">
+      <section
+        className={cn(
+          "landing-container pb-16 xl:pb-[120px]",
+          previewMono.variable,
+        )}
+      >
         {entries.map((entry) => {
           const slug = changelogSlug(entry);
           const MDX = entry.body;

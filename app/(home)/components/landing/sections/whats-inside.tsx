@@ -1,14 +1,7 @@
 import { COMPONENT_COUNT } from "@/config/site";
 import { SectionTitle } from "../ui/section-title";
 import { BackgroundsTile } from "./whats-inside/backgrounds-tile";
-import {
-  CaptionsVisual,
-  FamilyTile,
-  LogoStingsVisual,
-  NumbersVisual,
-  ProductScenesVisual,
-  TransitionsVisual,
-} from "./whats-inside/family-tile";
+import { FamilyTile, FamilyVisual } from "./whats-inside/family-tile";
 import { InstallStrip } from "./whats-inside/install-strip";
 import { TypographyTile } from "./whats-inside/typography-tile";
 
@@ -28,28 +21,28 @@ const FAMILIES = [
     title: "Transitions",
     description: "Cuts that don’t look like a slideshow.",
     tone: "light",
-    visual: <TransitionsVisual />,
+    visual: <FamilyVisual slot="transitions" />,
   },
   {
     href: FAMILY_HREF.captions,
     title: "Captions",
     description: "Word-by-word subtitles timed to the voiceover.",
     tone: "light",
-    visual: <CaptionsVisual />,
+    visual: <FamilyVisual slot="captions" />,
   },
   {
     href: FAMILY_HREF.numbers,
     title: "Numbers",
     description: "Counters, charts and prices where the figure is the hero.",
     tone: "dark",
-    visual: <NumbersVisual />,
+    visual: <FamilyVisual slot="numbers" />,
   },
   {
     href: FAMILY_HREF.productScenes,
     title: "Product scenes",
     description: "Mocked app UI that shows what your product does.",
     tone: "light",
-    visual: <ProductScenesVisual />,
+    visual: <FamilyVisual slot="productScenes" />,
     className: "md:col-span-2",
   },
   {
@@ -57,7 +50,7 @@ const FAMILIES = [
     title: "Logo stings",
     description: "Short brand reveals for the open and the close.",
     tone: "light",
-    visual: <LogoStingsVisual />,
+    visual: <FamilyVisual slot="logoStings" />,
   },
 ] as const;
 

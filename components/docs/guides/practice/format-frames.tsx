@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Shader still used as the hero visual of the example frame. */
-const SHADER = "/landing/shader-violet.png";
+const SHADER = "var(--shader-violet)";
 
 const title = "font-semibold tracking-[-0.04em] text-[#F4F2EC]";
 const accent = "text-[#D4F25C]";
@@ -121,7 +121,7 @@ function Still({ className }: { className?: string }) {
   return (
     <span
       className={cn("block bg-cover bg-center", className)}
-      style={{ backgroundImage: `url(${SHADER})` }}
+      style={{ backgroundImage: SHADER }}
     />
   );
 }

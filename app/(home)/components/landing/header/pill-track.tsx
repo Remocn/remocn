@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { type Rect, StretchPill } from "./stretch-pill";
 
 const ITEM = "[data-pill]";
-const HELD = `${ITEM}[data-popup-open], ${ITEM}[aria-expanded="true"]`;
+const HELD = `${ITEM}[aria-expanded="true"]`;
 
 function finalWidth(item: HTMLElement) {
   const declared = Number(item.dataset.pillWidth);
@@ -78,7 +78,7 @@ export function HeaderPill() {
     observer.observe(track, {
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-popup-open", "aria-expanded"],
+      attributeFilter: ["aria-expanded"],
     });
 
     track.addEventListener("pointerover", onOver);

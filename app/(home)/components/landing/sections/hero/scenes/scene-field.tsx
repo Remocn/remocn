@@ -1,53 +1,34 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
-  AnimatePresence,
-  type MotionValue,
-  motion,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
-import { type Ref, useCallback, useEffect, useRef, useState } from "react";
+  type Ref,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createSprings, type Spring } from "@/lib/spring";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
+import { whenIdle } from "@/lib/when-idle";
 import { SCENES, type Scene } from "../floating-scene";
 import { publishComposed, useComposerSignal } from "./composer-signal";
 import {
   type ScenesConfig,
   SLOT_DEPTH,
   SLOT_ORDER,
-  type SwapTransition,
   VIDEO_FRAME,
 } from "./config";
 import { runDitherSweep } from "./dither-sweep";
 import type { SceneSet } from "./sets/types";
 
-const SWAP_EASE = [0.7, 0, 0.2, 1] as const;
+const MovingSwap = dynamic(() =>
+  import("./moving-swap").then((module) => module.MovingSwap),
+);
 
-function swapVariants(transition: Exclude<SwapTransition, "dither">) {
-  switch (transition) {
-    case "whip":
-      return {
-        initial: { x: "105%", filter: "blur(8px)" },
-        animate: { x: "0%", filter: "blur(0px)" },
-        exit: { x: "-105%", filter: "blur(8px)" },
-      };
-    case "zoom":
-      return {
-        initial: { scale: 0.86, opacity: 0, filter: "blur(10px)" },
-        animate: { scale: 1, opacity: 1, filter: "blur(0px)" },
-        exit: { scale: 1.14, opacity: 0, filter: "blur(10px)" },
-      };
-    case "flip":
-      return {
-        initial: { rotateY: -90 },
-        animate: { rotateY: 0 },
-        exit: { rotateY: 90 },
-      };
-    case "cut":
-      return { initial: {}, animate: {}, exit: {} };
-  }
-}
+export type FieldConfig = Pick<ScenesConfig, "frame" | "swap" | "play">;
 
 const HIDDEN_MASK = {
   maskImage: "linear-gradient(#0000, #0000)",
@@ -56,8 +37,8 @@ const HIDDEN_MASK = {
 
 /**
  * `shown` is on top (masked while the dither sweep hasn't revealed it yet),
- * `previous` stays under it until the sweep ends, `standby` is mounted ahead of
- * its turn but hidden and paused.
+ * `previous` stays under it until the swap is over, `standby` is mounted ahead
+ * of its turn but hidden and paused.
  */
 type LayerRole = "shown" | "previous" | "standby";
 
@@ -102,14 +83,8 @@ function SceneLayer({
   );
 }
 
-const whenIdle = (run: () => void) => {
-  if ("requestIdleCallback" in window) {
-    const id = window.requestIdleCallback(run, { timeout: 3000 });
-    return () => window.cancelIdleCallback(id);
-  }
-  const id = setTimeout(run, 500);
-  return () => clearTimeout(id);
-};
+/** Lets the scene that just came in finish loading first. */
+const WARM_UP_MS = 4000;
 
 function SceneCard({
   slot,
@@ -118,42 +93,36 @@ function SceneCard({
   config,
   set,
   active,
-  pointerX,
-  pointerY,
+  follow,
   onComposed,
 }: {
   slot: Scene;
   order: number;
   scenario: number;
-  config: ScenesConfig;
+  config: FieldConfig;
   set: SceneSet;
   active: boolean;
-  pointerX: MotionValue<number>;
-  pointerY: MotionValue<number>;
+  follow: Follow;
   onComposed: (order: number) => void;
 }) {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = usePrefersReducedMotion();
   const depth = 1 - (1 - SLOT_DEPTH[slot.index]) * config.frame.depthSpread;
-  const parallaxX = useTransform(
-    pointerX,
-    (v) => v * config.frame.parallax * depth,
-  );
-  const parallaxY = useTransform(
-    pointerY,
-    (v) => v * config.frame.parallax * depth * 0.6,
-  );
+  const reach = config.frame.parallax * depth;
   const target = config.swap.mode === "sync" ? scenario : 0;
   const [shown, setShown] = useState(target);
   const [previous, setPrevious] = useState<number | null>(null);
-  // Scenarios whose layer is mounted. Each one stays mounted once it's in:
-  // remounting a live scene on every swap meant rebuilding its players and
-  // recompiling shader programs, a multi-frame freeze each time.
+  // Scenarios whose layer is mounted: the one on show, the one before it until
+  // the next is due, and the next one, ahead of its swap, so that swapping
+  // doesn't wait for anything to load. The dither sweep has no frames to spare
+  // for that at all, so with it every layer stays once it's in.
   const [warm, setWarm] = useState<number[]>(() => [target]);
   const [cycle, setCycle] = useState(0);
   const [previousCycle, setPreviousCycle] = useState(0);
   const cycleRef = useRef(0);
   cycleRef.current = cycle;
   const cardRef = useRef<HTMLDivElement>(null);
+  const driftRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const incomingRef = useRef<HTMLDivElement>(null);
@@ -162,20 +131,32 @@ function SceneCard({
   const { duration, stagger, transition, cell, band, passes } = config.swap;
   const { speed, loopGap } = config.play;
   const dither = transition === "dither" && !reduced;
+  const moving =
+    reduced || transition === "dither" || transition === "cut"
+      ? null
+      : transition;
   const scene = set[shown][slot.index];
   const dotTone = scene.dark ? "#F0ABFC" : "#A800B7";
+
+  const mountLayer = useCallback(
+    (next: number) =>
+      setWarm((list) =>
+        list.includes(next) ? list : [...(dither ? list : [shown]), next],
+      ),
+    [dither, shown],
+  );
 
   useEffect(() => {
     if (target === shown) return;
     const swap = setTimeout(() => {
-      setWarm((list) => (list.includes(target) ? list : [...list, target]));
+      mountLayer(target);
       setPrevious(shown);
       setPreviousCycle(cycleRef.current);
       setShown(target);
       setCycle(0);
     }, order * stagger);
     return () => clearTimeout(swap);
-  }, [target, shown, order, stagger]);
+  }, [target, shown, order, stagger, mountLayer]);
 
   useEffect(() => {
     if (previous === null) return;
@@ -221,13 +202,23 @@ function SceneCard({
 
   // Mount the next scenario's layer while idle, ahead of its swap.
   const upcoming = (shown + 1) % set.length;
-  const needsWarm = dither && previous === null && !warm.includes(upcoming);
+  const needsWarm =
+    !moving &&
+    visible &&
+    config.swap.mode === "sync" &&
+    previous === null &&
+    !warm.includes(upcoming);
   useEffect(() => {
     if (!needsWarm) return;
-    return whenIdle(() =>
-      setWarm((list) => (list.includes(upcoming) ? list : [...list, upcoming])),
-    );
-  }, [needsWarm, upcoming]);
+    let cancel = () => {};
+    const settle = setTimeout(() => {
+      cancel = whenIdle(() => mountLayer(upcoming));
+    }, WARM_UP_MS);
+    return () => {
+      clearTimeout(settle);
+      cancel();
+    };
+  }, [needsWarm, upcoming, mountLayer]);
 
   useEffect(() => {
     const node = cardRef.current;
@@ -240,11 +231,20 @@ function SceneCard({
   }, []);
 
   useEffect(() => {
+    if (reduced || !driftRef.current) return;
+    return follow(driftRef.current, reach);
+  }, [reduced, follow, reach]);
+
+  useEffect(() => {
     if (reduced || !visible) return;
     const period = (scene.duration / speed + loopGap) * 1000;
     const id = setInterval(() => setCycle((c) => c + 1), period);
     return () => clearInterval(id);
   }, [reduced, visible, scene, speed, loopGap]);
+
+  const opacity = active ? 1 : 1 - config.swap.dim;
+  const [firstOpacity] = useState(opacity);
+  useFade(frameRef, opacity);
 
   const swapping = previous !== null;
   return (
@@ -254,10 +254,7 @@ function SceneCard({
       className="absolute hidden origin-top-left xl:block"
       style={{ top, left, right, width, height, rotate: `${rotate}deg` }}
     >
-      <motion.div
-        className="size-full"
-        style={reduced ? undefined : { x: parallaxX, y: parallaxY }}
-      >
+      <div ref={driftRef} className="size-full">
         <div
           data-loop
           className="size-full"
@@ -273,27 +270,33 @@ function SceneCard({
                 }
           }
         >
-          <motion.div
-            animate={{ opacity: active ? 1 : 1 - config.swap.dim }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
+          <div
+            ref={frameRef}
             className="relative size-full overflow-hidden rounded-[10px] shadow-[0_0_0_1px_#0E10120A,0_14px_28px_-8px_#0E10121F,0_32px_64px_-24px_#0E101229] [perspective:800px]"
+            style={{ opacity: firstOpacity }}
           >
-            {dither || reduced ? (
+            {!moving ? (
               <>
-                {(dither ? warm : [shown]).map((layerScenario) => {
+                {warm.map((layerScenario) => {
                   const role: LayerRole =
                     layerScenario === shown
                       ? "shown"
                       : layerScenario === previous
                         ? "previous"
                         : "standby";
+                  const cycles: Record<LayerRole, number> = {
+                    shown: cycle,
+                    previous: previousCycle,
+                    // Not started: it plays from the beginning in its turn.
+                    standby: -1,
+                  };
                   return (
                     <SceneLayer
                       key={`${config.swap.set}-${layerScenario}`}
                       set={set}
                       scenario={layerScenario}
                       slot={slot.index}
-                      cycle={role === "previous" ? previousCycle : cycle}
+                      cycle={cycles[role]}
                       speed={speed}
                       role={role}
                       layerRef={role === "shown" ? incomingRef : undefined}
@@ -301,40 +304,27 @@ function SceneCard({
                     />
                   );
                 })}
-                <canvas
-                  ref={canvasRef}
-                  className="pointer-events-none absolute inset-0 z-[3] size-full"
-                />
+                {dither && (
+                  <canvas
+                    ref={canvasRef}
+                    className="pointer-events-none absolute inset-0 z-[3] size-full"
+                  />
+                )}
               </>
             ) : (
-              <AnimatePresence
-                initial={false}
-                mode={transition === "flip" ? "wait" : "sync"}
-              >
-                <motion.div
-                  key={shown}
-                  {...swapVariants(
-                    transition === "dither" ? "cut" : transition,
-                  )}
-                  transition={{
-                    duration: transition === "flip" ? 0.28 : 0.5,
-                    ease: SWAP_EASE,
-                  }}
-                  className="absolute inset-0"
-                >
-                  <SceneLayer
-                    set={set}
-                    scenario={shown}
-                    slot={slot.index}
-                    cycle={cycle}
-                    speed={speed}
-                  />
-                </motion.div>
-              </AnimatePresence>
+              <MovingSwap transition={moving} scenario={shown}>
+                <SceneLayer
+                  set={set}
+                  scenario={shown}
+                  slot={slot.index}
+                  cycle={cycle}
+                  speed={speed}
+                />
+              </MovingSwap>
             )}
-          </motion.div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -344,14 +334,14 @@ export function SceneField({
   set,
   pinned,
 }: {
-  config: ScenesConfig;
+  config: FieldConfig;
   set: SceneSet;
   pinned?: number;
 }) {
   const signal = useComposerSignal();
   const scenario = pinned ?? signal.scenario;
   const [activeOrder, setActiveOrder] = useState(SLOT_ORDER.length - 1);
-  const rawX = useSpringPointer();
+  const follow = usePointerFollowers();
 
   const firstScenario = useRef(scenario);
   useEffect(() => {
@@ -379,8 +369,7 @@ export function SceneField({
             config={config}
             set={set}
             active={config.swap.mode !== "sync" || order === activeOrder}
-            pointerX={rawX.x}
-            pointerY={rawX.y}
+            follow={follow}
             onComposed={onComposed}
           />
         );
@@ -389,17 +378,66 @@ export function SceneField({
   );
 }
 
-function useSpringPointer() {
-  const x = useSpring(0, { stiffness: 60, damping: 18, mass: 0.8 });
-  const y = useSpring(0, { stiffness: 60, damping: 18, mass: 0.8 });
+/**
+ * Fades to `opacity` from wherever the last fade has got to, always over the
+ * same time. A CSS transition hurries when it is turned back halfway, and a
+ * wave of swaps turns every card's back.
+ */
+function useFade(ref: RefObject<HTMLElement | null>, opacity: number) {
   useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const from = getComputedStyle(element).opacity;
+    const to = `${opacity}`;
+    element.style.opacity = to;
+    if (from === to) return;
+    element.animate(
+      { opacity: [from, to] },
+      { duration: 400, easing: "ease-out" },
+    );
+  }, [ref, opacity]);
+}
+
+const POINTER: Spring = { stiffness: 60, damping: 18, mass: 0.8 };
+
+/** Has `card` drift up to `reach` px after the pointer. Returns what stops it. */
+type Follow = (card: HTMLElement, reach: number) => () => void;
+
+function usePointerFollowers(): Follow {
+  const cards = useRef(new Map<HTMLElement, number>());
+
+  useEffect(() => {
+    // From -1 to 1 across the window.
+    const pointer = createSprings([0, 0], {
+      rest: 0.0005,
+      draw([x, y]) {
+        for (const [card, reach] of cards.current) {
+          card.style.transform = `translate(${x * reach}px, ${y * reach * 0.6}px)`;
+        }
+      },
+    });
     const onMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
-      x.set((event.clientX / window.innerWidth) * 2 - 1);
-      y.set((event.clientY / window.innerHeight) * 2 - 1);
+      pointer.to(
+        [
+          (event.clientX / window.innerWidth) * 2 - 1,
+          (event.clientY / window.innerHeight) * 2 - 1,
+        ],
+        POINTER,
+      );
     };
     window.addEventListener("pointermove", onMove);
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [x, y]);
-  return { x, y };
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      pointer.stop();
+    };
+  }, []);
+
+  return useCallback((card, reach) => {
+    cards.current.set(card, reach);
+    return () => {
+      cards.current.delete(card);
+      card.style.transform = "";
+    };
+  }, []);
 }

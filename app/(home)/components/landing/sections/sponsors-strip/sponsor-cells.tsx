@@ -1,6 +1,6 @@
 import { FavouriteIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import type { Sponsor } from "@/config/sponsors";
 import { cn } from "@/lib/utils";
 import { MetalRing } from "../../ui/metal-ring";
@@ -15,7 +15,7 @@ export const CELL =
  */
 export function PinnedSponsorCell({ sponsor }: { sponsor: Sponsor }) {
   return (
-    <Link
+    <IntentLink
       href={sponsor.website}
       target="_blank"
       rel="noreferrer"
@@ -33,14 +33,14 @@ export function PinnedSponsorCell({ sponsor }: { sponsor: Sponsor }) {
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-0.5 bg-[linear-gradient(90deg_in_oklab,#00E59900_0%,#00E599_25%,#00E599_75%,#00E59900_100%)] lg:bottom-px lg:bg-[linear-gradient(180deg_in_oklab,#00E59900_0%,#00E599_25%,#00E599_75%,#00E59900_100%)]"
       />
-    </Link>
+    </IntentLink>
   );
 }
 
 /** "Sponsor" with a heart on the iridescent ring, linking to the sponsors page. */
 export function SponsorButton({ className }: { className?: string }) {
   return (
-    <Link
+    <IntentLink
       href="/sponsors"
       className={cn(
         "relative flex h-[46px] shrink-0 items-center gap-2 rounded-[13px] border border-metal px-4 text-[14px] leading-[18px] text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring",
@@ -56,6 +56,6 @@ export function SponsorButton({ className }: { className?: string }) {
         className="shrink-0 text-primary"
       />
       <MetalRing />
-    </Link>
+    </IntentLink>
   );
 }

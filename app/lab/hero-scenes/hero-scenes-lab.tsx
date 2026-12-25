@@ -4,11 +4,11 @@ import { useState } from "react";
 import { PromptComposer } from "@/app/(home)/components/landing/sections/hero/prompt-composer";
 import {
   CONTENT_MODES,
-  DEFAULT_SCENES_CONFIG,
   SCENE_SET_OPTIONS,
   type ScenesConfig,
   SWAP_TRANSITIONS,
 } from "@/app/(home)/components/landing/sections/hero/scenes/config";
+import { DEFAULT_SCENES_CONFIG } from "@/app/(home)/components/landing/sections/hero/scenes/defaults";
 import saved from "@/app/(home)/components/landing/sections/hero/scenes/hero-scenes.json";
 import { DEFAULT_LIVE_CLIPS } from "@/app/(home)/components/landing/sections/hero/scenes/live-clips";
 import { SceneField } from "@/app/(home)/components/landing/sections/hero/scenes/scene-field";

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { previewMono } from "@/app/fonts/geist-mono";
 import { agentLink } from "@/lib/agent-links";
 import { getCatalog } from "@/lib/mcp/catalog";
 import { componentPage } from "@/lib/mcp/format";
 import { sitePreview } from "@/lib/previews/site-preview";
+import { cn } from "@/lib/utils";
 import { previewManifest } from "@/registry/__manifest__";
 import { EmbedPlayer } from "./embed-player";
 import { StandaloneLink } from "./standalone-link";
@@ -59,7 +61,12 @@ export default async function EmbedPage({
   const record = getCatalog().byName.get(name);
 
   return (
-    <main className="flex min-h-dvh w-full items-center justify-center bg-background">
+    <main
+      className={cn(
+        "flex min-h-dvh w-full items-center justify-center bg-background",
+        previewMono.variable,
+      )}
+    >
       <EmbedPlayer
         name={name}
         inputProps={{ ...entry.defaults, ...props }}

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import type { ComponentProps } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { useGetStartedHref } from "./get-started-href";
 
 /**
@@ -10,8 +10,8 @@ import { useGetStartedHref } from "./get-started-href";
  * link for the `cta_clicked` event.
  */
 export function GetStartedLink(
-  props: Omit<ComponentProps<typeof Link>, "href">,
+  props: Omit<ComponentProps<typeof IntentLink>, "href">,
 ) {
   const href = useGetStartedHref();
-  return <Link {...props} href={href} data-destination={href} />;
+  return <IntentLink {...props} href={href} data-destination={href} />;
 }

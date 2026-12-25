@@ -153,6 +153,17 @@ Chrome rounds to a whole pixel in two places. Anything that moves slowly through
 - Check — `bun run audit:jitter -- --names a,b --out out/jitter/x` (click count by cause and the culprit element in `details/<name>.json`). With `--base <run folder before the edit> --stills` it prints a "before → after" verdict and compares pixel by pixel the frames where nothing moves. Screenshots aren't needed for the count; with one tab, all ~900 previews take about 40 minutes. Default props are measured; another tempo is checked via `--props '{"speed":0.5}'` on both runs
 - A component is done when two runs with `--strict` print `ok` (on top of clicks, this counts uneven steps, jumps on tilt changes and text on a `will-change: transform` layer): at full size and with `--shown 0.5` — that is how a player half the size of the composition shows the scene. `--tabs 4` renders frames in one tab and in four and counts mismatches: a frame must not depend on what the tab drew before it. `snaps N` — frames where the tilt appeared or disappeared on text that is off the grid, or on the same frame where its layout position changed; `snapAt` in the details names the frame, the text and the cause. `one-off N` — single steps: the text stands still in the frame before and in the frame after (the line was re-laid out when its text changed); this is not motion, and they don't count toward the verdict. The audit's model is verified against pixels: `bun run audit:jitter-lab -- --lab cures|layers|angle|subtle` renders lines of text under each cure (`src/remotion/jitter-lab/`) and reads each letter's center of mass from the frames. All numbers in this section were taken on macOS; on a new Chrome or another platform, rerun the lab
 
+## Landing clips are filmed
+
+The home page plays its clips as video. They used to be up to fifteen Remotion players at once, which kept the main thread busy for as long as the page was open. A clip is still a registry component with a config saved in the lab, only filmed once; `/lab` and the docs keep playing components live.
+
+- What is filmed, in what sizes and at what quality is in `app/(home)/components/landing/baked/jobs.ts`. `bun run landing:clips` films whatever is out of date at 60 fps into `public/landing/clips/` (AV1, plus H.264 for Apple devices that can't decode AV1) and rewrites `baked/clips.json`; commit both. It needs an ffmpeg with SVT-AV1, x264 and zscale in `PATH`: the one Remotion brings leaves tinted blocks on flat pale areas
+- Film again after saving a clip in the lab and after changing a component the page shows. A clip whose config has changed plays live until then, and `baked.test.ts` fails on it. If only the code has changed, the test warns; `bun run landing:clips --check` lists such clips
+- Grain isn't filmed: noise is what video keeps worst. The page draws it over the clip, with the component's own numbers mirrored in `baked/grain.ts` (a test compares the two)
+- A scene that is one paper shader isn't filmed either: `ui/clip-shader.tsx` draws it without a player (`baked/shaders.ts`)
+- What the home page loads up front must not import `remotion`, `motion`, `zod`, `@base-ui/react`, `@paper-design/*`, `@/lib/previews` or the registry: `client-code.test.ts` names the file that does. Behind `next/dynamic` they are fine
+- Links in the header, the footer and on the home page are `IntentLink` (`components/intent-link.tsx`): the page behind one is fetched when someone reaches for it. A plain `<Link>` fetches once it is on screen, and the closed Docs menu alone holds some sixty pages
+
 ## Changelog
 
 Any branch that adds or noticeably changes registry components must include a changelog entry — in the same PR as the feature itself.
@@ -180,7 +191,7 @@ The customizer controls (`components/docs/blocks/controls/`) and the panel aroun
 - Before working with ui-sdk: the `ui-sdk` skill, then `node_modules/@ui-sdk/react/docs/llms.txt` and the pages for the components you need from `docs/components/`. The version is beta, pinned exactly
 - We don't include `web.css` — the styles are ours, Tailwind keyed on `data-slot` and state attributes. `@layer ui-sdk;` is the first line of `app/globals.css`
 - `components/ui/*` (shadcn on base-ui) stays as is
-- Component tests — vitest + jsdom (`bun run test:dom`, files `components/**/*.test.tsx`); `bun test` ignores them via `bunfig.toml`
+- Component tests — vitest + jsdom (`bun run test:dom`, files `*.test.tsx` in `app/` and `components/`); `bun test` ignores them via `bunfig.toml`
 - The bridge for the browser agent (WebMCP) — `components/docs/agent/`: loaded lazily from the Customize panel, only where `document.modelContext` exists (always in dev, as `window.remocnAgent`). The agent changes values, collapses groups and presses Reset, Undo and Redo; buttons that write to the clipboard or navigate away from the page are marked `data-agent-hidden`, and `allowStep` keeps it away from the other `button`s. A new button in the panel — decide whether the agent needs it, and update the test in `customize-panel.test.tsx`
 
 ### Reference: shuding/spec-01
@@ -211,13 +222,14 @@ bun run build            # production build of previews and the site
 bun run previews:build   # previews only, into public/_previews
 bun run typecheck        # tsc --noEmit
 bun run lint             # biome check
-bun run test:dom         # vitest + jsdom for components/**/*.test.tsx
+bun run test:dom         # vitest + jsdom for the *.test.tsx files in app/ and components/
 bun run report:customizer -- --days 30 --out report.md  # which props people tweak in the customizer (OpenPanel, keys from .env)
 bun run review:props -- --names a,b --out out/after [--props '{"scale":0.8}'] [--cases '{"slow":{"speed":0.5}}'] [--defaults] [--at 0.6,0.25|all] [--concurrency 6]  # component frames for before/after comparison; --defaults — props from the config, --at all — every frame in one pass, --cases — several prop sets from one bundle
 bun run audit:jitter -- --names a,b --out out/jitter/x [--base out/jitter/base --stills] [--strict] [--shown 0.5] [--tabs 4] [--props '{"speed":0.5}'] [--fps-scale 2] [--at 0.25,0.5,0.75] [--stills-only] [--window 150]  # pixel clicks: count, causes, before/after verdict
 bun scripts/compare-frame-rates.mts out/fps/30 out/fps/60  # whether the picture at another frame rate matches at the same moments
 bun run audit:playback -- --names a,b --out out/playback [--fps 60] [--props '{"grain":false}']  # whether the browser holds the scene at 60 fps live; the cause of the drop
 bun run audit:jitter-lab -- --lab cures|layers|angle [--scale 2] [--concurrency 4]  # what Chrome does to text under a transform, from frame pixels
+bun run landing:clips [-- --names hero-1-2] [--all] [--check] [--frames dir]  # film the home page's clips again after a config or a component changed
 bun run registry:build   # rebuild registry-artifacts from registry/
 bun run search:build     # semantic search index + model into .search/
 bun run search:eval      # search quality on evals/search/golden.json

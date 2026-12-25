@@ -4,14 +4,13 @@ import { Player, type PlayerRef } from "@remotion/player";
 import { useReducedMotion } from "motion/react";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { previewScale } from "@/lib/previews/frame-rate";
-import { Clip, nativeDuration } from "../sections/hero/tiles/clips";
+import { Clip } from "../sections/hero/tiles/clips";
 import type { ClipSpec } from "../sections/hero/tiles/config";
+import { CLIP_DENSITY, cardTiming } from "./clip-timing";
 
 // The scenes below count in 30 fps frames; the player runs at the site's rate.
 const FPS = 30;
 const RATE = previewScale(FPS);
-const HOLD_FRAMES = 45;
-const DENSITY = 2;
 
 type Sized = { width: number; height: number };
 
@@ -41,8 +40,8 @@ export function LivePlayer<T extends Record<string, unknown>>({
     const node = boxRef.current;
     if (!node) return;
     const measure = () => {
-      const width = Math.round(node.offsetWidth * DENSITY);
-      const height = Math.round(node.offsetHeight * DENSITY);
+      const width = Math.round(node.offsetWidth * CLIP_DENSITY);
+      const height = Math.round(node.offsetHeight * CLIP_DENSITY);
       if (!width || !height) return;
       setSize((current) =>
         current?.width === width && current.height === height
@@ -123,15 +122,11 @@ export function CatalogCard({
   spec: ClipSpec;
   active?: boolean;
 }) {
-  const native = nativeDuration(spec.name);
   return (
     <LivePlayer
       component={CardScene}
       inputProps={{ spec }}
-      durationInFrames={
-        spec.end === "run" ? 300 : native - spec.start + HOLD_FRAMES
-      }
-      stillFrame={Math.round(native * 0.7)}
+      {...cardTiming(spec)}
       background={spec.background}
       active={active}
     />
