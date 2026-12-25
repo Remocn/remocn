@@ -1,25 +1,15 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createSprings, directSpring } from "@/lib/spring";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
-const FOLLOW = {
-  type: "spring",
-  visualDuration: 0.06,
-  bounce: 0,
-  restDelta: 0.5,
-} as const;
+const FOLLOW = directSpring(0.06);
 
 const TONES = {
-  sunken: { color: "--surface", radius: 12 },
-  plain: { color: "--surface-muted", radius: 10 },
+  sunken: { color: "var(--surface)", radius: 12 },
+  plain: { color: "var(--surface-muted)", radius: 10 },
 } as const;
 
 const TARGET = "[data-menu-link]:not([data-no-highlight])";
@@ -31,20 +21,24 @@ export function HoverZone({
   className?: string;
   children: ReactNode;
 }) {
-  const reduced = useReducedMotion() ?? false;
+  const reduced = usePrefersReducedMotion();
   const zoneRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(false);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const width = useMotionValue(0);
-  const height = useMotionValue(0);
-  const radius = useMotionValue(10);
-  const color = useMotionValue("rgba(0, 0, 0, 0)");
-  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0)`;
 
   useEffect(() => {
     const zone = zoneRef.current;
-    if (!zone) return;
+    const mark = markRef.current;
+    if (!zone || !mark) return;
+    const box = createSprings([0, 0, 0, 0, TONES.plain.radius], {
+      rest: 0.05,
+      draw: ([x, y, width, height, radius]) => {
+        mark.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        mark.style.width = `${width}px`;
+        mark.style.height = `${height}px`;
+        mark.style.borderRadius = `${radius}px`;
+      },
+    });
     let current: Element | null = null;
     let visible = false;
 
@@ -54,33 +48,30 @@ export function HoverZone({
       current = link;
       const zoneRect = zone.getBoundingClientRect();
       const rect = link.getBoundingClientRect();
+      const toneName = link.closest<HTMLElement>("[data-tone]")?.dataset.tone;
+      const tone = toneName === "sunken" ? TONES.sunken : TONES.plain;
       const next = [
         rect.left - zoneRect.left,
         rect.top - zoneRect.top,
         rect.width,
         rect.height,
+        tone.radius,
       ];
-      const values = [x, y, width, height];
-      const toneName = link.closest<HTMLElement>("[data-tone]")?.dataset.tone;
-      const tone = toneName === "sunken" ? TONES.sunken : TONES.plain;
-      const nextColor = getComputedStyle(zone)
-        .getPropertyValue(tone.color)
-        .trim();
-      if (!visible || reduced) {
-        radius.jump(tone.radius);
-        color.jump(nextColor);
-        values.forEach((value, i) => {
-          value.jump(next[i]);
-        });
+      const appears = !visible || reduced;
+      // It fades in with its color already on.
+      mark.style.transitionProperty = reduced
+        ? "none"
+        : appears
+          ? "opacity"
+          : "";
+      mark.style.backgroundColor = tone.color;
+      if (appears) {
+        box.jump(next);
         visible = true;
         setShown(true);
-        return;
+      } else {
+        box.to(next, FOLLOW);
       }
-      values.forEach((value, i) => {
-        animate(value, next[i], FOLLOW);
-      });
-      animate(radius, tone.radius, FOLLOW);
-      animate(color, nextColor, FOLLOW);
     };
 
     const hide = () => {
@@ -100,31 +91,25 @@ export function HoverZone({
     zone.addEventListener("focusin", onFocusIn);
     zone.addEventListener("focusout", onFocusOut);
     return () => {
+      box.stop();
       zone.removeEventListener("pointerover", onOver);
       zone.removeEventListener("pointerleave", hide);
       zone.removeEventListener("focusin", onFocusIn);
       zone.removeEventListener("focusout", onFocusOut);
     };
-  }, [reduced, x, y, width, height, radius, color]);
+  }, [reduced]);
 
   return (
     <div ref={zoneRef} className={cn("relative isolate", className)}>
-      <motion.span
+      <span
+        ref={markRef}
         aria-hidden="true"
-        initial={false}
-        style={{
-          transform,
-          width,
-          height,
-          borderRadius: radius,
-          backgroundColor: color,
-        }}
-        animate={{ opacity: shown ? 1 : 0 }}
-        transition={{
-          duration: reduced ? 0 : shown ? 0.1 : 0.16,
-          ease: "easeOut",
-        }}
-        className="pointer-events-none absolute top-0 left-0 z-0"
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 z-0 motion-reduce:transition-none",
+          shown
+            ? "[transition:opacity_100ms_ease-out,background-color_90ms_ease-out]"
+            : "opacity-0 [transition:opacity_160ms_ease-out]",
+        )}
       />
       {children}
     </div>

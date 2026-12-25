@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
 import { useEffect, useRef } from "react";
+import { createSprings, type Spring } from "@/lib/spring";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { MetalRing } from "../ui/metal-ring";
 
@@ -21,25 +16,9 @@ export type Rect = {
   metal?: boolean;
 };
 
-const LEAD_SPRING = {
-  type: "spring",
-  stiffness: 560,
-  damping: 44,
-  mass: 0.6,
-} as const;
-const TRAIL_SPRING = {
-  type: "spring",
-  stiffness: 170,
-  damping: 19,
-  mass: 0.9,
-} as const;
-const SWEEP_SPRING = {
-  type: "spring",
-  stiffness: 420,
-  damping: 20,
-  mass: 0.8,
-  restDelta: 0.5,
-} as const;
+const LEAD: Spring = { stiffness: 560, damping: 44, mass: 0.6 };
+const TRAIL: Spring = { stiffness: 170, damping: 19, mass: 0.9 };
+const SWEEP: Spring = { stiffness: 420, damping: 20, mass: 0.8 };
 
 export function StretchPill({
   rect,
@@ -48,73 +27,77 @@ export function StretchPill({
   rect: Rect | null;
   className?: string;
 }) {
-  const reduced = useReducedMotion() ?? false;
-  const left = useMotionValue(0);
-  const right = useMotionValue(0);
-  const top = useMotionValue(rect?.top ?? 0);
-  const width = useTransform(() => Math.max(right.get() - left.get(), 0));
+  const reduced = usePrefersReducedMotion();
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const edgesRef = useRef<ReturnType<typeof createSprings>>(null);
   const shown = useRef(false);
+
+  useEffect(() => {
+    const edges = createSprings([0, 0, 0], {
+      rest: 0.05,
+      draw: ([left, right, top]) => {
+        const pill = pillRef.current;
+        if (!pill) return;
+        pill.style.transform = `translate(${left}px, ${top}px)`;
+        pill.style.width = `${Math.max(right - left, 0)}px`;
+      },
+    });
+    edgesRef.current = edges;
+    return edges.stop;
+  }, []);
 
   const targetLeft = rect?.left;
   const targetRight = rect ? rect.left + rect.width : undefined;
   const targetTop = rect?.top ?? 0;
   const enter = rect?.enter ?? "fade";
   useEffect(() => {
+    const edges = edgesRef.current;
+    if (!edges) return;
     if (targetLeft === undefined || targetRight === undefined) {
       shown.current = false;
       return;
     }
+    const target = [targetLeft, targetRight, targetTop];
     if (!shown.current || reduced) {
-      top.jump(targetTop);
-      right.jump(targetRight);
-      if (enter === "from-right" && !reduced) {
-        left.jump(targetRight);
-        animate(left, targetLeft, SWEEP_SPRING);
-      } else {
-        left.jump(targetLeft);
-      }
       shown.current = true;
+      if (enter === "from-right" && !reduced) {
+        edges.jump([targetRight, targetRight, targetTop]);
+        edges.to(target, SWEEP);
+      } else {
+        edges.jump(target);
+      }
       return;
     }
-    const movingRight = targetLeft > left.get();
-    animate(left, targetLeft, movingRight ? TRAIL_SPRING : LEAD_SPRING);
-    animate(right, targetRight, movingRight ? LEAD_SPRING : TRAIL_SPRING);
-    animate(top, targetTop, LEAD_SPRING);
-  }, [targetLeft, targetRight, targetTop, enter, reduced, left, right, top]);
+    const movingRight = targetLeft > edges.values[0];
+    edges.to(target, movingRight ? [TRAIL, LEAD, LEAD] : [LEAD, TRAIL, LEAD]);
+  }, [targetLeft, targetRight, targetTop, enter, reduced]);
 
   return (
-    <motion.span
+    <span
+      ref={pillRef}
       aria-hidden="true"
-      initial={false}
-      style={{ x: left, y: top, width }}
-      animate={{ opacity: rect && !rect.behind ? 1 : 0 }}
-      transition={
-        reduced
-          ? { duration: 0 }
-          : rect?.behind
-            ? { duration: 0.1, delay: 0.24, ease: "linear" }
-            : { duration: 0.16, ease: "easeOut" }
-      }
       className={cn(
-        "pointer-events-none absolute top-0 left-0 -z-10 h-(--hdr-item-h) rounded-(--hdr-item-r) bg-surface/55",
+        "pointer-events-none absolute top-0 left-0 -z-10 h-(--hdr-item-h) w-0 rounded-(--hdr-item-r) bg-surface/55 motion-reduce:transition-none",
+        rect && !rect.behind ? "opacity-100" : "opacity-0",
+        rect?.behind
+          ? "[transition:opacity_100ms_linear_240ms]"
+          : "[transition:opacity_160ms_ease-out]",
         className,
       )}
     >
       {/* The ring sits on the pill's edge (inset by its width, so it doesn't
           grow the pill). Paused while hidden so it doesn't tick for nothing. */}
-      <motion.span
-        initial={false}
-        animate={{ opacity: rect?.metal ? 1 : 0 }}
-        transition={
-          reduced ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }
-        }
-        className="absolute inset-0.5 rounded-[calc(var(--hdr-item-r)-2px)]"
+      <span
+        className={cn(
+          "absolute inset-0.5 rounded-[calc(var(--hdr-item-r)-2px)] [transition:opacity_200ms_ease-out] motion-reduce:transition-none",
+          !rect?.metal && "opacity-0",
+        )}
       >
         <MetalRing
           width={2}
           className={cn(!rect?.metal && "before:[animation-play-state:paused]")}
         />
-      </motion.span>
-    </motion.span>
+      </span>
+    </span>
   );
 }

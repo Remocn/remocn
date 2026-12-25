@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion, type Transition } from "motion/react";
 import { createContext, type ReactNode, useContext, useRef } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -9,11 +8,14 @@ import {
   GeminiIcon,
   OpenAIIcon,
 } from "../../../ui/brand-icons";
+import { Swap } from "../../../ui/swap";
 import { PickedContent, PickedPill } from "./picked-chip";
 import { AGENT_LABEL, type AgentId, SCENARIOS } from "./scenarios";
-import { type ComposerState, useComposerLoop } from "./use-composer-loop";
-
-const EASE_OUT_QUAD = [0.25, 0.46, 0.45, 0.94] as const;
+import {
+  type ComposerState,
+  INITIAL,
+  useComposerLoop,
+} from "./use-composer-loop";
 
 /** Picks swap as a left-to-right ripple, like a logo carousel wave. */
 const PICK_DURATION = 0.45;
@@ -62,64 +64,41 @@ const AGENT_ICON: Record<AgentId, (className: string) => ReactNode> = {
   "gemini-cli": (c) => <GeminiIcon className={c} />,
 };
 
-function swapVariants(reducedMotion: boolean, transition: Transition) {
-  if (reducedMotion) {
-    return {
-      initial: { opacity: 0 },
-      animate: { opacity: 1, transition },
-      exit: { opacity: 0, transition },
-    };
-  }
-  return {
-    initial: { opacity: 0, transform: "translateY(60%)", filter: "blur(2px)" },
-    animate: {
-      opacity: 1,
-      transform: "translateY(0%)",
-      filter: "blur(0px)",
-      transition,
-    },
-    exit: {
-      opacity: 0,
-      transform: "translateY(-50%)",
-      filter: "blur(3px)",
-      transition,
-    },
-  };
-}
-
 /** "Claude Code · ~/acme-launch", swapping agents between prompts. */
 export function AgentLine() {
-  const { state, reducedMotion } = useLoop();
-  const scenario = SCENARIOS[state.agentIndex];
-  const variants = swapVariants(reducedMotion, {
-    duration: 0.35,
-    ease: EASE_OUT_QUAD,
-  });
+  const { state } = useLoop();
 
   return (
     <div className="relative flex h-5 items-center md:h-[22px]">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={scenario.agent}
-          {...variants}
-          className="flex items-center gap-2 md:gap-2.5"
-        >
-          {AGENT_ICON[scenario.agent]("size-5 shrink-0 md:size-[22px]")}
-          <span className="flex items-center gap-2 md:hidden">
-            <span className="text-[14px] leading-[18px] text-foreground">
-              {AGENT_LABEL[scenario.agent]}
-            </span>
-            <span className="font-mono text-mono text-muted-foreground">
-              {scenario.folder}
-            </span>
-          </span>
-          <span className="hidden text-caption whitespace-pre text-muted-foreground md:inline">
-            {`${AGENT_LABEL[scenario.agent]} · `}
-            <span className="font-mono">{scenario.folder}</span>
-          </span>
-        </motion.div>
-      </AnimatePresence>
+      <Swap
+        value={state.agentIndex}
+        duration={0.35}
+        className="flex items-center gap-2 md:gap-2.5"
+        leavingClassName="absolute inset-y-0 left-0"
+      >
+        {(index) => <Agent {...SCENARIOS[index]} />}
+      </Swap>
     </div>
+  );
+}
+
+function Agent({ agent, folder }: { agent: AgentId; folder: string }) {
+  return (
+    <>
+      {AGENT_ICON[agent]("size-5 shrink-0 md:size-[22px]")}
+      <span className="flex items-center gap-2 md:hidden">
+        <span className="text-[14px] leading-[18px] text-foreground">
+          {AGENT_LABEL[agent]}
+        </span>
+        <span className="font-mono text-mono text-muted-foreground">
+          {folder}
+        </span>
+      </span>
+      <span className="hidden text-caption whitespace-pre text-muted-foreground md:inline">
+        {`${AGENT_LABEL[agent]} · `}
+        <span className="font-mono">{folder}</span>
+      </span>
+    </>
   );
 }
 
@@ -147,17 +126,23 @@ export function TypedPrompt({ className }: { className?: string }) {
           {scenario.prompt}
         </span>
       ))}
-      <motion.span
+      <span
         key={reducedMotion ? state.index : "typed"}
         aria-hidden="true"
-        className="col-start-1 row-start-1"
-        initial={reducedMotion ? { opacity: 0 } : false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
+        className={cn(
+          "col-start-1 row-start-1",
+          state !== INITIAL &&
+            "motion-reduce:animate-[swap-fade-in_0.3s_ease-out]",
+        )}
       >
         {typed.slice(0, selectionStart)}
         {selectionStart < typed.length && (
-          <span className="rounded-[3px] bg-primary-tint box-decoration-clone text-foreground">
+          // A new element for every word: one that grows to the left counts
+          // as text that jumped (layout shift), though no letter moves.
+          <span
+            key={selectionStart}
+            className="rounded-[3px] bg-primary-tint box-decoration-clone text-foreground"
+          >
             {typed.slice(selectionStart)}
           </span>
         )}
@@ -171,24 +156,19 @@ export function TypedPrompt({ className }: { className?: string }) {
             )}
           />
         )}
-      </motion.span>
+      </span>
     </p>
   );
 }
 
 /** The four blocks the agent picked, swapping as a wave per prompt. */
 export function PickedRow() {
-  const { state, reducedMotion } = useLoop();
+  const { state } = useLoop();
 
   return (
     <ul className="flex items-center gap-2">
       {[0, 1, 2, 3].map((slot) => (
-        <PickedSlot
-          key={slot}
-          slot={slot}
-          activeIndex={state.pickedIndex}
-          reducedMotion={reducedMotion}
-        />
+        <PickedSlot key={slot} slot={slot} activeIndex={state.pickedIndex} />
       ))}
     </ul>
   );
@@ -203,18 +183,11 @@ export function PickedRow() {
 function PickedSlot({
   slot,
   activeIndex,
-  reducedMotion,
 }: {
   slot: number;
   activeIndex: number;
-  reducedMotion: boolean;
 }) {
   const block = SCENARIOS[activeIndex].picked[slot];
-  const variants = rollVariants(reducedMotion, {
-    duration: PICK_DURATION,
-    ease: EASE_OUT_QUAD,
-    delay: slot * PICK_STAGGER,
-  });
 
   return (
     <li className="shrink-0">
@@ -227,42 +200,15 @@ function PickedSlot({
             className="invisible"
           />
         ))}
-        <AnimatePresence initial={false}>
-          <motion.span
-            key={block.name}
-            {...variants}
-            className="col-start-1 row-start-1 flex"
-          >
-            <PickedContent block={block} />
-          </motion.span>
-        </AnimatePresence>
+        <Swap
+          value={activeIndex}
+          duration={PICK_DURATION}
+          delay={slot * PICK_STAGGER}
+          className="col-start-1 row-start-1 flex [--swap-blur:2px] [--swap-from:100%] [--swap-to:-100%]"
+        >
+          {(index) => <PickedContent block={SCENARIOS[index].picked[slot]} />}
+        </Swap>
       </PickedPill>
     </li>
   );
-}
-
-/** Vertical-only roll: in from below, out through the top, inside the pill. */
-function rollVariants(reducedMotion: boolean, transition: Transition) {
-  if (reducedMotion) {
-    return {
-      initial: { opacity: 0 },
-      animate: { opacity: 1, transition },
-      exit: { opacity: 0, transition },
-    };
-  }
-  return {
-    initial: { opacity: 0, transform: "translateY(100%)", filter: "blur(2px)" },
-    animate: {
-      opacity: 1,
-      transform: "translateY(0%)",
-      filter: "blur(0px)",
-      transition,
-    },
-    exit: {
-      opacity: 0,
-      transform: "translateY(-100%)",
-      filter: "blur(2px)",
-      transition,
-    },
-  };
 }

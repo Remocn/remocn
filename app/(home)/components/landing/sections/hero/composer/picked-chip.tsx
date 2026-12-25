@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { cn } from "@/lib/utils";
 import { RemocnMark } from "../../../ui/remocn-mark";
 import type { ChipTile, PickedBlock } from "./scenarios";
@@ -28,7 +28,7 @@ function Tile({ tile }: { tile: ChipTile }) {
               "absolute top-0 left-0 h-[121.875%] w-[260%] animate-tile-drift bg-[length:100%_100%]",
               STILL,
             )}
-            style={{ backgroundImage: `url(${tile.src})` }}
+            style={{ backgroundImage: tile.image }}
           />
         </span>
       );
@@ -266,13 +266,13 @@ export function PickedPill({
   children: ReactNode;
 }) {
   return (
-    <Link
+    <IntentLink
       href={href}
       aria-label={label}
       className="grid overflow-clip rounded-control-sm bg-surface-muted py-[5px] pr-3 pl-[5px] outline-none transition-colors duration-150 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
-    </Link>
+    </IntentLink>
   );
 }
 

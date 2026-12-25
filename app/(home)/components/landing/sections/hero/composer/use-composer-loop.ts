@@ -1,7 +1,8 @@
 "use client";
 
-import { useInView, usePageInView, useReducedMotion } from "motion/react";
 import { type RefObject, useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { useWatched } from "../../../ui/use-near";
 import { publishScenario } from "../scenes/composer-signal";
 import { SCENARIOS } from "./scenarios";
 
@@ -34,7 +35,7 @@ const REDUCED_CYCLE_MS = 6000;
 
 // The server render and the first client frame show the first prompt fully
 // typed with its picks, which is also the whole experience without JS.
-const INITIAL: ComposerState = {
+export const INITIAL: ComposerState = {
   index: 0,
   agentIndex: 0,
   pickedIndex: 0,
@@ -114,10 +115,8 @@ export function useComposerLoop(rootRef: RefObject<HTMLElement | null>) {
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const reducedMotion = useReducedMotion() ?? false;
-  const inView = useInView(rootRef, { margin: "100px" });
-  const pageInView = usePageInView();
-  const playing = inView && pageInView;
+  const reducedMotion = usePrefersReducedMotion();
+  const playing = useWatched(rootRef);
 
   useEffect(() => {
     if (!playing) return;
