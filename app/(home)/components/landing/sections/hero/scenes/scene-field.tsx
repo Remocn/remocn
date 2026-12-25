@@ -388,10 +388,11 @@ function useFade(ref: RefObject<HTMLElement | null>, opacity: number) {
     const element = ref.current;
     if (!element) return;
     const from = getComputedStyle(element).opacity;
-    element.style.opacity = `${opacity}`;
-    if (from === `${opacity}`) return;
+    const to = `${opacity}`;
+    element.style.opacity = to;
+    if (from === to) return;
     element.animate(
-      { opacity: [from, opacity] },
+      { opacity: [from, to] },
       { duration: 400, easing: "ease-out" },
     );
   }, [ref, opacity]);
