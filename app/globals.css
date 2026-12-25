@@ -163,40 +163,6 @@
   }
 }
 
-/* The shader stills in public/landing: AVIF, or the PNG it was made from where
-   the browser can't show it. The PNGs are tagged with a gamma of 2.2, which
-   browsers honour; converted as plain sRGB, their darks come out paler:
-   ffmpeg -i x.png -vf "zscale=min=gbr:pin=709:tin=bt470m:rin=full:m=709:p=709:t=iec61966-2-1:r=full,format=yuv444p10"
-   -c:v libaom-av1 -still-picture 1 -cpu-used 1 -crf 18 x.avif
-   (shader-cta has fine grain to keep: -crf 10). */
-:root {
-  --shader-cta: url(/landing/shader-cta.png);
-  --shader-magenta: url(/landing/shader-magenta.png);
-  --shader-violet: url(/landing/shader-violet.png);
-  --shader-why: url(/landing/shader-why.png);
-}
-
-@supports (background-image: image-set(url("/a.avif") type("image/avif"))) {
-  :root {
-    --shader-cta: image-set(
-      url(/landing/shader-cta.avif) type("image/avif"),
-      url(/landing/shader-cta.png) type("image/png")
-    );
-    --shader-magenta: image-set(
-      url(/landing/shader-magenta.avif) type("image/avif"),
-      url(/landing/shader-magenta.png) type("image/png")
-    );
-    --shader-violet: image-set(
-      url(/landing/shader-violet.avif) type("image/avif"),
-      url(/landing/shader-violet.png) type("image/png")
-    );
-    --shader-why: image-set(
-      url(/landing/shader-why.avif) type("image/avif"),
-      url(/landing/shader-why.png) type("image/png")
-    );
-  }
-}
-
 :root {
   --background: #fafafa;
   --foreground: #0e1012;
@@ -1388,4 +1354,33 @@ figure[data-paused] [data-tile] * {
   --animate-fd-dialog-out: none;
   --animate-fd-fade-in: none;
   --animate-fd-fade-out: none;
+}
+
+/* The shader stills in public/landing: AVIF, or the PNG it was made from where
+   the browser can't show it. The PNGs are tagged with a gamma of 2.2, which
+   browsers honour; converted as plain sRGB, their darks come out paler:
+   ffmpeg -i x.png -vf "zscale=min=gbr:pin=709:tin=bt470m:rin=full:m=709:p=709:t=iec61966-2-1:r=full,format=yuv444p10"
+   -c:v libaom-av1 -still-picture 1 -cpu-used 1 -crf 18 x.avif
+   (shader-cta has fine grain to keep: -crf 10). */
+:root {
+  --shader-magenta: url(/landing/shader-magenta.png);
+  --shader-violet: url(/landing/shader-violet.png);
+  --shader-why: url(/landing/shader-why.png);
+}
+
+@supports (background-image: image-set(url("/a.avif") type("image/avif"))) {
+  :root {
+    --shader-magenta: image-set(
+      url(/landing/shader-magenta.avif) type("image/avif"),
+      url(/landing/shader-magenta.png) type("image/png")
+    );
+    --shader-violet: image-set(
+      url(/landing/shader-violet.avif) type("image/avif"),
+      url(/landing/shader-violet.png) type("image/png")
+    );
+    --shader-why: image-set(
+      url(/landing/shader-why.avif) type("image/avif"),
+      url(/landing/shader-why.png) type("image/png")
+    );
+  }
 }
