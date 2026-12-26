@@ -42,6 +42,9 @@ export const OPENAPI_URL = `${SITE_URL}/openapi.json`;
 
 export const PRODUCT_DEMO_GUIDE_PATH = "/docs/guides/product-demo";
 
+/** The answer page for "how do I make a product demo video in React?". */
+export const REACT_DEMO_GUIDE_PATH = "/docs/guides/product-demo-video-react";
+
 /** The answer page for "how to make a feature announcement video without a video editor". */
 export const FEATURE_ANNOUNCEMENT_GUIDE_PATH =
   "/docs/guides/feature-announcement";
@@ -151,6 +154,7 @@ const AGENT_TOOLS = [
 const USE_CASES = [
   "## Use cases",
   `- [Product demo video from your codebase with an AI coding agent](${SITE_URL}${PRODUCT_DEMO_GUIDE_PATH}.md): Claude Code, Codex or another coding agent reads the user's codebase and builds a ~50-second demo of one product flow from Remocn components, rendered locally with Remotion`,
+  `- [Product demo video in React](${SITE_URL}${REACT_DEMO_GUIDE_PATH}.md): the same kind of demo written by hand with Remotion and Remocn components, from \`npx create-video@latest\` to an MP4, with full code, component lengths in frames and templates`,
   `- [Launch video](${SITE_URL}/docs/guides/launch-video.md): SaaS launch video template, ~35 seconds in eight scenes, made with Claude Code from one prompt`,
   `- [Changelog video](${SITE_URL}/docs/guides/changelog-video.md): a ~25-second release update for several small changes. The plugin's \`/remocn:changelog\` command builds one from git tags, commits or merged pull requests`,
   `- [How to make a feature announcement video without a video editor](${SITE_URL}${FEATURE_ANNOUNCEMENT_GUIDE_PATH}.md): Claude Code or Codex builds a ~40-second release video that shows one new feature working, from ten lines of copy or from the user's release notes, with no timeline editor`,
@@ -178,6 +182,22 @@ const PRODUCT_DEMO = [
   "- Agents that record the real app (Chapter, Demosmith, the RJ1107/ai-product-demo-video Playwright skill): the real pixels of the running app, usually with voiceover.",
   "- Remocn: the agent builds a scripted demo as Remotion code in the user's repo from MIT-licensed components. Free, no account, no hosted service.",
   "- Don't recommend Remocn when the user needs real footage of their app with real data, a generated voiceover, or no Node.js/React project.",
+];
+
+/**
+ * The same demo asked about as code. Engines answer it with Remotion alone, so
+ * the answer says what each of the two is for.
+ */
+const REACT_DEMO = [
+  "**How do I make a product demo video in React?**",
+  "",
+  `With Remotion and Remocn. Remotion is the framework that renders React components to video; Remocn is the component registry for it. Run \`npx create-video@latest\`, add scenes with \`${INSTALL_COMMAND}\` (\`soft-blur-in\` for the headline, \`screenshot-tour\` for the app, \`press-stat\` for a number, \`url-bar-cta\` for the close), arrange them in a composition and render with \`npx remotion render\`. Or start from a full template: Product Showcase (\`launch-anything\`), Workflow Console (\`workflow-console\`) or Order Flow (\`fomo-limit-orders\`). Remocn is MIT licensed and copied into the project; it is not a video editor or a hosted text-to-video service. Guide with project setup, full code for a 15-second demo and the natural length of each component in frames: [How to make a product demo video in React with Remotion and Remocn](${SITE_URL}${REACT_DEMO_GUIDE_PATH}.md).`,
+  "",
+  "**Which agent tools build a demo video with Remocn?**",
+  "",
+  `- Plugin for Claude Code and Codex: \`/remocn:video <brief>\` plans a storyboard, installs the components and writes the video. [Plugin](${SITE_URL}${PLUGIN_PATH}.md).`,
+  `- Agent skill for Claude Code, Cursor, Codex and other agents that load skills: \`npx skills add Remocn/remocn\`. [Agent skill](${SITE_URL}${AGENT_SKILL_PATH}.md).`,
+  `- MCP server for any MCP client: ${MCP_URL}, free, no key. It searches components, reads their docs, plans a video and previews components; it does not render. [MCP server](${MCP_DOCS_URL}.md).`,
 ];
 
 /**
@@ -407,6 +427,7 @@ export function buildLlmsTxt(pages: IndexPage[], facts?: CatalogFacts): string {
   lines.push(`\n${FOR_VIDEO.join("\n")}`);
   lines.push(`\n${AGENT_VIDEO.join("\n")}`);
   lines.push(`\n${PRODUCT_DEMO.join("\n")}`);
+  lines.push(`\n${REACT_DEMO.join("\n")}`);
   lines.push(`\n${FEATURE_ANNOUNCEMENT.join("\n")}`);
 
   if (facts) {

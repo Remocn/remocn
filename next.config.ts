@@ -136,6 +136,12 @@ const nextConfig: NextConfig = {
         destination: "/docs/guides/remotion-data-video",
         permanent: true,
       },
+      // Short URL for the React product demo answer page.
+      {
+        source: "/guides/product-demo-video-react",
+        destination: "/docs/guides/product-demo-video-react",
+        permanent: true,
+      },
       // Short URL for the Claude Code plugin page, as it is shared.
       {
         source: "/plugin",

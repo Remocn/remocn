@@ -96,6 +96,104 @@ Each one already uses the Remotion APIs correctly and avoids the traps that brea
 
 Nothing here replaces Remotion. If you already have a component library of your own, Remocn is a set of files to borrow from; if you are starting from a blank project, it is the fastest way to a first scene.
 
+### The same title and zoom, by hand and installed
+
+A product demo usually opens with a headline and then zooms into the app. In a 60 fps Remotion
+project, here are those two scenes written with `interpolate()` and `spring()`:
+
+```tsx
+import {
+  AbsoluteFill, Easing, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig,
+} from "remotion";
+
+const Title = ({ text }: { text: string }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", fontSize: 64, fontWeight: 600 }}>
+      <div>
+        {text.split("").map((char, i) => {
+          const t = interpolate(frame - i * 2, [0, 54], [0, 1], {
+            easing: Easing.bezier(0.22, 1, 0.36, 1),
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          return (
+            <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: t, filter: `blur(${(1 - t) * 12}px)`, transform: `translateY(${(1 - t) * 16}px)` }}>
+              {char}
+            </span>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Zoom = ({ src }: { src: string }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const push = spring({ frame: frame - 36, fps, config: { damping: 200 } });
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Img src={src} style={{ width: "100%", transformOrigin: "40% 17%", transform: `scale(${1 + push * 0.8})` }} />
+    </AbsoluteFill>
+  );
+};
+
+export const TitleAndZoom = () => (
+  <AbsoluteFill style={{ backgroundColor: "#ffffff", fontFamily: "sans-serif" }}>
+    <Sequence durationInFrames={180}>
+      <Title text="Your team's work, on one screen." />
+    </Sequence>
+    <Sequence from={180} durationInFrames={350}>
+      <Zoom src={staticFile("dashboard.png")} />
+    </Sequence>
+  </AbsoluteFill>
+);
+```
+
+And here they are from the registry, after
+`npx shadcn@latest add @remocn/soft-blur-in @remocn/screenshot-tour`:
+
+```tsx
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import { ScreenshotTour } from "@/components/remocn/screenshot-tour";
+import { SoftBlurIn } from "@/components/remocn/soft-blur-in";
+
+export const TitleAndZoom = () => (
+  <AbsoluteFill style={{ backgroundColor: "#ffffff", fontFamily: "sans-serif" }}>
+    <Sequence durationInFrames={180}>
+      <SoftBlurIn text="Your team's work, on one screen." fontSize={64} />
+    </Sequence>
+    <Sequence from={180} durationInFrames={350}>
+      <ScreenshotTour
+        src={staticFile("dashboard.png")}
+        screenshotWidth={1440}
+        screenshotHeight={900}
+        stops={[{ x: 240, y: 63, width: 660, height: 182, label: "Every issue, grouped by status" }]}
+      />
+    </Sequence>
+  </AbsoluteFill>
+);
+```
+
+Both render the same length. The installed zoom also frames the screenshot, dims everything around
+the region, captions it and pulls back at the end; by hand, each of those is more code to write and
+time. Write it by hand when the motion is unique to your product, and install it when it isn't.
+
+What you install is MIT-licensed source, copied into your project with no Remocn package at
+runtime. Remotion is a prerequisite either way.
+
+The same goes for bigger pieces of a demo:
+
+| You need | Install |
+|---|---|
+| A headline that clears from a blur | [Soft Blur In](/docs/typography/soft-blur-in) |
+| Your app on screen | [Screenshot Tour](/docs/media/screenshot-tour), or simulated screens such as [Terminal Simulator](/docs/ui-blocks/terminal-simulator) and [Browser Extension](/docs/product-scenes/browser-extension) |
+| A whole product video | The [Product Showcase](/docs/templates/launch-anything) and [Workflow Console](/docs/templates/workflow-console) templates |
+
+[How to make a product demo video in React](/docs/guides/product-demo-video-react) puts these
+together into a finished 15-second demo, from an empty project to an MP4.
+
 ## Where Remocn fits among programmatic video tools
 
 Developers who leave After Effects for code pick a framework first: [Remotion](https://www.remotion.dev) (React), Motion Canvas or Revideo (TypeScript), HyperFrames (HTML and CSS) or Manim (Python). FFmpeg cuts and encodes footage, Lottie plays animations that still start in After Effects, and Shotstack and Creatomate render through a hosted API.

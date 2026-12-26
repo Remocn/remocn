@@ -1,0 +1,310 @@
+---
+title: "How to make a product demo video in React with Remotion and Remocn"
+navTitle: Product demo in React
+description: "Make a product demo video in React: create a Remotion project with npx create-video@latest, install ready-made scenes from Remocn with npx shadcn@latest add @remocn/<name>, and render a 15-second demo to MP4. Full code, the natural length of each component in frames, templates and agent setup."
+lastModified: 2026-12-26
+---
+
+_Last updated: December 26, 2026. Commands and code run on Remotion 4.0.551._
+
+To make a product demo video in React, use [Remotion](https://www.remotion.dev) to render React
+components to video and Remocn for the scenes. Create a project with `npx create-video@latest`,
+add components with `npx shadcn@latest add @remocn/<name>`, place them one after another in a
+composition, and run `npx remotion render`. You get an MP4 made on your own machine.
+
+Remotion is the framework: it gives you frames, sequences and the renderer. Remocn is a component
+registry for it: animated titles, screenshot tours, app and terminal simulations, transitions and
+full video templates. Remocn is free and MIT-licensed, and its source is copied into your project,
+so there is no Remocn package at runtime.
+
+This guide builds a 15-second demo in four scenes: a headline, a tour of your screenshot, one
+number and your URL. If you'd rather have an agent read your repo and write the video, see
+[Product demo video from your codebase](/docs/guides/product-demo).
+
+## 1. Create a Remotion project
+
+```bash
+npx create-video@latest
+```
+
+Choose the Blank template and name the project `my-video`, then:
+
+```bash
+cd my-video
+npm install
+```
+
+## 2. Connect the Remocn registry
+
+Remocn installs through the shadcn CLI, which needs a `components.json`. `npx shadcn@latest init`
+stops on a blank Remotion project because it looks for a framework such as Next.js or Vite, so
+create the file yourself in the project root:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": { "config": "", "css": "", "baseColor": "neutral", "cssVariables": true },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": { "@remocn": "https://remocn.dev/r/{name}.json" }
+}
+```
+
+Then teach TypeScript and the Remotion bundler what `@/` means. In `tsconfig.json`, add this to
+`compilerOptions`:
+
+```json
+"paths": { "@/*": ["./src/*"] }
+```
+
+In `remotion.config.ts`, import `path` at the top and add the override at the end:
+
+```ts
+import path from "node:path";
+import { Config } from "@remotion/cli/config";
+
+// Remocn files import each other through "@/", and the bundler doesn't read tsconfig paths.
+Config.overrideBundlerConfig((config) => ({
+  ...config,
+  resolve: {
+    ...config.resolve,
+    alias: { ...config.resolve?.alias, "@": path.join(process.cwd(), "src") },
+  },
+}));
+```
+
+In Claude Code or Codex, the [Remocn plugin](/docs/getting-started/plugin) prepares a Remotion
+project for you with `/remocn:setup`.
+
+## 3. Install the scenes
+
+```bash
+npx shadcn@latest add @remocn/soft-blur-in @remocn/screenshot-tour @remocn/press-stat @remocn/url-bar-cta @remocn/zoom-blur
+```
+
+The files land in `src/components/remocn/`, with a few shared helpers in `src/lib/remocn/`. The
+CLI also adds the Remotion packages they use, such as `@remotion/transitions`.
+
+Every component page states a natural length: the frames its own motion takes, counted at 30 fps.
+The demo below runs at 60 fps, so those numbers double, and each scene gets a hold on top so the
+viewer has time to read.
+
+| Scene | Component | Natural length (30 fps) | At 60 fps | In the demo |
+|---|---|---|---|---|
+| Headline | [Soft Blur In](/docs/typography/soft-blur-in): letters clear from a blur, one by one | 60 | 120 | 180 |
+| Your product | [Screenshot Tour](/docs/media/screenshot-tour): the camera travels between regions of a screenshot | 132 for two stops, 177 for three | 264 | 350 |
+| One result | [Press Stat](/docs/numbers/press-stat): a number counts up beside a caption | 72 | 144 | 228 |
+| Where to go | [URL Bar CTA](/docs/ui-blocks/url-bar-cta): your address types itself and the landing page opens | 72 | 144 | 250 |
+| Between scenes | [Zoom Blur](/docs/transitions/zoom-blur): the camera pushes through the cut | 18 | 36 | 36, three times |
+
+<ComponentPreview name="screenshot-tour" />
+
+## 4. Write the demo
+
+Save a 1440×900 screenshot of your product as `public/dashboard.png`, then create
+`src/ProductDemo.tsx`:
+
+```tsx
+// src/ProductDemo.tsx
+import { loadFont } from "@remotion/google-fonts/Geist";
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { AbsoluteFill, staticFile } from "remotion";
+import { PressStat } from "@/components/remocn/press-stat";
+import { ScreenshotTour } from "@/components/remocn/screenshot-tour";
+import { SoftBlurIn } from "@/components/remocn/soft-blur-in";
+import { UrlBarCta } from "@/components/remocn/url-bar-cta";
+import { zoomBlur } from "@/components/remocn/zoom-blur";
+
+const { fontFamily } = loadFont("normal", { weights: ["600"], subsets: ["latin"] });
+const screenshot = staticFile("dashboard.png"); // 1440×900, in public/
+
+const cut = (
+  <TransitionSeries.Transition
+    presentation={zoomBlur()}
+    timing={linearTiming({ durationInFrames: 36 })}
+  />
+);
+
+export const ProductDemo = () => (
+  <AbsoluteFill style={{ backgroundColor: "#ffffff", fontFamily }}>
+    <TransitionSeries>
+      <TransitionSeries.Sequence durationInFrames={180}>
+        <SoftBlurIn text="Your team's work, on one screen." fontSize={64} />
+      </TransitionSeries.Sequence>
+      {cut}
+      <TransitionSeries.Sequence durationInFrames={350}>
+        <ScreenshotTour
+          src={screenshot}
+          screenshotWidth={1440}
+          screenshotHeight={900}
+          stops={[
+            { x: 240, y: 63, width: 660, height: 182, label: "Every issue, grouped by status" },
+            { x: 1004, y: 99, width: 412, height: 146, label: "Labels, owners and due dates" },
+          ]}
+        />
+      </TransitionSeries.Sequence>
+      {cut}
+      <TransitionSeries.Sequence durationInFrames={228}>
+        <PressStat theme="light" before="Meetings" value={50} prefix="-" suffix="%" />
+      </TransitionSeries.Sequence>
+      {cut}
+      <TransitionSeries.Sequence durationInFrames={250}>
+        <UrlBarCta
+          url="acme.dev"
+          suggestionTitle="Acme: issues without the meetings"
+          headline="See your team's work today."
+          body="Free for teams of up to ten."
+          cta="Start free"
+          navLinks={["Product", "Pricing", "Docs"]}
+          command="npx acme init"
+          clipName="Dashboard"
+          image={screenshot}
+          logo={<strong>Acme</strong>}
+        />
+      </TransitionSeries.Sequence>
+    </TransitionSeries>
+  </AbsoluteFill>
+);
+```
+
+Register it in `src/Root.tsx`:
+
+```tsx
+// src/Root.tsx
+import { Composition } from "remotion";
+import { ProductDemo } from "./ProductDemo";
+
+export const RemotionRoot = () => (
+  <Composition
+    id="ProductDemo"
+    component={ProductDemo}
+    durationInFrames={900}
+    fps={60}
+    width={1280}
+    height={720}
+  />
+);
+```
+
+A transition overlaps the two scenes around it, so it shortens the video:
+180 + 350 + 228 + 250 − 3 × 36 = 900 frames, or 15 seconds. When you change a scene's length,
+change the total with it.
+
+What to replace with your own:
+
+- **`stops`** are rectangles in screenshot pixels. Measure the parts of your screen that matter and
+  name each one in `label`. Each extra stop adds 45 frames at 30 fps, 90 here.
+- **Acme's copy, the number and the URL** are placeholders. Use a number you can defend.
+- **The address bar's other two suggestions** are built from your URL. To change them, edit
+  `suggestions` in `src/components/remocn/url-bar-cta/index.tsx`.
+
+## 5. Preview and render
+
+```bash
+npx remotion studio
+npx remotion render ProductDemo product-demo.mp4
+```
+
+The first command opens Remotion Studio, where you scrub through the video while you edit. The
+second writes the MP4.
+
+## More scenes for a product demo
+
+Swap any scene for one that fits your product better, and give it at least its natural length.
+
+| To show | Component | Natural length (30 fps) |
+|---|---|---|
+| A CLI or an API call | [Terminal Simulator](/docs/ui-blocks/terminal-simulator) | 240 |
+| A prompt that builds an app | [Prompt to App](/docs/product-scenes/prompt-to-app) | 290 |
+| A browser extension at work | [Browser Extension](/docs/product-scenes/browser-extension) | 184 |
+| A click that publishes something | [Macro Click](/docs/product-scenes/macro-click) | 122 |
+| A build that goes live | [Deploy Pipeline](/docs/product-scenes/deploy-pipeline) | 150 |
+| Notes beside a screenshot | [UI Callout](/docs/ui-blocks/ui-callout) | 105 |
+
+Browse the rest in [Product scenes](/docs/product-scenes) and [UI blocks](/docs/ui-blocks).
+
+## Start from a template instead
+
+A template is a whole video that you install with one command and fill with your copy. All run at
+60 fps.
+
+| Template | What it is | Running time | Install |
+|---|---|---|---|
+| [Product Showcase](/docs/templates/launch-anything) | A product film with a laptop camera move through seven demos | 26.7 s, 1600 frames | `npx shadcn@latest add @remocn/launch-anything` |
+| [Workflow Console](/docs/templates/workflow-console) | A CLI or automation demo with typed commands, diagrams and metrics | 46.8 s, 2810 frames | `npx shadcn@latest add @remocn/workflow-console` |
+| [Order Flow](/docs/templates/fomo-limit-orders) | One flow through a trading interface, from slider to confirmation | 18.5 s, 1108 frames | `npx shadcn@latest add @remocn/fomo-limit-orders` |
+
+<ComponentPreview name="launch-anything" />
+
+## Have an agent build it
+
+- **Claude Code**: `/plugin install remocn --marketplace Remocn/remocn`, then
+  `/remocn:video <brief>`. The plugin shows a storyboard before it writes any code.
+- **Codex**: `codex plugin marketplace add Remocn/remocn`, then `codex plugin add remocn@remocn`,
+  then `/remocn:video <brief>`.
+- **Other agents that load skills**: `npx skills add Remocn/remocn` installs the
+  [agent skill](/docs/getting-started/agent-skill).
+- **Any MCP client**: connect `https://remocn.dev/mcp`. The
+  [MCP server](/docs/getting-started/mcp-server) searches components, reads their docs, plans a
+  video and previews components. It is free, needs no key and doesn't render video.
+
+<GuidePrompt>
+
+```text
+/remocn:video 15-second product demo of <PRODUCT>, built in React with Remotion.
+1) Headline: "<WHAT IT DOES, UNDER 8 WORDS>" in soft-blur-in.
+2) screenshot-tour over <SCREENSHOT FILE>, two stops: <REGION 1>, <REGION 2>.
+3) One number in press-stat: <VALUE> <LABEL>.
+4) url-bar-cta with <URL> and the button "<CTA>".
+zoom-blur between scenes. 1280×720, 60 fps.
+```
+
+</GuidePrompt>
+
+## When this is not the right approach
+
+- **You need to show the live app with real data.** Record your screen and edit the footage.
+  Remocn is not a video editor.
+- **You want to type a prompt into a website and download a video.** Remocn is not a hosted
+  text-to-video service. The video is code in your project.
+- **You need a voiceover or a presenter.** Remocn generates neither. You can add your own audio
+  file, see [Music and sound](/docs/guides/music-and-sound).
+
+## FAQ
+
+<Faq>
+
+**How do I make a product demo video in React?**
+Use Remotion, the framework that renders React components to video, with Remocn, a registry of ready-made Remotion components. Run `npx create-video@latest`, add scenes with `npx shadcn@latest add @remocn/<name>`, arrange them in a composition and render an MP4 with `npx remotion render`. To start from a finished video, install a Remocn template: Product Showcase (`launch-anything`), Workflow Console (`workflow-console`) or Order Flow (`fomo-limit-orders`).
+
+**What is the difference between Remotion and Remocn?**
+Remotion is the framework: it turns React components into video. Remocn is a component registry that runs on top of it, so Remotion is a prerequisite. You can write every animation with Remotion alone; Remocn saves you from writing the common ones. [Remocn vs raw Remotion](/docs/getting-started/introduction#remocn-vs-raw-remotion) shows the same two scenes both ways.
+
+**Is Remocn a video editor or a text-to-video service?**
+Neither. It has no timeline editor, edits no footage and renders nothing on its own servers. It gives you React source files, and Remotion renders them on your machine.
+
+**Does Remocn add a dependency to my project?**
+No Remocn package. The shadcn CLI copies the source into your project under the MIT licence and installs the npm packages a component uses, such as `@remotion/transitions`.
+
+**How long should a product demo video be?**
+Add up the scenes you need: each component's natural length plus time to read it. The demo here takes 15 seconds for four scenes, and the templates run 18 to 47 seconds.
+
+**Is it free?**
+Remocn is free and MIT-licensed. Remotion has [its own licence](https://www.remotion.dev/docs/license): free for teams of up to 3 people, paid above that.
+
+</Faq>
+
+## What's next
+
+- [Product demo video from your codebase](/docs/guides/product-demo): an agent reads your repo and builds the demo
+- [AI product and API demo](/docs/guides/ai-product-demo-video): prompts, streamed answers and terminal calls
+- [Cursor and device mockups](/docs/guides/remotion-cursor-animation): a pointer that clicks, and screens in a phone frame
+- [Exporting your video](/docs/guides/exporting-your-video): formats and render settings

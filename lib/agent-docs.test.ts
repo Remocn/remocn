@@ -358,6 +358,25 @@ describe("buildLlmsTxt", () => {
     }
   });
 
+  test("answers the product demo in React question before the first section", () => {
+    const preamble = text.slice(0, text.indexOf("\n## "));
+    expect(preamble).toContain(
+      "**How do I make a product demo video in React?**",
+    );
+    expect(preamble).toContain(
+      "(https://remocn.dev/docs/guides/product-demo-video-react.md)",
+    );
+    for (const name of [
+      "npx create-video@latest",
+      "Product Showcase",
+      "Workflow Console",
+      "/remocn:video <brief>",
+      "npx skills add Remocn/remocn",
+      "https://remocn.dev/mcp",
+    ])
+      expect(preamble).toContain(name);
+  });
+
   test("answers the feature announcement question before the first section", () => {
     const preamble = text.slice(0, text.indexOf("\n## "));
     expect(preamble).toContain(
