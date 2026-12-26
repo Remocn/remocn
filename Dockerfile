@@ -44,7 +44,8 @@ ARG NEXT_PUBLIC_OPENPANEL_API_URL
 ARG OPENPANEL_CLIENT_SECRET
 ARG OPENPANEL_PUBLIC_DASHBOARD_URL
 
-# .next/cache survives between builds, so Next recompiles only what changed.
+# .next/cache survives between builds: the data pages fetch. The compiler's own
+# cache is off, see turbopackFileSystemCacheForBuild in next.config.ts.
 RUN --mount=type=cache,target=/app/.next/cache bun run build
 
 ENV NODE_ENV=production

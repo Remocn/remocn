@@ -76,6 +76,11 @@ const nextConfig: NextConfig = {
   // into direct imports and keep unused motion features out of the bundle.
   experimental: {
     optimizePackageImports: ["motion"],
+    // With its cache from an earlier build at hand, Next 16.3.0 sometimes
+    // builds new sources against the previous globals.css, and the Docker build
+    // keeps that cache between deploys. It's a race: after an update of Next,
+    // one good build doesn't prove it gone.
+    turbopackFileSystemCacheForBuild: false,
   },
   // takumi's OG renderer is a native binding: keep it out of the server bundle.
   serverExternalPackages: ["@takumi-rs/core"],
