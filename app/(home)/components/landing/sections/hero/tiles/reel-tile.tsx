@@ -30,13 +30,13 @@ export function ReelTile({
   tile: ReelTileClip;
   className?: string;
 }) {
-  const shellRef = useRef<HTMLSpanElement>(null);
+  const swingRef = useRef<HTMLSpanElement>(null);
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
   const keyframes = useMemo(() => swayKeyframes(tilt, sway), [tilt, sway]);
   const attach = useCallback(
     (video: HTMLVideoElement) =>
-      animateWithVideo(video, shellRef.current ?? video, keyframes, {
+      animateWithVideo(video, swingRef.current ?? video, keyframes, {
         duration: sway.beat * 1000,
         phase: sway.phase * 1000,
       }),
@@ -51,16 +51,20 @@ export function ReelTile({
       )}
     >
       {clip.kind === "video" && !failed ? (
+        // What swings is an element of its own: Chrome works its style out
+        // again in every frame, and the shell's takes long.
         <span
-          ref={shellRef}
-          className="absolute inset-0 isolate block overflow-hidden shadow-[inset_0_1cqw_0_#FFFFFF59,0_1cqw_2cqw_#0E10120F,0_4.667cqw_9.333cqw_#0E101214,0_10.667cqw_21.333cqw_#0E101214]"
-          style={{
-            borderRadius: `${radius * 100}%`,
-            transform: `rotate(${tilt}deg)`,
-          }}
+          ref={swingRef}
+          className="absolute inset-0 block"
+          style={{ transform: `rotate(${tilt}deg)` }}
         >
-          <ClipVideo clip={clip} detail={1.5} attach={attach} onFail={fail} />
-          <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_1cqw_0_#FFFFFF59]" />
+          <span
+            className="absolute inset-0 isolate block overflow-hidden shadow-[inset_0_1cqw_0_#FFFFFF59,0_1cqw_2cqw_#0E10120F,0_4.667cqw_9.333cqw_#0E101214,0_10.667cqw_21.333cqw_#0E101214]"
+            style={{ borderRadius: `${radius * 100}%` }}
+          >
+            <ClipVideo clip={clip} detail={1.5} attach={attach} onFail={fail} />
+            <span className="absolute inset-0 rounded-[inherit] shadow-[inset_0_1cqw_0_#FFFFFF59]" />
+          </span>
         </span>
       ) : (
         <LiveVideoTile className="size-full" />
