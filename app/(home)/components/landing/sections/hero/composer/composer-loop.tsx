@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, memo, type ReactNode, useContext, useRef } from "react";
+import { createContext, type ReactNode, useContext, useRef } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import {
   ClaudeCodeIcon,
@@ -15,21 +16,21 @@ import { AGENT_LABEL, type AgentId, SCENARIOS } from "./scenarios";
 import {
   type ComposerState,
   INITIAL,
+  type Loop,
   useComposerLoop,
+  useLoopState,
 } from "./use-composer-loop";
 
 /** Picks swap as a left-to-right ripple, like a logo carousel wave. */
 const PICK_DURATION = 0.45;
 const PICK_STAGGER = 0.09;
 
-type LoopContext = { state: ComposerState; reducedMotion: boolean };
+const LoopContext = createContext<Loop | null>(null);
 
-const ComposerLoopContext = createContext<LoopContext | null>(null);
-
-function useLoop() {
-  const value = useContext(ComposerLoopContext);
-  if (!value) throw new Error("Composer parts must render inside ComposerLoop");
-  return value;
+function useLoop<Part>(part: (state: ComposerState) => Part) {
+  const loop = useContext(LoopContext);
+  if (!loop) throw new Error("Composer parts must render inside ComposerLoop");
+  return useLoopState(loop, part);
 }
 
 /** The composer `<figure>`: owns the loop, which runs only on screen. */
@@ -45,11 +46,11 @@ export function ComposerLoop({
   const ref = useRef<HTMLElement>(null);
   const loop = useComposerLoop(ref);
   return (
-    <ComposerLoopContext.Provider value={loop}>
+    <LoopContext.Provider value={loop}>
       <figure ref={ref} aria-label={label} className={className}>
         {children}
       </figure>
-    </ComposerLoopContext.Provider>
+    </LoopContext.Provider>
   );
 }
 
@@ -62,12 +63,7 @@ const AGENT_ICON: Record<AgentId, (className: string) => ReactNode> = {
 
 /** "Claude Code · ~/acme-launch", swapping agents between prompts. */
 export function AgentLine() {
-  return <AgentSwap index={useLoop().state.agentIndex} />;
-}
-
-// The loop's state changes with every letter typed. What shows only the agent
-// or the picks is memoized, so that a letter doesn't render it again.
-const AgentSwap = memo(function AgentSwap({ index }: { index: number }) {
+  const index = useLoop((state) => state.agentIndex);
   return (
     <div className="relative flex h-5 items-center md:h-[22px]">
       <Swap
@@ -80,7 +76,7 @@ const AgentSwap = memo(function AgentSwap({ index }: { index: number }) {
       </Swap>
     </div>
   );
-});
+}
 
 function Agent({ agent, folder }: { agent: AgentId; folder: string }) {
   return (
@@ -108,12 +104,6 @@ function Agent({ agent, folder }: { agent: AgentId; folder: string }) {
  * below never move.
  */
 export function TypedPrompt({ className }: { className?: string }) {
-  const { state, reducedMotion } = useLoop();
-  const prompt = SCENARIOS[state.index].prompt;
-  const typed = prompt.slice(0, state.typed);
-  const selectionStart = state.selectionStart ?? state.typed;
-  const blinking = state.phase === "hold" || state.phase === "empty";
-
   return (
     <p className={cn("grid", className)}>
       <span className="sr-only">{SCENARIOS[0].prompt}</span>
@@ -126,44 +116,58 @@ export function TypedPrompt({ className }: { className?: string }) {
           {scenario.prompt}
         </span>
       ))}
-      <span
-        key={reducedMotion ? state.index : "typed"}
-        aria-hidden="true"
-        className={cn(
-          "col-start-1 row-start-1",
-          state !== INITIAL &&
-            "motion-reduce:animate-[swap-fade-in_0.3s_ease-out]",
-        )}
-      >
-        {typed.slice(0, selectionStart)}
-        {selectionStart < typed.length && (
-          // A new element for every word: one that grows to the left counts
-          // as text that jumped (layout shift), though no letter moves.
-          <span
-            key={selectionStart}
-            className="rounded-[3px] bg-primary-tint box-decoration-clone text-foreground"
-          >
-            {typed.slice(selectionStart)}
-          </span>
-        )}
-        {!reducedMotion && (
-          <span
-            data-loop
-            className={cn(
-              "ml-px inline-block h-[1.05em] w-[2px] translate-y-[0.16em] rounded-full bg-primary",
-              blinking && "animate-[caret-blink_1.06s_steps(1)_infinite]",
-              state.selectionStart !== null && "opacity-0",
-            )}
-          />
-        )}
-      </span>
+      <Typed />
     </p>
+  );
+}
+
+/** What has been typed so far. The one part that renders with every letter. */
+function Typed() {
+  const state = useLoop((state) => state);
+  const reducedMotion = usePrefersReducedMotion();
+  const prompt = SCENARIOS[state.index].prompt;
+  const typed = prompt.slice(0, state.typed);
+  const selectionStart = state.selectionStart ?? state.typed;
+  const blinking = state.phase === "hold" || state.phase === "empty";
+
+  return (
+    <span
+      key={reducedMotion ? state.index : "typed"}
+      aria-hidden="true"
+      className={cn(
+        "col-start-1 row-start-1",
+        state !== INITIAL &&
+          "motion-reduce:animate-[swap-fade-in_0.3s_ease-out]",
+      )}
+    >
+      {typed.slice(0, selectionStart)}
+      {selectionStart < typed.length && (
+        // A new element for every word: one that grows to the left counts as
+        // text that jumped (layout shift), though no letter moves.
+        <span
+          key={selectionStart}
+          className="rounded-[3px] bg-primary-tint box-decoration-clone text-foreground"
+        >
+          {typed.slice(selectionStart)}
+        </span>
+      )}
+      {!reducedMotion && (
+        <span
+          data-loop
+          className={cn(
+            "ml-px inline-block h-[1.05em] w-[2px] translate-y-[0.16em] rounded-full bg-primary",
+            blinking && "animate-[caret-blink_1.06s_steps(1)_infinite]",
+            state.selectionStart !== null && "opacity-0",
+          )}
+        />
+      )}
+    </span>
   );
 }
 
 /** The four blocks the agent picked, swapping as a wave per prompt. */
 export function PickedRow() {
-  const { state } = useLoop();
+  const activeIndex = useLoop((state) => state.pickedIndex);
   const ref = useRef<HTMLUListElement>(null);
   // The row can be below the fold while the prompt above it is typing. Its
   // icons loop, some of them with a blur, which keeps the main thread at work.
@@ -176,7 +180,7 @@ export function PickedRow() {
       className="flex items-center gap-2"
     >
       {[0, 1, 2, 3].map((slot) => (
-        <PickedSlot key={slot} slot={slot} activeIndex={state.pickedIndex} />
+        <PickedSlot key={slot} slot={slot} activeIndex={activeIndex} />
       ))}
     </ul>
   );
@@ -188,7 +192,7 @@ export function PickedRow() {
  * wide as the longest of them, and only the content rolls vertically inside
  * it (clipped), like a slot-machine reel.
  */
-const PickedSlot = memo(function PickedSlot({
+function PickedSlot({
   slot,
   activeIndex,
 }: {
@@ -219,4 +223,4 @@ const PickedSlot = memo(function PickedSlot({
       </PickedPill>
     </li>
   );
-});
+}

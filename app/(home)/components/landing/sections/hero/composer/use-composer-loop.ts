@@ -1,6 +1,11 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type RefObject,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useWatched } from "../../../ui/use-near";
 import { publishScenario } from "../scenes/composer-signal";
@@ -105,16 +110,49 @@ function next(state: ComposerState): [ComposerState, number] {
   }
 }
 
+function createLoop() {
+  let state = INITIAL;
+  const listeners = new Set<() => void>();
+  return {
+    get: () => state,
+    set(upcoming: ComposerState) {
+      state = upcoming;
+      for (const listener of listeners) listener();
+    },
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}
+
+/** Where the composer is; its parts read it with `useLoopState`. */
+export type Loop = ReturnType<typeof createLoop>;
+
+/**
+ * Part of the loop's state. The state changes with every letter typed, and in a
+ * context or in props each letter would render the whole composer.
+ */
+export function useLoopState<Part>(
+  loop: Loop,
+  part: (state: ComposerState) => Part,
+) {
+  return useSyncExternalStore(
+    loop.subscribe,
+    () => part(loop.get()),
+    () => part(INITIAL),
+  );
+}
+
 /**
  * Drives the composer. Runs only while the composer is on screen and the tab
  * is visible; resumes from where it paused. Under reduced motion there is no
  * typing or selecting: whole scenarios swap on a slow timer.
  */
 export function useComposerLoop(rootRef: RefObject<HTMLElement | null>) {
-  const [state, setState] = useState<ComposerState>(INITIAL);
-  const stateRef = useRef(state);
-  stateRef.current = state;
-
+  const [loop] = useState(createLoop);
   const reducedMotion = usePrefersReducedMotion();
   const playing = useWatched(rootRef);
 
@@ -123,8 +161,8 @@ export function useComposerLoop(rootRef: RefObject<HTMLElement | null>) {
 
     if (reducedMotion) {
       const id = setInterval(() => {
-        const upcoming = (stateRef.current.index + 1) % SCENARIOS.length;
-        setState({
+        const upcoming = (loop.get().index + 1) % SCENARIOS.length;
+        loop.set({
           ...INITIAL,
           index: upcoming,
           agentIndex: upcoming,
@@ -138,20 +176,18 @@ export function useComposerLoop(rootRef: RefObject<HTMLElement | null>) {
     let timeout: ReturnType<typeof setTimeout>;
     const schedule = (delay: number) => {
       timeout = setTimeout(() => {
-        const [nextState, nextDelay] = next(stateRef.current);
-        stateRef.current = nextState;
-        setState(nextState);
+        const [state, nextDelay] = next(loop.get());
+        loop.set(state);
         schedule(nextDelay);
       }, delay);
     };
     // Resuming mid-hold restarts the hold so the prompt is readable again.
-    schedule(stateRef.current.phase === "hold" ? HOLD_MS : SELECT_STEP_MS);
+    schedule(loop.get().phase === "hold" ? HOLD_MS : SELECT_STEP_MS);
     return () => clearTimeout(timeout);
-  }, [playing, reducedMotion]);
+  }, [loop, playing, reducedMotion]);
 
-  useEffect(() => {
-    publishScenario(state.pickedIndex);
-  }, [state.pickedIndex]);
+  const picked = useLoopState(loop, (state) => state.pickedIndex);
+  useEffect(() => publishScenario(picked), [picked]);
 
-  return { state, reducedMotion };
+  return loop;
 }
