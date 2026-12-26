@@ -87,7 +87,7 @@ const jobs = CLIP_JOBS.filter((job) =>
 for (const job of jobs) {
   console.log(`${job.id}: ${outdated(job) ?? "up to date"}`);
 }
-if (process.argv.includes("--check")) process.exit(jobs.length > 0 ? 1 : 0);
+if (process.argv.includes("--check")) process.exit(jobs.some(outdated) ? 1 : 0);
 
 /** The entries of `registry/__index__.tsx` for `names`, as a module of its own. */
 function registrySubset(names: string[]): string {
