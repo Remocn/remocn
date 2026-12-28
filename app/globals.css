@@ -642,15 +642,24 @@
 
 @theme {
   --ease-tile-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Picked-chip tiles move an inner layer with `transform`, never
-     `background-position`, so the loops stay on the compositor. */
+  /* Picked-chip tiles loop for as long as they are in view, so they move by
+     `transform` and `opacity` alone, on HTML boxes: those the compositor plays
+     by itself. A `background-position`, a `clip-path`, a dash offset, a blur
+     that changes or a `transform` on an `<svg>` is a frame of the whole page
+     each time. */
   --animate-tile-drift: tile-drift 5s ease-in-out infinite alternate;
   --animate-tile-pan: tile-pan 5s ease-in-out infinite alternate;
   --animate-tile-blur-in: tile-blur-in 2.8s var(--ease-tile-out) infinite;
+  --animate-tile-focus: tile-focus 2.8s var(--ease-tile-out) infinite;
+  --animate-tile-focus-near: tile-focus-near 2.8s var(--ease-tile-out) infinite;
+  --animate-tile-focus-far: tile-focus-far 2.8s var(--ease-tile-out) infinite;
   --animate-tile-type: tile-type 2.8s steps(1) infinite;
   --animate-tile-roll: tile-roll 3.6s var(--ease-tile-out) infinite;
   --animate-tile-zoom: tile-zoom 2.6s var(--ease-tile-out) infinite;
   --animate-tile-whip: tile-whip 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-tile-rush: tile-rush 1.5s infinite;
+  --animate-tile-rush-near: tile-rush-near 1.5s infinite;
+  --animate-tile-rush-far: tile-rush-far 1.5s infinite;
   --animate-tile-glitch: tile-glitch 2.4s steps(1) infinite;
   --animate-tile-karaoke: tile-karaoke 2.4s linear infinite;
   --animate-tile-grow: tile-grow 2.6s var(--ease-tile-out) infinite;
@@ -660,6 +669,7 @@
   --animate-tile-flicker: tile-flicker 3s steps(1) infinite;
   --animate-tile-cursor: tile-cursor 2.8s var(--ease-tile-out) infinite;
   --animate-tile-draw: tile-draw 2.6s var(--ease-tile-out) infinite;
+  --animate-tile-fade: tile-fade 2.6s var(--ease-tile-out) infinite;
 
   /* Same path as `background-position: 0% 30%` → `100% 70%` on a 260%
      wide 1280×600 image: the layer is 260% × 121.875% of the tile. */
@@ -682,34 +692,78 @@
   @keyframes tile-blur-in {
     0% {
       opacity: 0;
-      filter: blur(4px);
       transform: translateY(3px);
     }
     40%,
     85% {
       opacity: 1;
-      filter: blur(0);
       transform: translateY(0);
     }
     100% {
       opacity: 0;
-      filter: blur(2px);
       transform: translateY(0);
     }
   }
-  @keyframes tile-type {
+  /* A blur easing out from 3px to none and, at the end, back: the shares of
+     the copies that stand for it (`Copies` in picked-chip.tsx). The three add
+     up to one. */
+  @keyframes tile-focus-far {
     0% {
-      clip-path: inset(0 100% 0 0);
+      opacity: 1;
+      animation-timing-function: ease-out;
     }
-    14% {
-      clip-path: inset(0 52% 0 0);
-    }
-    28%,
-    90% {
-      clip-path: inset(0 0 0 0);
+    11%,
+    86% {
+      opacity: 0;
     }
     100% {
-      clip-path: inset(0 100% 0 0);
+      opacity: 1;
+    }
+  }
+  @keyframes tile-focus-near {
+    0% {
+      opacity: 0;
+      animation-timing-function: ease-out;
+    }
+    11% {
+      opacity: 1;
+    }
+    45%,
+    85% {
+      opacity: 0;
+    }
+    86% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes tile-focus {
+    0%,
+    11% {
+      opacity: 0;
+    }
+    45%,
+    85% {
+      opacity: 1;
+    }
+    86%,
+    100% {
+      opacity: 0;
+    }
+  }
+  /* A cover in the tile's own colour steps off the letters. */
+  @keyframes tile-type {
+    0% {
+      transform: translateX(0);
+    }
+    14% {
+      transform: translateX(48%);
+    }
+    28%,
+    100% {
+      transform: translateX(100%);
     }
   }
   @keyframes tile-roll {
@@ -732,18 +786,15 @@
   @keyframes tile-zoom {
     0% {
       opacity: 0;
-      filter: blur(3px);
       transform: scale(0.3);
     }
     45%,
     85% {
       opacity: 1;
-      filter: blur(0);
       transform: scale(1);
     }
     100% {
       opacity: 0;
-      filter: blur(3px);
       transform: scale(1.6);
     }
   }
@@ -751,22 +802,67 @@
     0%,
     30% {
       transform: translateX(0);
-      filter: blur(0);
-    }
-    40% {
-      filter: blur(1.5px);
     }
     50%,
     80% {
       transform: translateX(-33.333%);
-      filter: blur(0);
-    }
-    90% {
-      filter: blur(1.5px);
     }
     100% {
       transform: translateX(-66.666%);
-      filter: blur(0);
+    }
+  }
+  /* The blur of a pan, most in its middle: the shares of its copies, as in
+     `tile-focus`. One loop of `tile-whip` is two pans. */
+  @keyframes tile-rush-far {
+    0%,
+    70% {
+      opacity: 0;
+      animation-timing-function: ease-out;
+    }
+    80% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    90%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes tile-rush-near {
+    0%,
+    60% {
+      opacity: 0;
+      animation-timing-function: ease-in;
+    }
+    70% {
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+    80% {
+      opacity: 0;
+      animation-timing-function: ease-in;
+    }
+    90% {
+      opacity: 1;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes tile-rush {
+    0%,
+    60% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    70%,
+    90% {
+      opacity: 0;
+      animation-timing-function: ease-out;
+    }
+    100% {
+      opacity: 1;
     }
   }
   @keyframes tile-glitch {
@@ -879,18 +975,23 @@
       transform: translate(-6px, 5px) scale(1);
     }
   }
+  /* A cover in the tile's own colour runs along the tick, from its long end
+     to its short one. */
   @keyframes tile-draw {
     0% {
-      stroke-dashoffset: 1;
-      opacity: 1;
+      transform: translateX(-19%);
     }
     40%,
+    100% {
+      transform: translateX(-90%);
+    }
+  }
+  @keyframes tile-fade {
+    0%,
     85% {
-      stroke-dashoffset: 0;
       opacity: 1;
     }
     100% {
-      stroke-dashoffset: 0;
       opacity: 0;
     }
   }

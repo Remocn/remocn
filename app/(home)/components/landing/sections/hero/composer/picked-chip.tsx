@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { IntentLink } from "@/components/intent-link";
 import { cn } from "@/lib/utils";
 import { RemocnMark } from "../../../ui/remocn-mark";
@@ -10,6 +10,20 @@ const LIGHT_TILE = `${TILE} bg-white text-[#0E1012] shadow-[0_0_0_1px_#0E101214]
 const DARK_TILE = `${TILE} bg-[#0E1012]`;
 const STILL = "motion-reduce:animate-none";
 
+/** What comes into focus and leaves it, from the most blurred copy on. */
+const FOCUS = [
+  "animate-tile-focus-far blur-[3px] motion-reduce:hidden",
+  "animate-tile-focus-near blur-[0.8px] motion-reduce:hidden",
+  `animate-tile-focus ${STILL}`,
+];
+
+/** What blurs on its way from one picture to the next. */
+const RUSH = [
+  "animate-tile-rush-far blur-[1.5px] motion-reduce:hidden",
+  "animate-tile-rush-near blur-[0.75px] motion-reduce:hidden",
+  `animate-tile-rush ${STILL}`,
+];
+
 const stroke = {
   fill: "none",
   stroke: "currentColor",
@@ -17,6 +31,27 @@ const stroke = {
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
 };
+
+/**
+ * One picture under several blurs. A blur that changes is drawn by the page,
+ * sixty times a second for as long as the tile loops; under blurs that stay as
+ * they are, copies can trade places by opacity without it. Their opacities add
+ * up to one at every moment, and `plus-lighter` adds the pictures up the same
+ * way. The parent has to be `isolate`.
+ */
+function Copies({
+  under,
+  className,
+  ...props
+}: ComponentProps<"span"> & { under: string[] }) {
+  return under.map((blur) => (
+    <span
+      key={blur}
+      className={cn("mix-blend-plus-lighter", blur, className)}
+      {...props}
+    />
+  ));
+}
 
 function Tile({ tile }: { tile: ChipTile }) {
   switch (tile.kind) {
@@ -47,26 +82,22 @@ function Tile({ tile }: { tile: ChipTile }) {
     case "blur-in":
       return (
         <span data-tile className={LIGHT_TILE}>
-          <span
-            className={cn(
-              "animate-tile-blur-in text-mono font-bold tracking-[-0.04em]",
-              STILL,
-            )}
-          >
-            Aa
+          <span className={cn("isolate grid animate-tile-blur-in", STILL)}>
+            <Copies
+              under={FOCUS}
+              className="col-start-1 row-start-1 text-mono font-bold tracking-[-0.04em]"
+            >
+              Aa
+            </Copies>
           </span>
         </span>
       );
     case "typewriter":
       return (
         <span data-tile className={cn(LIGHT_TILE, "gap-px")}>
-          <span
-            className={cn(
-              "animate-tile-type text-mono font-bold tracking-[-0.04em]",
-              STILL,
-            )}
-          >
+          <span className="relative text-mono font-bold tracking-[-0.04em] motion-safe:[clip-path:inset(0)]">
             Aa
+            <span className="absolute inset-0 animate-tile-type bg-white motion-reduce:hidden" />
           </span>
           <span className="h-3 w-[1.5px] animate-[caret-blink_1.06s_steps(1)_infinite] rounded-full bg-primary motion-reduce:hidden" />
         </span>
@@ -76,11 +107,16 @@ function Tile({ tile }: { tile: ChipTile }) {
         <span data-tile className={cn(TILE, "bg-[#E4E4E7]")}>
           <span
             className={cn(
-              "absolute inset-[5px] animate-tile-zoom rounded-[3px]",
+              "absolute inset-[5px] isolate animate-tile-zoom",
               STILL,
             )}
-            style={{ backgroundColor: tile.color }}
-          />
+          >
+            <Copies
+              under={FOCUS}
+              className="absolute inset-0 rounded-[3px] [animation-duration:2.6s]"
+              style={{ backgroundColor: tile.color }}
+            />
+          </span>
         </span>
       );
     case "whip":
@@ -88,18 +124,16 @@ function Tile({ tile }: { tile: ChipTile }) {
         <span data-tile className={cn(TILE, "justify-start")}>
           <span
             className={cn(
-              "flex h-full w-[300%] shrink-0 animate-tile-whip",
+              "relative isolate h-full w-[300%] shrink-0 animate-tile-whip",
               STILL,
             )}
           >
-            <span
-              className="h-full flex-1"
-              style={{ backgroundColor: tile.color }}
-            />
-            <span className="h-full flex-1 bg-[#E4E4E7]" />
-            <span
-              className="h-full flex-1"
-              style={{ backgroundColor: tile.color }}
+            <Copies
+              under={RUSH}
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(90deg, ${tile.color} 33.333%, #E4E4E7 33.333% 66.667%, ${tile.color} 66.667%)`,
+              }}
             />
           </span>
         </span>
@@ -183,32 +217,32 @@ function Tile({ tile }: { tile: ChipTile }) {
     case "check":
       return (
         <span data-tile className={cn(LIGHT_TILE, "text-[#22C55E]")}>
-          <svg viewBox="0 0 24 24" className="size-4">
-            <path
-              d="M20 6 9 17l-5-5"
-              pathLength={1}
-              strokeDasharray={1}
-              className={cn("animate-tile-draw", STILL)}
-              {...stroke}
-            />
-          </svg>
+          <span className="relative overflow-hidden">
+            <svg viewBox="0 0 24 24" className="size-4">
+              <path
+                d="M20 6 9 17l-5-5"
+                className={cn("animate-tile-fade", STILL)}
+                {...stroke}
+              />
+            </svg>
+            <span className="absolute inset-0 animate-tile-draw bg-white motion-reduce:hidden" />
+          </span>
         </span>
       );
     case "cursor":
       return (
         <span data-tile className={LIGHT_TILE}>
-          <svg
-            viewBox="0 0 24 24"
-            className={cn("size-3.5 animate-tile-cursor", STILL)}
-          >
-            <path
-              d="M5 3l14 7.5-6.2 1.8L10 19z"
-              fill="currentColor"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <span className={cn("animate-tile-cursor", STILL)}>
+            <svg viewBox="0 0 24 24" className="size-3.5">
+              <path
+                d="M5 3l14 7.5-6.2 1.8L10 19z"
+                fill="currentColor"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
         </span>
       );
     case "number":
@@ -234,7 +268,9 @@ function Tile({ tile }: { tile: ChipTile }) {
     case "logo":
       return (
         <span data-tile className={cn(DARK_TILE, "text-white")}>
-          <RemocnMark className={cn("h-3 w-[11px] animate-tile-pop", STILL)} />
+          <span className={cn("animate-tile-pop", STILL)}>
+            <RemocnMark className="h-3 w-[11px]" />
+          </span>
         </span>
       );
     case "scanlines":
