@@ -1,13 +1,15 @@
+import type { Film } from "./clip-video";
+
 const LEEWAY_MS = 24;
 
 /**
- * Loops an animation on a video's clock. It runs off the main thread, and
- * steps back in time with the video whenever the two drift apart.
+ * Loops an animation on a film's clock. It runs off the main thread, and steps
+ * back in time with the film whenever the two drift apart.
  *
- * @param phase How far into the animation the start of the video falls, in ms.
+ * @param phase How far into the animation the start of the film falls, in ms.
  */
 export function animateWithVideo(
-  video: HTMLVideoElement,
+  film: Film,
   element: Element,
   keyframes: Keyframe[],
   { duration, phase = 0 }: { duration: number; phase?: number },
@@ -18,7 +20,7 @@ export function animateWithVideo(
   });
 
   const follow = () => {
-    const at = (video.currentTime * 1000 + phase) % duration;
+    const at = (film.currentTime * 1000 + phase) % duration;
     const drift = Math.abs((Number(animation.currentTime) % duration) - at);
     if (Math.min(drift, duration - drift) > LEEWAY_MS) {
       animation.currentTime = at;
@@ -29,7 +31,7 @@ export function animateWithVideo(
     follow();
   };
   const run = () => {
-    if (video.paused) return hold();
+    if (film.paused) return hold();
     follow();
     animation.play();
   };
@@ -43,12 +45,12 @@ export function animateWithVideo(
     pause: hold,
   };
   for (const [type, listener] of Object.entries(listeners)) {
-    video.addEventListener(type, listener);
+    film.addEventListener(type, listener);
   }
   hold();
   return () => {
     for (const [type, listener] of Object.entries(listeners)) {
-      video.removeEventListener(type, listener);
+      film.removeEventListener(type, listener);
     }
     animation.cancel();
   };

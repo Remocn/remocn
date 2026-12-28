@@ -1,7 +1,6 @@
-import type { VideoClip } from "../baked/resolve";
+import type { Film } from "./clip-video";
+import type { Beats } from "./film-player";
 import { animateWithVideo } from "./video-clock";
-
-type Beats = NonNullable<VideoClip["beats"]>;
 
 const FRAME = 1 / 60;
 
@@ -35,25 +34,25 @@ function fades({ lengths, fade }: Beats, levels: number[], total: number) {
   return keyframes;
 }
 
-/** Fades a remix out at the end of each beat, together with its grain. */
-export function playBeats(
-  video: HTMLVideoElement,
-  grain: Element | null,
-  beats: Beats,
-) {
+/**
+ * Fades a remix out at the end of each beat, together with its grain. One drawn
+ * by the worker comes faded.
+ */
+export function playBeats(film: Film, grain: Element | null, beats: Beats) {
   const total = beats.lengths.reduce((sum, length) => sum + length, 0);
   const play = (element: Element, levels: number[]) =>
-    animateWithVideo(video, element, fades(beats, levels, total), {
+    animateWithVideo(film, element, fades(beats, levels, total), {
       duration: total * 1000,
     });
   const stops = [
-    play(
-      video,
-      beats.lengths.map(() => 1),
-    ),
+    film instanceof Element &&
+      play(
+        film,
+        beats.lengths.map(() => 1),
+      ),
     grain && play(grain, beats.grain),
   ];
   return () => {
-    for (const stop of stops) stop?.();
+    for (const stop of stops) if (stop) stop();
   };
 }

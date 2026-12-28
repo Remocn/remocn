@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { canvasWorker } from "./canvas-worker";
 import type { Shading } from "./shader-setup";
 import type { CanvasSize, ShaderMessage } from "./shader-worker";
 
@@ -27,13 +28,13 @@ const failures = new Map<number, () => void>();
 
 function shaderWorker() {
   if (worker !== undefined) return worker;
-  if (!("transferControlToOffscreen" in HTMLCanvasElement.prototype)) {
-    worker = null;
-    return worker;
-  }
-  worker = new Worker(new URL("./shader-worker.ts", import.meta.url), {
-    type: "module",
-  });
+  worker = canvasWorker(
+    () =>
+      new Worker(new URL("./shader-worker.ts", import.meta.url), {
+        type: "module",
+      }),
+  );
+  if (!worker) return worker;
   worker.onmessage = ({ data }: MessageEvent<number>) => failures.get(data)?.();
   worker.onerror = () => {
     worker = null;

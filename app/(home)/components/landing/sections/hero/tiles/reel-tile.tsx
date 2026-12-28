@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { ReelTileClip } from "../../../baked/resolve";
-import { ClipVideo } from "../../../ui/clip-video";
+import { ClipVideo, type Film } from "../../../ui/clip-video";
 import { animateWithVideo } from "../../../ui/video-clock";
 import { LiveVideoTile } from "./live-tiles";
 
@@ -35,11 +35,13 @@ export function ReelTile({
   const fail = useCallback(() => setFailed(true), []);
   const keyframes = useMemo(() => swayKeyframes(tilt, sway), [tilt, sway]);
   const attach = useCallback(
-    (video: HTMLVideoElement) =>
-      animateWithVideo(video, swingRef.current ?? video, keyframes, {
+    (film: Film) => {
+      if (!swingRef.current) return;
+      return animateWithVideo(film, swingRef.current, keyframes, {
         duration: sway.beat * 1000,
         phase: sway.phase * 1000,
-      }),
+      });
+    },
     [keyframes, sway],
   );
 
