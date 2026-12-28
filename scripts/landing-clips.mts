@@ -162,6 +162,11 @@ function frameFile(shot: string, frame: number) {
 /**
  * The frames of one file, as a list for ffmpeg. The still at the end of a clip
  * becomes a single long frame, so the browser has nothing to decode in it.
+ *
+ * The reel keeps every frame. Chrome takes a page with several videos for a
+ * video call and draws all of it at the rate of the fastest one, averaged over
+ * the last frames. A long frame makes a clip look slow, and the reel, always on
+ * screen next to the cards, is what keeps the page at 60 fps while they rest.
  */
 function frameList(job: ClipJob, { width }: Rendition): string {
   const files = Array.from(
@@ -174,7 +179,9 @@ function frameList(job: ClipJob, { width }: Rendition): string {
   const closing = files.length - 1;
   const last = readFileSync(files[closing]);
   let still = closing;
-  while (still > 0 && readFileSync(files[still - 1]).equals(last)) still -= 1;
+  if (job.kind !== "reel") {
+    while (still > 0 && readFileSync(files[still - 1]).equals(last)) still -= 1;
+  }
   const lines = ["ffconcat version 1.0"];
   const add = (file: string, frames: number) =>
     lines.push(
