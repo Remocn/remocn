@@ -14,7 +14,7 @@ import {
 } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { ShaderClip } from "../baked/resolve";
-import { useOnScreen } from "./use-near";
+import { useInView } from "./use-near";
 
 /** The canvas the registry components are drawn on. */
 const CANVAS = { width: 1280, height: 720 };
@@ -82,7 +82,7 @@ export default function ClipShader({
 }) {
   const boxRef = useRef<HTMLSpanElement>(null);
   const [box, setBox] = useState<Box | null>(null);
-  const onScreen = useOnScreen(boxRef);
+  const inView = useInView(boxRef);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function ClipShader({
   const shared = {
     ...props,
     fit: "cover",
-    speed: active && onScreen && !reduced ? speed : 0,
+    speed: active && inView && !reduced ? speed : 0,
     // Where it starts, in ms of its own time; it runs on by itself from there.
     frame: (reduced ? still : start) * speed * 1000,
   } as const;

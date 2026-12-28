@@ -162,7 +162,13 @@ export function ClipVideo({
           <source src={file.h264} type="video/mp4" onError={onFail} />
         </video>
       )}
-      {file && clip.grain && <ClipGrain ref={grainRef} grain={clip.grain} />}
+      {file && clip.grain && (
+        <ClipGrain
+          ref={grainRef}
+          grain={clip.grain}
+          playing={active && onScreen}
+        />
+      )}
     </span>
   );
 }

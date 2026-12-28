@@ -977,28 +977,29 @@
   }
 }
 
-/* Shuffles a patch of noise; whole pixels, or the browser would blur it. */
+/* Shuffles a patch of noise. By 40px: that's a whole number of screen pixels at
+   the usual scales, and in between them the browser would blur the noise. */
 @keyframes paper-grain {
   12.5% {
-    transform: translate(31px, -17px);
+    transform: translate(40px, -40px);
   }
   25% {
-    transform: translate(-23px, 37px);
+    transform: translate(-40px, 0);
   }
   37.5% {
-    transform: translate(43px, 11px);
+    transform: translate(40px, 40px);
   }
   50% {
-    transform: translate(-41px, -29px);
+    transform: translate(0, -40px);
   }
   62.5% {
-    transform: translate(13px, 47px);
+    transform: translate(-40px, 40px);
   }
   75% {
-    transform: translate(-7px, -43px);
+    transform: translate(40px, 0);
   }
   87.5% {
-    transform: translate(29px, 23px);
+    transform: translate(-40px, -40px);
   }
 }
 
