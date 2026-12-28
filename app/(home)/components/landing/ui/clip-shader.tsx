@@ -1,11 +1,6 @@
 "use client";
 
 import {
-  Dithering,
-  GrainGradient,
-  MeshGradient,
-} from "@paper-design/shaders-react";
-import {
   type CSSProperties,
   type ReactNode,
   useEffect,
@@ -14,7 +9,8 @@ import {
 } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import type { ShaderClip } from "../baked/resolve";
-import { useInView } from "./use-near";
+import { ShaderCanvas } from "./shader-canvas";
+import { useInView, useTabOpen } from "./use-near";
 
 /** The canvas the registry components are drawn on. */
 const CANVAS = { width: 1280, height: 720 };
@@ -83,6 +79,7 @@ export default function ClipShader({
   const boxRef = useRef<HTMLSpanElement>(null);
   const [box, setBox] = useState<Box | null>(null);
   const inView = useInView(boxRef);
+  const tabOpen = useTabOpen();
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -96,34 +93,35 @@ export default function ClipShader({
   }, []);
 
   const speed = Number(props.speed ?? 1);
-  const shared = {
-    ...props,
-    fit: "cover",
-    speed: active && inView && !reduced ? speed : 0,
+  const motion = {
+    speed: active && inView && tabOpen && !reduced ? speed : 0,
     // Where it starts, in ms of its own time; it runs on by itself from there.
     frame: (reduced ? still : start) * speed * 1000,
-  } as const;
+  };
 
   return (
     <span ref={boxRef} className="absolute inset-0 block overflow-clip">
-      {box && shader === "dithering" && (
-        <ScaledCanvas box={box} zoom={zoom} background={background}>
-          {(style) => <Dithering {...shared} style={style} />}
-        </ScaledCanvas>
-      )}
-      {box && shader === "grain-gradient" && (
-        <ScaledCanvas box={box} zoom={zoom} background={background}>
-          {(style) => <GrainGradient {...shared} style={style} />}
-        </ScaledCanvas>
-      )}
-      {box && shader === "mesh-gradient" && (
-        <MeshGradient
-          {...shared}
-          scale={coverScale(box, zoom)}
-          minPixelRatio={1}
-          style={{ position: "absolute", inset: 0 }}
-        />
-      )}
+      {box &&
+        (shader === "mesh-gradient" ? (
+          <ShaderCanvas
+            shader={shader}
+            props={{ ...props, fit: "cover", scale: coverScale(box, zoom) }}
+            {...motion}
+            minPixelRatio={1}
+            style={{ position: "absolute", inset: 0 }}
+          />
+        ) : (
+          <ScaledCanvas box={box} zoom={zoom} background={background}>
+            {(style) => (
+              <ShaderCanvas
+                shader={shader}
+                props={{ ...props, fit: "cover" }}
+                {...motion}
+                style={style}
+              />
+            )}
+          </ScaledCanvas>
+        ))}
     </span>
   );
 }

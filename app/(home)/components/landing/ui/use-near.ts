@@ -47,13 +47,15 @@ function onVisibilityChange(listener: () => void) {
   return () => document.removeEventListener("visibilitychange", listener);
 }
 
-/** Whether someone may be looking: it's on screen, and the tab is open. */
-export function useWatched(ref: RefObject<Element | null>) {
-  const onScreen = useProximity(ref, "100px", false);
-  const tabOpen = useSyncExternalStore(
+export const useTabOpen = () =>
+  useSyncExternalStore(
     onVisibilityChange,
     () => document.visibilityState === "visible",
     () => true,
   );
-  return onScreen && tabOpen;
+
+/** Whether someone may be looking: it's on screen, and the tab is open. */
+export function useWatched(ref: RefObject<Element | null>) {
+  const onScreen = useProximity(ref, "100px", false);
+  return useTabOpen() && onScreen;
 }
