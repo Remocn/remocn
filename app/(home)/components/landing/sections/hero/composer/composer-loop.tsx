@@ -151,11 +151,14 @@ function Typed() {
           {typed.slice(selectionStart)}
         </span>
       )}
+      {/* Lowered as a part of its line. A transform would make it a layer, and
+          Chrome sorts out all of the page's layers again when one moves with
+          the text, which it does with every letter. */}
       {!reducedMotion && (
         <span
           data-loop
           className={cn(
-            "ml-px inline-block h-[1.05em] w-[2px] translate-y-[0.16em] rounded-full bg-primary",
+            "ml-px inline-block h-[1.05em] w-[2px] rounded-full bg-primary align-[-0.16em]",
             blinking && "animate-[caret-blink_1.06s_steps(1)_infinite]",
             state.selectionStart !== null && "opacity-0",
           )}

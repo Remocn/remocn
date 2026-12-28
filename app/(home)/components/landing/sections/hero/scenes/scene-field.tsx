@@ -242,6 +242,9 @@ function SceneCard({
     return () => clearInterval(id);
   }, [reduced, visible, scene, speed, loopGap]);
 
+  const floatPeriod = config.frame.floatPeriod * (1 + (order % 3) * 0.13);
+  const floatDelay = (order / SLOT_ORDER.length) * config.frame.floatPeriod;
+
   const opacity = active ? 1 : 1 - config.swap.dim;
   const [firstOpacity] = useState(opacity);
   useFade(frameRef, opacity);
@@ -265,8 +268,7 @@ function SceneCard({
                   ["--float-amp" as string]: `${config.frame.float * depth}px`,
                   ["--float-tilt" as string]: `${config.frame.floatTilt}deg`,
                   // Periods differ per card so the field never moves in step.
-                  animation: `scene-float ${config.frame.floatPeriod * (1 + (order % 3) * 0.13)}s ease-in-out infinite`,
-                  animationDelay: `-${(order / SLOT_ORDER.length) * config.frame.floatPeriod}s`,
+                  animation: `scene-float ${floatPeriod}s ease-in-out -${floatDelay}s infinite ${visible ? "running" : "paused"}`,
                 }
           }
         >
