@@ -173,7 +173,8 @@ export function PickedRow() {
   const activeIndex = useLoop((state) => state.pickedIndex);
   const ref = useRef<HTMLUListElement>(null);
   // The row can be below the fold while the prompt above it is typing. Its
-  // icons loop, some of them with a blur, which keeps the main thread at work.
+  // icons loop and its wave rolls with a blur, which would keep the main thread
+  // at work for something nobody sees.
   const inView = useInView(ref);
 
   return (
@@ -183,7 +184,12 @@ export function PickedRow() {
       className="flex items-center gap-2"
     >
       {[0, 1, 2, 3].map((slot) => (
-        <PickedSlot key={slot} slot={slot} activeIndex={activeIndex} />
+        <PickedSlot
+          key={slot}
+          slot={slot}
+          activeIndex={activeIndex}
+          rolls={inView}
+        />
       ))}
     </ul>
   );
@@ -198,9 +204,11 @@ export function PickedRow() {
 function PickedSlot({
   slot,
   activeIndex,
+  rolls,
 }: {
   slot: number;
   activeIndex: number;
+  rolls: boolean;
 }) {
   const block = SCENARIOS[activeIndex].picked[slot];
 
@@ -217,8 +225,8 @@ function PickedSlot({
         ))}
         <Swap
           value={activeIndex}
-          duration={PICK_DURATION}
-          delay={slot * PICK_STAGGER}
+          duration={rolls ? PICK_DURATION : 0}
+          delay={rolls ? slot * PICK_STAGGER : 0}
           className="col-start-1 row-start-1 flex [--swap-blur:2px] [--swap-from:100%] [--swap-to:-100%]"
         >
           {(index) => <PickedContent block={SCENARIOS[index].picked[slot]} />}

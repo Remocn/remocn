@@ -223,8 +223,11 @@ function SceneCard({
   useEffect(() => {
     const node = cardRef.current;
     if (!node) return;
-    const observer = new IntersectionObserver(([e]) =>
-      setVisible(e.isIntersecting),
+    // A card just past the edge still shows: it drifts after the pointer,
+    // floats, and has a shadow.
+    const observer = new IntersectionObserver(
+      ([e]) => setVisible(e.isIntersecting),
+      { rootMargin: "48px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -247,7 +250,7 @@ function SceneCard({
 
   const opacity = active ? 1 : 1 - config.swap.dim;
   const [firstOpacity] = useState(opacity);
-  useFade(frameRef, opacity);
+  useFade(frameRef, opacity, visible);
 
   const swapping = previous !== null;
   return (
@@ -383,21 +386,30 @@ export function SceneField({
 /**
  * Fades to `opacity` from wherever the last fade has got to, always over the
  * same time. A CSS transition hurries when it is turned back halfway, and a
- * wave of swaps turns every card's back.
+ * wave of swaps turns every card's back. With nobody to see it there is no
+ * fade: a phone hides the cards, and Chrome would run it frame by frame there.
  */
-function useFade(ref: RefObject<HTMLElement | null>, opacity: number) {
+function useFade(
+  ref: RefObject<HTMLElement | null>,
+  opacity: number,
+  visible: boolean,
+) {
+  const fade = useRef<Animation>(undefined);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
     const from = getComputedStyle(element).opacity;
     const to = `${opacity}`;
     element.style.opacity = to;
-    if (from === to) return;
-    element.animate(
+    // The new fade would cover it anyway, but two at once on one element are
+    // more than the compositor takes: the page would draw every frame of both.
+    fade.current?.cancel();
+    if (from === to || !visible) return;
+    fade.current = element.animate(
       { opacity: [from, to] },
       { duration: 400, easing: "ease-out" },
     );
-  }, [ref, opacity]);
+  }, [ref, opacity, visible]);
 }
 
 const POINTER: Spring = { stiffness: 60, damping: 18, mass: 0.8 };
