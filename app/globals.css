@@ -1136,7 +1136,10 @@
 
 @keyframes reveal-text {
   from {
-    opacity: 0;
+    /* Not 0. Chrome leaves text painted at 0 out of its Largest Contentful
+       Paint until it paints that text again: for the hero's heading, at the
+       end of this animation, nearly a second after it can be read. */
+    opacity: 0.001;
     translate: 0 12px;
     filter: blur(6px);
   }
