@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 
 type WhyReason = {
   title: string;
@@ -50,12 +50,12 @@ export function Reasons() {
             {reason.link && (
               <>
                 {" "}
-                <Link
+                <IntentLink
                   href={reason.link.href}
                   className="rounded-sm text-foreground underline decoration-border underline-offset-4 outline-none transition-colors hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {reason.link.label}
-                </Link>
+                </IntentLink>
               </>
             )}
           </p>

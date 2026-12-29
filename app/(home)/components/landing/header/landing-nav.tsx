@@ -1,7 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -13,10 +11,11 @@ import {
   useRef,
   useState,
 } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { DOCS_MENU_HREF } from "@/config/docs-directory";
 import type { NavLink } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { NavBadge } from "../../header-nav";
+import { NavBadge } from "../../nav-badge";
 
 const OPEN_DELAY = 60;
 const CLOSE_DELAY = 140;
@@ -177,7 +176,7 @@ export function LandingNav({
         const faded = menu.open !== null && !isOpen;
         const isSponsors = link.href === "/sponsors";
         return (
-          <Link
+          <IntentLink
             key={link.href}
             href={link.href}
             data-pill="nav"
@@ -222,12 +221,16 @@ export function LandingNav({
             <span className="relative z-10">{link.label}</span>
             {hasMenu && <Chevron open={isOpen} />}
             {link.badge && <NavBadge>{link.badge}</NavBadge>}
-          </Link>
+          </IntentLink>
         );
       })}
     </nav>
   );
 }
+
+// A spring (stiffness 520, damping 40, mass 0.7), read off every 32ms.
+const OPENING =
+  "duration-[450ms] ease-[linear(0,0.2143,0.5082,0.7175,0.8442,0.9159,0.9551,0.9762,0.9874,0.9934,0.9965,0.9982,0.999,0.9995,1)]";
 
 export function LandingMenuPanel({
   href,
@@ -237,7 +240,6 @@ export function LandingMenuPanel({
   children: ReactNode;
 }) {
   const menu = useMenu();
-  const reduced = useReducedMotion() ?? false;
   const open = menu.open === href;
 
   return (
@@ -258,31 +260,17 @@ export function LandingMenuPanel({
           : "pointer-events-none invisible [transition:visibility_0s_linear_160ms]",
       )}
     >
-      <motion.div
+      <div
         id="landing-docs-menu"
-        initial={false}
-        animate={open ? "open" : "closed"}
-        variants={{
-          // Transform strings so the open/close runs off the main thread.
-          open: {
-            opacity: 1,
-            transform: "translateY(0px) scale(1)",
-            transition: reduced
-              ? { duration: 0 }
-              : { type: "spring", stiffness: 520, damping: 40, mass: 0.7 },
-          },
-          closed: {
-            opacity: 0,
-            transform: "translateY(-6px) scale(0.985)",
-            transition: reduced
-              ? { duration: 0 }
-              : { duration: 0.14, ease: [0.23, 1, 0.32, 1] },
-          },
-        }}
-        className="origin-top rounded-panel bg-surface p-3 shadow-[0_0_0_1px_#0E10120F,0_24px_60px_#0E10121F] dark:shadow-[0_0_0_1px_#FFFFFF12,0_24px_60px_#00000080]"
+        className={cn(
+          "origin-top rounded-panel bg-surface p-3 shadow-[0_0_0_1px_#0E10120F,0_24px_60px_#0E10121F] transition-[opacity,transform] motion-reduce:transition-none dark:shadow-[0_0_0_1px_#FFFFFF12,0_24px_60px_#00000080]",
+          open
+            ? OPENING
+            : "[transform:translateY(-6px)_scale(0.985)] opacity-0 duration-[140ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
+        )}
       >
         {children}
-      </motion.div>
+      </div>
     </nav>
   );
 }

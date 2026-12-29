@@ -1,45 +1,78 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import dynamic from "next/dynamic";
+import { createContext, type ReactNode, useContext } from "react";
 import { cn } from "@/lib/utils";
-import { CatalogCard } from "../../ui/catalog-card";
-import saved from "./bento.json";
-import { type BentoClips, type BentoSlot, DEFAULT_BENTO } from "./bento-clips";
-import { TypeRemix } from "./type-remix";
+import type { LandingClip as Clip } from "../../baked/resolve";
+import { LandingClip } from "../../ui/landing-clip";
+import type { BentoClips, BentoSlot } from "./bento-clips";
 
-export const SAVED_BENTO: BentoClips = {
-  ...DEFAULT_BENTO,
-  ...(saved as Partial<BentoClips>),
-};
+// Only the lab plays these; the page itself shows what was filmed.
+const CatalogCard = dynamic(
+  () => import("../../ui/catalog-card").then((m) => m.CatalogCard),
+  { ssr: false },
+);
+const TypeRemix = dynamic(
+  () => import("./type-remix").then((m) => m.TypeRemix),
+  { ssr: false },
+);
 
-export const BentoClipsContext = createContext<BentoClips>(SAVED_BENTO);
+/** Specs to play live instead of the page's own clips. */
+export const BentoClipsContext = createContext<BentoClips | null>(null);
 
-export function BentoClip({
-  slot,
+function BentoFrame({
   className,
+  children,
 }: {
-  slot: BentoSlot;
   className?: string;
+  children: ReactNode;
 }) {
-  const clips = useContext(BentoClipsContext);
   return (
     <div
       aria-hidden="true"
       className={cn("pointer-events-none relative overflow-clip", className)}
     >
-      <CatalogCard spec={clips[slot]} />
+      {children}
     </div>
   );
 }
 
-export function BentoRemix({ className }: { className?: string }) {
-  const clips = useContext(BentoClipsContext);
+export function BentoClip({
+  slot,
+  clip,
+  className,
+}: {
+  slot: BentoSlot;
+  clip: Clip;
+  className?: string;
+}) {
+  const edited = useContext(BentoClipsContext);
   return (
-    <div
-      aria-hidden="true"
-      className={cn("pointer-events-none relative overflow-clip", className)}
-    >
-      <TypeRemix specs={clips.typography} />
-    </div>
+    <BentoFrame className={className}>
+      {edited ? (
+        <CatalogCard spec={edited[slot]} />
+      ) : (
+        <LandingClip clip={clip} />
+      )}
+    </BentoFrame>
+  );
+}
+
+export function BentoRemix({
+  clip,
+  className,
+}: {
+  clip: Clip;
+  className?: string;
+}) {
+  const edited = useContext(BentoClipsContext);
+  return (
+    <BentoFrame className={className}>
+      {edited ? (
+        <TypeRemix specs={edited.typography} />
+      ) : (
+        <LandingClip clip={clip} />
+      )}
+    </BentoFrame>
   );
 }

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { IntentLink } from "@/components/intent-link";
 import {
   AGENTS,
   type AgentMark,
@@ -63,9 +63,9 @@ function MenuLink({
   className?: string;
 }) {
   return (
-    <Link href={href} data-menu-link className={cn(LINK, className)}>
+    <IntentLink href={href} data-menu-link className={cn(LINK, className)}>
       {children}
-    </Link>
+    </IntentLink>
   );
 }
 
@@ -124,7 +124,7 @@ export function DocsDirectory() {
         <ul className="-my-1 flex flex-col gap-1">
           {START_HERE.map((item) => (
             <li key={item.href}>
-              <Link
+              <IntentLink
                 href={item.href}
                 data-menu-link
                 className="group/item relative z-10 -mx-3 flex items-center justify-between gap-3 rounded-[12px] px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -138,7 +138,7 @@ export function DocsDirectory() {
                   </span>
                 </span>
                 <Arrow />
-              </Link>
+              </IntentLink>
             </li>
           ))}
         </ul>
@@ -183,7 +183,7 @@ export function DocsDirectory() {
             </li>
           ))}
         </ul>
-        <Link
+        <IntentLink
           href={GUIDES.index}
           data-menu-link
           data-no-highlight
@@ -193,7 +193,7 @@ export function DocsDirectory() {
           <span aria-hidden="true" className="text-primary">
             →
           </span>
-        </Link>
+        </IntentLink>
       </div>
 
       <div className="flex *:relative *:z-10 min-w-0 grow flex-col gap-4 border-l border-border px-[18px] pt-[22px] pb-6">

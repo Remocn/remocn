@@ -10,6 +10,7 @@ import { TestimonialsWall } from "./components/landing/sections/testimonials-wal
 import { WhatsInside } from "./components/landing/sections/whats-inside";
 import { WhyRemocn } from "./components/landing/sections/why-remocn";
 import { PauseOffscreen } from "./components/landing/ui/pause-offscreen";
+import { PrefetchLater } from "./components/landing/ui/prefetch-later";
 import { RevealScope } from "./components/landing/ui/reveal-scope";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function Page() {
       <FinalCta />
       <RevealScope />
       <PauseOffscreen />
+      <PrefetchLater href="/docs/guides/setup" />
     </>
   );
 }

@@ -7,7 +7,7 @@
 export type AgentId = "claude-code" | "codex" | "cursor" | "gemini-cli";
 
 export type ChipTile =
-  | { kind: "drift"; src: string }
+  | { kind: "drift"; image: string }
   | { kind: "gradient"; background: string }
   | { kind: "blur-in" }
   | { kind: "typewriter" }
@@ -57,7 +57,7 @@ export const SCENARIOS: Scenario[] = [
         name: "shader-liquid-metal",
         title: "Liquid Metal",
         href: "/docs/shaders/components/shader-liquid-metal",
-        tile: { kind: "drift", src: "/landing/shader-violet.png" },
+        tile: { kind: "drift", image: "var(--shader-violet)" },
       },
       {
         name: "soft-blur-in",
@@ -175,7 +175,7 @@ export const SCENARIOS: Scenario[] = [
         name: "shader-mesh-gradient",
         title: "Mesh Gradient",
         href: "/docs/shaders/components/shader-mesh-gradient",
-        tile: { kind: "drift", src: "/landing/shader-magenta.png" },
+        tile: { kind: "drift", image: "var(--shader-magenta)" },
       },
     ],
   },

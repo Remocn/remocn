@@ -1,20 +1,30 @@
 "use client";
 
-import { type ComponentProps, useEffect, useRef, useState } from "react";
-import Silk from "@/components/Silk";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import type { SilkProps } from "@/components/Silk";
 import { cn } from "@/lib/utils";
+import { useNear } from "./use-near";
+
+const loadSilk = () =>
+  // A chunk that fails to load leaves the still underneath, not a crash.
+  import("@/components/Silk").catch(() => ({ default: () => null }));
+const Silk = dynamic<SilkProps>(loadSilk, { ssr: false });
 
 const RESTORE_DELAY_MS = 400;
 const MAX_RESTORES = 3;
 
-export function LiveSilk({
-  className,
-  ...props
-}: Omit<ComponentProps<typeof Silk>, "className"> & { className?: string }) {
+export function LiveSilk({ className, ...props }: Omit<SilkProps, "introKey">) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  const near = useNear(hostRef);
+  const [mounted, setMounted] = useState(false);
   const [introKey, setIntroKey] = useState(0);
   const [generation, setGeneration] = useState(0);
+
+  // The code comes ahead of the canvas, so that the canvas isn't late.
+  useEffect(() => {
+    if (near) void loadSilk();
+  }, [near]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -23,18 +33,18 @@ export function LiveSilk({
     // drawing off screen by itself, while unmounting would rebuild the WebGL
     // context and recompile its shaders on every return (a ~400ms freeze).
     // Coming back replays the intro instead, as a fresh mount used to.
-    let mounted = false;
+    let seen = false;
     let left = false;
     const view = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
-          left = mounted;
+          left = seen;
           return;
         }
         if (left) setIntroKey((value) => value + 1);
-        mounted = true;
+        seen = true;
         left = false;
-        setNear(true);
+        setMounted(true);
       },
       { rootMargin: "300px 0px" },
     );
@@ -62,7 +72,7 @@ export function LiveSilk({
 
   return (
     <div ref={hostRef} aria-hidden="true" className={cn(className)}>
-      {near && <Silk key={generation} introKey={introKey} {...props} />}
+      {mounted && <Silk key={generation} introKey={introKey} {...props} />}
     </div>
   );
 }

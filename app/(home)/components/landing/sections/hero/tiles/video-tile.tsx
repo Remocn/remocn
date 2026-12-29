@@ -97,7 +97,7 @@ function transition(cut: Cut, frames: number, key: string) {
   }
 }
 
-function ReelContent({ reel }: { reel: Reel }) {
+export function ReelContent({ reel }: { reel: Reel }) {
   const toFrames = useCompositionFrames();
   const tf = reel.transitionFrames;
   const items: ReactNode[] = [];

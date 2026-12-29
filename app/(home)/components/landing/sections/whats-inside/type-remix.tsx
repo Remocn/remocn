@@ -3,31 +3,30 @@
 import { AbsoluteFill, interpolate, Series } from "remotion";
 import { useCompositionFrames, useSceneFrame } from "@/lib/remocn/frame-rate";
 import { LivePlayer } from "../../ui/catalog-card";
-import { Clip, nativeDuration } from "../hero/tiles/clips";
+import { BEAT_FADE, remixTiming } from "../../ui/clip-timing";
+import { Clip } from "../hero/tiles/clips";
 import type { ClipSpec } from "../hero/tiles/config";
 
 const STRIP = { width: 1280, height: 300 };
-const HOLD = 24;
-const FADE = 6;
-
-function beatLength(spec: ClipSpec) {
-  return Math.max(nativeDuration(spec.name) - spec.start, 1) + HOLD;
-}
 
 function Beat({
   spec,
   length,
+  fade,
   box,
 }: {
   spec: ClipSpec;
   length: number;
+  fade: boolean;
   box: { width: number; height: number };
 }) {
   const frame = useSceneFrame();
-  const opacity = interpolate(frame, [length - FADE, length], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const opacity = fade
+    ? interpolate(frame, [length - BEAT_FADE, length], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : 1;
   return (
     <AbsoluteFill style={{ opacity }}>
       {spec.background === "transparent" ? (
@@ -44,26 +43,35 @@ function Beat({
   );
 }
 
-function RemixScene({
+export function RemixScene({
   specs,
   width,
   height,
+  fade = true,
 }: {
   specs: ClipSpec[];
   width: number;
   height: number;
+  /** False leaves the fades between beats out, for the page to draw. */
+  fade?: boolean;
 }) {
   const toFrames = useCompositionFrames();
+  const { beats } = remixTiming(specs);
   return (
     <Series>
       {specs.map((spec, index) => {
-        const length = beatLength(spec);
+        const length = beats[index];
         return (
           <Series.Sequence
             key={`${spec.name}-${index}`}
             durationInFrames={toFrames(length)}
           >
-            <Beat spec={spec} length={length} box={{ width, height }} />
+            <Beat
+              spec={spec}
+              length={length}
+              fade={fade}
+              box={{ width, height }}
+            />
           </Series.Sequence>
         );
       })}
@@ -72,13 +80,13 @@ function RemixScene({
 }
 
 export function TypeRemix({ specs }: { specs: ClipSpec[] }) {
-  const total = specs.reduce((sum, spec) => sum + beatLength(spec), 0);
+  const { durationInFrames, stillFrame } = remixTiming(specs);
   return (
     <LivePlayer
       component={RemixScene}
       inputProps={{ specs }}
-      durationInFrames={total}
-      stillFrame={specs[0] ? beatLength(specs[0]) - HOLD : 0}
+      durationInFrames={durationInFrames}
+      stillFrame={stillFrame}
     />
   );
 }

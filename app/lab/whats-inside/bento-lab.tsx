@@ -2,15 +2,13 @@
 
 import { type ReactNode, useState } from "react";
 import type { ClipSpec } from "@/app/(home)/components/landing/sections/hero/tiles/config";
-import {
-  BentoClipsContext,
-  SAVED_BENTO,
-} from "@/app/(home)/components/landing/sections/whats-inside/bento-clip";
+import { BentoClipsContext } from "@/app/(home)/components/landing/sections/whats-inside/bento-clip";
 import {
   BENTO_SLOTS,
   type BentoClips,
   type BentoSlot,
   DEFAULT_BENTO,
+  SAVED_BENTO,
 } from "@/app/(home)/components/landing/sections/whats-inside/bento-clips";
 import {
   CatalogPicker,

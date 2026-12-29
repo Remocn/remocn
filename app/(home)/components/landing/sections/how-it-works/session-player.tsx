@@ -13,7 +13,7 @@ export function SessionPlayer() {
       className="flex h-[190px] shrink-0 flex-col justify-end gap-2.5 overflow-clip rounded-cta bg-cover p-3.5 md:h-[200px] md:px-5 md:py-[18px]"
       style={{
         backgroundImage:
-          "linear-gradient(in oklab 0deg, #0A040E99 0%, #0A040E00 60%), url(/landing/shader-violet.png)",
+          "linear-gradient(in oklab 0deg, #0A040E99 0%, #0A040E00 60%), var(--shader-violet)",
         backgroundPosition: "50%",
       }}
     >

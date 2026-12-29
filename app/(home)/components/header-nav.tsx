@@ -8,6 +8,7 @@ import { MEGA_MENU_SECTIONS } from "@/config/mega-menu";
 import type { NavLink } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { MegaMenuPanel } from "./mega-menu";
+import { NavBadge } from "./nav-badge";
 
 const SECTION_HREFS = new Set(MEGA_MENU_SECTIONS.map((s) => s.href));
 
@@ -37,25 +38,6 @@ const VARIANT_STYLES = {
     highlight: undefined,
   },
 } as const;
-
-export function NavBadge({
-  children,
-  className,
-}: {
-  children: string;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "rounded-tag bg-primary-tint px-1.5 py-0.5 text-micro font-medium text-primary-strong",
-        className,
-      )}
-    >
-      {children}
-    </span>
-  );
-}
 
 export function NavDesktop({
   links,

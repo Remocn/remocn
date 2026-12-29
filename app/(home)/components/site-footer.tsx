@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { externalLinkProps, FOOTER_LINKS } from "@/config/site";
 import { LandingWordmark } from "./landing/header/landing-wordmark";
 
@@ -15,13 +15,13 @@ export function SiteFooter() {
         className="landing-container flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="flex flex-col gap-1.5 lg:flex-row lg:items-baseline lg:gap-5">
-          <Link
+          <IntentLink
             href="/"
             aria-label="Remocn home"
             className="flex w-fit rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <LandingWordmark />
-          </Link>
+          </IntentLink>
           <p className="text-small text-muted-foreground lg:text-mono">
             MIT, built on Remotion
           </p>
@@ -32,14 +32,14 @@ export function SiteFooter() {
           className="grid grid-cols-[150px_150px] gap-x-7 gap-y-3.5 lg:flex lg:gap-7"
         >
           {FOOTER_LINKS.map((link) => (
-            <Link
+            <IntentLink
               key={link.href}
               href={link.href}
               {...externalLinkProps(link, "footer_external")}
               className="relative -mx-2 w-fit rounded-full px-2 py-0 text-[15px] after:absolute after:inset-x-0 after:-inset-y-[7px] lg:after:hidden leading-5 text-body-muted outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:leading-[18px]"
             >
               {link.label}
-            </Link>
+            </IntentLink>
           ))}
         </nav>
       </div>

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { DOCS_MENU_HREF } from "@/config/docs-directory";
 import { NAV_LINKS } from "@/config/site";
 import { HEADER_LAYOUT, headerLayoutVars } from "@/lib/header-layout";
@@ -48,13 +48,13 @@ export function SiteHeader({
             "h-11 rounded-control px-3.5 lg:h-(--hdr-h) lg:gap-[23px] lg:rounded-(--hdr-r) lg:pr-[calc(var(--hdr-inset)+8px)] lg:pl-[calc(var(--hdr-inset)+15px)]",
           )}
         >
-          <Link
+          <IntentLink
             href="/"
             aria-label="Remocn home"
             className="flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <LandingWordmark />
-          </Link>
+          </IntentLink>
           <LandingNav links={NAV_LINKS} className="max-lg:hidden" />
         </div>
 
@@ -88,9 +88,7 @@ export function SiteHeader({
             Get started
           </GetStartedLink>
           {mobileAction && <div className="lg:hidden">{mobileAction}</div>}
-          <div className="lg:hidden">
-            <MobileMenu />
-          </div>
+          <MobileMenu />
         </div>
         <LandingMenuPanel href={DOCS_MENU_HREF}>
           <DocsDirectory />

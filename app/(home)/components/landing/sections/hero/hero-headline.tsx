@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { HeroAeTile, HeroVideoTile } from "./tiles/hero-tiles";
 
 const HEADLINE = "You want the video, not the ordeal";
 
@@ -12,11 +11,11 @@ export const TILE_SLOT = "size-[46px] md:size-[0.839em]";
  * ordeal"), md+ into two.
  */
 export function HeroHeadline({
-  videoTile = <HeroVideoTile className={TILE_SLOT} />,
-  aeTile = <HeroAeTile className={TILE_SLOT} />,
+  videoTile,
+  aeTile,
 }: {
-  videoTile?: ReactNode;
-  aeTile?: ReactNode;
+  videoTile: ReactNode;
+  aeTile: ReactNode;
 }) {
   return (
     <h1 className="flex flex-col items-center pt-7 text-[52px] leading-none tracking-[-0.05em] text-foreground md:pt-9 md:text-[72px] lg:text-[96px] xl:text-display">

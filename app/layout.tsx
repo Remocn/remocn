@@ -1,7 +1,5 @@
-import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
-import { Geist_Mono, Manrope } from "next/font/google";
-import localFont from "next/font/local";
+import { Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
@@ -9,26 +7,16 @@ import { OpenPanelComponent } from "@openpanel/nextjs";
 import { SITE_DESCRIPTION } from "@/config/site";
 import { OPENPANEL_FILTER } from "@/lib/analytics-filter";
 import { cn } from "@/lib/utils";
+import { geistSans, geistSansRest } from "./fonts/geist-sans";
+import { manrope } from "./fonts/manrope";
+import { paperMono, paperMonoRest } from "./fonts/paper-mono";
 import { ThemeShortcut } from "./theme-shortcut";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
-
-// The `geist` package ships the full Geist charset; the Google Fonts build
-// lacks glyphs like "→" that the design uses throughout.
-const geistSans = GeistSans;
-
+// Preloaded only where previews play: `./fonts/geist-mono`.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-// Paper Mono (SIL OFL 1.1, see ./fonts/PaperMono-OFL.txt) is the only mono
-// face in the design system: commands, code, paths and `@remocn/...` names.
-const paperMono = localFont({
-  src: "./fonts/PaperMono-Variable.woff2",
-  variable: "--font-paper-mono",
-  weight: "100 800",
-  display: "swap",
+  preload: false,
 });
 
 const SITE_URL = "https://remocn.dev";
@@ -82,8 +70,10 @@ export default function RootLayout({
         "h-full",
         "antialiased",
         geistSans.variable,
+        geistSansRest.variable,
         geistMono.variable,
         paperMono.variable,
+        paperMonoRest.variable,
         "font-sans",
         manrope.variable,
       )}
