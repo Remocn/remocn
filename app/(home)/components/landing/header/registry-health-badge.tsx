@@ -1,4 +1,4 @@
-import { getRegistryHealth } from "@/lib/registry-health";
+import { getRegistryHealth } from "@/lib/server/registry-health";
 import { RegistryHealthButton } from "./registry-health";
 
 /**

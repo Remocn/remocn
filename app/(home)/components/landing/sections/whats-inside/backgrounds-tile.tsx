@@ -1,5 +1,6 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/intent-link";
 import { cn } from "@/lib/utils";
+import { bentoClip } from "../../baked/resolve";
 import { BentoClip } from "./bento-clip";
 
 /** Tall live shader tile for the Backgrounds (shaders) family. */
@@ -11,14 +12,18 @@ export function BackgroundsTile({
   className?: string;
 }) {
   return (
-    <Link
+    <IntentLink
       href={href}
       className={cn(
         "group relative isolate flex h-[380px] flex-col justify-between overflow-clip rounded-panel px-6 pt-6 pb-[26px] outline-none focus-visible:ring-3 focus-visible:ring-ring xl:h-auto xl:rounded-shell xl:px-8 xl:py-[30px]",
         className,
       )}
     >
-      <BentoClip slot="backgrounds" className="absolute inset-0 -z-10" />
+      <BentoClip
+        slot="backgrounds"
+        clip={bentoClip("backgrounds")}
+        className="absolute inset-0 -z-10"
+      />
       <span
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(in_oklab_0deg,#0A040EBF_0%,#0A040E00_45%)]"
@@ -39,6 +44,6 @@ export function BackgroundsTile({
           Fill any aspect ratio — they’re code, not footage.
         </p>
       </div>
-    </Link>
+    </IntentLink>
   );
 }

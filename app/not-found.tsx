@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { LandingButton } from "@/app/(home)/components/landing/ui/landing-button";
 import { SectionTitle } from "@/app/(home)/components/landing/ui/section-title";
-import { PageShell } from "@/app/(home)/components/page-shell";
-import { SiteFooter } from "@/app/(home)/components/site-footer";
-import { SiteHeader } from "@/app/(home)/components/site-header";
+import { PageFrame } from "@/app/(home)/components/page-frame";
 import { NotFoundVideo } from "./not-found-video";
 
 export const metadata: Metadata = {
@@ -15,9 +13,7 @@ const BUTTON = "h-12 w-full md:w-auto";
 
 export default function NotFound() {
   return (
-    <PageShell className="min-h-dvh">
-      <SiteHeader />
-
+    <PageFrame className="min-h-dvh">
       <main className="relative isolate flex flex-1 flex-col">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-grid-fade" />
@@ -52,8 +48,6 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-
-      <SiteFooter />
-    </PageShell>
+    </PageFrame>
   );
 }

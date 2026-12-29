@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 export const VIDEO_ART: Record<string, ReactNode> = {
   teaser: (
     <span className="flex size-full items-center justify-center bg-dark-surface">
-      <span className="absolute inset-0 bg-[url(/landing/shader-magenta.png)] bg-cover bg-center opacity-85" />
+      <span className="absolute inset-0 bg-(image:--shader-magenta) bg-cover bg-center opacity-85" />
       <span className="relative text-[28px] leading-[34px] font-semibold tracking-[-0.03em] text-[#fafafa]">
         something is coming
       </span>

@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { IntentLink } from "@/components/intent-link";
 import { cn } from "@/lib/utils";
 
 /**
@@ -43,7 +43,7 @@ const ARROW_COLOR: Record<
   fuchsia: "text-primary-tint",
 };
 
-type LandingButtonProps = Omit<ComponentProps<typeof Link>, "children"> &
+type LandingButtonProps = Omit<ComponentProps<typeof IntentLink>, "children"> &
   VariantProps<typeof landingButtonVariants> & {
     children: ReactNode;
     /** Trailing glyph (usually "→"), tinted per variant. */
@@ -62,7 +62,7 @@ export function LandingButton({
   ...props
 }: LandingButtonProps) {
   return (
-    <Link
+    <IntentLink
       className={cn(landingButtonVariants({ variant, size }), className)}
       {...props}
     >
@@ -73,6 +73,6 @@ export function LandingButton({
           {arrow}
         </span>
       )}
-    </Link>
+    </IntentLink>
   );
 }

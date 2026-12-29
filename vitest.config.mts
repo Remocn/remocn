@@ -4,7 +4,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     environment: "jsdom",
-    include: ["components/**/*.test.tsx"],
+    include: ["{app,components}/**/*.test.tsx"],
     setupFiles: ["./test/setup-dom.ts"],
     css: false,
   },

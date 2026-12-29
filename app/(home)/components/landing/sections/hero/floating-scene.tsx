@@ -78,8 +78,8 @@ export const ROW_SCENES = [1, 2, 5]
   .map((index) => SCENES.find((scene) => scene.index === index))
   .filter((scene): scene is Scene => Boolean(scene?.rowWidth));
 
-const VIOLET = "url(/landing/shader-violet.png)";
-const MAGENTA = "url(/landing/shader-magenta.png)";
+const VIOLET = "var(--shader-violet)";
+const MAGENTA = "var(--shader-magenta)";
 
 const KIND_STYLE: Record<
   SceneKind,
@@ -287,7 +287,7 @@ function SceneBody({ scene, variant }: { scene: Scene; variant: Variant }) {
             scene {scene.index} · 9:16
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="size-[22px] shrink-0 rounded-[7px] bg-[url(/landing/shader-magenta.png)] bg-cover bg-[position:30%]" />
+            <span className="size-[22px] shrink-0 rounded-[7px] bg-(image:--shader-magenta) bg-cover bg-[position:30%]" />
             <span className="text-[22px] leading-6 font-semibold tracking-[-0.05em] text-[#0E1012]">
               acme
             </span>

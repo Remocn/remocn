@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { PageShell } from "@/app/(home)/components/page-shell";
 import { SiteFooter } from "@/app/(home)/components/site-footer";
 import { SiteHeader } from "@/app/(home)/components/site-header";
+import { previewMono } from "@/app/fonts/geist-mono";
 import { DocsShell } from "@/components/docs/docs-shell";
 import DocsSearchDialog from "@/components/docs/search-dialog";
 import { HeaderSearch } from "@/components/docs/shell/header-search";
@@ -12,6 +13,7 @@ import {
 } from "@/components/docs/shell/sidebar-model";
 import { DOCS_LAYOUT, docsLayoutVars } from "@/lib/docs-layout";
 import { DOCS_TABS, type DocsTabId, splitDocsTree } from "@/lib/docs-tabs";
+import { cn } from "@/lib/utils";
 import iconsRegistry from "@/registry/remocn-icons/registry.json";
 import { source } from "@/source";
 
@@ -46,7 +48,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             lab finds this element and rewrites the variables live. */}
         <div
           data-docs-layout
-          className="contents"
+          className={cn("contents", previewMono.variable)}
           style={docsLayoutVars(DOCS_LAYOUT)}
         >
           {/* The header sits 20px from the top like the docs artboards (28px

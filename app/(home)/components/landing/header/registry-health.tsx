@@ -1,7 +1,13 @@
 "use client";
 
-import { Popover } from "@base-ui/react/popover";
-import { useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   formatHealthPoints,
   REGISTRY_HEALTH_STATUS_LABEL,
@@ -18,44 +24,107 @@ const STATUS_DOT: Partial<Record<RegistryHealthStatus, string>> = {
   unavailable: "bg-destructive",
 };
 
+const OPEN_DELAY = 80;
+const CLOSE_DELAY = 150;
+/** A click this soon after the card opened by itself was meant to open it. */
+const SAME_GESTURE = 500;
+
 /**
  * "Healthy 98.9" header button, fed live data from the shadcn directory (see
- * `RegistryHealthBadge`). The popover opens on hover, on keyboard focus
- * and on click; it's portaled with a high z-index so it layers over the hero.
- * It hangs 7px under the button, right edge 6px past it (as in the design).
+ * `RegistryHealthBadge`). The card opens on hover, on keyboard focus and on
+ * click. It hangs 7px under the button, right edge 6px past it (as in the
+ * design). Like the Docs menu it sits in the header, always there and inert
+ * while closed: a popover library for it alone is 60 KB on every page.
  */
 export function RegistryHealthButton({ health }: { health: RegistryHealth }) {
   const [open, setOpen] = useState(false);
-  // After Escape, focus returns to the trigger; don't let that reopen it.
-  const suppressFocusOpen = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const openedAt = useRef(0);
+  const cardId = useId();
   const label = REGISTRY_HEALTH_STATUS_LABEL[health.status];
   const score = formatHealthPoints(health.score);
   const dot = STATUS_DOT[health.status];
 
+  const show = (next: boolean) => {
+    clearTimeout(timer.current);
+    if (next && !open) openedAt.current = performance.now();
+    setOpen(next);
+  };
+  const showLater = (next: boolean, delay: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => show(next), delay);
+  };
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => {
+      clearTimeout(timer.current);
+      setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      // The card turns inert as it closes, which would drop focus to <body>.
+      const trigger = triggerRef.current;
+      if (
+        trigger !== document.activeElement &&
+        rootRef.current?.contains(document.activeElement)
+      ) {
+        trigger?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  /** The button and its card hold the card open together. */
+  const holder = {
+    onPointerEnter(event: ReactPointerEvent) {
+      if (event.pointerType === "mouse") showLater(true, OPEN_DELAY);
+    },
+    onPointerLeave(event: ReactPointerEvent) {
+      if (event.pointerType === "mouse") showLater(false, CLOSE_DELAY);
+    },
+    onBlur(event: FocusEvent) {
+      const next = event.relatedTarget;
+      if (next && !rootRef.current?.contains(next)) show(false);
+    },
+  };
+
   return (
-    <Popover.Root
-      open={open}
-      onOpenChange={(next, details) => {
-        if (!next && details.reason === "escape-key") {
-          suppressFocusOpen.current = true;
-        }
-        setOpen(next);
-      }}
-    >
-      <Popover.Trigger
-        openOnHover
-        delay={80}
-        closeDelay={150}
-        onFocus={(event) => {
-          if (suppressFocusOpen.current) return;
-          if (event.currentTarget.matches(":focus-visible")) setOpen(true);
-        }}
-        onBlur={() => {
-          suppressFocusOpen.current = false;
-        }}
+    <div ref={rootRef} className="relative shrink-0">
+      <button
+        {...holder}
+        ref={triggerRef}
+        type="button"
         aria-label={`Registry health: ${label}, ${score} out of 100`}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls={cardId}
         data-pill="right"
-        className="relative flex h-(--hdr-item-h) shrink-0 cursor-default items-center gap-2 rounded-(--hdr-item-r) px-[calc(var(--hdr-pad)+1px)] text-ui text-foreground-nav outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        onFocus={(event) => {
+          // Not when Escape sends focus back here from inside the card.
+          if (rootRef.current?.contains(event.relatedTarget)) return;
+          if (event.currentTarget.matches(":focus-visible")) show(true);
+        }}
+        onClick={() => {
+          if (!open) show(true);
+          else if (performance.now() - openedAt.current > SAME_GESTURE) {
+            show(false);
+          }
+        }}
+        className="relative flex h-(--hdr-item-h) cursor-default items-center gap-2 rounded-(--hdr-item-r) px-[calc(var(--hdr-pad)+1px)] text-ui text-foreground-nav outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ShadcnMark className="size-[18px]" />
         {dot && (
@@ -63,24 +132,30 @@ export function RegistryHealthButton({ health }: { health: RegistryHealth }) {
         )}
         {label}
         <span className="text-muted-foreground tabular-nums">{score}</span>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner
-          side="bottom"
-          align="end"
-          sideOffset={7}
-          alignOffset={-6}
-          className="z-50"
+      </button>
+      <div
+        {...holder}
+        id={cardId}
+        role="dialog"
+        aria-label="Registry health"
+        inert={!open}
+        className={cn(
+          "absolute top-full -right-1.5 z-50 pt-[7px]",
+          open
+            ? "visible"
+            : "pointer-events-none invisible [transition:visibility_0s_linear_150ms]",
+        )}
+      >
+        <div
+          // It grows out of the button's middle, 75px from the card's edge.
+          className={cn(
+            "w-[348px] origin-[calc(100%-75px)_-7px] rounded-[22px] bg-card p-2 shadow-[0_0_0_1px_rgb(14_16_18/7%),0_24px_48px_-20px_rgb(14_16_18/28%)] transition-[opacity,scale] duration-150 ease-out dark:shadow-[0_0_0_1px_rgb(255_255_255/8%),0_24px_48px_-20px_rgb(0_0_0/60%)]",
+            !open && "scale-[0.98] opacity-0",
+          )}
         >
-          <Popover.Popup
-            initialFocus={false}
-            aria-label="Registry health"
-            className="w-[348px] origin-(--transform-origin) rounded-[22px] bg-card p-2 shadow-[0_0_0_1px_rgb(14_16_18/7%),0_24px_48px_-20px_rgb(14_16_18/28%)] outline-none transition-[opacity,transform] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 dark:shadow-[0_0_0_1px_rgb(255_255_255/8%),0_24px_48px_-20px_rgb(0_0_0/60%)]"
-          >
-            <RegistryHealthCard health={health} />
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+          <RegistryHealthCard health={health} />
+        </div>
+      </div>
+    </div>
   );
 }

@@ -17,10 +17,17 @@ export function FinalCta() {
         data-seq
         className="relative isolate flex flex-col items-center justify-center gap-5 overflow-clip rounded-shell px-[22px] py-14 text-center [--cta-spread:80%] md:gap-7 md:px-10 md:py-24 md:[--cta-spread:55%] xl:h-[560px] xl:rounded-[36px] xl:py-0"
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[url(/landing/shader-cta.png)] bg-cover bg-center"
-        />
+        {/* An image and not a background: only an image waits to be fetched
+            until the page is scrolled near it. */}
+        <picture className="absolute inset-0 -z-10 bg-[#a0589d]">
+          <source srcSet="/landing/shader-cta.avif" type="image/avif" />
+          <img
+            src="/landing/shader-cta.png"
+            alt=""
+            loading="lazy"
+            className="size-full object-cover"
+          />
+        </picture>
         <LiveSilk
           color="#8A2A94"
           sheenColor="#F5D0FE"

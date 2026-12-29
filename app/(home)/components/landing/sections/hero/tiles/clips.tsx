@@ -13,16 +13,15 @@ import { cn } from "@/lib/utils";
 import { previewManifest } from "@/registry/__manifest__";
 import { LANDING_SCENES } from "../../../scenes";
 import { type ClipEnd, type ClipSpec, TILE_SIZE } from "./config";
+import { previewOf } from "./previews";
+
+export { nativeDuration } from "./previews";
 
 type AnyComponent = ComponentType<Record<string, unknown>>;
 
 const loaded = new Map<string, AnyComponent>();
 const pending = new Map<string, Promise<AnyComponent>>();
 const lazyCache = new Map<string, LazyExoticComponent<AnyComponent>>();
-
-function previewOf(name: string) {
-  return LANDING_SCENES[name]?.preview ?? previewManifest[name];
-}
 
 function loaderOf(name: string) {
   if (name in LANDING_SCENES) return LANDING_SCENES[name].load;
@@ -64,10 +63,6 @@ export const CATALOG = [
   ...Object.keys(LANDING_SCENES),
   ...Object.keys(previewManifest).filter((name) => name in registry),
 ].sort();
-
-export function nativeDuration(name: string) {
-  return previewOf(name)?.durationInFrames ?? 90;
-}
 
 export function defaultBackground(name: string) {
   const fill = previewOf(name)?.previewBackdrop;

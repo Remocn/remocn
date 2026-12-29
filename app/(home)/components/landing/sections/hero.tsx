@@ -1,6 +1,9 @@
+import { reelTile } from "../baked/resolve";
 import { LandingButton } from "../ui/landing-button";
-import { HeroHeadline } from "./hero/hero-headline";
+import { HeroHeadline, TILE_SLOT } from "./hero/hero-headline";
 import { PromptStage } from "./hero/prompt-stage";
+import { AfterEffectsTile } from "./hero/tiles/after-effects-tile";
+import { ReelTile } from "./hero/tiles/reel-tile";
 
 export function Hero() {
   return (
@@ -12,7 +15,10 @@ export function Hero() {
       />
 
       <div className="flex flex-col items-center px-5 pt-8 md:px-10 md:pt-20">
-        <HeroHeadline />
+        <HeroHeadline
+          videoTile={<ReelTile tile={reelTile()} className={TILE_SLOT} />}
+          aeTile={<AfterEffectsTile className={TILE_SLOT} />}
+        />
         <div className="flex w-full flex-col items-center gap-6 pt-5 md:gap-[30px] md:pt-[30px]">
           <p className="hero-in max-w-[640px] text-center [--reveal-i:3] text-[18px] leading-[26px] text-body md:text-lead md:leading-7">
             Remocn is shadcn/ui for video. Describe your product to your AI

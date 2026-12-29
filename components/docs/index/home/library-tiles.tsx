@@ -27,7 +27,7 @@ const ART: Partial<Record<DocsTabId, ReactNode>> = {
     </span>
   ),
   shaders: (
-    <span className="block size-full bg-[url(/landing/shader-violet.png)] bg-cover bg-[30%_50%]" />
+    <span className="block size-full bg-(image:--shader-violet) bg-cover bg-[30%_50%]" />
   ),
   filters: (
     <span className="relative block size-full bg-dark-surface">

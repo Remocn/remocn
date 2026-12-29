@@ -10,7 +10,7 @@ export type CompareCardProps = {
 
 const SHADER_BACKGROUND: CSSProperties = {
   backgroundImage:
-    "linear-gradient(180deg in oklab, #07050700 0%, #07050700 35%, #070507e6 75%), url(/landing/shader-why.png)",
+    "linear-gradient(180deg in oklab, #07050700 0%, #07050700 35%, #070507e6 75%), var(--shader-why)",
   backgroundPosition: "50%, 50% 30%",
   backgroundSize: "cover",
 };

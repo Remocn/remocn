@@ -3,19 +3,13 @@
 import { CatalogCard } from "../../../../ui/catalog-card";
 import type { ClipSpec } from "../../tiles/config";
 import { DEFAULT_LIVE_CLIPS } from "../live-clips";
-import type { SceneDef, SceneSet } from "./types";
+import { loopingScene } from "./scene";
+import type { SceneSet } from "./types";
 
-const LIGHT = /^#(f|e)/i;
-
-function scene(spec: ClipSpec): SceneDef {
-  return {
-    block: spec.name,
-    surface: "",
-    dark: !LIGHT.test(spec.background),
-    duration: 4,
-    render: (_, active) => <CatalogCard spec={spec} active={active} />,
-  };
-}
+const scene = (spec: ClipSpec) =>
+  loopingScene(spec.name, spec.background, (active) => (
+    <CatalogCard spec={spec} active={active} />
+  ));
 
 const cache = new WeakMap<ClipSpec[][], SceneSet>();
 
