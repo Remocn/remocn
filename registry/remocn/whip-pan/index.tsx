@@ -17,6 +17,19 @@ export type WhipPanProps = {
   blur?: number;
 };
 
+/** One frame-width of travel keeps the outgoing and incoming scenes joined. */
+export const WHIP_PAN_TRAVEL_PERCENT = 100;
+
+export function whipPanOffset(
+  travel: number,
+  entering: boolean,
+  sign: number,
+): number {
+  const offset =
+    (entering ? travel - 1 : travel) * WHIP_PAN_TRAVEL_PERCENT * sign;
+  return offset === 0 ? 0 : offset;
+}
+
 const WhipPanPresentation: React.FC<
   TransitionPresentationComponentProps<WhipPanProps>
 > = ({
@@ -39,7 +52,7 @@ const WhipPanPresentation: React.FC<
     direction === "left" || direction === "right" ? "x" : "y";
   const sign = direction === "left" || direction === "up" ? -1 : 1;
 
-  const offset = entering ? (travel - 1) * 110 * sign : travel * 110 * sign;
+  const offset = whipPanOffset(travel, entering, sign);
   const stretch = 1 + velocity * 0.12;
 
   const translate = axis === "x" ? `${offset}%` : `0 ${offset}%`;
