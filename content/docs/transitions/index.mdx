@@ -2,14 +2,15 @@
 title: "Remotion Transitions Library: 59 ready-made scene transitions (free, MIT)"
 navTitle: Transitions
 description: "59 ready-made scene transitions for Remotion: 41 presentations for TransitionSeries plus 18 self-contained transition scenes. Free, MIT, installed as source with the shadcn CLI."
+lastModified: "2026-12-31"
 ---
 
-_Last updated: December 3, 2026_
+_Last updated: December 31, 2026. Transition counts checked against the Remocn registry on the same day._
 
 Yes, there is a library of ready-made transitions for Remotion: Remocn has 59 scene transitions, free
 and MIT licensed. 41 of them are presentations for `TransitionSeries` from `@remotion/transitions`,
 so you drop one into a `TransitionSeries.Transition` and pace it with `linearTiming` or
-`springTiming`. The other 18 are self-contained components that play the whole cut themselves.
+`springTiming`. The other 18 are self-contained scenes that play the whole cut themselves.
 
 Install any of them with `npx shadcn@latest add @remocn/<name>`, for example
 `npx shadcn@latest add @remocn/zoom-blur`. The shadcn CLI copies the source into your project, so you
@@ -17,7 +18,7 @@ own the file and can change it. There is no Remocn runtime package.
 
 | | |
 |---|---|
-| Transitions | 59: 41 `TransitionSeries` presentations, 16 transition scenes, 2 scene sequencers |
+| Transitions | 59: 41 `TransitionSeries` presentations and 18 self-contained scenes, as of December 31, 2026 |
 | Install | `npx shadcn@latest add @remocn/<name>` ([setup](/docs/getting-started/installation)) |
 | License | MIT, free. Remotion keeps [its own license](https://www.remotion.dev/docs/license) |
 | Requires | An existing Remotion project. Presentations also use `@remotion/transitions` |
@@ -80,10 +81,11 @@ Pass these to `TransitionSeries.Transition` between two `TransitionSeries.Sequen
 | [Press Warp Dive](/docs/transitions/press-warp-dive) | A send button is pressed and the frame dives through an orb into the result | AI prompt demos, from send to generated result | 30 | `@remocn/press-warp-dive` |
 | [Hot Slab Morph](/docs/transitions/hot-slab-morph) | A glowing slab morphs from a template panel into a prompt card | Choosing a template, then describing a video | 24 | `@remocn/hot-slab-morph` |
 
-### Transition scenes (16)
+### Self-contained scenes (18)
 
-Self-contained components: pass the outgoing and incoming content as props (`from` and `to`, or a
-`scenes` list) and place the component in a `Sequence` or `Composition`.
+Not presentations: each one plays the whole cut itself. For most of them, pass the outgoing and
+incoming content as props (`from` and `to`, or a `scenes` list) and place the component in a
+`Sequence` or `Composition`.
 
 | Name | Effect | Best for | Natural length | Install |
 |---|---|---|---|---|
@@ -104,10 +106,8 @@ Self-contained components: pass the outgoing and incoming content as props (`fro
 | [Ring Burst](/docs/transitions/ring-burst) | Concentric rings burst from a point and the last one carries in the next scene | Punchy headline-to-logo swaps | 65 | `@remocn/ring-burst` |
 | [Slit Reveal](/docs/transitions/slit-reveal) | A point of light draws a hairline that opens onto a product scene | Introducing a product with a title | 132 | `@remocn/slit-reveal` |
 
-### Scene sequencers (2)
-
-Not presentations either. A sequencer takes the whole list of scenes and runs the timeline itself, so
-scenes never overlap. The length is for the demo's full run of scenes.
+The last two of the 18 are sequencers. A sequencer takes the whole list of scenes and runs the
+timeline itself, so scenes never overlap. The length is for the demo's full run of scenes.
 
 | Name | Effect | Best for | Natural length | Install |
 |---|---|---|---|---|
@@ -177,20 +177,36 @@ Each transition's page lists its props, a usage example, and when to use it or p
 
 ## Options for Remotion transitions
 
-There are four ways to get scene transitions into a Remotion video. They work together: Remocn's
-presentations run on Remotion's own `TransitionSeries`.
+There are five ways to get scene transitions into a Remotion video. They work together: Remocn's
+presentations run on Remotion's own `TransitionSeries`. For install commands and code for each, see
+[Remotion transitions library: official and ready-made options compared](/docs/guides/remotion-transitions-library).
 
 | Option | What you get | License | Pick it when |
 |---|---|---|---|
-| **[`@remotion/transitions`](https://www.remotion.dev/docs/transitions)** (official) | `TransitionSeries`, `linearTiming` and `springTiming`, and the built-in presentations. Version 4.0.530 ships `fade`, `slide`, `wipe`, `flip`, `clockWipe`, `iris`, `none` and WebGL ones such as `dissolve`, `crosswarp`, `filmBurn`, `ripple` and `zoomBlur`. Install with `npx remotion add @remotion/transitions` | [Remotion License](https://www.remotion.dev/docs/license) | A clean, standard cut is enough. You need this package for any presentation, Remocn's included |
-| **[`@remotion/light-leaks`](https://www.remotion.dev/docs/light-leaks)** (official) | A WebGL light-leak effect from Remotion, which you place over a cut with `TransitionSeries.Overlay` | Remotion License | You want a light-leak overlay on top of a cut rather than a transition between scenes |
-| **Custom presentations and shaders** | Write your own [custom presentation](https://www.remotion.dev/docs/transitions/presentations/custom) in React and CSS, or a WebGL2 shader through [`makeHtmlInCanvasPresentation()`](https://www.remotion.dev/docs/transitions/make-html-in-canvas-presentation), for example a port of a GLSL transition in the gl-transitions style | Yours | You need one specific effect nobody has built, and you have time to write and tune it |
-| **Remocn** (this page) | 59 ready-made transitions: 41 presentations for `TransitionSeries`, 16 transition scenes and 2 sequencers, installed with `npx shadcn@latest add @remocn/<name>` | MIT | You want a wider choice of styled cuts for a product, launch or social video, as source you can edit |
+| **[`@remotion/transitions`](https://www.remotion.dev/docs/transitions)** (official) | `TransitionSeries`, `linearTiming` and `springTiming`, and 21 built-in presentations in version 4.0.553, such as `fade`, `slide`, `wipe`, `flip`, `clockWipe` and `iris`, plus WebGL ones such as `dissolve`, `crosswarp`, `filmBurn`, `ripple` and `zoomBlur`. Install with `npx remotion add @remotion/transitions` | [Remotion License](https://www.remotion.dev/docs/license) | A clean, standard cut is enough. You need this package for any presentation, Remocn's included |
+| **[`lightLeak()`](https://www.remotion.dev/docs/light-leaks)** from `@remotion/effects` (official) | A light-leak effect from Remotion, which you place over a cut with `TransitionSeries.Overlay`. It replaces `@remotion/light-leaks`, which Remotion has deprecated | Remotion License | You want a light-leak overlay on top of a cut rather than a transition between scenes |
+| **[`@gl-transitions/remotion`](https://github.com/gl-transitions/gl-transitions)** | `glTransition()`, which turns any shader from the open GL Transitions collection into a `TransitionSeries` presentation | MIT; two of the shaders are BSD | You want a GLSL transition by name, and Remotion 4.0.500 or later |
+| **Custom presentations and shaders** | Write your own [custom presentation](https://www.remotion.dev/docs/transitions/presentations/custom) in React and CSS, or a WebGL2 shader through [`makeHtmlInCanvasPresentation()`](https://www.remotion.dev/docs/transitions/make-html-in-canvas-presentation) | Yours | You need one specific effect nobody has built, and you have time to write and tune it |
+| **Remocn** (this page) | 59 ready-made transitions: 41 presentations for `TransitionSeries` and 18 self-contained scenes, installed with `npx shadcn@latest add @remocn/<name>` | MIT | You want a wider choice of styled cuts for a product, launch or social video, as source you can edit |
 
-What Remocn adds on top of `@remotion/transitions`:
+### Remocn and `@remotion/transitions` compared
 
-- **Range.** 59 transitions in camera, shader, pixel, graphic, light, type and match-cut styles,
-  next to the built-in set.
+Remocn extends `@remotion/transitions` and does not replace it. Its 41 presentations run on the
+official `TransitionSeries` with the official timings, so one video can mix both sets. These are the
+looks Remocn adds to the built-ins in `@remotion/transitions` 4.0.553:
+
+| Kind | Built into `@remotion/transitions` | Remocn adds |
+|---|---|---|
+| Shader | `ripple`, `crosswarp`, `linearBlur` | [Shader Seam](/docs/transitions/shader-seam), [Shader Spiral Pass](/docs/transitions/shader-spiral-pass), [Ripple Zoom](/docs/transitions/ripple-zoom) |
+| Dissolve | `fade`, `dissolve`, `filmBurn` | [Grain](/docs/transitions/grain-dissolve), [Smoke](/docs/transitions/smoke-dissolve), [Warp](/docs/transitions/warp-dissolve), [Swirl](/docs/transitions/swirl-dissolve), [Perlin](/docs/transitions/perlin-dissolve), [Dither](/docs/transitions/dither-dissolve), [ASCII](/docs/transitions/ascii-dissolve) and [Particle Dissolve](/docs/transitions/particle-dissolve) |
+| Wipe | `wipe`, `clockWipe`, `iris` | [Wave Wipe](/docs/transitions/wave-wipe), [Caret Wipe](/docs/transitions/caret-wipe), [Venetian Blinds](/docs/transitions/venetian-blinds), [Paper Tear](/docs/transitions/paper-tear) |
+| Camera | `zoomBlur`, `zoomInOut`, `crossZoom`, `dreamyZoom`, `pushCut` | [Whip Pan](/docs/transitions/whip-pan), [Push Through](/docs/transitions/push-through), [Focus Pull](/docs/transitions/focus-pull), [Lens Zoom](/docs/transitions/lens-zoom) |
+| Pixel and glitch | None | [Glitch Cut](/docs/transitions/glitch-cut), [Pixel Sort](/docs/transitions/pixel-sort), [Displacement](/docs/transitions/displacement), [Grid Wave](/docs/transitions/grid-wave) |
+
+Remocn is MIT licensed and installs with `npx shadcn@latest add @remocn/<name>`;
+`@remotion/transitions` is under the Remotion License and installs with
+`npx remotion add @remotion/transitions`. Other differences:
+
 - **Source in your project.** The shadcn CLI copies each transition into `components/remocn/`. There
   is no Remocn package to keep up to date, and you can edit the code.
 - **Timing you can plan with.** Every transition states its natural length in frames, plus when to
@@ -234,7 +250,7 @@ Agents can pick and install transitions without reading this page:
 <Faq>
 
 **Is there a library of ready-made transitions for Remotion?**
-Yes. Remocn has 59 ready-made scene transitions for Remotion, free and MIT licensed. 41 are presentations for `TransitionSeries` and 18 are self-contained components. Install one with `npx shadcn@latest add @remocn/<name>`. Remotion's own `@remotion/transitions` package also ships a smaller built-in set, such as `fade`, `slide` and `wipe`.
+Yes. Remocn has 59 ready-made scene transitions for Remotion, free and MIT licensed. 41 are presentations for `TransitionSeries` and 18 are self-contained scenes. Install one with `npx shadcn@latest add @remocn/<name>` in an existing Remotion project. Remocn is an independent project, not affiliated with Remotion. Remotion's own `@remotion/transitions` package also ships a smaller built-in set, such as `fade`, `slide` and `wipe`.
 
 **Is Remocn the same as @remotion/transitions?**
 No. `@remotion/transitions` is Remotion's official package: it provides `TransitionSeries`, the timings and the built-in presentations. Remocn is an independent registry whose presentations plug into that same `TransitionSeries`, so you use both together.

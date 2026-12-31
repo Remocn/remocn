@@ -657,3 +657,42 @@ describe("stated catalog size matches the registry", () => {
     expect(wrong).toEqual([]);
   });
 });
+
+describe("stated transition counts match the registry", () => {
+  const TOTAL = /\b(\d+) (?:ready-made |scene |Remocn )*transitions\b/g;
+  const PRESENTATIONS =
+    /\b(\d+) (?:are )?(?:`TransitionSeries` )?presentations (?:for|and|run)\b/g;
+  const SCENES = /\b(\d+) (?:are )?self-contained (?:transition )?scenes\b/g;
+
+  it("on the transitions page and in the guide that compares libraries", () => {
+    const { items: remocn } = JSON.parse(
+      readFileSync("registry/remocn/registry.json", "utf8"),
+    ) as { items: { name: string; dependencies?: string[] }[] };
+    const transitions = remocn.filter(({ name }) =>
+      documented.get(name)?.startsWith("content/docs/transitions/"),
+    );
+    const presentations = transitions.filter(({ dependencies }) =>
+      dependencies?.includes("@remotion/transitions"),
+    ).length;
+    const wrong: string[] = [];
+    for (const file of [
+      "content/docs/transitions/index.mdx",
+      "content/docs/guides/remotion-transitions-library.mdx",
+    ]) {
+      const src = readFileSync(file, "utf8");
+      for (const [pattern, real] of [
+        [TOTAL, transitions.length],
+        [PRESENTATIONS, presentations],
+        [SCENES, transitions.length - presentations],
+      ] as const) {
+        const stated = [...src.matchAll(pattern)];
+        if (stated.length === 0) wrong.push(`${file}: no match, ${pattern}`);
+        for (const [text, n] of stated)
+          if (Number(n) !== real)
+            wrong.push(`${file}: "${text}", real ${real}`);
+      }
+    }
+
+    expect(wrong).toEqual([]);
+  });
+});

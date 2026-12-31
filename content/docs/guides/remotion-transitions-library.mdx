@@ -1,0 +1,274 @@
+---
+title: "Remotion transitions library: official and ready-made options compared"
+navTitle: Remotion transitions library
+description: "Which transitions library to use with Remotion: the official @remotion/transitions, light leaks, GL Transitions and Remocn compared by license, install command and what you get, with TransitionSeries code for each."
+lastModified: "2026-12-31"
+---
+
+_Last updated: December 31, 2026. Remocn wrote this page, and Remocn is one of the options compared. The code was type-checked and rendered on Remotion 4.0.553; see [Sources](#sources)._
+
+**Short answer:** start with `@remotion/transitions`, Remotion's official package. It gives you
+`TransitionSeries`, the timings and 21 built-in presentations. When you want a look it doesn't have, add
+one from a ready-made library that plugs into it: Remocn has 59 transitions you install as source with
+the shadcn CLI, and `@gl-transitions/remotion` runs the GL Transitions shaders. For a light leak over a
+cut, use Remotion's own `lightLeak()` effect.
+
+You can mix all four in one video.
+
+## The options at a glance
+
+Checked on December 31, 2026.
+
+| | What you get | License | Install |
+|---|---|---|---|
+| [`@remotion/transitions`](https://www.remotion.dev/docs/transitions) (official) | `TransitionSeries`, `linearTiming`, `springTiming` and 21 presentations | [Remotion License](https://www.remotion.dev/docs/license) | `npx remotion add @remotion/transitions` |
+| [`lightLeak()`](https://www.remotion.dev/docs/light-leaks) (official) | A light-leak effect to lay over a cut. Replaces the deprecated `@remotion/light-leaks` | Remotion License | `npx remotion add @remotion/effects` |
+| [GL Transitions](https://github.com/gl-transitions/gl-transitions) | 501 GLSL transitions in version 3.9.0, usable as presentations through `@gl-transitions/remotion` | MIT; two of the shaders are BSD | `npm install gl-transitions @gl-transitions/remotion @remotion/transitions` |
+| [Remocn](/docs/transitions) | 59 transitions: 41 `TransitionSeries` presentations and 18 self-contained scenes, copied into your project as source | MIT | `npx shadcn@latest add @remocn/<name>` |
+
+Remotion's license is free for individuals, non-profits and companies of up to 3 employees, and larger
+companies need a paid one. It applies to every row, because all of these run inside Remotion.
+
+## @remotion/transitions: the official package
+
+Every other option here builds on this package, so install it first. A presentation is the visual
+effect, and a timing sets its length and easing.
+
+```tsx
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { slide } from "@remotion/transitions/slide";
+
+export const MyVideo = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneA />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 30 })}
+      presentation={slide()}
+    />
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneB />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+Both scenes play during a transition, so it shortens the video by its own length: this one lasts
+120 + 120 − 30 = 210 frames.
+
+The presentations in version 4.0.553:
+
+- **CSS (9):** `fade`, `slide`, `wipe`, `flip`, `cube`, `clockWipe`, `iris`, `pushCut`, `none`
+- **HTML-in-canvas (12):** `dissolve`, `ripple`, `crosswarp`, `crossZoom`, `zoomBlur`, `zoomInOut`,
+  `dreamyZoom`, `linearBlur`, `filmBurn`, `swap`, `blurSlide`, `bookFlip`
+
+The second group reads the pixels of both scenes. Remotion's bundled Chrome renders it, and Remotion's
+docs ask for Chrome 157 or later to preview it.
+
+**Pick it when** a clean, standard cut is enough.
+
+## Light leaks: lightLeak() from @remotion/effects
+
+Many examples still use `<LightLeak>` from `@remotion/light-leaks`. Remotion has deprecated that package
+and will stop publishing it with Remotion 5.0. The replacement is the `lightLeak()` effect, available
+since 4.0.500. Put it in a `TransitionSeries.Overlay`, which sits on top of the cut and does not shorten
+the video:
+
+```tsx
+import { lightLeak } from "@remotion/effects/light-leak";
+import { TransitionSeries } from "@remotion/transitions";
+import { interpolate, Solid, useCurrentFrame, useVideoConfig } from "remotion";
+
+const LightLeakOverlay = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames, width, height } = useVideoConfig();
+  const progress = interpolate(frame, [0, durationInFrames - 1], [0, 1]);
+
+  return <Solid width={width} height={height} effects={[lightLeak({ progress })]} />;
+};
+
+export const MyVideo = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneA />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Overlay durationInFrames={40}>
+      <LightLeakOverlay />
+    </TransitionSeries.Overlay>
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneB />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+**Pick it when** you want a warm flash over a hard cut. If you'd rather have the leak as a presentation,
+Remocn has [Light Leak](/docs/transitions/light-leak).
+
+## GL Transitions: community GLSL shaders
+
+GL Transitions is an open collection of transitions written as small GLSL functions. Its
+`@gl-transitions/remotion` package turns any of them into a presentation by name:
+
+```tsx
+import { glTransition } from "@gl-transitions/remotion";
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+
+export const MyVideo = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneA />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 60 })}
+      presentation={glTransition({ name: "CrossWarp" })}
+    />
+    <TransitionSeries.Sequence durationInFrames={120}>
+      <SceneB />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+It needs Remotion 4.0.500 or later. Its README says rendering works out of the box, and that previewing
+in Remotion Studio needs Chrome 149 or later with `chrome://flags/#canvas-draw-element` turned on.
+
+**Pick it when** you want the widest choice of shaders and are happy to use them from a package, adjusting
+only the parameters each one exposes.
+
+## Remocn: ready-made transitions you own as source
+
+Remocn is a free, MIT-licensed shadcn registry for Remotion. Its 59 transitions cover camera moves, shader
+dissolves, wipes, glitches, paper, light and type. The shadcn CLI copies each one into your project, so
+you can edit the code, and there is no Remocn package at runtime.
+
+```bash
+npx shadcn@latest add @remocn/zoom-blur @remocn/smoke-dissolve
+```
+
+A Remocn presentation goes where a built-in one would:
+
+```tsx
+import { linearTiming, TransitionSeries } from "@remotion/transitions";
+import { smokeDissolve } from "@/components/remocn/smoke-dissolve";
+import { zoomBlur } from "@/components/remocn/zoom-blur";
+
+export const MyVideo = () => (
+  <TransitionSeries>
+    <TransitionSeries.Sequence durationInFrames={180}>
+      <SceneA />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 36 })}
+      presentation={zoomBlur()}
+    />
+    <TransitionSeries.Sequence durationInFrames={300}>
+      <SceneB />
+    </TransitionSeries.Sequence>
+    <TransitionSeries.Transition
+      timing={linearTiming({ durationInFrames: 208 })}
+      presentation={smokeDissolve()}
+    />
+    <TransitionSeries.Sequence durationInFrames={300}>
+      <SceneC />
+    </TransitionSeries.Sequence>
+  </TransitionSeries>
+);
+```
+
+Each transition's page states its natural length at 30 fps: 18 frames for
+[Zoom Blur](/docs/transitions/zoom-blur) and 104 for [Smoke Dissolve](/docs/transitions/smoke-dissolve).
+The code above is for a 60 fps composition, so those numbers double.
+
+36 of the 41 presentations use ordinary CSS, SVG or WebGL. The other five (Glitch Cut, Ember Burn,
+Particle Dissolve, Grid Wave and Displacement) use HTML-in-canvas and fall back to a CSS version in
+browsers without it.
+
+**Pick it when** you want a styled cut for a product, launch or social video, and code you can change.
+All 59 are in the [transitions catalog](/docs/transitions) with live previews.
+
+### Set up a blank Remotion project for Remocn
+
+In a project that already uses shadcn, the install command is all you need. A blank `create-video` project
+needs two things first, because `npx shadcn@latest init` doesn't recognize it as a framework.
+
+Add `components.json` to the project root:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true },
+  "aliases": {
+    "components": "@/components",
+    "utils": "@/lib/utils",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
+    "hooks": "@/hooks"
+  },
+  "registries": { "@remocn": "https://remocn.dev/r/{name}.json" }
+}
+```
+
+Then point `@/` at `src`. Add `"paths": { "@/*": ["./src/*"] }` to `compilerOptions` in `tsconfig.json`,
+and the same alias to `remotion.config.ts`, since Remotion's bundler doesn't read it from there:
+
+```ts
+import path from "node:path";
+import { Config } from "@remotion/cli/config";
+
+Config.overrideBundlerConfig((config) => ({
+  ...config,
+  resolve: {
+    ...config.resolve,
+    alias: { ...config.resolve?.alias, "@": path.join(process.cwd(), "src") },
+  },
+}));
+```
+
+## Which one should I use?
+
+- **A fade, slide or simple wipe:** `@remotion/transitions`.
+- **A light leak over a cut:** `lightLeak()` in a `TransitionSeries.Overlay`.
+- **A particular GLSL shader, or the largest set to choose from:** GL Transitions.
+- **A styled camera move, dissolve, wipe or glitch as code you can edit:** Remocn.
+- **An effect nobody has built:** write a
+  [custom presentation](https://www.remotion.dev/docs/transitions/presentations/custom).
+
+## Sources
+
+Checked on December 31, 2026.
+
+- Remotion: [transitions](https://www.remotion.dev/docs/transitions), [`TransitionSeries`](https://www.remotion.dev/docs/transitions/transitionseries), [light leaks](https://www.remotion.dev/docs/light-leaks), [the `<LightLeak>` deprecation notice](https://www.remotion.dev/docs/light-leaks/light-leak), [HTML-in-canvas presentations](https://www.remotion.dev/docs/transitions/make-html-in-canvas-presentation) and [license](https://www.remotion.dev/docs/license). The list of presentations comes from the published `@remotion/transitions` 4.0.553 package
+- GL Transitions: the [repository](https://github.com/gl-transitions/gl-transitions), the [`@gl-transitions/remotion`](https://www.npmjs.com/package/@gl-transitions/remotion) README, and the shaders in the published `gl-transitions` 3.9.0 package
+- Remocn: the counts come from this site's registry
+
+## FAQ
+
+<Faq>
+
+**Is there a library of ready-made transitions for Remotion?**
+Yes. Remotion's official `@remotion/transitions` package has 21 built-in presentations. For more, Remocn has 59 ready-made transitions, free and MIT licensed, installed in an existing Remotion project with `npx shadcn@latest add @remocn/<name>`. GL Transitions shaders also work in Remotion through `@gl-transitions/remotion`.
+
+**Do Remocn transitions replace @remotion/transitions?**
+No. Remocn's 41 presentations run on `TransitionSeries` from `@remotion/transitions`, so you use both. The other 18 are self-contained scenes.
+
+**Is @remotion/light-leaks deprecated?**
+Yes. Remotion will stop publishing it with Remotion 5.0 and recommends `lightLeak()` from `@remotion/effects/light-leak`, available since version 4.0.500.
+
+**Can I use gl-transitions in Remotion?**
+Yes. Install `gl-transitions`, `@gl-transitions/remotion` and `@remotion/transitions`, then pass `glTransition({ name: "CrossWarp" })` as the `presentation` of a `TransitionSeries.Transition`.
+
+**Is Remocn made by Remotion?**
+No. Remocn is an independent open-source project, not affiliated with Remotion. Remotion lists it on its [resources page](https://www.remotion.dev/docs/resources).
+
+</Faq>
+
+## What's next
+
+- [All 59 Remocn transitions](/docs/transitions): effect, best use, natural length and install command for each
+- [Installation](/docs/getting-started/installation): add Remocn to a Remotion project
+- [Best Remotion component libraries](/docs/guides/remotion-component-libraries): the same comparison for whole component catalogs

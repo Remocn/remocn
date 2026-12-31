@@ -32,6 +32,7 @@ export const COMPARE = [
   "/docs/guides/claude-code-video-skills",
   "/docs/guides/remotion-mcp-servers",
   "/docs/guides/remotion-component-libraries",
+  "/docs/guides/remotion-transitions-library",
 ];
 
 export const GUIDES = {

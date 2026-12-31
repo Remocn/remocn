@@ -47,7 +47,8 @@
     "hyperframes-alternatives",
     "claude-code-video-skills",
     "remotion-mcp-servers",
-    "remotion-component-libraries"
+    "remotion-component-libraries",
+    "remotion-transitions-library"
   ],
   "icon": "BookOpen01Icon"
 }
