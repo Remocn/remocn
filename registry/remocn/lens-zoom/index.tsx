@@ -11,6 +11,14 @@ import { useSceneConfig, useSceneFrame } from "@/lib/remocn/frame-rate";
 
 export const LENS_ZOOM_DURATION_IN_FRAMES = 28;
 
+/** True while this half of the presentation is the scene at rest. */
+export function lensZoomIsAtRest(
+  exiting: boolean,
+  presentationProgress: number,
+): boolean {
+  return exiting ? presentationProgress <= 0 : presentationProgress >= 1;
+}
+
 export const SHAKE_STOPS = [-9 / 11, -3 / 11, 4 / 11, 8 / 11] as const;
 
 export const LENS_ZOOM_EASE_IN = Easing.bezier(0.54, 0, 0.82, 0.8);
@@ -447,6 +455,12 @@ const LensZoomPresentation: React.FC<
 
   if (exiting ? presentationProgress >= 0.5 : presentationProgress < 0.5)
     return null;
+
+  // TransitionSeries keeps this presentation mounted for the scene's whole
+  // duration. At rest the stage is otherwise identity, but the default
+  // chromatic split and the black backdrop still paint: still scenes get an
+  // RGB fringe, and the black fill covers the previous transition.
+  if (lensZoomIsAtRest(exiting, presentationProgress)) return <>{children}</>;
 
   const p = exiting
     ? interpolate(presentationProgress, [0, 0.5], [0, 1], {
