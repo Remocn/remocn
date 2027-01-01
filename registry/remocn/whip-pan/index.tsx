@@ -18,7 +18,7 @@ export type WhipPanProps = {
 };
 
 /** One frame-width of travel keeps the outgoing and incoming scenes joined. */
-export const WHIP_PAN_TRAVEL_PERCENT = 100;
+const WHIP_PAN_TRAVEL_PERCENT = 100;
 
 export function whipPanOffset(
   travel: number,
