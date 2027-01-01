@@ -246,6 +246,33 @@ function TransitionHalf({
   );
 }
 
+function Letterbox({
+  aspect,
+  width,
+  height,
+}: {
+  aspect: number;
+  width: number;
+  height: number;
+}) {
+  const barHeight = aspect > 0 ? Math.max(0, (height - width / aspect) / 2) : 0;
+  if (barHeight === 0) return null;
+
+  const bar = {
+    position: "absolute",
+    left: 0,
+    width,
+    height: barHeight,
+    backgroundColor: "#000000",
+  } as const;
+  return (
+    <>
+      <div style={{ ...bar, top: 0 }} />
+      <div style={{ ...bar, top: height - barHeight }} />
+    </>
+  );
+}
+
 interface LensZoomStageProps extends HalfProps {
   shakeEnvelope: number;
   shakeFrequency: number;
@@ -325,11 +352,6 @@ function LensZoomStage({
   const shakeY = octave(23) * shakeTranslatePx * shakeEnvelope;
   const shakeR = octave(41) * shakeRotateDeg * shakeEnvelope;
 
-  const barHeight =
-    letterboxAspect > 0
-      ? Math.max(0, (height - width / letterboxAspect) / 2)
-      : 0;
-
   return (
     <div
       style={{
@@ -369,30 +391,7 @@ function LensZoomStage({
         {composited}
       </div>
 
-      {barHeight > 0 ? (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 0,
-              height: barHeight,
-              backgroundColor: "#000000",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: barHeight,
-              backgroundColor: "#000000",
-            }}
-          />
-        </>
-      ) : null}
+      <Letterbox aspect={letterboxAspect} width={width} height={height} />
     </div>
   );
 }
@@ -460,7 +459,19 @@ const LensZoomPresentation: React.FC<
   // duration. At rest the stage is otherwise identity, but the default
   // chromatic split and the black backdrop still paint: still scenes get an
   // RGB fringe, and the black fill covers the previous transition.
-  if (lensZoomIsAtRest(exiting, presentationProgress)) return <>{children}</>;
+  if (lensZoomIsAtRest(exiting, presentationProgress)) {
+    if (letterboxAspect <= 0) return <>{children}</>;
+    // The bars stay, or they would pop in and out with the transition.
+    // `isolation` keeps the scene's own z-indexes under them.
+    return (
+      <>
+        <div style={{ position: "absolute", inset: 0, isolation: "isolate" }}>
+          {children}
+        </div>
+        <Letterbox aspect={letterboxAspect} width={width} height={height} />
+      </>
+    );
+  }
 
   const p = exiting
     ? interpolate(presentationProgress, [0, 0.5], [0, 1], {
